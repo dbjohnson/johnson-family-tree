@@ -1,0 +1,1348 @@
+{
+  "S1": {
+    "id": "S1",
+    "abbr": "1930 United States Federal Census",
+    "title": "United States of America, Bureau of the Census. 1930 U.S. Federal Census. Washington, D.C.: National Archives and Records Administration (NARA microfilm publication T626).",
+    "shortTitle": ", <I>1930 United States Federal Census</i>.",
+    "bibliography": ", Ancestry.com. <i>1930 United States Federal Census</i>. N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2002.Original data - United States of America, Bureau of the Census. Fifteenth Census of the United States, 1930. Washington, D.C.: National Archives and Records Administration, 1930. T626,, n.d..",
+    "repositoryId": "R2",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2002.Original data - United States of America, Bureau of the Census. Fifteenth Census of the United States, 1930. Washington, D.C.: National Archives and Records Administration, 1930. T626,"
+      },
+      {
+        "name": "Title",
+        "value": "1930 United States Federal Census"
+      }
+    ]
+  },
+  "S2": {
+    "id": "S2",
+    "abbr": "Social Security Death Index",
+    "title": "Ancestry.com, <i>Social Security Death Index</i> (N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2009.Original data - Social Security Administration. Social Security Death Index, Master File. Social Security Administration.Original data: Social Security Administration. Social Security D, n.d.).",
+    "shortTitle": ", <I>Social Security Death Index</i>.",
+    "bibliography": ", Ancestry.com. <i>Social Security Death Index</i>. N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2009.Original data - Social Security Administration. Social Security Death Index, Master File. Social Security Administration.Original data: Social Security Administration. Social Security D, n.d..",
+    "repositoryId": "R1",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2009.Original data - Social Security Administration. Social Security Death Index, Master File. Social Security Administration.Original data: Social Security Administration. Social Security D"
+      },
+      {
+        "name": "Title",
+        "value": "Social Security Death Index"
+      }
+    ]
+  },
+  "S3": {
+    "id": "S3",
+    "abbr": "Tennessee State Marriages, 1780-2002",
+    "title": "Ancestry.com, <i>Tennessee State Marriages, 1780-2002</i> (N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2008.Original data - Tennessee State Marriages, 1780-2002. Nashville, TN, USA: Tennessee State Library and Archives. Microfilm.Original data: Tennessee State Marriages, 1780-2002. Nashville,, n.d.).",
+    "shortTitle": ", <I>Tennessee State Marriages, 1780-2002</i>.",
+    "bibliography": ", Ancestry.com. <i>Tennessee State Marriages, 1780-2002</i>. N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2008.Original data - Tennessee State Marriages, 1780-2002. Nashville, TN, USA: Tennessee State Library and Archives. Microfilm.Original data: Tennessee State Marriages, 1780-2002. Nashville,, n.d..",
+    "repositoryId": "R1",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2008.Original data - Tennessee State Marriages, 1780-2002. Nashville, TN, USA: Tennessee State Library and Archives. Microfilm.Original data: Tennessee State Marriages, 1780-2002. Nashville,"
+      },
+      {
+        "name": "Title",
+        "value": "Tennessee State Marriages, 1780-2002"
+      }
+    ]
+  },
+  "S4": {
+    "id": "S4",
+    "abbr": "1940 United States Federal Census",
+    "title": "United States of America, Bureau of the Census. 1940 U.S. Federal Census. Washington, D.C.: National Archives and Records Administration (NARA microfilm publication T627).",
+    "shortTitle": ", <I>1940 United States Federal Census</i>.",
+    "bibliography": ", Ancestry.com. <i>1940 United States Federal Census</i>. Provo, UT, USA: Ancestry.com Operations, Inc., 2012.",
+    "repositoryId": "R2",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Ancestry.com Operations, Inc."
+      },
+      {
+        "name": "PubPlace",
+        "value": "Provo, UT, USA"
+      },
+      {
+        "name": "PubDate",
+        "value": "2012"
+      },
+      {
+        "name": "Title",
+        "value": "1940 United States Federal Census"
+      }
+    ]
+  },
+  "S5": {
+    "id": "S5",
+    "abbr": "Chester County Memorial Gardens",
+    "title": "TNGenWeb.org, <i>Chester County Memorial Gardens</i> (N.p.: USGenNet, n.d.).",
+    "shortTitle": ", <I>Chester County Memorial Gardens</i>.",
+    "bibliography": ", TNGenWeb.org. <i>Chester County Memorial Gardens</i>. N.p.: USGenNet, n.d..",
+    "text": "Chester, Co., TN",
+    "refn": "http://www.tngenweb.org/records/chester/cemeteries/donahue/cmemg.htm",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "TNGenWeb.org"
+      },
+      {
+        "name": "Publisher",
+        "value": "USGenNet"
+      },
+      {
+        "name": "Title",
+        "value": "Chester County Memorial Gardens"
+      }
+    ]
+  },
+  "S6": {
+    "id": "S6",
+    "abbr": "1920 United States Federal Census",
+    "title": "United States of America, Bureau of the Census. 1920 U.S. Federal Census. Washington, D.C.: National Archives and Records Administration (NARA microfilm publication T625).",
+    "shortTitle": ", <I>1920 United States Federal Census</i>.",
+    "bibliography": ", Ancestry.com. <i>1920 United States Federal Census</i>. N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2009. Images reproduced by FamilySearch. For details on the contents of the film numbers, visit the following NARA web page: NARA.  Note: Enumeration Districts 819-839 on roll 323 (Chicago C, n.d..",
+    "repositoryId": "R2",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2009. Images reproduced by FamilySearch. For details on the contents of the film numbers, visit the following NARA web page: NARA.  Note: Enumeration Districts 819-839 on roll 323 (Chicago C"
+      },
+      {
+        "name": "Title",
+        "value": "1920 United States Federal Census"
+      }
+    ]
+  },
+  "S7": {
+    "id": "S7",
+    "abbr": "1910 United States Federal Census",
+    "title": "United States of America, Bureau of the Census. 1910 U.S. Federal Census. Washington, D.C.: National Archives and Records Administration (NARA microfilm publication T624).",
+    "shortTitle": ", <I>1910 United States Federal Census</i>.",
+    "bibliography": ", Ancestry.com. <i>1910 United States Federal Census</i>. N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2006. For details on the contents of the film numbers, visit the following NARA web page: NARA.Original data - United States of America, Bureau of the Census. Thirteenth Census of the United, n.d..",
+    "repositoryId": "R2",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2006. For details on the contents of the film numbers, visit the following NARA web page: NARA.Original data - United States of America, Bureau of the Census. Thirteenth Census of the United"
+      },
+      {
+        "name": "Title",
+        "value": "1910 United States Federal Census"
+      }
+    ]
+  },
+  "S8": {
+    "id": "S8",
+    "abbr": "World War I Draft Registration Cards, 1917-1918",
+    "title": "Ancestry.com, <i>World War I Draft Registration Cards, 1917-1918</i> (N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2005.Original data - United States, Selective Service System. World War I Selective Service System Draft Registration Cards, 1917-1918. Washington, D.C.: National Archives and Records Admini, n.d.).",
+    "shortTitle": ", <I>World War I Draft Registration Cards, 1917-1918</i>.",
+    "bibliography": ", Ancestry.com. <i>World War I Draft Registration Cards, 1917-1918</i>. N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2005.Original data - United States, Selective Service System. World War I Selective Service System Draft Registration Cards, 1917-1918. Washington, D.C.: National Archives and Records Admini, n.d..",
+    "repositoryId": "R2",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2005.Original data - United States, Selective Service System. World War I Selective Service System Draft Registration Cards, 1917-1918. Washington, D.C.: National Archives and Records Admini"
+      },
+      {
+        "name": "Title",
+        "value": "World War I Draft Registration Cards, 1917-1918"
+      }
+    ]
+  },
+  "S9": {
+    "id": "S9",
+    "abbr": "1900 United States Federal Census",
+    "title": "United States of America, Bureau of the Census. 1900 U.S. Federal Census. Washington, D.C.: National Archives and Records Administration (NARA microfilm publication T623).",
+    "shortTitle": ", <I>1900 United States Federal Census</i>.",
+    "bibliography": ", Ancestry.com. <i>1900 United States Federal Census</i>. N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2004.Original data - United States of America, Bureau of the Census. Twelfth Census of the United States, 1900. Washington, D.C.: National Archives and Records Administration, 1900. T623, 18, n.d..",
+    "repositoryId": "R2",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2004.Original data - United States of America, Bureau of the Census. Twelfth Census of the United States, 1900. Washington, D.C.: National Archives and Records Administration, 1900. T623, 18"
+      },
+      {
+        "name": "Title",
+        "value": "1900 United States Federal Census"
+      }
+    ]
+  },
+  "S10": {
+    "id": "S10",
+    "abbr": "1880 United States Federal Census",
+    "title": "United States of America, Bureau of the Census. 1880 U.S. Federal Census. Washington, D.C.: National Archives and Records Administration (NARA microfilm publication T9).",
+    "shortTitle": "Saints, <i>1880 United States Federal Census</i>.",
+    "bibliography": "Saints, Ancestry.com and The Church of Jesus Christ of Latter-day. <i>1880 United States Federal Census</i>. N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2005. 1880 U.S. Census Index provided by The Church of Jesus Christ of Latter-day Saints  © Copyright 1999 Intellectual Reserve, Inc. All rights reserved.  All use is subject to the limited, n.d..",
+    "repositoryId": "R2",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com and The Church of Jesus Christ of Latter-day Saints"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2005. 1880 U.S. Census Index provided by The Church of Jesus Christ of Latter-day Saints  © Copyright 1999 Intellectual Reserve, Inc. All rights reserved.  All use is subject to the limited"
+      },
+      {
+        "name": "Title",
+        "value": "1880 United States Federal Census"
+      }
+    ]
+  },
+  "S11": {
+    "id": "S11",
+    "abbr": "Duke's Chapel Cemetery Records",
+    "title": "TN GenWeb.org hosted by UsGenNet, <i>Duke's Chapel Cemetery Records</i> (N.p.: http://www.tngenweb.org/records/henderson/cemeteries/dukechap.htm, n.d.).",
+    "shortTitle": "UsGenNet, <i>Duke's Chapel Cemetery Records</i>.",
+    "bibliography": "UsGenNet, TN GenWeb.org hosted by. <i>Duke's Chapel Cemetery Records</i>. N.p.: http://www.tngenweb.org/records/henderson/cemeteries/dukechap.htm, n.d..",
+    "text": "This cemetery is located on Mt. Ararat Road about a half mile north of U.S. 421 on the eastern edge of Henderson County. It appears to be the oldest cemetery in the area, probably dating to the 1820s. Oldest readable death date is 1835. There are several dozen unmarked and fieldstone-marked graves here, though fewer in 2003 than in 1991. Some of the cemetery area is be being reused. Worst example is the Arnold-Cooley double marker which was erected in the oldest part of the cemetery in the 1990s. The carved fieldstone marking the grave of Revolutionary War veteran William Lacy (d. 1836, Age 80) was removed to make room for it. There seem to be few recent graves without markers.",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "TN GenWeb.org hosted by UsGenNet"
+      },
+      {
+        "name": "Publisher",
+        "value": "http://www.tngenweb.org/records/henderson/cemeteries/dukechap.htm"
+      },
+      {
+        "name": "Title",
+        "value": "Duke's Chapel Cemetery Records"
+      }
+    ]
+  },
+  "S12": {
+    "id": "S12",
+    "abbr": "Cabo Cemetery, Chester Co. TN",
+    "title": ", <I>Cabo Cemetery, Chester Co. TN</i> (N.p.: n.p., n.d.).",
+    "shortTitle": ", <I>Cabo Cemetery, Chester Co. TN</i>.",
+    "bibliography": ". <I>Cabo Cemetery, Chester Co. TN</i>. N.p.: n.p., n.d..",
+    "text": "Partial Listing",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Title",
+        "value": "Cabo Cemetery, Chester Co. TN"
+      }
+    ]
+  },
+  "S13": {
+    "id": "S13",
+    "abbr": "U.S., Social Security Applications and Claims Index, 1936-2007",
+    "title": "Ancestry.com, <i>U.S., Social Security Applications and Claims Index, 1936-2007</i> (Provo, UT, USA: Ancestry.com Operations, Inc., 2015).",
+    "shortTitle": ", <I>U.S., Social Security Applications and Claims Index, 1936-2007</i>.",
+    "bibliography": ", Ancestry.com. <i>U.S., Social Security Applications and Claims Index, 1936-2007</i>. Provo, UT, USA: Ancestry.com Operations, Inc., 2015.",
+    "repositoryId": "R1",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Ancestry.com Operations, Inc."
+      },
+      {
+        "name": "PubPlace",
+        "value": "Provo, UT, USA"
+      },
+      {
+        "name": "PubDate",
+        "value": "2015"
+      },
+      {
+        "name": "Title",
+        "value": "U.S., Social Security Applications and Claims Index, 1936-2007"
+      }
+    ]
+  },
+  "S14": {
+    "id": "S14",
+    "abbr": "U.S., Find A Grave Index, 1600s-Current",
+    "title": "Ancestry.com, <i>U.S., Find A Grave Index, 1600s-Current</i> (Provo, UT, USA: Ancestry.com Operations, Inc., 2012).",
+    "shortTitle": ", <I>U.S., Find A Grave Index, 1600s-Current</i>.",
+    "bibliography": ", Ancestry.com. <i>U.S., Find A Grave Index, 1600s-Current</i>. Provo, UT, USA: Ancestry.com Operations, Inc., 2012.",
+    "repositoryId": "R1",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Ancestry.com Operations, Inc."
+      },
+      {
+        "name": "PubPlace",
+        "value": "Provo, UT, USA"
+      },
+      {
+        "name": "PubDate",
+        "value": "2012"
+      },
+      {
+        "name": "Title",
+        "value": "U.S., Find A Grave Index, 1600s-Current"
+      }
+    ]
+  },
+  "S15": {
+    "id": "S15",
+    "abbr": "Sweet Lips Cemetery, Chester Co., TN",
+    "title": "CHESTER COUNTY TN - CEMETERIES -  Sweet Lips Cemetery, <i>Sweet Lips Cemetery, Chester Co., TN</i> (N.p.: USGenWeb, n.d.).",
+    "shortTitle": "COUNTY, <i>Sweet Lips Cemetery, Chester Co., TN</i>.",
+    "bibliography": "COUNTY, CHESTER TN - CEMETERIES -  Sweet Lips Cemetery. <i>Sweet Lips Cemetery, Chester Co., TN</i>. N.p.: USGenWeb, n.d..",
+    "refn": "http://files.usgwarchives.org/tn/chester/cemeteries/sweetlips.txt",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "CHESTER COUNTY, TN - CEMETERIES -  Sweet Lips Cemetery"
+      },
+      {
+        "name": "Publisher",
+        "value": "USGenWeb"
+      },
+      {
+        "name": "Title",
+        "value": "Sweet Lips Cemetery, Chester Co., TN"
+      }
+    ]
+  },
+  "S16": {
+    "id": "S16",
+    "abbr": "1870 United States Federal Census",
+    "title": "United States of America, Bureau of the Census. 1870 U.S. Federal Census. Washington, D.C.: National Archives and Records Administration (NARA microfilm publication M593).",
+    "shortTitle": ", <I>1870 United States Federal Census</i>.",
+    "bibliography": ", Ancestry.com. <i>1870 United States Federal Census</i>. N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations, Inc., 2009. Images reproduced by FamilySearch.Original data - 1870 U.S. census, population schedules. NARA microfilm publication M593, 1,761 rolls. Washington, D.C.: National Archives and Record, n.d..",
+    "repositoryId": "R2",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: Ancestry.com Operations, Inc., 2009. Images reproduced by FamilySearch.Original data - 1870 U.S. census, population schedules. NARA microfilm publication M593, 1,761 rolls. Washington, D.C.: National Archives and Record"
+      },
+      {
+        "name": "Title",
+        "value": "1870 United States Federal Census"
+      }
+    ]
+  },
+  "S17": {
+    "id": "S17",
+    "abbr": "1860 United States Federal Census",
+    "title": "United States of America, Bureau of the Census. 1860 U.S. Federal Census. Washington, D.C.: National Archives and Records Administration (NARA microfilm publication M653).",
+    "shortTitle": ", <I>1860 United States Federal Census</i>.",
+    "bibliography": ", Ancestry.com. <i>1860 United States Federal Census</i>. N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations, Inc., 2009. Images reproduced by FamilySearch.Original data - 1860 U.S. census, population schedule. NARA microfilm publication M653, 1,438 rolls. Washington, D.C.: National Archives and Records, n.d..",
+    "repositoryId": "R2",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: Ancestry.com Operations, Inc., 2009. Images reproduced by FamilySearch.Original data - 1860 U.S. census, population schedule. NARA microfilm publication M653, 1,438 rolls. Washington, D.C.: National Archives and Records"
+      },
+      {
+        "name": "Title",
+        "value": "1860 United States Federal Census"
+      }
+    ]
+  },
+  "S18": {
+    "id": "S18",
+    "abbr": "Corinth Cemetery, Decatur Co., TN",
+    "title": "TNGenWeb.org, <i>Corinth Cemetery, Decatur Co., TN</i> (N.p.: USGenNet, n.d.).",
+    "shortTitle": ", <I>Corinth Cemetery, Decatur Co., TN</i>.",
+    "bibliography": ", TNGenWeb.org. <i>Corinth Cemetery, Decatur Co., TN</i>. N.p.: USGenNet, n.d..",
+    "text": "Corinth Cemetery is located on Corinth Church Lane off Kincannon Road in the Doe Creek watershed in southwestern Decatur County. The cemetery is shown on the U.S.G.S. Thurman quadrangle (1972). The cemetery is well maintained. Concrete blocks mark graves without inscribed markers. David Donahue recorded this cemetery December 28, 1996 and checked and updated it March 15, 2003.\n            Margarett Alexander and Blanche Tuten recorded this cemetery in June 1976. Their record appears in Decatur County, Tennessee Cemetery Records published by the Captain Nathaniel A. Wesson Chapter, United Daughters of the Confederacy, Parsons, Tennessee, 1984, pp. 133-146. This is called \"UDC transcription\" in notes below. They noted \"145 unmarked graves.\"",
+    "refn": "http://www.tngenweb.org/records/decatur/cemeteries/corinth.htm",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "TNGenWeb.org"
+      },
+      {
+        "name": "Publisher",
+        "value": "USGenNet"
+      },
+      {
+        "name": "Title",
+        "value": "Corinth Cemetery, Decatur Co., TN"
+      }
+    ]
+  },
+  "S19": {
+    "id": "S19",
+    "abbr": "1850 United States Federal Census",
+    "title": "United States of America, Bureau of the Census. 1850 U.S. Federal Census. Washington, D.C.: National Archives and Records Administration (NARA microfilm publication M432).",
+    "shortTitle": ", <I>1850 United States Federal Census</i>.",
+    "bibliography": ", Ancestry.com. <i>1850 United States Federal Census</i>. N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations, Inc., 2009. Images reproduced by FamilySearch.Original data - Seventh Census of the United States, 1850; (National Archives Microfilm Publication M432, 1009 rolls); Records of the Bureau of the, n.d..",
+    "repositoryId": "R2",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: Ancestry.com Operations, Inc., 2009. Images reproduced by FamilySearch.Original data - Seventh Census of the United States, 1850; (National Archives Microfilm Publication M432, 1009 rolls); Records of the Bureau of the"
+      },
+      {
+        "name": "Title",
+        "value": "1850 United States Federal Census"
+      }
+    ]
+  },
+  "S20": {
+    "id": "S20",
+    "abbr": "Bear Creek Cemetery, Decatur Co., TN",
+    "title": "TNgenweb org, <i>Bear Creek Cemetery, Decatur Co., TN</i> (N.p.: USGenNet, n.d.).",
+    "shortTitle": ", <I>Bear Creek Cemetery, Decatur Co., TN</i>.",
+    "bibliography": ", TNgenweb org. <i>Bear Creek Cemetery, Decatur Co., TN</i>. N.p.: USGenNet, n.d..",
+    "refn": "http://www.tngenweb.org/records/decatur/cemeteries/bear.htm",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "TNgenweb,org"
+      },
+      {
+        "name": "Publisher",
+        "value": "USGenNet"
+      },
+      {
+        "name": "Title",
+        "value": "Bear Creek Cemetery, Decatur Co., TN"
+      }
+    ]
+  },
+  "S21": {
+    "id": "S21",
+    "abbr": "U.S. and International Marriage Records, 1560-1900",
+    "title": "Yates Publishing, <i>U.S. and International Marriage Records, 1560-1900</i> (N.p.: Online publication - Provo, UT, USA: The Generations Network, Inc., 2004.Original data - This unique collection of records was extracted from a variety of sources including family group sheets and electronic databases. Originally, the information was deriv, n.d.).",
+    "shortTitle": "Publishing, <i>U.S. and International Marriage Records, 1560-1900</i>.",
+    "bibliography": "Publishing, Yates. <i>U.S. and International Marriage Records, 1560-1900</i>. N.p.: Online publication - Provo, UT, USA: The Generations Network, Inc., 2004.Original data - This unique collection of records was extracted from a variety of sources including family group sheets and electronic databases. Originally, the information was deriv, n.d..",
+    "repositoryId": "R1",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Yates Publishing"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: The Generations Network, Inc., 2004.Original data - This unique collection of records was extracted from a variety of sources including family group sheets and electronic databases. Originally, the information was deriv"
+      },
+      {
+        "name": "Title",
+        "value": "U.S. and International Marriage Records, 1560-1900"
+      }
+    ]
+  },
+  "S22": {
+    "id": "S22",
+    "abbr": "U.S. Civil War Soldiers, 1861-1865",
+    "title": "National Park Service, <i>U.S. Civil War Soldiers, 1861-1865</i> (N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2007.Original data - National Park Service, Civil War Soldiers and Sailors System, online &lt;http://www.itd.nps.gov/cwss/&gt;, acquired 2007.Original data: National Park Service, Civil War, n.d.).",
+    "shortTitle": "Service, <i>U.S. Civil War Soldiers, 1861-1865</i>.",
+    "bibliography": "Service, National Park. <i>U.S. Civil War Soldiers, 1861-1865</i>. N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2007.Original data - National Park Service, Civil War Soldiers and Sailors System, online &lt;http://www.itd.nps.gov/cwss/&gt;, acquired 2007.Original data: National Park Service, Civil War, n.d..",
+    "repositoryId": "R1",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "National Park Service"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2007.Original data - National Park Service, Civil War Soldiers and Sailors System, online &lt;http://www.itd.nps.gov/cwss/&gt;, acquired 2007.Original data: National Park Service, Civil War"
+      },
+      {
+        "name": "Title",
+        "value": "U.S. Civil War Soldiers, 1861-1865"
+      }
+    ]
+  },
+  "S23": {
+    "id": "S23",
+    "abbr": "Andersonville Prisoners of War",
+    "title": "Ancestry.com, <i>Andersonville Prisoners of War</i> (N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 1999.Original data - Andersonville, Georgia. Andersonville Prisoner of War Database. Andersonville, GA, USA: National Park Service, Andersonville National Historic Site.Original data: Anders, n.d.).",
+    "shortTitle": ", <I>Andersonville Prisoners of War</i>.",
+    "bibliography": ", Ancestry.com. <i>Andersonville Prisoners of War</i>. N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 1999.Original data - Andersonville, Georgia. Andersonville Prisoner of War Database. Andersonville, GA, USA: National Park Service, Andersonville National Historic Site.Original data: Anders, n.d..",
+    "repositoryId": "R1",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 1999.Original data - Andersonville, Georgia. Andersonville Prisoner of War Database. Andersonville, GA, USA: National Park Service, Andersonville National Historic Site.Original data: Anders"
+      },
+      {
+        "name": "Title",
+        "value": "Andersonville Prisoners of War"
+      }
+    ]
+  },
+  "S24": {
+    "id": "S24",
+    "abbr": "7th Tennessee Cavalry Roster USA (Union)",
+    "title": ", <I>7th Tennessee Cavalry Roster USA (Union)</i> (N.p.: n.p., n.d.).",
+    "shortTitle": ", <I>7th Tennessee Cavalry Roster USA (Union)</i>.",
+    "bibliography": ". <I>7th Tennessee Cavalry Roster USA (Union)</i>. N.p.: n.p., n.d..",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Title",
+        "value": "7th Tennessee Cavalry Roster USA (Union)"
+      }
+    ]
+  },
+  "S25": {
+    "id": "S25",
+    "abbr": "Tennessee Census, 1810-91",
+    "title": "Jackson Ron V., Accelerated Indexing Systems, comp., <i>Tennessee Census, 1810-91</i> (N.p.: Online publication - Provo, UT, USA: The Generations Network, Inc., 1999.Original data - Compiled and digitized by Mr. Jackson and AIS from microfilmed schedules of the U.S. Federal Decennial Census, territorial/state censuses, and/or census substitutes.Or, n.d.).",
+    "shortTitle": ", <I>Tennessee Census, 1810-91</i>.",
+    "bibliography": ", Jackson Ron V., Accelerated Indexing Systems, comp. <i>Tennessee Census, 1810-91</i>. N.p.: Online publication - Provo, UT, USA: The Generations Network, Inc., 1999.Original data - Compiled and digitized by Mr. Jackson and AIS from microfilmed schedules of the U.S. Federal Decennial Census, territorial/state censuses, and/or census substitutes.Or, n.d..",
+    "repositoryId": "R1",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Jackson, Ron V., Accelerated Indexing Systems, comp."
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: The Generations Network, Inc., 1999.Original data - Compiled and digitized by Mr. Jackson and AIS from microfilmed schedules of the U.S. Federal Decennial Census, territorial/state censuses, and/or census substitutes.Or"
+      },
+      {
+        "name": "Title",
+        "value": "Tennessee Census, 1810-91"
+      }
+    ]
+  },
+  "S26": {
+    "id": "S26",
+    "abbr": "Web: Tennessee, Find A Grave Index, 1777-2012",
+    "title": "Ancestry.com, <i>Web: Tennessee, Find A Grave Index, 1777-2012</i> (Provo, UT, USA: Ancestry.com Operations, Inc., 2012).",
+    "shortTitle": ", <I>Web: Tennessee, Find A Grave Index, 1777-2012</i>.",
+    "bibliography": ", Ancestry.com. <i>Web: Tennessee, Find A Grave Index, 1777-2012</i>. Provo, UT, USA: Ancestry.com Operations, Inc., 2012.",
+    "repositoryId": "R1",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Ancestry.com Operations, Inc."
+      },
+      {
+        "name": "PubPlace",
+        "value": "Provo, UT, USA"
+      },
+      {
+        "name": "PubDate",
+        "value": "2012"
+      },
+      {
+        "name": "Title",
+        "value": "Web: Tennessee, Find A Grave Index, 1777-2012"
+      }
+    ]
+  },
+  "S27": {
+    "id": "S27",
+    "abbr": "Lafferty Cemetery, Decatur Co., TN",
+    "title": "TNgenweb.org, <i>Lafferty Cemetery, Decatur Co., TN</i> (N.p.: USGenNet, n.d.).",
+    "shortTitle": ", <I>Lafferty Cemetery, Decatur Co., TN</i>.",
+    "bibliography": ", TNgenweb.org. <i>Lafferty Cemetery, Decatur Co., TN</i>. N.p.: USGenNet, n.d..",
+    "text": "from site: Lafferty cemetery is indicated on the U.S.G.S. Thurman quadrangle (1972). It is a small cemetery serving several closely related families and is located south of Decaturville on the west side of Dunbar Road about a mile north of Highway 114. A loop gravel drive goes up into the cemetery. There is a sign for the cemetery at the southern drive. The cemetery is well maintained. It is a bit difficult to guess the age of the cemetery. The earliest dates on the readable markers are in the 1870s, but there were several dozen fieldstones here in 1991 [replaced by concrete blocks by 2001], so the cemetery may be a couple of decades older.\n            David Donahue recorded Lafferty Cemetery December 26, 1991, and updated it December 28, 1996 and April 16, 2001. Margarett Alexander and Blanche Tuten recorded Lafferty Cemetery on February 28, 1976. Their record appears in Decatur County, Tennessee Cemetery Records by the Captain Nathaniel A. Wesson Chapter, United Daughters of the Confederacy, Parsons, Tennessee, 1984, pp. 300-302. Reference is made to this earlier record where appropriate.",
+    "refn": "http://www.tngenweb.org/records/decatur/cemeteries/lafferty.htm",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "TNgenweb.org"
+      },
+      {
+        "name": "Publisher",
+        "value": "USGenNet"
+      },
+      {
+        "name": "Title",
+        "value": "Lafferty Cemetery, Decatur Co., TN"
+      }
+    ]
+  },
+  "S28": {
+    "id": "S28",
+    "abbr": "Brasher Family",
+    "title": "From the research of David Donahue published November 16, 1997, <i>Brasher Family</i> (N.p.: Yesterday's Tennessee, n.d.).",
+    "shortTitle": "Donahue, <i>Brasher Family</i>.",
+    "bibliography": "Donahue, from the research of David published November 16, 1997. <i>Brasher Family</i>. N.p.: Yesterday's Tennessee, n.d..",
+    "text": "This family history is taken from the original research of David Donahue. David's original text document has been converted to this web page format for ease of viewing and navigating. Click here to go to David Donahue's original text document on the BRASHER FAMILY.\nDuring his life time, David researched the history of several Decatur and Henderson County families. His research provides important basic research on the history of families that now live or have lived in these two counties. Like all research, it is not perfect and is known to contain both errors and omissions. By policy, David's original research will not be updated to correct these errors but will be maintained in the state left by David. However, we are happy to publish the family research of any families connected with Decatur or Henderson County. We will also publish comments as notes to David's research. Please email me your comments and/or family research that you would like posted to this web site to Jerry L. Butler at jlb30504@hotmail.com.",
+    "refn": "http://www.tnyesterday.com/families/donahue/brasher.html#fam_74",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "from the research of David Donahue, published November 16, 1997"
+      },
+      {
+        "name": "Publisher",
+        "value": "Yesterday's Tennessee"
+      },
+      {
+        "name": "Title",
+        "value": "Brasher Family"
+      }
+    ]
+  },
+  "S29": {
+    "id": "S29",
+    "abbr": "1840 United States Federal Census",
+    "title": "United States of America, Bureau of the Census. 1840 U.S. Federal Census. Washington, D.C.: National Archives and Records Administration (NARA microfilm publication M704).",
+    "shortTitle": ", <I>1840 United States Federal Census</i>.",
+    "bibliography": ", Ancestry.com. <i>1840 United States Federal Census</i>. N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2009. Images reproduced by FamilySearch.Original data - Sixth Census of the United States, 1840; (National Archives Microfilm Publication M704, 580 rolls); Records of the Bureau of the Censu, n.d..",
+    "repositoryId": "R2",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2009. Images reproduced by FamilySearch.Original data - Sixth Census of the United States, 1840; (National Archives Microfilm Publication M704, 580 rolls); Records of the Bureau of the Censu"
+      },
+      {
+        "name": "Title",
+        "value": "1840 United States Federal Census"
+      }
+    ]
+  },
+  "S30": {
+    "id": "S30",
+    "abbr": "1830 United States Federal Census",
+    "title": "United States of America, Bureau of the Census. 1830 U.S. Federal Census. Washington, D.C.: National Archives and Records Administration (NARA microfilm publication M19).",
+    "shortTitle": ", <I>1830 United States Federal Census</i>.",
+    "bibliography": ", Ancestry.com. <i>1830 United States Federal Census</i>. N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations, Inc., 2009. Images reproduced by FamilySearch.Original data - 1830 U.S. Census, population schedules. NARA microfilm publication M19, 201 rolls. Washington, D.C.: National Archives and Records A, n.d..",
+    "repositoryId": "R2",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: Ancestry.com Operations, Inc., 2009. Images reproduced by FamilySearch.Original data - 1830 U.S. Census, population schedules. NARA microfilm publication M19, 201 rolls. Washington, D.C.: National Archives and Records A"
+      },
+      {
+        "name": "Title",
+        "value": "1830 United States Federal Census"
+      }
+    ]
+  },
+  "S31": {
+    "id": "S31",
+    "abbr": "U.S. IRS Tax Assessment Lists, 1862-1918",
+    "title": "Ancestry.com, <i>U.S. IRS Tax Assessment Lists, 1862-1918</i> (N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2008.Original data - National Archives (NARA) microfilm series: M603, M754-M771, M773-M777, M779-M780, M782, M784, M787-M789, M791-M793, M795, M1631, M1775-M1776, T227, T1208-T1209. For comp, n.d.).",
+    "shortTitle": ", <I>U.S. IRS Tax Assessment Lists, 1862-1918</i>.",
+    "bibliography": ", Ancestry.com. <i>U.S. IRS Tax Assessment Lists, 1862-1918</i>. N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2008.Original data - National Archives (NARA) microfilm series: M603, M754-M771, M773-M777, M779-M780, M782, M784, M787-M789, M791-M793, M795, M1631, M1775-M1776, T227, T1208-T1209. For comp, n.d..",
+    "repositoryId": "R2",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2008.Original data - National Archives (NARA) microfilm series: M603, M754-M771, M773-M777, M779-M780, M782, M784, M787-M789, M791-M793, M795, M1631, M1775-M1776, T227, T1208-T1209. For comp"
+      },
+      {
+        "name": "Title",
+        "value": "U.S. IRS Tax Assessment Lists, 1862-1918"
+      }
+    ]
+  },
+  "S32": {
+    "id": "S32",
+    "abbr": "Family Data Collection - Births",
+    "title": "Edmund West comp., <i>Family Data Collection - Births</i> (N.p.: Online publication - Provo, UT, USA: The Generations Network, Inc., 2001., n.d.).",
+    "shortTitle": "West, <i>Family Data Collection - Births</i>.",
+    "bibliography": "West, Edmund comp. <i>Family Data Collection - Births</i>. N.p.: Online publication - Provo, UT, USA: The Generations Network, Inc., 2001., n.d..",
+    "repositoryId": "R1",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Edmund West, comp."
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: The Generations Network, Inc., 2001."
+      },
+      {
+        "name": "Title",
+        "value": "Family Data Collection - Births"
+      }
+    ]
+  },
+  "S33": {
+    "id": "S33",
+    "abbr": "Caraway Cemetery, Henderson Co., TN",
+    "title": "TN GenWeb.org hosted by UsGenNet, <i>Caraway Cemetery, Henderson Co., TN</i> (N.p.: n.p., n.d.).",
+    "shortTitle": "UsGenNet, <i>Caraway Cemetery, Henderson Co., TN</i>.",
+    "bibliography": "UsGenNet, TN GenWeb.org hosted by. <i>Caraway Cemetery, Henderson Co., TN</i>. N.p.: n.p., n.d..",
+    "text": "Caraway Cemetery is located on Caraway Cemetery Road off Pine Lake Road about 5 miles south of Lexington. It is a very pretty cemetery which for the last few years has been maintained by Delton and Florena Williams. David Donahue recorded this cemetery March 24, 2001.\n            Betsy Patterson and Anita Webb recorded this cemetery circa 1976. Their record appears in Henderson County, Tennessee Cemetery Inscriptions (Memphis, R. H. Harris, 1976), Vol. I, p. 206. This earlier record is referred to as \"Patterson and Webb\" in the notes below.",
+    "refn": "http://www.tngenweb.org/records/henderson/cemeteries/caraway.htm",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "TN GenWeb.org hosted by UsGenNet"
+      },
+      {
+        "name": "Title",
+        "value": "Caraway Cemetery, Henderson Co., TN"
+      }
+    ]
+  },
+  "S34": {
+    "id": "S34",
+    "abbr": "Union Hill Cemetery, Henderson Co., TN",
+    "title": "Glenda Ann Nobles Parchman, <i>Union Hill Cemetery, Henderson Co., TN</i> (N.p.: tngenwen.org hosted by usgennet, n.d.).",
+    "shortTitle": "Parchman, <i>Union Hill Cemetery, Henderson Co., TN</i>.",
+    "bibliography": "Parchman, Glenda Ann Nobles. <i>Union Hill Cemetery, Henderson Co., TN</i>. N.p.: tngenwen.org hosted by usgennet, n.d..",
+    "refn": "http://www.tngenweb.org/records/henderson/cemeteries/unionhil2.htm",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Glenda Ann Nobles Parchman"
+      },
+      {
+        "name": "Publisher",
+        "value": "tngenwen.org hosted by usgennet"
+      },
+      {
+        "name": "Title",
+        "value": "Union Hill Cemetery, Henderson Co., TN"
+      }
+    ]
+  },
+  "S35": {
+    "id": "S35",
+    "abbr": "Index to Cemeteries in Chester County",
+    "title": "Lewis Jones, <i>Index to Cemeteries in Chester County</i> (N.p.: TN GenWeb.org hosted by UsGenNet, n.d.).",
+    "shortTitle": "Jones, <i>Index to Cemeteries in Chester County</i>.",
+    "bibliography": "Jones, Lewis. <i>Index to Cemeteries in Chester County</i>. N.p.: TN GenWeb.org hosted by UsGenNet, n.d..",
+    "refn": "http://www.tngenweb.org/records/chester/cemeteries/jones/index-m.htm",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Lewis Jones"
+      },
+      {
+        "name": "Publisher",
+        "value": "TN GenWeb.org hosted by UsGenNet"
+      },
+      {
+        "name": "Title",
+        "value": "Index to Cemeteries in Chester County"
+      }
+    ]
+  },
+  "S36": {
+    "id": "S36",
+    "abbr": "Virginia Marriages, 1740-1850",
+    "title": "Ancestry.com, <i>Virginia Marriages, 1740-1850</i> (N.p.: Online publication - Provo, UT, USA: The Generations Network, Inc., 1999.Original data - Dodd, Jordan R., et al.. Early American Marriages: Virginia to 1850. Bountiful, UT, USA: Precision Indexing Publishers.Original data: Dodd, Jordan R., et al.. Early Am, n.d.).",
+    "shortTitle": ", <I>Virginia Marriages, 1740-1850</i>.",
+    "bibliography": ", Ancestry.com. <i>Virginia Marriages, 1740-1850</i>. N.p.: Online publication - Provo, UT, USA: The Generations Network, Inc., 1999.Original data - Dodd, Jordan R., et al.. Early American Marriages: Virginia to 1850. Bountiful, UT, USA: Precision Indexing Publishers.Original data: Dodd, Jordan R., et al.. Early Am, n.d..",
+    "repositoryId": "R1",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: The Generations Network, Inc., 1999.Original data - Dodd, Jordan R., et al.. Early American Marriages: Virginia to 1850. Bountiful, UT, USA: Precision Indexing Publishers.Original data: Dodd, Jordan R., et al.. Early Am"
+      },
+      {
+        "name": "Title",
+        "value": "Virginia Marriages, 1740-1850"
+      }
+    ]
+  },
+  "S37": {
+    "id": "S37",
+    "abbr": "U.S. Pensioners, 1818-1872",
+    "title": "Ancestry.com, <i>U.S. Pensioners, 1818-1872</i> (N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2007. .Original data - Ledgers of Payments, 1818-1872, to U.S. Pensioners Under Acts of 1818 Through 1858 From Records of the Office of the Third Auditor of the Treasury, 1818-1872; (Nationa, n.d.).",
+    "shortTitle": ", <I>U.S. Pensioners, 1818-1872</i>.",
+    "bibliography": ", Ancestry.com. <i>U.S. Pensioners, 1818-1872</i>. N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2007. .Original data - Ledgers of Payments, 1818-1872, to U.S. Pensioners Under Acts of 1818 Through 1858 From Records of the Office of the Third Auditor of the Treasury, 1818-1872; (Nationa, n.d..",
+    "repositoryId": "R2",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2007. .Original data - Ledgers of Payments, 1818-1872, to U.S. Pensioners Under Acts of 1818 Through 1858 From Records of the Office of the Third Auditor of the Treasury, 1818-1872; (Nationa"
+      },
+      {
+        "name": "Title",
+        "value": "U.S. Pensioners, 1818-1872"
+      }
+    ]
+  },
+  "S38": {
+    "id": "S38",
+    "abbr": "North Carolina Census, 1790-1890",
+    "title": "Jackson Ron V., Accelerated Indexing Systems, comp., <i>North Carolina Census, 1790-1890</i> (N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 1999.Original data - Compiled and digitized by Mr. Jackson and AIS from microfilmed schedules of the U.S. Federal Decennial Census, territorial/state censuses, and/or census substitutes.Orig, n.d.).",
+    "shortTitle": ", <I>North Carolina Census, 1790-1890</i>.",
+    "bibliography": ", Jackson Ron V., Accelerated Indexing Systems, comp. <i>North Carolina Census, 1790-1890</i>. N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 1999.Original data - Compiled and digitized by Mr. Jackson and AIS from microfilmed schedules of the U.S. Federal Decennial Census, territorial/state censuses, and/or census substitutes.Orig, n.d..",
+    "repositoryId": "R1",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Jackson, Ron V., Accelerated Indexing Systems, comp."
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 1999.Original data - Compiled and digitized by Mr. Jackson and AIS from microfilmed schedules of the U.S. Federal Decennial Census, territorial/state censuses, and/or census substitutes.Orig"
+      },
+      {
+        "name": "Title",
+        "value": "North Carolina Census, 1790-1890"
+      }
+    ]
+  },
+  "S39": {
+    "id": "S39",
+    "abbr": "1800 United States Federal Census",
+    "title": "United States of America, Bureau of the Census. 1800 U.S. Federal Census. Washington, D.C.: National Archives and Records Administration (NARA microfilm publication M32).",
+    "shortTitle": ", <I>1800 United States Federal Census</i>.",
+    "bibliography": ", Ancestry.com. <i>1800 United States Federal Census</i>. N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2009. Images reproduced by FamilySearch.Original data - Second Census of the United States, 1800; (National Archives Microfilm Publication M32, 52 rolls); Records of the Bureau of the Census, n.d..",
+    "repositoryId": "R2",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2009. Images reproduced by FamilySearch.Original data - Second Census of the United States, 1800; (National Archives Microfilm Publication M32, 52 rolls); Records of the Bureau of the Census"
+      },
+      {
+        "name": "Title",
+        "value": "1800 United States Federal Census"
+      }
+    ]
+  },
+  "S40": {
+    "id": "S40",
+    "abbr": "Roster of soldiers from North Carolina in the American Revolution : with an appendix containing a collection of miscellaneous r",
+    "title": "Ancestry.com, <i>Roster of soldiers from North Carolina in the American Revolution : with an appendix containing a collection of miscellaneous r</i> (N.p.: Online publication - Provo, UT: Ancestry.com Operations Inc, 2005.Original data - Roster of soldiers from North Carolina in the American Revolution : with an appendix containing a collection of miscellaneous records.. unknown: The D.A.R., 1932.Original dat, n.d.).",
+    "shortTitle": ", <I>Roster of soldiers from North Carolina in the American Revolution : with an appendix containing a collection of miscellaneous r</i>.",
+    "bibliography": ", Ancestry.com. <i>Roster of soldiers from North Carolina in the American Revolution : with an appendix containing a collection of miscellaneous r</i>. N.p.: Online publication - Provo, UT: Ancestry.com Operations Inc, 2005.Original data - Roster of soldiers from North Carolina in the American Revolution : with an appendix containing a collection of miscellaneous records.. unknown: The D.A.R., 1932.Original dat, n.d..",
+    "text": "\"The autographed edition of this book is limited to one thousand copies.|||Foreword signed: Gertrude Sloan Hay (Mrs. R. Duke) historian.",
+    "repositoryId": "R1",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT: Ancestry.com Operations Inc, 2005.Original data - Roster of soldiers from North Carolina in the American Revolution : with an appendix containing a collection of miscellaneous records.. unknown: The D.A.R., 1932.Original dat"
+      },
+      {
+        "name": "Title",
+        "value": "Roster of soldiers from North Carolina in the American Revolution : with an appendix containing a collection of miscellaneous r"
+      }
+    ]
+  },
+  "S41": {
+    "id": "S41",
+    "abbr": "North Carolina Heads of families at the first census of the United States taken in the year 1790.",
+    "title": "Ancestry.com, <i>North Carolina Heads of families at the first census of the United States taken in the year 1790.</i> (N.p.: Online publication - Provo, UT: Ancestry.com Operations Inc, 2005.Original data - Heads of families at the first census of the United States taken in the year 1790.. Washington, D.C.: Govt. Print Off., 1908.Original data: Heads of families at the first cen, n.d.).",
+    "shortTitle": ", <I>North Carolina Heads of families at the first census of the United States taken in the year 1790.</i>.",
+    "bibliography": ", Ancestry.com. <i>North Carolina Heads of families at the first census of the United States taken in the year 1790.</i>. N.p.: Online publication - Provo, UT: Ancestry.com Operations Inc, 2005.Original data - Heads of families at the first census of the United States taken in the year 1790.. Washington, D.C.: Govt. Print Off., 1908.Original data: Heads of families at the first cen, n.d..",
+    "text": "At head of title: Departemnt of Commerce and Labor, Bureau of the Census, S.N.D. North, Director.|||Includes index.",
+    "repositoryId": "R2",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT: Ancestry.com Operations Inc, 2005.Original data - Heads of families at the first census of the United States taken in the year 1790.. Washington, D.C.: Govt. Print Off., 1908.Original data: Heads of families at the first cen"
+      },
+      {
+        "name": "Title",
+        "value": "North Carolina Heads of families at the first census of the United States taken in the year 1790."
+      }
+    ]
+  },
+  "S42": {
+    "id": "S42",
+    "abbr": "Tennessee, Death Records, 1908-1958",
+    "title": "Ancestry.com, <i>Tennessee, Death Records, 1908-1958</i> (Provo, UT, USA: Ancestry.com Operations, Inc., 2011).",
+    "shortTitle": ", <I>Tennessee, Death Records, 1908-1958</i>.",
+    "bibliography": ", Ancestry.com. <i>Tennessee, Death Records, 1908-1958</i>. Provo, UT, USA: Ancestry.com Operations, Inc., 2011.",
+    "repositoryId": "R1",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Ancestry.com Operations, Inc."
+      },
+      {
+        "name": "PubPlace",
+        "value": "Provo, UT, USA"
+      },
+      {
+        "name": "PubDate",
+        "value": "2011"
+      },
+      {
+        "name": "Title",
+        "value": "Tennessee, Death Records, 1908-1958"
+      }
+    ]
+  },
+  "S43": {
+    "id": "S43",
+    "abbr": "Tennessee, Deaths and Burials Index, 1874-1955",
+    "title": "Ancestry.com, <i>Tennessee, Deaths and Burials Index, 1874-1955</i> (Provo, UT, USA: Ancestry.com Operations, Inc., 2011).",
+    "shortTitle": ", <I>Tennessee, Deaths and Burials Index, 1874-1955</i>.",
+    "bibliography": ", Ancestry.com. <i>Tennessee, Deaths and Burials Index, 1874-1955</i>. Provo, UT, USA: Ancestry.com Operations, Inc., 2011.",
+    "repositoryId": "R1",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Ancestry.com Operations, Inc."
+      },
+      {
+        "name": "PubPlace",
+        "value": "Provo, UT, USA"
+      },
+      {
+        "name": "PubDate",
+        "value": "2011"
+      },
+      {
+        "name": "Title",
+        "value": "Tennessee, Deaths and Burials Index, 1874-1955"
+      }
+    ]
+  },
+  "S44": {
+    "id": "S44",
+    "abbr": "Web: RootsWeb Death Index, 1796-2010",
+    "title": "Ancestry.com, <i>Web: RootsWeb Death Index, 1796-2010</i> (Provo, UT, USA: Ancestry.com Operations, Inc., 2012).",
+    "shortTitle": ", <I>Web: RootsWeb Death Index, 1796-2010</i>.",
+    "bibliography": ", Ancestry.com. <i>Web: RootsWeb Death Index, 1796-2010</i>. Provo, UT, USA: Ancestry.com Operations, Inc., 2012.",
+    "repositoryId": "R1",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Ancestry.com Operations, Inc."
+      },
+      {
+        "name": "PubPlace",
+        "value": "Provo, UT, USA"
+      },
+      {
+        "name": "PubDate",
+        "value": "2012"
+      },
+      {
+        "name": "Title",
+        "value": "Web: RootsWeb Death Index, 1796-2010"
+      }
+    ]
+  },
+  "S45": {
+    "id": "S45",
+    "abbr": "Tax Lists of Wilson Couty, Tennessee, 1803-1807",
+    "title": "Ancestry.com, <i>Tax Lists of Wilson Couty, Tennessee, 1803-1807</i> (N.p.: Online publication - Provo, UT, USA: The Generations Network, Inc., 2006.Original data - Partlow, Thomas E. Tax Lists of Wilson County, Tennessee, 1803-1807 with Names in Court Records, 1802-1822. Baltimore, MD, USA: Genealogical Publishing Co., 1981.Origi, n.d.).",
+    "shortTitle": ", <I>Tax Lists of Wilson Couty, Tennessee, 1803-1807</i>.",
+    "bibliography": ", Ancestry.com. <i>Tax Lists of Wilson Couty, Tennessee, 1803-1807</i>. N.p.: Online publication - Provo, UT, USA: The Generations Network, Inc., 2006.Original data - Partlow, Thomas E. Tax Lists of Wilson County, Tennessee, 1803-1807 with Names in Court Records, 1802-1822. Baltimore, MD, USA: Genealogical Publishing Co., 1981.Origi, n.d..",
+    "repositoryId": "R1",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: The Generations Network, Inc., 2006.Original data - Partlow, Thomas E. Tax Lists of Wilson County, Tennessee, 1803-1807 with Names in Court Records, 1802-1822. Baltimore, MD, USA: Genealogical Publishing Co., 1981.Origi"
+      },
+      {
+        "name": "Title",
+        "value": "Tax Lists of Wilson Couty, Tennessee, 1803-1807"
+      }
+    ]
+  },
+  "S46": {
+    "id": "S46",
+    "abbr": "1820 United States Federal Census",
+    "title": "United States of America, Bureau of the Census. 1820 U.S. Federal Census. Washington, D.C.: National Archives and Records Administration (NARA microfilm publication M33).",
+    "shortTitle": ", <I>1820 United States Federal Census</i>.",
+    "bibliography": ", Ancestry.com. <i>1820 United States Federal Census</i>. N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2009. Images reproduced by FamilySearch.Original data - Fourth Census of the United States, 1820; (National Archives Microfilm Publication M33, 142 rolls); Records of the Bureau of the Censu, n.d..",
+    "repositoryId": "R2",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2009. Images reproduced by FamilySearch.Original data - Fourth Census of the United States, 1820; (National Archives Microfilm Publication M33, 142 rolls); Records of the Bureau of the Censu"
+      },
+      {
+        "name": "Title",
+        "value": "1820 United States Federal Census"
+      }
+    ]
+  },
+  "S47": {
+    "id": "S47",
+    "abbr": "Virginia Census, 1607-1890",
+    "title": "Jackson Ron V., Accelerated Indexing Systems, comp., <i>Virginia Census, 1607-1890</i> (N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 1999.Original data - Compiled and digitized by Mr. Jackson and AIS from microfilmed schedules of the U.S. Federal Decennial Census, territorial/state censuses, and/or census substitutes.Orig, n.d.).",
+    "shortTitle": ", <I>Virginia Census, 1607-1890</i>.",
+    "bibliography": ", Jackson Ron V., Accelerated Indexing Systems, comp. <i>Virginia Census, 1607-1890</i>. N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 1999.Original data - Compiled and digitized by Mr. Jackson and AIS from microfilmed schedules of the U.S. Federal Decennial Census, territorial/state censuses, and/or census substitutes.Orig, n.d..",
+    "repositoryId": "R1",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Jackson, Ron V., Accelerated Indexing Systems, comp."
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 1999.Original data - Compiled and digitized by Mr. Jackson and AIS from microfilmed schedules of the U.S. Federal Decennial Census, territorial/state censuses, and/or census substitutes.Orig"
+      },
+      {
+        "name": "Title",
+        "value": "Virginia Census, 1607-1890"
+      }
+    ]
+  },
+  "S48": {
+    "id": "S48",
+    "abbr": "Heads of families at the first census of the United States taken in the year 1790. : records of the state enumerations, 1782 to",
+    "title": "Ancestry.com, <i>Heads of families at the first census of the United States taken in the year 1790. : records of the state enumerations, 1782 to</i> (N.p.: Online publication - Provo, UT: Ancestry.com Operations Inc, 2005.Original data - Heads of families at the first census of the United States taken in the year 1790. : records of the state enumerations, 1782 to 1785.. Washington: G.P.O., 1908.Original data:, n.d.).",
+    "shortTitle": ", <I>Heads of families at the first census of the United States taken in the year 1790. : records of the state enumerations, 1782 to</i>.",
+    "bibliography": ", Ancestry.com. <i>Heads of families at the first census of the United States taken in the year 1790. : records of the state enumerations, 1782 to</i>. N.p.: Online publication - Provo, UT: Ancestry.com Operations Inc, 2005.Original data - Heads of families at the first census of the United States taken in the year 1790. : records of the state enumerations, 1782 to 1785.. Washington: G.P.O., 1908.Original data:, n.d..",
+    "text": "At head of title: Department of Commerce and Labor, Bureau of the Census, S.N.D. North, director.|||Includes index.",
+    "repositoryId": "R2",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT: Ancestry.com Operations Inc, 2005.Original data - Heads of families at the first census of the United States taken in the year 1790. : records of the state enumerations, 1782 to 1785.. Washington: G.P.O., 1908.Original data:"
+      },
+      {
+        "name": "Title",
+        "value": "Heads of families at the first census of the United States taken in the year 1790. : records of the state enumerations, 1782 to"
+      }
+    ]
+  },
+  "S49": {
+    "id": "S49",
+    "abbr": "Yesterday's Tennessee",
+    "title": ", <I>Yesterday's Tennessee</i> (N.p.: n.p., n.d.).",
+    "shortTitle": ", <I>Yesterday's Tennessee</i>.",
+    "bibliography": ". <I>Yesterday's Tennessee</i>. N.p.: n.p., n.d..",
+    "refn": "www.tnyesterday.com",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Title",
+        "value": "Yesterday's Tennessee"
+      }
+    ]
+  },
+  "S50": {
+    "id": "S50",
+    "abbr": "War of 1812 Service Records",
+    "title": "Direct Data Capture comp., <i>War of 1812 Service Records</i> (N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 1999.Original data - National Archives and Records Administration. Index to the Compiled Military Service Records for the Volunteer Soldiers Who Served During the War of 1812. Washington, D., n.d.).",
+    "shortTitle": "Capture, <i>War of 1812 Service Records</i>.",
+    "bibliography": "Capture, Direct Data comp. <i>War of 1812 Service Records</i>. N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 1999.Original data - National Archives and Records Administration. Index to the Compiled Military Service Records for the Volunteer Soldiers Who Served During the War of 1812. Washington, D., n.d..",
+    "repositoryId": "R2",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Direct Data Capture, comp."
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 1999.Original data - National Archives and Records Administration. Index to the Compiled Military Service Records for the Volunteer Soldiers Who Served During the War of 1812. Washington, D."
+      },
+      {
+        "name": "Title",
+        "value": "War of 1812 Service Records"
+      }
+    ]
+  },
+  "S51": {
+    "id": "S51",
+    "abbr": "Pleasant Hill (Adkisson) Cemetery",
+    "title": "TN GenWeb.org hosted by UsGenNet, <i>Pleasant Hill (Adkisson) Cemetery</i> (N.p.: n.p., n.d.).",
+    "shortTitle": "UsGenNet, <i>Pleasant Hill (Adkisson) Cemetery</i>.",
+    "bibliography": "UsGenNet, TN GenWeb.org hosted by. <i>Pleasant Hill (Adkisson) Cemetery</i>. N.p.: n.p., n.d..",
+    "refn": "http://www.tngenweb.org/records/decatur/cemeteries/pleasant.htm",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "TN GenWeb.org hosted by UsGenNet"
+      },
+      {
+        "name": "Title",
+        "value": "Pleasant Hill (Adkisson) Cemetery"
+      }
+    ]
+  },
+  "S52": {
+    "id": "S52",
+    "abbr": "North Carolina Marriage Collection, 1741-2004",
+    "title": "Ancestry.com, <i>North Carolina Marriage Collection, 1741-2004</i> (N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2007.Original data - Dodd, Jordan, Liahona Research, comp. (P.O. Box 740, Orem, Utah 84059) from county marriage records on microfilm located at the Family History Library in Salt Lake City,, n.d.).",
+    "shortTitle": ", <I>North Carolina Marriage Collection, 1741-2004</i>.",
+    "bibliography": ", Ancestry.com. <i>North Carolina Marriage Collection, 1741-2004</i>. N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2007.Original data - Dodd, Jordan, Liahona Research, comp. (P.O. Box 740, Orem, Utah 84059) from county marriage records on microfilm located at the Family History Library in Salt Lake City,, n.d..",
+    "repositoryId": "R1",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2007.Original data - Dodd, Jordan, Liahona Research, comp. (P.O. Box 740, Orem, Utah 84059) from county marriage records on microfilm located at the Family History Library in Salt Lake City,"
+      },
+      {
+        "name": "Title",
+        "value": "North Carolina Marriage Collection, 1741-2004"
+      }
+    ]
+  },
+  "S53": {
+    "id": "S53",
+    "abbr": "Family Data Collection - Individual Records",
+    "title": "Edmund West comp., <i>Family Data Collection - Individual Records</i> (N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2000., n.d.).",
+    "shortTitle": "West, <i>Family Data Collection - Individual Records</i>.",
+    "bibliography": "West, Edmund comp. <i>Family Data Collection - Individual Records</i>. N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2000., n.d..",
+    "repositoryId": "R1",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Edmund West, comp."
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2000."
+      },
+      {
+        "name": "Title",
+        "value": "Family Data Collection - Individual Records"
+      }
+    ]
+  },
+  "S54": {
+    "id": "S54",
+    "abbr": "1790 United States Federal Census",
+    "title": "United States of America, Bureau of the Census. 1790 U.S. Federal Census. Washington, D.C.: National Archives and Records Administration (NARA microfilm publication M637).",
+    "shortTitle": ", <I>1790 United States Federal Census</i>.",
+    "bibliography": ", Ancestry.com. <i>1790 United States Federal Census</i>. N.p.: Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2000.Original data - Indexed from: United States of America, Bureau of the Census. Heads of Families at the First Census of the United States in the Year 1790. Washington, D.C.: Government P, n.d..",
+    "repositoryId": "R2",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Online publication - Provo, UT, USA: Ancestry.com Operations Inc, 2000.Original data - Indexed from: United States of America, Bureau of the Census. Heads of Families at the First Census of the United States in the Year 1790. Washington, D.C.: Government P"
+      },
+      {
+        "name": "Title",
+        "value": "1790 United States Federal Census"
+      }
+    ]
+  },
+  "S55": {
+    "id": "S55",
+    "abbr": "Evans Cemetery, Henderson Co., TN",
+    "title": "TN GenWeb.org hosted by UsGenNet, <i>Evans Cemetery, Henderson Co., TN</i> (N.p.: n.p., n.d.).",
+    "shortTitle": "UsGenNet, <i>Evans Cemetery, Henderson Co., TN</i>.",
+    "bibliography": "UsGenNet, TN GenWeb.org hosted by. <i>Evans Cemetery, Henderson Co., TN</i>. N.p.: n.p., n.d..",
+    "refn": "http://www.tngenweb.org/records/henderson/cemeteries/evans.htm",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "TN GenWeb.org hosted by UsGenNet"
+      },
+      {
+        "name": "Title",
+        "value": "Evans Cemetery, Henderson Co., TN"
+      }
+    ]
+  },
+  "S56": {
+    "id": "S56",
+    "abbr": "U.S., School Yearbooks, 1900-2016",
+    "title": "Ancestry.com, <i>U.S., School Yearbooks, 1900-2016</i> (Lehi, UT, USA: Ancestry.com Operations, Inc., 2010).",
+    "shortTitle": ", <I>U.S., School Yearbooks, 1900-2016</i>.",
+    "bibliography": ", Ancestry.com. <i>U.S., School Yearbooks, 1900-2016</i>. Lehi, UT, USA: Ancestry.com Operations, Inc., 2010.",
+    "repositoryId": "R1",
+    "templateId": "439",
+    "templateFields": [
+      {
+        "name": "Author",
+        "value": "Ancestry.com"
+      },
+      {
+        "name": "Publisher",
+        "value": "Ancestry.com Operations, Inc."
+      },
+      {
+        "name": "PubPlace",
+        "value": "Lehi, UT, USA"
+      },
+      {
+        "name": "PubDate",
+        "value": "2010"
+      },
+      {
+        "name": "Title",
+        "value": "U.S., School Yearbooks, 1900-2016"
+      }
+    ]
+  },
+  "S57": {
+    "id": "S57",
+    "abbr": "Archives of Maryland, Vol. 3 (Denization of Benois Brasseuir, 1662)",
+    "title": "Archives of Maryland Online, Vol. 3: Proceedings of the Council of Maryland, 1636-1667, p. 465. Annapolis: Maryland State Archives.",
+    "repositoryId": "R3"
+  },
+  "S58": {
+    "id": "S58",
+    "abbr": "Maryland Prerogative Court Wills & Colonial Parish Registers",
+    "title": "Maryland State Archives: Prerogative Court Wills (Maryland Calendar of Wills) and Parish Registers of Queen Anne's Parish (St. Barnabas), St. James Parish (Old Herring Creek), and All Hallows Parish.",
+    "repositoryId": "R3"
+  },
+  "S59": {
+    "id": "S59",
+    "abbr": "Bedford County, Virginia Probate & Marriage Records",
+    "title": "Bedford County, Virginia County Court: Will Books (Will of John Creasy IV, 1820/1825) and Marriage Bonds (1794)."
+  },
+  "S60": {
+    "id": "S60",
+    "abbr": "DAR Patriot Index & Virginia/North Carolina Early Records",
+    "title": "Daughters of the American Revolution Patriot Index (Ancestor #A056171, Jesse Hodges), NARA Revolutionary War Pension Applications (R5087V), and Virginia/North Carolina county probate records.",
+    "repositoryId": "R2"
+  }
+}

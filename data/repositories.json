@@ -1,0 +1,19 @@
+{
+  "R1": {
+    "id": "R1",
+    "name": "Ancestry.com",
+    "address": "http://www.Ancestry.com"
+  },
+  "R2": {
+    "id": "R2",
+    "name": "National Archives and Records Administration (NARA)",
+    "address": "https://www.archives.gov/research/census",
+    "note": "Official U.S. Government repository for Federal Population Censuses (1790-1950) and federal military/tax records."
+  },
+  "R3": {
+    "id": "R3",
+    "name": "Maryland State Archives",
+    "address": "https://msa.maryland.gov/",
+    "note": "Archives of Maryland Online, Prerogative Court Wills, and Colonial Parish Registers."
+  }
+}

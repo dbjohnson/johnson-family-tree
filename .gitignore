@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.cache/
+*.export.ged
+.DS_Store

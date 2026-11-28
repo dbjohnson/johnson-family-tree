@@ -1,0 +1,19 @@
+{
+  "title": "Johnson Family Tree",
+  "sourceFile": "Johnson.ged",
+  "rootPersonId": "I1",
+  "gedcomVersion": "5.5.1",
+  "charset": "UTF-8",
+  "sourceSoftware": "RootsMagic",
+  "unpackedAt": "2026-11-28T18:58:52.537Z",
+  "updatedAt": "2026-11-28T23:44:00.000Z",
+  "mediaDir": "./media",
+  "stats": {
+    "peopleCount": 420,
+    "familiesCount": 99,
+    "sourcesCount": 60,
+    "repositoriesCount": 3,
+    "mediaCount": 223,
+    "unresolvedMediaRefs": 0
+  }
+}
