@@ -2,13 +2,13 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   BarChart3,
   BookOpen,
-  Check,
   ChevronDown,
   Download,
   FileCode2,
   Image as ImageIcon,
   Loader2,
   Lock,
+  Map as MapIcon,
   Moon,
   Network,
   Redo2,
@@ -46,6 +46,7 @@ import { PeopleDirectory } from './components/PeopleDirectory.tsx';
 import { MediaGallery } from './components/MediaGallery.tsx';
 import { SourcesView } from './components/SourcesView.tsx';
 import { StatsView } from './components/StatsView.tsx';
+import { MigrationView } from './components/MigrationView.tsx';
 import { packGedcom } from './lib/gedcom.ts';
 import {
   buildUiStateUrl,
@@ -436,17 +437,6 @@ export function App() {
     }
   };
 
-  const handleLockStatic = () => {
-    if (siteConfig?.editable) {
-      void fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' }).catch(() => {});
-    }
-    clearStaticSecret(siteConfig?.salt);
-    treeEtagRef.current = null;
-    setSyncConflict(null);
-    setData(null);
-    setNeedsPassword(true);
-  };
-
   const handleClientGedcomDownload = () => {
     if (!data) return;
     const ged = packGedcom(data);
@@ -829,6 +819,7 @@ export function App() {
               [
                 { id: 'tree', label: 'Tree', icon: Network },
                 { id: 'people', label: 'People', icon: Users },
+                { id: 'migration', label: 'Migration', icon: MapIcon },
                 { id: 'media', label: 'Media', icon: ImageIcon },
                 { id: 'sources', label: 'Sources', icon: BookOpen },
                 { id: 'stats', label: 'Overview', icon: BarChart3 },
@@ -905,19 +896,6 @@ export function App() {
             {theme === 'dark' ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
           </button>
 
-          {/* Lock button on password-protected published site */}
-          {isHostedBuild && siteConfig?.protected && (
-            <button
-              type="button"
-              onClick={handleLockStatic}
-              title="Lock family archive"
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#DDD5C7] bg-white px-2.5 text-xs font-medium text-[#4E5751] transition hover:border-[#B9AF9E] hover:bg-[#FAF6EE]"
-            >
-              <Lock className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Lock</span>
-            </button>
-          )}
-
           {/* Add Person CTA */}
           {!readOnly && (
             <button
@@ -956,8 +934,8 @@ export function App() {
               <ChevronDown className="h-3 w-3 opacity-60" />
             </button>
             {fileMenuOpen && (
-              <div className="absolute right-0 mt-1.5 w-48 overflow-hidden rounded-xl border border-[#DDD5C7] bg-[#FFFDF9] p-1 shadow-lg">
-                {isHostedBuild ? (
+              <div className="absolute right-0 mt-1.5 w-64 overflow-hidden rounded-xl border border-[#DDD5C7] bg-[#FFFDF9] p-1 shadow-lg">
+                {readOnly ? (
                   <button
                     type="button"
                     onClick={() => {
@@ -966,49 +944,66 @@ export function App() {
                     }}
                     className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-[#2E3631] transition hover:bg-[#F3EEE4]"
                   >
-                    <Download className="h-3.5 w-3.5 text-[#2C5B46]" />
+                    <Download className="h-3.5 w-3.5 shrink-0 text-[#2C5B46]" />
                     Export GEDCOM (.ged)
                   </button>
                 ) : (
                   <>
                     <a
+                      href="/api/export/gedcom-zip"
+                      onClick={() => setFileMenuOpen(false)}
+                      className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-[#2E3631] transition hover:bg-[#F3EEE4]"
+                    >
+                      <Download className="h-3.5 w-3.5 shrink-0 text-[#2C5B46]" />
+                      Export GEDCOM + All Media (.zip)
+                    </a>
+                    <a
+                      href="/api/export/gedcom-zip?includeVideos=0"
+                      onClick={() => setFileMenuOpen(false)}
+                      className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-[#2E3631] transition hover:bg-[#F3EEE4]"
+                    >
+                      <Download className="h-3.5 w-3.5 shrink-0 text-[#2C5B46]" />
+                      Export GEDCOM + Photos &amp; Docs (.zip)
+                    </a>
+                    <a
                       href="/api/export/gedcom"
                       onClick={() => setFileMenuOpen(false)}
                       className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-[#2E3631] transition hover:bg-[#F3EEE4]"
                     >
-                      <Download className="h-3.5 w-3.5 text-[#2C5B46]" />
-                      Export GEDCOM (.ged)
+                      <Download className="h-3.5 w-3.5 shrink-0 text-[#5C655F]" />
+                      Export GEDCOM only (.ged)
                     </a>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setFileMenuOpen(false);
-                        importInputRef.current?.click();
-                      }}
-                      className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-[#2E3631] transition hover:bg-[#F3EEE4]"
-                    >
-                      <Upload className="h-3.5 w-3.5 text-[#5C655F]" />
-                      Import GEDCOM (.ged)
-                    </button>
+                    {!isHostedBuild && (
+                      <>
+                        <div className="my-1 h-px bg-[#E7E0D3]" />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setFileMenuOpen(false);
+                            importInputRef.current?.click();
+                          }}
+                          className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-[#2E3631] transition hover:bg-[#F3EEE4]"
+                        >
+                          <Upload className="h-3.5 w-3.5 shrink-0 text-[#5C655F]" />
+                          Import GEDCOM (.ged)
+                        </button>
+                      </>
+                    )}
                   </>
                 )}
               </div>
             )}
           </div>
 
-          {/* Save Status Indicator */}
-          {!readOnly && (
+          {/* Save Status Indicator (only shown while actively saving or on error) */}
+          {!readOnly && saveState !== 'saved' && (
             <div
               title={
                 saveState === 'saving'
                   ? siteConfig?.editable
                     ? 'Saving changes to cloud archive'
-                    : 'Saving changes to ./data/*.json'
-                  : saveState === 'error'
-                    ? 'Failed to save changes'
-                    : siteConfig?.editable
-                      ? 'All changes saved to cloud archive'
-                      : 'All changes saved to ./data/*.json'
+                    : 'Saving changes'
+                  : 'Failed to save changes'
               }
               className="hidden h-8 items-center gap-1 rounded-lg px-1.5 text-[11px] font-medium whitespace-nowrap text-[#7D847E] md:flex"
             >
@@ -1017,13 +1012,8 @@ export function App() {
                   <Loader2 className="h-3.5 w-3.5 animate-spin text-[#2C5B46]" />
                   <span>Saving</span>
                 </>
-              ) : saveState === 'error' ? (
-                <span className="text-red-600">Error</span>
               ) : (
-                <>
-                  <Check className="h-3.5 w-3.5 text-[#2C5B46]" />
-                  <span>Saved</span>
-                </>
+                <span className="text-red-600">Error</span>
               )}
             </div>
           )}
@@ -1092,6 +1082,19 @@ export function App() {
                 setSection('tree');
               }}
               onAddNewPerson={() => setAddRelativeState({ kind: 'standalone' })}
+            />
+          )}
+
+          {section === 'migration' && (
+            <MigrationView
+              data={data}
+              selectedPersonId={selectedPersonId}
+              onSelectPerson={(id) => setSelectedPersonId(id)}
+              onFocusInTree={(id) => {
+                navigateFocus(id);
+                setSelectedPersonId(id);
+                setSection('tree');
+              }}
             />
           )}
 

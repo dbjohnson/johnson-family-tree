@@ -17,6 +17,9 @@ import {
   MapPin,
   Paperclip,
   Plus,
+  RefreshCw,
+  Save,
+  ScrollText,
   Star,
   Trash2,
   Upload,
@@ -41,13 +44,19 @@ import {
   isVideoMedia,
   parseGenealogyDate,
 } from '../lib/dates.ts';
-import { describeRelationship, getImmediateRelatives } from '../lib/relationships.ts';
+import {
+  describeRelationship,
+  getGrandparentalLinesForPerson,
+  getImmediateRelatives,
+} from '../lib/relationships.ts';
+import { generateAncestorHistory } from '../lib/ancestorHistory.ts';
 import { buildRootPersonUrl } from '../lib/personLinks.ts';
 import type { DrawerTab } from '../lib/urlState.ts';
 import { getAllMediaForPerson, getPrimaryPortrait, type PersonMediaEntry } from '../lib/treeOps.ts';
 import { extractYear } from '../lib/dates.ts';
 import type { RelativeKind } from './AddRelativeModal.tsx';
 import { DateInput, isDateFieldValid } from './DateInput.tsx';
+import { GrandparentLineChips } from './GrandparentLineChip.tsx';
 import { NoteContent } from './NoteContent.tsx';
 import { NoteEditor } from './NoteEditor.tsx';
 import { PersonAvatar } from './PersonAvatar.tsx';
@@ -123,6 +132,9 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
   const [newNoteText, setNewNoteText] = useState('');
   const [editingNoteIdx, setEditingNoteIdx] = useState<number | null>(null);
   const [editingNoteText, setEditingNoteText] = useState('');
+  const [editingHistory, setEditingHistory] = useState(false);
+  const [historyDraft, setHistoryDraft] = useState('');
+  const [historyReaderOpen, setHistoryReaderOpen] = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
   const [croppingPhoto, setCroppingPhoto] = useState<MediaItem | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -170,9 +182,47 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
     setNewNoteText('');
     setEditingNoteIdx(null);
     setEditingNoteText('');
+    setEditingHistory(false);
+    setHistoryDraft('');
+    setHistoryReaderOpen(false);
     setLinkCopied(false);
     setCroppingPhoto(null);
   }, [person]);
+
+  const generatedHistory = useMemo(() => {
+    if (!person || !historyReaderOpen) return '';
+    return generateAncestorHistory(data, person.id);
+  }, [data, person, historyReaderOpen]);
+
+  const hasSavedHistory = Boolean(person?.ancestorHistory?.trim());
+  const activeHistoryMarkdown = hasSavedHistory ? (person?.ancestorHistory || '') : generatedHistory;
+
+  useEffect(() => {
+    if (!historyReaderOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setHistoryReaderOpen(false);
+        setEditingHistory(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [historyReaderOpen]);
+
+  const handleOpenMediaById = (mediaId: string) => {
+    const item = data.media[mediaId];
+    if (item) onOpenMedia(item);
+  };
+
+  const handleSaveGeneratedHistory = (markdownToSave: string) => {
+    if (!person || readOnly) return;
+    const trimmed = markdownToSave.trim();
+    onUpdatePerson(person.id, (p) => ({
+      ...p,
+      ancestorHistory: trimmed || undefined,
+    }));
+    setEditingHistory(false);
+  };
 
   const relatives = useMemo(
     () => (person ? getImmediateRelatives(data, person.id) : { parents: {}, spouses: [], siblings: [] }),
@@ -181,6 +231,11 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
 
   const relationshipLabel = useMemo(
     () => (person ? describeRelationship(data, data.meta.rootPersonId, person.id) : null),
+    [data, person],
+  );
+
+  const grandparentalLines = useMemo(
+    () => (person ? getGrandparentalLinesForPerson(data, data.meta.rootPersonId, person.id) : []),
     [data, person],
   );
 
@@ -400,7 +455,7 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
   );
 
   return (
-    <aside className="flex h-full w-full flex-col border-l border-[#DDD5C7] bg-[#FFFDF9] shadow-xl sm:w-[440px]">
+    <aside className="flex h-full w-full flex-col border-l border-[#DDD5C7] bg-[#FFFDF9] shadow-xl sm:w-[480px]">
       {/* Top Profile Banner */}
       <div className="border-b border-[#E7E0D3] bg-[#FAF6EE] px-5 pt-4 pb-3">
         <div className="flex items-start justify-between gap-3">
@@ -460,6 +515,7 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
                     {relationshipLabel}
                   </span>
                 )}
+                <GrandparentLineChips lines={grandparentalLines} />
               </div>
             </div>
           </div>
@@ -474,22 +530,34 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
         </div>
 
         {/* Action Strip */}
-        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+        <div className="mt-3 flex flex-nowrap items-center gap-1.5 overflow-x-auto">
+          <button
+            type="button"
+            onClick={() => {
+              setEditingHistory(false);
+              setHistoryReaderOpen(true);
+            }}
+            title={`Open ancestor history for ${person.fullName} in reader view`}
+            className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-lg border border-[#D8D0C2] bg-white px-2.5 text-xs font-medium whitespace-nowrap text-[#2D3530] transition hover:border-[#2C5B46] hover:text-[#2C5B46]"
+          >
+            <ScrollText className="h-3.5 w-3.5 shrink-0" />
+            History
+          </button>
           <button
             type="button"
             onClick={() => onFocusPerson(person.id)}
-            className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-[#D8D0C2] bg-white px-2.5 text-xs font-medium text-[#2D3530] transition hover:border-[#2C5B46] hover:text-[#2C5B46]"
+            className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-lg border border-[#D8D0C2] bg-white px-2.5 text-xs font-medium whitespace-nowrap text-[#2D3530] transition hover:border-[#2C5B46] hover:text-[#2C5B46]"
           >
-            <Focus className="h-3.5 w-3.5" />
+            <Focus className="h-3.5 w-3.5 shrink-0" />
             Center Tree
           </button>
           {data.meta.rootPersonId !== person.id && (
             <button
               type="button"
               onClick={() => onSetRootPerson(person.id)}
-              className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-[#D8D0C2] bg-white px-2.5 text-xs font-medium text-[#2D3530] transition hover:border-[#2C5B46] hover:text-[#2C5B46]"
+              className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-lg border border-[#D8D0C2] bg-white px-2.5 text-xs font-medium whitespace-nowrap text-[#2D3530] transition hover:border-[#2C5B46] hover:text-[#2C5B46]"
             >
-              <Home className="h-3.5 w-3.5" />
+              <Home className="h-3.5 w-3.5 shrink-0" />
               Set as Root
             </button>
           )}
@@ -503,16 +571,16 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
               });
             }}
             title={`Copy shareable link with ${person.fullName} as root`}
-            className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-[#D8D0C2] bg-white px-2.5 text-xs font-medium text-[#2D3530] transition hover:border-[#2C5B46] hover:text-[#2C5B46]"
+            className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-lg border border-[#D8D0C2] bg-white px-2.5 text-xs font-medium whitespace-nowrap text-[#2D3530] transition hover:border-[#2C5B46] hover:text-[#2C5B46]"
           >
             {linkCopied ? (
               <>
-                <Check className="h-3.5 w-3.5 text-[#2C5B46]" />
+                <Check className="h-3.5 w-3.5 shrink-0 text-[#2C5B46]" />
                 <span className="text-[#2C5B46]">Copied link</span>
               </>
             ) : (
               <>
-                <Link2 className="h-3.5 w-3.5" />
+                <Link2 className="h-3.5 w-3.5 shrink-0" />
                 <span>Copy Link</span>
               </>
             )}
@@ -701,7 +769,12 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
                         key={i}
                         className="group relative rounded-lg border border-[#E8DEC9]/80 bg-[#FFFDF9]/80 p-2.5 pr-12"
                       >
-                        <NoteContent text={n} />
+                        <NoteContent
+                          text={n}
+                          treeData={data}
+                          onSelectPerson={onSelectPerson}
+                          onOpenMediaById={handleOpenMediaById}
+                        />
                         {!readOnly && (
                           <div className="absolute top-1.5 right-1.5 flex items-center gap-0.5 opacity-0 transition group-hover:opacity-100">
                             <button
@@ -1156,7 +1229,7 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
                   className="inline-flex items-center gap-1.5 rounded-lg bg-[#2C5B46] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#224837] disabled:opacity-50"
                 >
                   <Upload className="h-3.5 w-3.5" />
-                  {uploading ? 'Uploading...' : 'Upload to ./media'}
+                  {uploading ? 'Uploading...' : 'Upload'}
                 </button>
                 <button
                   type="button"
@@ -1659,6 +1732,137 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
           onClose={() => setCroppingPhoto(null)}
           onSave={(crop) => onUpdateMediaCrop(person.id, croppingPhoto.id, crop)}
         />
+      )}
+
+      {historyReaderOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-[2px]"
+          onClick={() => {
+            setHistoryReaderOpen(false);
+            setEditingHistory(false);
+          }}
+        >
+          <div
+            className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#DDD5C7] bg-[#FFFDF9] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5DDD0] bg-[#FAF6EE] px-6 py-3.5">
+              <div className="flex min-w-0 items-center gap-2">
+                <ScrollText className="h-4 w-4 shrink-0 text-[#2C5B46]" />
+                <h3 className="truncate font-display text-base font-bold text-[#1E2420]">
+                  Ancestor History: {person.fullName}
+                </h3>
+              </div>
+              <div className="flex shrink-0 items-center gap-1.5">
+                {!readOnly && !editingHistory && (
+                  <>
+                    {!hasSavedHistory ? (
+                      <button
+                        type="button"
+                        onClick={() => handleSaveGeneratedHistory(generatedHistory)}
+                        className="inline-flex h-7 items-center gap-1.5 rounded-lg bg-[#2C5B46] px-2.5 text-[11px] font-semibold text-white transition hover:bg-[#224837]"
+                      >
+                        <Save className="h-3 w-3" />
+                        Save to Person
+                      </button>
+                    ) : (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setHistoryDraft(person.ancestorHistory || '');
+                            setEditingHistory(true);
+                          }}
+                          className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-[#D8D0C2] bg-white px-2.5 text-[11px] font-medium text-[#2D3530] transition hover:border-[#2C5B46] hover:text-[#2C5B46]"
+                        >
+                          <Edit3 className="h-3 w-3" />
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const fresh = generateAncestorHistory(data, person.id);
+                            setHistoryDraft(fresh);
+                            setEditingHistory(true);
+                          }}
+                          title="Regenerate draft from current tree data"
+                          className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-[#D8D0C2] bg-white px-2.5 text-[11px] font-medium text-[#2D3530] transition hover:border-[#2C5B46] hover:text-[#2C5B46]"
+                        >
+                          <RefreshCw className="h-3 w-3" />
+                          Regenerate
+                        </button>
+                      </>
+                    )}
+                  </>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setHistoryReaderOpen(false);
+                    setEditingHistory(false);
+                  }}
+                  aria-label="Close reader view"
+                  className="rounded-lg p-1.5 text-[#5E6761] transition hover:bg-[#ECE5D8]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto px-8 py-6">
+              {editingHistory && !readOnly ? (
+                <div className="space-y-3">
+                  <textarea
+                    value={historyDraft}
+                    onChange={(e) => setHistoryDraft(e.target.value)}
+                    rows={22}
+                    className="w-full rounded-xl border border-[#D4CBB9] bg-white p-3.5 font-mono-code text-xs leading-relaxed text-[#1E2420] focus:border-[#2C5B46] focus:outline-none"
+                  />
+                  <div className="flex items-center justify-between gap-2">
+                    {hasSavedHistory && (
+                      <button
+                        type="button"
+                        onClick={() => handleSaveGeneratedHistory('')}
+                        className="text-xs font-medium text-[#9B4D38] hover:underline"
+                      >
+                        Revert to live generated
+                      </button>
+                    )}
+                    <div className="ml-auto flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setEditingHistory(false)}
+                        className="rounded-lg border border-[#D8D0C2] bg-white px-3 py-1.5 text-xs font-medium text-[#4E5751] hover:bg-[#F3EEE4]"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleSaveGeneratedHistory(historyDraft)}
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#2C5B46] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#224837]"
+                      >
+                        <Save className="h-3.5 w-3.5" />
+                        Save History
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <NoteContent
+                  text={activeHistoryMarkdown}
+                  className="space-y-3 text-[14px] leading-7"
+                  treeData={data}
+                  showToc
+                  onSelectPerson={(targetId) => {
+                    setHistoryReaderOpen(false);
+                    setEditingHistory(false);
+                    onSelectPerson(targetId);
+                  }}
+                  onOpenMediaById={handleOpenMediaById}
+                />
+              )}
+            </div>
+          </div>
+        </div>
       )}
     </aside>
   );

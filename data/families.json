@@ -1572,7 +1572,8 @@
     "husbandId": "I434",
     "childIds": [
       "I433"
-    ]
+    ],
+    "wifeId": "I453"
   },
   "F132": {
     "id": "F132",
@@ -1683,5 +1684,73 @@
         }
       ]
     }
+  },
+  "F142": {
+    "id": "F142",
+    "husbandId": "I454",
+    "childIds": [
+      "I120"
+    ],
+    "wifeId": "I455",
+    "marriage": {
+      "date": "16 MAR 1707",
+      "place": "St. Michael's Parish, Talbot County, Maryland, USA"
+    }
+  },
+  "F143": {
+    "id": "F143",
+    "husbandId": "I456",
+    "childIds": [
+      "I455"
+    ]
+  },
+  "F144": {
+    "id": "F144",
+    "husbandId": "I457",
+    "childIds": [
+      "I446"
+    ],
+    "wifeId": "I458"
+  },
+  "F145": {
+    "id": "F145",
+    "husbandId": "I459",
+    "childIds": [
+      "I457"
+    ],
+    "wifeId": "I460"
+  },
+  "F146": {
+    "id": "F146",
+    "husbandId": "I461",
+    "childIds": [
+      "I283"
+    ]
+  },
+  "F147": {
+    "id": "F147",
+    "husbandId": "I462",
+    "childIds": [
+      "I461"
+    ]
+  },
+  "F148": {
+    "id": "F148",
+    "husbandId": "I463",
+    "childIds": [
+      "I462"
+    ],
+    "wifeId": "I464",
+    "marriage": {
+      "date": "ABT 1705",
+      "place": "Calvert County, Maryland, USA"
+    }
+  },
+  "F149": {
+    "id": "F149",
+    "husbandId": "I465",
+    "childIds": [
+      "I464"
+    ]
   }
 }

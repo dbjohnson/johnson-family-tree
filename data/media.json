@@ -104,22 +104,10 @@
     "sourceLabel": "NARA: 1930 U.S. Census (T626 Roll 2245, local copy retained)",
     "highlights": [
       {
-        "personIds": [
-          "I8",
-          "I22",
-          "I18",
-          "I19",
-          "I20",
-          "I21",
-          "I5"
-        ],
-        "label": "Clint C. & Lina Evans household",
-        "lineStart": 36,
-        "lineEnd": 42,
-        "yStartPct": 69.36,
-        "yEndPct": 78.79,
-        "xStartPct": 5.8,
-        "xEndPct": 93.69
+        "personId": "I5",
+        "label": "Lucille Evans",
+        "yStartPct": 69.62,
+        "yEndPct": 79.61
       }
     ]
   },
@@ -3393,5 +3381,14 @@
     "type": "VIDEO",
     "title": "2002.06 Maye Goodwin - Part 2 Interview",
     "sizeBytes": 98417333
+  },
+  "M224": {
+    "id": "M224",
+    "file": "./media/IMG_9464.JPG",
+    "filename": "IMG_9464.JPG",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "IMG_9464",
+    "sizeBytes": 764388
   }
 }

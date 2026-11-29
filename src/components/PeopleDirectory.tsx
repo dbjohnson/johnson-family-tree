@@ -10,8 +10,14 @@ import {
 } from 'lucide-react';
 import type { FamilyTreeData } from '../types/familyTree.ts';
 import { extractYear, formatShortPlace } from '../lib/dates.ts';
-import { computeTreeStats, describeRelationship } from '../lib/relationships.ts';
+import {
+  buildGrandparentalLineIndex,
+  computeTreeStats,
+  describeRelationship,
+  type GrandparentSlot,
+} from '../lib/relationships.ts';
 import { getAllMediaForPerson, getPrimaryPortrait } from '../lib/treeOps.ts';
+import { GrandparentLineChips } from './GrandparentLineChip.tsx';
 import { PersonAvatar } from './PersonAvatar.tsx';
 
 interface PeopleDirectoryProps {
@@ -35,6 +41,7 @@ export const PeopleDirectory: React.FC<PeopleDirectoryProps> = ({
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<FilterKind>('all');
   const [surnameFilter, setSurnameFilter] = useState('');
+  const [lineFilter, setLineFilter] = useState<GrandparentSlot | ''>('');
   const [sortKey, setSortKey] = useState<SortKey>('name');
   const [sortAsc, setSortAsc] = useState(true);
 
@@ -67,6 +74,11 @@ export const PeopleDirectory: React.FC<PeopleDirectoryProps> = ({
     return map;
   }, [data]);
 
+  const grandparentIndex = useMemo(
+    () => buildGrandparentalLineIndex(data, data.meta.rootPersonId),
+    [data],
+  );
+
   const surnames = useMemo(() => {
     const set = new Set<string>();
     for (const p of Object.values(data.people)) {
@@ -86,6 +98,10 @@ export const PeopleDirectory: React.FC<PeopleDirectoryProps> = ({
         if (!mc || mc.photos + mc.docs === 0) return false;
       }
       if (surnameFilter && p.surname !== surnameFilter) return false;
+      if (lineFilter) {
+        const pLines = grandparentIndex.personLines.get(p.id) || [];
+        if (!pLines.some((l) => l.slot === lineFilter)) return false;
+      }
       if (q) {
         const hay = `${p.fullName} ${p.id} ${p.birth?.date || ''} ${p.birth?.place || ''} ${p.death?.date || ''} ${p.death?.place || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -106,7 +122,18 @@ export const PeopleDirectory: React.FC<PeopleDirectoryProps> = ({
     });
 
     return list;
-  }, [data.people, search, filter, surnameFilter, sortKey, sortAsc, disconnectedIds, mediaCounts]);
+  }, [
+    data.people,
+    search,
+    filter,
+    surnameFilter,
+    lineFilter,
+    grandparentIndex,
+    sortKey,
+    sortAsc,
+    disconnectedIds,
+    mediaCounts,
+  ]);
 
   const toggleSort = (key: SortKey) => {
     if (sortKey === key) setSortAsc((v) => !v);
@@ -160,6 +187,21 @@ export const PeopleDirectory: React.FC<PeopleDirectoryProps> = ({
               </option>
             ))}
           </select>
+
+          {grandparentIndex.lines.length > 0 && (
+            <select
+              value={lineFilter}
+              onChange={(e) => setLineFilter(e.target.value as GrandparentSlot | '')}
+              className="rounded-lg border border-[#D8D0C2] bg-white px-2.5 py-1.5 text-xs text-[#37403A] outline-none focus:border-[#2C5B46]"
+            >
+              <option value="">All lines</option>
+              {grandparentIndex.lines.map((line) => (
+                <option key={line.slot} value={line.slot}>
+                  {line.label}
+                </option>
+              ))}
+            </select>
+          )}
 
           <div className="flex flex-wrap gap-1 rounded-lg border border-[#DDD5C7] bg-white p-0.5">
             {(
@@ -275,7 +317,15 @@ export const PeopleDirectory: React.FC<PeopleDirectoryProps> = ({
                         )}
                       </div>
                     </td>
-                    <td className="px-4 py-2.5 text-[#5D6660]">{rel || '—'}</td>
+                    <td className="px-4 py-2.5 text-[#5D6660]">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span>{rel || '—'}</span>
+                        <GrandparentLineChips
+                          lines={grandparentIndex.personLines.get(p.id) || []}
+                          compact
+                        />
+                      </div>
+                    </td>
                     <td className="px-4 py-2.5">
                       <div className="text-[#1E2420]">{p.birth?.date || '—'}</div>
                       {p.birth?.place && (

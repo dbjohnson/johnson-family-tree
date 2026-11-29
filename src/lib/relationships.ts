@@ -338,3 +338,220 @@ export function computeTreeStats(data: FamilyTreeData): TreeStats {
     centuryCounts,
   };
 }
+
+export type GrandparentSlot =
+  | 'paternal-grandfather'
+  | 'paternal-grandmother'
+  | 'maternal-grandfather'
+  | 'maternal-grandmother';
+
+export interface GrandparentalLine {
+  slot: GrandparentSlot;
+  side: 'paternal' | 'maternal';
+  grandparentId: string;
+  surname: string;
+  label: string;
+}
+
+export interface GrandparentalLineIndex {
+  lines: GrandparentalLine[];
+  personLines: Map<string, GrandparentalLine[]>;
+}
+
+const grandparentIndexCache = new WeakMap<FamilyTreeData, Map<string, GrandparentalLineIndex>>();
+
+function collectDirectAncestors(data: FamilyTreeData, startId: string): Set<string> {
+  const visited = new Set<string>([startId]);
+  const queue = [startId];
+  while (queue.length > 0) {
+    const cur = queue.shift()!;
+    const p = data.people[cur];
+    if (!p) continue;
+    for (const famId of p.familyAsChildIds) {
+      const fam = data.families[famId];
+      if (!fam) continue;
+      for (const pid of [fam.husbandId, fam.wifeId]) {
+        if (pid && data.people[pid] && !visited.has(pid)) {
+          visited.add(pid);
+          queue.push(pid);
+        }
+      }
+    }
+  }
+  return visited;
+}
+
+function collectDescendants(data: FamilyTreeData, startIds: string[]): Set<string> {
+  const visited = new Set<string>(startIds);
+  const queue = [...startIds];
+  while (queue.length > 0) {
+    const cur = queue.shift()!;
+    const p = data.people[cur];
+    if (!p) continue;
+    for (const famId of p.familyAsSpouseIds) {
+      const fam = data.families[famId];
+      if (!fam) continue;
+      for (const cid of fam.childIds) {
+        if (data.people[cid] && !visited.has(cid)) {
+          visited.add(cid);
+          queue.push(cid);
+        }
+      }
+    }
+  }
+  return visited;
+}
+
+/**
+ * Compute up to four grandparental lines relative to `rootId` (e.g.
+ * "Paternal Johnson", "Paternal Evans", "Maternal Goodwin", "Maternal Young")
+ * and index every ancestor and blood collateral relative belonging to each line.
+ */
+export function buildGrandparentalLineIndex(
+  data: FamilyTreeData,
+  rootId: string,
+): GrandparentalLineIndex {
+  let byRoot = grandparentIndexCache.get(data);
+  if (!byRoot) {
+    byRoot = new Map();
+    grandparentIndexCache.set(data, byRoot);
+  }
+  const cached = byRoot.get(rootId);
+  if (cached) return cached;
+
+  const lines: GrandparentalLine[] = [];
+  const personLines = new Map<string, GrandparentalLine[]>();
+
+  if (!rootId || !data.people[rootId]) {
+    const empty = { lines, personLines };
+    byRoot.set(rootId, empty);
+    return empty;
+  }
+
+  const rootRel = getImmediateRelatives(data, rootId);
+  const father = rootRel.parents.father;
+  const mother = rootRel.parents.mother;
+
+  const paternalRel = father ? getImmediateRelatives(data, father.id) : null;
+  const maternalRel = mother ? getImmediateRelatives(data, mother.id) : null;
+
+  const rawSlots: Array<{
+    slot: GrandparentSlot;
+    side: 'paternal' | 'maternal';
+    gp?: Person;
+  }> = [
+    { slot: 'paternal-grandfather', side: 'paternal', gp: paternalRel?.parents.father },
+    { slot: 'paternal-grandmother', side: 'paternal', gp: paternalRel?.parents.mother },
+    { slot: 'maternal-grandfather', side: 'maternal', gp: maternalRel?.parents.father },
+    { slot: 'maternal-grandmother', side: 'maternal', gp: maternalRel?.parents.mother },
+  ];
+
+  for (const entry of rawSlots) {
+    if (!entry.gp) continue;
+    const surname = (entry.gp.surname || entry.gp.givenName || '').trim();
+    if (!surname) continue;
+    const sideWord = entry.side === 'paternal' ? 'Paternal' : 'Maternal';
+    lines.push({
+      slot: entry.slot,
+      side: entry.side,
+      grandparentId: entry.gp.id,
+      surname,
+      label: `${sideWord} ${surname}`,
+    });
+  }
+
+  if (lines.length === 0) {
+    const empty = { lines, personLines };
+    byRoot.set(rootId, empty);
+    return empty;
+  }
+
+  // Exclude root, root's spouses, root's parents, root's siblings, and all their descendants
+  const rootSeed: string[] = [rootId];
+  if (father) rootSeed.push(father.id);
+  if (mother) rootSeed.push(mother.id);
+  for (const sib of rootRel.siblings) rootSeed.push(sib.id);
+  const excludedIds = collectDescendants(data, rootSeed);
+  for (const sp of rootRel.spouses) {
+    if (sp.person) excludedIds.add(sp.person.id);
+  }
+
+  // Families formed by the grandparent couples themselves (whose children belong equally to both
+  // grandparents on that side, e.g. root's aunts/uncles from the same grandparent pair)
+  const grandparentCoupleFamilyIds = new Set<string>();
+  const patGF = paternalRel?.parents.father?.id;
+  const patGM = paternalRel?.parents.mother?.id;
+  const matGF = maternalRel?.parents.father?.id;
+  const matGM = maternalRel?.parents.mother?.id;
+  for (const fam of Object.values(data.families)) {
+    if (patGF && patGM && ((fam.husbandId === patGF && fam.wifeId === patGM) || (fam.husbandId === patGM && fam.wifeId === patGF))) {
+      grandparentCoupleFamilyIds.add(fam.id);
+    }
+    if (matGF && matGM && ((fam.husbandId === matGF && fam.wifeId === matGM) || (fam.husbandId === matGM && fam.wifeId === matGF))) {
+      grandparentCoupleFamilyIds.add(fam.id);
+    }
+  }
+  const grandparentCoupleChildren = new Set<string>();
+  for (const famId of grandparentCoupleFamilyIds) {
+    const fam = data.families[famId];
+    if (!fam) continue;
+    for (const cid of fam.childIds) {
+      if (!excludedIds.has(cid)) grandparentCoupleChildren.add(cid);
+    }
+  }
+  const sharedSideDescendants = collectDescendants(data, [...grandparentCoupleChildren]);
+
+  const addLine = (pid: string, line: GrandparentalLine) => {
+    const arr = personLines.get(pid);
+    if (!arr) {
+      personLines.set(pid, [line]);
+    } else if (!arr.some((l) => l.slot === line.slot)) {
+      arr.push(line);
+    }
+  };
+
+  for (const line of lines) {
+    const ancestors = collectDirectAncestors(data, line.grandparentId);
+    // Tag all direct ancestors of this grandparent (including the grandparent themselves)
+    for (const aid of ancestors) {
+      if (!excludedIds.has(aid)) {
+        addLine(aid, line);
+      }
+    }
+
+    // Tag blood collateral descendants branching off any ancestor of this grandparent,
+    // without crossing through root's parents or the grandparent couple's shared children
+    const queue = [...ancestors];
+    const visitedDown = new Set<string>(ancestors);
+    while (queue.length > 0) {
+      const cur = queue.shift()!;
+      const p = data.people[cur];
+      if (!p) continue;
+      for (const famId of p.familyAsSpouseIds) {
+        if (grandparentCoupleFamilyIds.has(famId)) continue;
+        const fam = data.families[famId];
+        if (!fam) continue;
+        for (const cid of fam.childIds) {
+          if (!data.people[cid] || excludedIds.has(cid) || sharedSideDescendants.has(cid)) continue;
+          if (!visitedDown.has(cid)) {
+            visitedDown.add(cid);
+            addLine(cid, line);
+            queue.push(cid);
+          }
+        }
+      }
+    }
+  }
+
+  const index = { lines, personLines };
+  byRoot.set(rootId, index);
+  return index;
+}
+
+export function getGrandparentalLinesForPerson(
+  data: FamilyTreeData,
+  rootId: string,
+  personId: string,
+): GrandparentalLine[] {
+  return buildGrandparentalLineIndex(data, rootId).personLines.get(personId) || [];
+}

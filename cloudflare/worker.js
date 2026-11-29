@@ -329,6 +329,309 @@ function isSafeRelativeMediaPath(rel) {
   return parts.every((seg) => seg && seg !== '.' && seg !== '..');
 }
 
+// -------- Streaming GEDCOM 5.5.1 + ZIP Export (constant memory) --------
+
+const CRC_TABLE = new Uint32Array(256);
+for (let i = 0; i < 256; i++) {
+  let c = i;
+  for (let k = 0; k < 8; k++) {
+    c = (c & 1) !== 0 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+  }
+  CRC_TABLE[i] = c >>> 0;
+}
+
+function crc32Update(crc, chunk) {
+  let c = crc ^ 0xffffffff;
+  for (let i = 0; i < chunk.length; i++) {
+    c = CRC_TABLE[(c ^ chunk[i]) & 0xff] ^ (c >>> 8);
+  }
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+function dosDateTime(date) {
+  const year = Math.max(1980, date.getFullYear());
+  return {
+    dosTime:
+      ((date.getHours() & 0x1f) << 11) |
+      ((date.getMinutes() & 0x3f) << 5) |
+      ((date.getSeconds() >> 1) & 0x1f),
+    dosDate:
+      (((year - 1980) & 0x7f) << 9) |
+      (((date.getMonth() + 1) & 0x0f) << 5) |
+      (date.getDate() & 0x1f),
+  };
+}
+
+function pushGedMultiline(lines, level, tag, value) {
+  const parts = String(value).replace(/\r\n/g, '\n').split('\n');
+  parts.forEach((part, idx) => {
+    const currentTag = idx === 0 ? tag : 'CONT';
+    const currentLevel = idx === 0 ? level : level + 1;
+    if (part.length <= 200) {
+      lines.push(part ? `${currentLevel} ${currentTag} ${part}` : `${currentLevel} ${currentTag}`);
+    } else {
+      for (let offset = 0; offset < part.length; offset += 200) {
+        const chunk = part.slice(offset, offset + 200);
+        lines.push(offset === 0 ? `${currentLevel} ${currentTag} ${chunk}` : `${level + 1} CONC ${chunk}`);
+      }
+    }
+  });
+}
+
+function pushGedMediaRef(lines, level, ref, mediaCatalog, mediaPathPrefix) {
+  const item = mediaCatalog?.[ref.mediaId];
+  if (!item) return;
+  const rel = String(item.file || '').replace(/^\.\/media\//, '').replace(/^media\//, '');
+  const filePath = mediaPathPrefix ? `${mediaPathPrefix}${rel}` : item.file;
+  lines.push(`${level} OBJE`);
+  lines.push(`${level + 1} FILE ${filePath}`);
+  if (item.format) lines.push(`${level + 1} FORM ${item.format}`);
+  const title = ref.title || item.title;
+  if (title) lines.push(`${level + 1} TITL ${title}`);
+  const date = ref.date || item.date;
+  if (date) lines.push(`${level + 1} _DATE ${date}`);
+  const note = ref.note || item.note;
+  if (note) pushGedMultiline(lines, level + 1, 'NOTE', note);
+  if (item.type) lines.push(`${level + 1} _TYPE ${item.type}`);
+  lines.push(`${level + 1} _SCBK ${ref.scrapbook ? 'Y' : 'N'}`);
+  lines.push(`${level + 1} _PRIM ${ref.isPrimary ? 'Y' : 'N'}`);
+}
+
+function pushGedCitations(lines, level, citations, mediaCatalog, mediaPathPrefix) {
+  if (!citations) return;
+  for (const c of citations) {
+    lines.push(`${level} SOUR @${c.sourceId}@`);
+    if (c.page) pushGedMultiline(lines, level + 1, 'PAGE', c.page);
+    if (c.name) pushGedMultiline(lines, level + 1, 'NAME', c.name);
+    if (c.note) pushGedMultiline(lines, level + 1, 'NOTE', c.note);
+    if (c.text) {
+      lines.push(`${level + 1} DATA`);
+      pushGedMultiline(lines, level + 2, 'TEXT', c.text);
+    }
+    if (c.webTags) {
+      for (const wt of c.webTags) {
+        lines.push(`${level + 1} _WEBTAG`);
+        if (wt.name) lines.push(`${level + 2} NAME ${wt.name}`);
+        lines.push(`${level + 2} URL ${wt.url}`);
+      }
+    }
+    if (c.mediaRefs) {
+      for (const m of c.mediaRefs) pushGedMediaRef(lines, level + 1, m, mediaCatalog, mediaPathPrefix);
+    }
+  }
+}
+
+function pushGedEvent(lines, tag, ev, mediaCatalog, flagY, mediaPathPrefix) {
+  const hasDetail = Boolean(ev.date || ev.place || ev.cause || ev.citations?.length || ev.mediaRefs?.length);
+  lines.push(flagY && !hasDetail ? `1 ${tag} Y` : `1 ${tag}`);
+  if (ev.date) lines.push(`2 DATE ${ev.date}`);
+  if (ev.place) lines.push(`2 PLAC ${ev.place}`);
+  if (ev.cause) lines.push(`2 CAUS ${ev.cause}`);
+  if (ev.mediaRefs) {
+    for (const m of ev.mediaRefs) pushGedMediaRef(lines, 2, m, mediaCatalog, mediaPathPrefix);
+  }
+  pushGedCitations(lines, 2, ev.citations, mediaCatalog, mediaPathPrefix);
+}
+
+function sortNumericIds(a, b) {
+  const na = Number(a.replace(/^\D+/, ''));
+  const nb = Number(b.replace(/^\D+/, ''));
+  if (!Number.isNaN(na) && !Number.isNaN(nb) && na !== nb) return na - nb;
+  return a.localeCompare(b);
+}
+
+function serializeGedcom(data, mediaPathPrefix) {
+  const lines = [];
+  const today = new Date();
+  const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  const gedDate = `${today.getDate()} ${months[today.getMonth()]} ${today.getFullYear()}`;
+  const media = data.media || {};
+
+  lines.push('0 HEAD');
+  lines.push('1 SOUR JohnsonFamilyTree');
+  lines.push('2 NAME Johnson Family Tree Editor');
+  lines.push(`1 DATE ${gedDate}`);
+  lines.push(`1 FILE ${data.meta?.sourceFile || 'Johnson.ged'}`);
+  lines.push('1 GEDC');
+  lines.push(`2 VERS ${data.meta?.gedcomVersion || '5.5.1'}`);
+  lines.push('2 FORM LINEAGE-LINKED');
+  lines.push('1 CHAR UTF-8');
+
+  for (const id of Object.keys(data.people || {}).sort(sortNumericIds)) {
+    const p = data.people[id];
+    lines.push(`0 @${p.id}@ INDI`);
+    lines.push(`1 NAME ${`${p.givenName || ''} /${p.surname || ''}/`.trim()}`);
+    if (p.givenName) lines.push(`2 GIVN ${p.givenName}`);
+    if (p.surname) lines.push(`2 SURN ${p.surname}`);
+    pushGedCitations(lines, 2, p.nameCitations, media, mediaPathPrefix);
+    if (p.sex && p.sex !== 'U') lines.push(`1 SEX ${p.sex}`);
+    if (p.uid) lines.push(`1 _UID ${p.uid}`);
+    if (p.amtid) lines.push(`1 _AMTID ${p.amtid}`);
+    if (p.changedDate) {
+      lines.push('1 CHAN');
+      lines.push(`2 DATE ${p.changedDate}`);
+    }
+    if (p.birth) pushGedEvent(lines, 'BIRT', p.birth, media, false, mediaPathPrefix);
+    if (p.death?.deceased) pushGedEvent(lines, 'DEAT', p.death, media, true, mediaPathPrefix);
+    if (p.burial) pushGedEvent(lines, 'BURI', p.burial, media, false, mediaPathPrefix);
+    for (const resi of p.residences || []) pushGedEvent(lines, 'RESI', resi, media, false, mediaPathPrefix);
+    for (const ev of p.events || []) {
+      lines.push(ev.description ? `1 EVEN ${ev.description}` : '1 EVEN');
+      if (ev.type) lines.push(`2 TYPE ${ev.type}`);
+      if (ev.date) lines.push(`2 DATE ${ev.date}`);
+      if (ev.place) lines.push(`2 PLAC ${ev.place}`);
+      pushGedCitations(lines, 2, ev.citations, media, mediaPathPrefix);
+    }
+    for (const note of p.notes || []) pushGedMultiline(lines, 1, 'NOTE', note);
+    pushGedCitations(lines, 1, p.citations, media, mediaPathPrefix);
+    for (const m of p.media || []) pushGedMediaRef(lines, 1, m, media, mediaPathPrefix);
+    for (const fid of p.familyAsSpouseIds || []) lines.push(`1 FAMS @${fid}@`);
+    for (const fid of p.familyAsChildIds || []) lines.push(`1 FAMC @${fid}@`);
+  }
+
+  for (const id of Object.keys(data.families || {}).sort(sortNumericIds)) {
+    const f = data.families[id];
+    lines.push(`0 @${f.id}@ FAM`);
+    if (f.husbandId) lines.push(`1 HUSB @${f.husbandId}@`);
+    if (f.wifeId) lines.push(`1 WIFE @${f.wifeId}@`);
+    for (const cid of f.childIds || []) lines.push(`1 CHIL @${cid}@`);
+    if (f.marriage) pushGedEvent(lines, 'MARR', f.marriage, media, false, mediaPathPrefix);
+  }
+
+  for (const id of Object.keys(data.sources || {}).sort(sortNumericIds)) {
+    const s = data.sources[id];
+    lines.push(`0 @${s.id}@ SOUR`);
+    if (s.abbr) pushGedMultiline(lines, 1, 'ABBR', s.abbr);
+    if (s.title) pushGedMultiline(lines, 1, 'TITL', s.title);
+    if (s.shortTitle) pushGedMultiline(lines, 1, '_SUBQ', s.shortTitle);
+    if (s.bibliography) pushGedMultiline(lines, 1, '_BIBL', s.bibliography);
+    if (s.text) pushGedMultiline(lines, 1, 'TEXT', s.text);
+    if (s.refn) lines.push(`1 REFN ${s.refn}`);
+    if (s.repositoryId) lines.push(`1 REPO @${s.repositoryId}@`);
+  }
+
+  for (const id of Object.keys(data.repositories || {}).sort(sortNumericIds)) {
+    const r = data.repositories[id];
+    lines.push(`0 @${r.id}@ REPO`);
+    lines.push(`1 NAME ${r.name}`);
+    if (r.address) {
+      lines.push(`1 ADDR ${r.address}`);
+      if (r.note) lines.push(`2 NOTE ${r.note}`);
+    }
+  }
+
+  lines.push('0 TRLR');
+  return `${lines.join('\n')}\n`;
+}
+
+async function* generateWorkerZip(entries) {
+  const encoder = new TextEncoder();
+  const centralEntries = [];
+  let offset = 0;
+
+  for (const entry of entries) {
+    const cleanName = entry.name.replace(/^\/+/, '').replace(/\\/g, '/');
+    const nameBytes = encoder.encode(cleanName);
+    const { dosTime, dosDate } = dosDateTime(entry.mtime || new Date());
+    const localOffset = offset;
+
+    const localHeader = new Uint8Array(30 + nameBytes.length);
+    const lhv = new DataView(localHeader.buffer);
+    lhv.setUint32(0, 0x04034b50, true);
+    lhv.setUint16(4, 20, true);
+    lhv.setUint16(6, 0x0808, true);
+    lhv.setUint16(8, 0, true);
+    lhv.setUint16(10, dosTime, true);
+    lhv.setUint16(12, dosDate, true);
+    lhv.setUint16(26, nameBytes.length, true);
+    localHeader.set(nameBytes, 30);
+
+    yield localHeader;
+    offset += localHeader.length;
+
+    let crc = 0;
+    let size = 0;
+    for await (const chunk of entry.readChunks()) {
+      if (!chunk || chunk.length === 0) continue;
+      const bytes = chunk instanceof Uint8Array ? chunk : new Uint8Array(chunk);
+      crc = crc32Update(crc, bytes);
+      size += bytes.length;
+      yield bytes;
+      offset += bytes.length;
+    }
+
+    const descriptor = new Uint8Array(16);
+    const dv = new DataView(descriptor.buffer);
+    dv.setUint32(0, 0x08074b50, true);
+    dv.setUint32(4, crc >>> 0, true);
+    dv.setUint32(8, size >>> 0, true);
+    dv.setUint32(12, size >>> 0, true);
+    yield descriptor;
+    offset += descriptor.length;
+
+    centralEntries.push({
+      nameBytes,
+      crc: crc >>> 0,
+      size: size >>> 0,
+      offset: localOffset >>> 0,
+      dosTime,
+      dosDate,
+    });
+  }
+
+  const centralStart = offset;
+  let centralSize = 0;
+  for (const rec of centralEntries) {
+    const cd = new Uint8Array(46 + rec.nameBytes.length);
+    const cdv = new DataView(cd.buffer);
+    cdv.setUint32(0, 0x02014b50, true);
+    cdv.setUint16(4, 20, true);
+    cdv.setUint16(6, 20, true);
+    cdv.setUint16(8, 0x0808, true);
+    cdv.setUint16(10, 0, true);
+    cdv.setUint16(12, rec.dosTime, true);
+    cdv.setUint16(14, rec.dosDate, true);
+    cdv.setUint32(16, rec.crc, true);
+    cdv.setUint32(20, rec.size, true);
+    cdv.setUint32(24, rec.size, true);
+    cdv.setUint16(28, rec.nameBytes.length, true);
+    cdv.setUint32(42, rec.offset, true);
+    cd.set(rec.nameBytes, 46);
+    yield cd;
+    centralSize += cd.length;
+    offset += cd.length;
+  }
+
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(8, centralEntries.length, true);
+  ev.setUint16(10, centralEntries.length, true);
+  ev.setUint32(12, centralSize >>> 0, true);
+  ev.setUint32(16, centralStart >>> 0, true);
+  yield eocd;
+}
+
+function asyncIterableToWebStream(gen) {
+  return new ReadableStream({
+    async pull(controller) {
+      try {
+        const { value, done } = await gen.next();
+        if (done) {
+          controller.close();
+        } else {
+          controller.enqueue(value);
+        }
+      } catch (err) {
+        controller.error(err);
+      }
+    },
+    async cancel() {
+      if (gen.return) await gen.return();
+    },
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -656,6 +959,93 @@ export default {
         headers: {
           'Content-Type': contentType,
           'Cache-Control': 'private, max-age=86400',
+        },
+      });
+    }
+
+    // GET /api/export/gedcom
+    if (pathname === '/api/export/gedcom' && request.method === 'GET') {
+      const obj = await bucket.get(`${prefix}tree.json`);
+      if (!obj) return jsonResponse({ error: 'tree.json not found' }, 404);
+      const tree = JSON.parse(await obj.text());
+      const gedcom = serializeGedcom(tree);
+      const fileName = (tree.meta?.sourceFile || 'Johnson.ged').replace(/[^A-Za-z0-9._-]/g, '_');
+      return new Response(gedcom, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Cache-Control': 'no-store',
+          'Content-Disposition': `attachment; filename="${fileName}"`,
+        },
+      });
+    }
+
+    // GET /api/export/gedcom-zip (?includeVideos=1 default, or 0)
+    if (pathname === '/api/export/gedcom-zip' && request.method === 'GET') {
+      const obj = await bucket.get(`${prefix}tree.json`);
+      if (!obj) return jsonResponse({ error: 'tree.json not found' }, 404);
+      const tree = JSON.parse(await obj.text());
+      const includeVideos = url.searchParams.get('includeVideos') !== '0';
+      const gedFileName = (tree.meta?.sourceFile || 'Johnson.ged').replace(/[^A-Za-z0-9._-]/g, '_');
+      const stem = gedFileName.replace(/\.ged$/i, '') || 'Johnson';
+      const zipName = includeVideos ? `${stem}-with-media.zip` : `${stem}-with-photos.zip`;
+
+      const gedcomBytes = new TextEncoder().encode(serializeGedcom(tree, 'media/'));
+      const entries = [
+        {
+          name: gedFileName,
+          async *readChunks() {
+            yield gedcomBytes;
+          },
+        },
+      ];
+
+      const seenNames = new Set([gedFileName.toLowerCase()]);
+      for (const item of Object.values(tree.media || {})) {
+        const ext = String(item.format || '').replace(/[^a-z0-9]/gi, '').toLowerCase();
+        if (!includeVideos && (item.type === 'VIDEO' || VIDEO_EXTS.has(ext))) continue;
+
+        const rel = String(item.file || '').replace(/^\.\/media\//, '').replace(/^media\//, '');
+        if (!isSafeRelativeMediaPath(rel)) continue;
+
+        const r2Key = item.remoteUrl
+          ? `${prefix}cached/${item.id}.${ext || 'jpg'}`
+          : `${prefix}media/${rel}`;
+
+        const entryName = `media/${rel}`;
+        if (seenNames.has(entryName.toLowerCase())) continue;
+
+        const head = await bucket.head(r2Key);
+        if (!head) continue;
+        seenNames.add(entryName.toLowerCase());
+
+        entries.push({
+          name: entryName,
+          mtime: head.uploaded ? new Date(head.uploaded) : new Date(),
+          async *readChunks() {
+            const mediaObj = await bucket.get(r2Key);
+            if (!mediaObj || !mediaObj.body) return;
+            const reader = mediaObj.body.getReader();
+            try {
+              while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                if (value) yield value;
+              }
+            } finally {
+              reader.releaseLock();
+            }
+          },
+        });
+      }
+
+      const stream = asyncIterableToWebStream(generateWorkerZip(entries));
+      return new Response(stream, {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/zip',
+          'Cache-Control': 'no-store',
+          'Content-Disposition': `attachment; filename="${zipName}"`,
         },
       });
     }

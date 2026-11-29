@@ -65,8 +65,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
           <div>
             <h1 className="font-display text-2xl font-bold text-[#1E2420]">Media Archive</h1>
             <p className="text-xs text-[#6B736D]">
-              All {Object.keys(data.media).length} files served from{' '}
-              <span className="font-mono-code text-[#2C5B46]">./media/</span>
+              {Object.keys(data.media).length} photos, videos, and archival documents
             </p>
           </div>
           {onUploadStandaloneMedia && (
@@ -85,7 +84,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                 className="inline-flex items-center gap-1.5 rounded-lg bg-[#2C5B46] px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#224837] disabled:opacity-50"
               >
                 <Upload className="h-4 w-4" />
-                {uploading ? 'Uploading...' : 'Upload to ./media'}
+                {uploading ? 'Uploading...' : 'Upload'}
               </button>
             </div>
           )}

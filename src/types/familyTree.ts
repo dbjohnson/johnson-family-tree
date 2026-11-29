@@ -64,6 +64,7 @@ export interface Person {
   residences: ResidenceEvent[];
   events: CustomEvent[];
   notes: string[];
+  ancestorHistory?: string;
   nameCitations: Citation[];
   citations: Citation[];
   media: MediaRef[];

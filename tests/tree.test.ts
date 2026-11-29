@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -7,7 +8,12 @@ import path from 'node:path';
 import test from 'node:test';
 import { packGedcom, unpackGedcom } from '../src/lib/gedcom.ts';
 import { computeTreeLayout } from '../src/lib/treeLayout.ts';
-import { computeTreeStats, describeRelationship } from '../src/lib/relationships.ts';
+import {
+  buildGrandparentalLineIndex,
+  computeTreeStats,
+  describeRelationship,
+  getGrandparentalLinesForPerson,
+} from '../src/lib/relationships.ts';
 import {
   addChildToPerson,
   addParentToPerson,
@@ -27,9 +33,20 @@ import {
 } from '../src/lib/normalize.ts';
 import { parseInlineTokens, parseNoteBlocks, sanitizeLinkUrl } from '../src/lib/noteFormat.ts';
 import { buildRootPersonUrl, getPersonSlug, resolvePersonFromParam } from '../src/lib/personLinks.ts';
+import { buildMigrationData, resolveRawPlace } from '../src/lib/migration.ts';
 import { deriveFolderSecret, deriveFolderSecretSync } from '../src/lib/staticSite.ts';
 import { mergeTrees } from '../src/lib/treeSync.ts';
 import { buildUiStateUrl, parseUiStateFromSearch } from '../src/lib/urlState.ts';
+import {
+  exportHistoryAsMarkdown,
+  findVisibleRawRecordIds,
+  generateAncestorHistory,
+} from '../src/lib/ancestorHistory.ts';
+import {
+  getLocalWikiFallback,
+  linkWikipediaTopicsInMarkdown,
+  parseWikipediaSlug,
+} from '../src/lib/wikiLinks.ts';
 
 const rootDir = process.cwd();
 
@@ -967,6 +984,151 @@ test('Cloudflare Worker enforces password auth, ETag concurrency, history backup
   const doneJson = (await doneRes.json()) as { item: { filename: string; sizeBytes: number } };
   assert.equal(doneJson.item.sizeBytes, 10);
   assert.equal(store.get(`media/${doneJson.item.filename}`)?.data.toString('utf8'), 'AAAABBBBBB');
+
+  // Worker GEDCOM + Media ZIP export streams valid ZIP containing Johnson.ged + media files
+  const zipRes = await worker.fetch(
+    new Request('https://tree.example.org/api/export/gedcom-zip', {
+      headers: { Cookie: sessionCookie },
+    }),
+    env,
+  );
+  assert.equal(zipRes.status, 200);
+  assert.equal(zipRes.headers.get('content-type'), 'application/zip');
+  const workerZipBuf = Buffer.from(await zipRes.arrayBuffer());
+  const tmpWorkerZip = path.join(os.tmpdir(), `worker-gedcom-${Date.now()}.zip`);
+  fs.writeFileSync(tmpWorkerZip, workerZipBuf);
+  try {
+    const pyCheck = execFileSync(
+      'python3',
+      [
+        '-c',
+        'import zipfile, sys, json; z=zipfile.ZipFile(sys.argv[1]); assert z.testzip() is None; print(json.dumps(z.namelist()))',
+        tmpWorkerZip,
+      ],
+      { encoding: 'utf8' },
+    );
+    const names = JSON.parse(pyCheck) as string[];
+    assert.ok(names.includes('Johnson.ged'));
+    assert.ok(names.includes(`media/${uploaded.item.filename}`));
+    assert.ok(names.includes(`media/${doneJson.item.filename}`));
+  } finally {
+    fs.rmSync(tmpWorkerZip, { force: true });
+  }
+
+  // Worker ZIP with includeVideos=0 excludes .mp4 files
+  const zipNoVidRes = await worker.fetch(
+    new Request('https://tree.example.org/api/export/gedcom-zip?includeVideos=0', {
+      headers: { Cookie: sessionCookie },
+    }),
+    env,
+  );
+  assert.equal(zipNoVidRes.status, 200);
+  const tmpNoVidZip = path.join(os.tmpdir(), `worker-gedcom-novid-${Date.now()}.zip`);
+  fs.writeFileSync(tmpNoVidZip, Buffer.from(await zipNoVidRes.arrayBuffer()));
+  try {
+    const pyCheck = execFileSync(
+      'python3',
+      [
+        '-c',
+        'import zipfile, sys, json; z=zipfile.ZipFile(sys.argv[1]); assert z.testzip() is None; print(json.dumps(z.namelist()))',
+        tmpNoVidZip,
+      ],
+      { encoding: 'utf8' },
+    );
+    const names = JSON.parse(pyCheck) as string[];
+    assert.ok(names.includes('Johnson.ged'));
+    assert.ok(!names.some((n) => n.endsWith('.mp4')));
+  } finally {
+    fs.rmSync(tmpNoVidZip, { force: true });
+  }
+});
+
+test('HTTP API streams valid GEDCOM + Media ZIP containing Johnson.ged, local media, and cached census scans', async () => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'family-tree-zip-'));
+  fs.cpSync(path.join(rootDir, 'data'), path.join(tmpRoot, 'data'), { recursive: true });
+  fs.mkdirSync(path.join(tmpRoot, 'media'), { recursive: true });
+  fs.mkdirSync(path.join(tmpRoot, '.cache', 'media'), { recursive: true });
+
+  // Populate one photo, one video, and one cached remote census scan
+  const tree = loadTreeFromDisk(tmpRoot);
+  const photoItem = Object.values(tree.media).find((m) => !m.remoteUrl && m.format === 'jpg');
+  const videoItem = Object.values(tree.media).find((m) => m.type === 'VIDEO');
+  const remoteItem = Object.values(tree.media).find((m) => Boolean(m.remoteUrl));
+  assert.ok(photoItem && videoItem && remoteItem);
+
+  fs.writeFileSync(path.join(tmpRoot, 'media', photoItem.filename), Buffer.from('FAKE_JPG_DATA'));
+  fs.writeFileSync(path.join(tmpRoot, 'media', videoItem.filename), Buffer.from('FAKE_MP4_DATA'));
+  fs.writeFileSync(
+    path.join(tmpRoot, '.cache', 'media', `${remoteItem.id}.${remoteItem.format}`),
+    Buffer.from('FAKE_CENSUS_JPG'),
+  );
+
+  const mw = createTreeMiddleware(tmpRoot);
+  const server = http.createServer((req, res) => {
+    void mw(req, res, () => {
+      res.statusCode = 404;
+      res.end('Not found');
+    });
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const addr = server.address();
+  assert.ok(addr && typeof addr === 'object');
+  const baseUrl = `http://127.0.0.1:${addr.port}`;
+
+  try {
+    const res = await fetch(`${baseUrl}/api/export/gedcom-zip`);
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('content-type'), 'application/zip');
+    const zipPath = path.join(tmpRoot, 'out.zip');
+    fs.writeFileSync(zipPath, Buffer.from(await res.arrayBuffer()));
+
+    const out = execFileSync(
+      'python3',
+      [
+        '-c',
+        'import zipfile, sys, json; z=zipfile.ZipFile(sys.argv[1]); assert z.testzip() is None; ged=z.read("Johnson.ged").decode("utf-8"); print(json.dumps({"names": z.namelist(), "hasMediaPrefix": "2 FILE media/" in ged and "FILE ./media/" not in ged, "photo": z.read(sys.argv[2]).decode(), "video": z.read(sys.argv[3]).decode(), "census": z.read(sys.argv[4]).decode()}))',
+        zipPath,
+        `media/${photoItem.filename}`,
+        `media/${videoItem.filename}`,
+        `media/${remoteItem.filename}`,
+      ],
+      { encoding: 'utf8' },
+    );
+    const parsed = JSON.parse(out) as {
+      names: string[];
+      hasMediaPrefix: boolean;
+      photo: string;
+      video: string;
+      census: string;
+    };
+    assert.equal(parsed.hasMediaPrefix, true);
+    assert.equal(parsed.photo, 'FAKE_JPG_DATA');
+    assert.equal(parsed.video, 'FAKE_MP4_DATA');
+    assert.equal(parsed.census, 'FAKE_CENSUS_JPG');
+
+    // includeVideos=0 omits video while keeping photo and census
+    const resNoVid = await fetch(`${baseUrl}/api/export/gedcom-zip?includeVideos=0`);
+    assert.equal(resNoVid.status, 200);
+    const zipNoVidPath = path.join(tmpRoot, 'out-novid.zip');
+    fs.writeFileSync(zipNoVidPath, Buffer.from(await resNoVid.arrayBuffer()));
+    const namesNoVid = JSON.parse(
+      execFileSync(
+        'python3',
+        [
+          '-c',
+          'import zipfile, sys, json; z=zipfile.ZipFile(sys.argv[1]); assert z.testzip() is None; print(json.dumps(z.namelist()))',
+          zipNoVidPath,
+        ],
+        { encoding: 'utf8' },
+      ),
+    ) as string[];
+    assert.ok(namesNoVid.includes(`media/${photoItem.filename}`));
+    assert.ok(namesNoVid.includes(`media/${remoteItem.filename}`));
+    assert.ok(!namesNoVid.includes(`media/${videoItem.filename}`));
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
 });
 
 test('URL UI state round-trips layout, depths, zoom, pan center, focus, selection, section, and drawer tab', () => {
@@ -1063,4 +1225,250 @@ test('URL UI state round-trips layout, depths, zoom, pan center, focus, selectio
   const legacyDesc = parseUiStateFromSearch(data, '?layout=descendants');
   assert.equal(legacyDesc.viewMode, 'vertical');
   assert.equal(legacyDesc.ancestorDepth, 0);
+  assert.equal(parseUiStateFromSearch(data, '?tab=timeline').drawerTab, 'timeline');
+  assert.equal(parseUiStateFromSearch(data, '?tab=history').drawerTab, 'overview');
+});
+
+test('ancestor history docs link people and media directly without visible record IDs and generate per root', () => {
+  const data = loadTreeFromDisk(rootDir);
+
+  // 1. Saved history on David Bryan Johnson (I1)
+  const saved = data.people.I1?.ancestorHistory || '';
+  assert.ok(saved.length > 5000, 'Expected full saved ancestorHistory on I1');
+  assert.deepEqual(findVisibleRawRecordIds(saved), [], 'Saved I1 history must not expose raw record IDs');
+  assert.ok(saved.includes('(person:I436)'), 'Saved history should directly link Benois Brasseuir');
+  assert.ok(saved.includes('(media:M91)'), 'Saved history should directly link 1850 Slave Schedule');
+
+  // Verify markdown parser supports internal person:/media: links, bold links, tables, and hr
+  assert.equal(sanitizeLinkUrl('person:I436'), 'person:I436');
+  assert.equal(sanitizeLinkUrl('media:M91'), 'media:M91');
+  assert.equal(sanitizeLinkUrl('javascript:alert(1)'), null);
+  const blocks = parseNoteBlocks(saved);
+  assert.ok(blocks.some((b) => b.kind === 'table'), 'Expected Revolutionary War table block');
+  assert.ok(blocks.some((b) => b.kind === 'hr'), 'Expected horizontal rule block');
+
+  // 2. Dynamic generation for diverse roots stays branch-accurate and ID-free
+  for (const rootId of ['I1', 'I2', 'I3', 'I4', 'I5', 'I10', 'I130', 'I335', 'I333']) {
+    const doc = generateAncestorHistory(data, rootId);
+    assert.ok(doc.startsWith(`# History of the ancestors of ${data.people[rootId].fullName}`));
+    assert.deepEqual(
+      findVisibleRawRecordIds(doc),
+      [],
+      `Generated history for ${rootId} leaked raw record IDs`,
+    );
+    const exported = exportHistoryAsMarkdown(data, doc, 'https://family.red-cottage.org/');
+    assert.deepEqual(findVisibleRawRecordIds(exported), []);
+    assert.ok(!exported.includes('(person:'), 'Exported markdown should resolve internal person: links');
+    assert.ok(!exported.includes('(media:'), 'Exported markdown should resolve internal media: links');
+  }
+
+  // Branch accuracy checks: Linda (maternal) vs OC (paternal)
+  const lindaDoc = generateAncestorHistory(data, 'I3');
+  assert.ok(lindaDoc.includes('(person:I244)'), 'Linda history should include Jesse Hodges');
+  assert.ok(lindaDoc.includes('(person:I311)'), 'Linda history should include Joseph Moss');
+  assert.ok(!lindaDoc.includes('(person:I436)'), 'Linda history should not claim Benois Brasseuir');
+  assert.ok(!lindaDoc.includes('(person:I87)'), 'Linda history should not claim Wiley Evans');
+
+  const ocDoc = generateAncestorHistory(data, 'I4');
+  assert.ok(ocDoc.includes('(person:I436)'), 'OC history should include Benois Brasseuir');
+  assert.ok(ocDoc.includes('(person:I110)'), 'OC history should include Samuel Brasher');
+  assert.ok(ocDoc.includes('(media:M91)'), 'OC history should link 1850 Slave Schedule');
+  assert.ok(!ocDoc.includes('(person:I244)'), 'OC history should not claim Jesse Hodges');
+
+  // 3. Newly updated primary-source records on tree people
+  assert.ok(
+    data.people.I197.events.some((e) => e.type === 'Military' && /South Carolina Militia/i.test(e.description || '')),
+    'Edmond Hays should have SC Militia Revolutionary War event',
+  );
+  assert.equal(data.people.I311.death?.date, '19 MAR 1862');
+  assert.ok(/Corinth/i.test(data.people.I311.death?.place || ''));
+  assert.ok(
+    data.people.I110.events.some((e) => e.type === 'Tax Assessment' && /555 acres/i.test(e.description || '')),
+    'Samuel Brasher should record 1862 Direct Tax assessment',
+  );
+});
+
+test('grandparental line index labels all four lines dynamically for any root person', () => {
+  const data = loadTreeFromDisk(rootDir);
+
+  // For David Bryan Johnson (I1), the 4 grandparental lines are:
+  // Paternal Johnson (OC), Paternal Evans (Lucille), Maternal Goodwin (Malcolm), Maternal Young (Ruby Maye)
+  const idx = buildGrandparentalLineIndex(data, 'I1');
+  assert.deepEqual(
+    idx.lines.map((l) => l.label),
+    ['Paternal Johnson', 'Paternal Evans', 'Maternal Goodwin', 'Maternal Young'],
+  );
+
+  // Root, parents, siblings, spouse, and children get no grandparental chip
+  for (const id of ['I1', 'I2', 'I3', 'I333', 'I334', 'I335']) {
+    assert.deepEqual(getGrandparentalLinesForPerson(data, 'I1', id), []);
+  }
+
+  // Direct ancestors and collateral blood relatives map to their exact line
+  assert.deepEqual(
+    getGrandparentalLinesForPerson(data, 'I1', 'I436').map((l) => l.label),
+    ['Paternal Johnson'],
+  );
+  assert.deepEqual(
+    getGrandparentalLinesForPerson(data, 'I1', 'I87').map((l) => l.label),
+    ['Paternal Evans'],
+  );
+  assert.deepEqual(
+    getGrandparentalLinesForPerson(data, 'I1', 'I65').map((l) => l.label),
+    ['Maternal Goodwin'],
+  );
+  assert.deepEqual(
+    getGrandparentalLinesForPerson(data, 'I1', 'I244').map((l) => l.label),
+    ['Maternal Young'],
+  );
+  // Collateral uncle (Joseph Moss, brother of William Hardy Moss) maps cleanly to Maternal Young
+  assert.deepEqual(
+    getGrandparentalLinesForPerson(data, 'I1', 'I311').map((l) => l.label),
+    ['Maternal Young'],
+  );
+  // Father's brother (Wylie Martin Johnson, son of BOTH OC Johnson and Lucille Evans) is not falsely tagged to one grandparent
+  assert.deepEqual(getGrandparentalLinesForPerson(data, 'I1', 'I373'), []);
+
+  // Dynamically recomputes when root shifts to Linda Evonne Goodwin (I3)
+  const lindaIdx = buildGrandparentalLineIndex(data, 'I3');
+  assert.deepEqual(
+    lindaIdx.lines.map((l) => l.label),
+    ['Paternal Goodwin', 'Paternal Smith', 'Maternal Young', 'Maternal Bailey'],
+  );
+  assert.deepEqual(
+    getGrandparentalLinesForPerson(data, 'I3', 'I130').map((l) => l.label),
+    ['Maternal Bailey'],
+  );
+});
+
+test('Wikipedia location and historical event links parse cleanly with balanced parens and fallbacks', () => {
+  const data = loadTreeFromDisk(rootDir);
+
+  // Balanced-parenthesis Wikipedia URLs and nested links inside bold spans
+  const tokens = parseInlineTokens(
+    'Fought at [Battle of Horseshoe Bend](https://en.wikipedia.org/wiki/Battle_of_Horseshoe_Bend_(1814)) and **with [Benois Brasseuir](person:I436):**',
+  );
+  const wikiTok = tokens.find((t) => t.kind === 'link');
+  assert.ok(wikiTok && wikiTok.kind === 'link');
+  assert.equal(wikiTok.url, 'https://en.wikipedia.org/wiki/Battle_of_Horseshoe_Bend_(1814)');
+  assert.equal(parseWikipediaSlug(wikiTok.url), 'Battle_of_Horseshoe_Bend_(1814)');
+  assert.equal(parseWikipediaSlug('https://example.org/wiki/Test'), null);
+  const boldTok = tokens.find((t) => t.kind === 'bold');
+  assert.ok(boldTok && boldTok.kind === 'bold' && boldTok.tokens?.some((x) => x.kind === 'link' && x.url === 'person:I436'));
+
+  // Auto-linker is idempotent, case-insensitive, per-section, and preserves headings and existing links
+  const sample =
+    '## Battle of Shiloh\nFollowing the siege of La Rochelle under Louis XIII and Cardinal Richelieu, French Huguenot families fled. Also Battle of Shiloh and Battle of Shiloh again.\n## Next section\nAnother French Huguenot note.';
+  const linkedOnce = linkWikipediaTopicsInMarkdown(sample);
+  assert.ok(linkedOnce.startsWith('## Battle of Shiloh\n'), 'Headings must remain plain');
+  assert.ok(linkedOnce.includes('[siege of La Rochelle](https://en.wikipedia.org/wiki/Siege_of_La_Rochelle)'));
+  assert.ok(linkedOnce.includes('[Louis XIII](https://en.wikipedia.org/wiki/Louis_XIII)'));
+  assert.ok(linkedOnce.includes('[Cardinal Richelieu](https://en.wikipedia.org/wiki/Cardinal_Richelieu)'));
+  assert.equal(
+    (linkedOnce.match(/wikipedia\.org\/wiki\/Battle_of_Shiloh/g) || []).length,
+    1,
+    'Each topic should link only once within the same section',
+  );
+  assert.equal(
+    (linkedOnce.match(/wikipedia\.org\/wiki\/Huguenots/g) || []).length,
+    2,
+    'Topics should re-link on first appearance in a new major section',
+  );
+  assert.equal(linkWikipediaTopicsInMarkdown(linkedOnce), linkedOnce, 'Auto-linker must be idempotent');
+
+  // Verify saved I1 history and generated histories all carry valid Wikipedia links with local fallbacks
+  for (const doc of [
+    data.people.I1.ancestorHistory || '',
+    generateAncestorHistory(data, 'I3'),
+    generateAncestorHistory(data, 'I4'),
+  ]) {
+    const blocks = parseNoteBlocks(doc);
+    let wikiCount = 0;
+    const walk = (toks: ReturnType<typeof parseInlineTokens>) => {
+      for (const t of toks) {
+        if (t.kind === 'link') {
+          const slug = parseWikipediaSlug(t.url);
+          if (slug) {
+            wikiCount++;
+            assert.ok(getLocalWikiFallback(slug), `Expected local fallback summary for ${slug}`);
+          }
+        } else if ((t.kind === 'bold' || t.kind === 'italic') && t.tokens) {
+          walk(t.tokens);
+        } else if (t.kind === 'text') {
+          assert.ok(!t.text.includes(']('), `Unparsed markdown link fragment: ${t.text}`);
+        }
+      }
+    };
+    for (const b of blocks) {
+      if (b.kind === 'heading') walk(b.tokens);
+      else if (b.kind === 'paragraph' || b.kind === 'quote') b.lines.forEach(walk);
+      else if (b.kind === 'ul' || b.kind === 'ol') b.items.forEach(walk);
+      else if (b.kind === 'table') {
+        b.headers.forEach(walk);
+        b.rows.forEach((r) => r.forEach(walk));
+      }
+    }
+    assert.ok(wikiCount >= 10, `Expected at least 10 Wikipedia links, got ${wikiCount}`);
+    assert.deepEqual(findVisibleRawRecordIds(doc), []);
+  }
+});
+
+test('buildMigrationData derives live settlements, chronological routes, and era birthplaces from tree data', () => {
+  const data = loadTreeFromDisk(rootDir);
+
+  assert.equal(resolveRawPlace('France')?.hubId, 'france');
+  assert.equal(resolveRawPlace('Civil District 6, Decatur County, Tennessee, USA')?.hubId, 'westtn');
+  assert.equal(resolveRawPlace('Andersonville, Sumter County, Georgia, USA')?.hubId, 'andersonville');
+  assert.equal(resolveRawPlace('Champaign County, Illinois, USA')?.hubId, 'champaign');
+
+  const anc = buildMigrationData(data, 'I1', 'ancestors');
+  assert.equal(anc.rootPersonId, 'I1');
+  assert.equal(anc.totalScopePeople, 130);
+  assert.equal(anc.lines.length, 4);
+  assert.ok(anc.hubById.france, 'Expected France hub');
+  assert.ok(anc.hubById.calvert, 'Expected Chesapeake MD hub');
+  assert.ok(anc.hubById.guilford, 'Expected Guilford/Randolph NC hub');
+  assert.ok(anc.hubById.roane, 'Expected Roane Co. TN hub');
+  assert.ok(anc.hubById.westtn, 'Expected West Tennessee hub');
+  assert.ok(anc.hubById.andersonville, 'Expected Andersonville GA hub');
+  assert.ok(anc.hubById.champaign, 'Expected Champaign Co. IL hub');
+
+  // Verify no spurious backward routes or same-state general-to-county routes
+  assert.ok(!anc.routes.some((r) => r.fromHubId === 'westtn' && r.toHubId === 'anson'));
+  assert.ok(!anc.routes.some((r) => r.fromHubId === 'guilford' && r.toHubId === 'nc_general'));
+  assert.ok(anc.routes.some((r) => r.fromHubId === 'france' && r.toHubId === 'calvert'));
+  assert.ok(anc.routes.some((r) => r.fromHubId === 'calvert' && r.toHubId === 'duplin'));
+  assert.ok(anc.routes.some((r) => r.fromHubId === 'westtn' && r.toHubId === 'andersonville'));
+  assert.ok(anc.routes.some((r) => r.fromHubId === 'westtn' && r.toHubId === 'champaign'));
+
+  // Era birthplace totals match sum of segments
+  const eraSum = anc.eraBirthplaces.reduce((acc, row) => acc + row.total, 0);
+  assert.equal(eraSum, anc.datedLocatedBirthCount);
+  assert.equal(anc.datedLocatedBirthCount, 101);
+
+  // Entire tree scope expands coverage to include collateral/modern locations like Corinth, MS
+  const all = buildMigrationData(data, 'I1', 'all');
+  assert.ok(all.totalScopePeople > anc.totalScopePeople);
+  assert.ok(all.hubById.corinth, 'Expected Corinth MS hub in entire-tree scope');
+
+  // URL state round-trips ?section=migration
+  const parsed = parseUiStateFromSearch(data, '?section=migration');
+  assert.equal(parsed.section, 'migration');
+  const url = buildUiStateUrl(
+    data,
+    {
+      section: 'migration',
+      rootPersonId: 'I1',
+      focusPersonId: 'I1',
+      selectedPersonId: null,
+      drawerTab: 'overview',
+      viewMode: 'horizontal',
+      ancestorDepth: 4,
+      descendantDepth: 2,
+      viewport: { zoom: 'fit' },
+    },
+    'http://localhost:5174/',
+    { defaultRootPersonId: 'I1' },
+  );
+  assert.ok(url.includes('section=migration'));
 });

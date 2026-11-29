@@ -630,17 +630,29 @@ function pushMultiline(lines: string[], level: number, tag: string, value: strin
   });
 }
 
+export interface PackGedcomOptions {
+  /** Override leading `./media/` prefix on OBJE FILE paths (e.g. `media/` inside a GEDZIP archive). */
+  mediaPathPrefix?: string;
+}
+
+function formatGedcomMediaPath(item: MediaItem, mediaPathPrefix?: string): string {
+  if (!mediaPathPrefix) return item.file;
+  const rel = item.file.replace(/^\.\/media\//, '').replace(/^media\//, '');
+  return `${mediaPathPrefix}${rel}`;
+}
+
 function pushMediaRef(
   lines: string[],
   level: number,
   ref: MediaRef,
   mediaCatalog: Record<string, MediaItem>,
+  mediaPathPrefix?: string,
 ): void {
   const item = mediaCatalog[ref.mediaId];
   if (!item) return;
   lines.push(`${level} OBJE`);
-  lines.push(`${level + 1} FILE ${item.file}`);
-  if (item.format) lines.push(`${level + 2 - 1} FORM ${item.format}`);
+  lines.push(`${level + 1} FILE ${formatGedcomMediaPath(item, mediaPathPrefix)}`);
+  if (item.format) lines.push(`${level + 1} FORM ${item.format}`);
   const title = ref.title || item.title;
   if (title) lines.push(`${level + 1} TITL ${title}`);
   const date = ref.date || item.date;
@@ -657,6 +669,7 @@ function pushCitations(
   level: number,
   citations: Citation[] | undefined,
   mediaCatalog: Record<string, MediaItem>,
+  mediaPathPrefix?: string,
 ): void {
   if (!citations) return;
   for (const c of citations) {
@@ -677,7 +690,7 @@ function pushCitations(
     }
     if (c.mediaRefs) {
       for (const m of c.mediaRefs) {
-        pushMediaRef(lines, level + 1, m, mediaCatalog);
+        pushMediaRef(lines, level + 1, m, mediaCatalog, mediaPathPrefix);
       }
     }
   }
@@ -689,6 +702,7 @@ function pushEvent(
   ev: EventDetail,
   mediaCatalog: Record<string, MediaItem>,
   flagY = false,
+  mediaPathPrefix?: string,
 ): void {
   const hasDetail = Boolean(ev.date || ev.place || ev.cause || ev.citations?.length || ev.mediaRefs?.length);
   lines.push(flagY && !hasDetail ? `1 ${tag} Y` : `1 ${tag}`);
@@ -697,10 +711,10 @@ function pushEvent(
   if (ev.cause) lines.push(`2 CAUS ${ev.cause}`);
   if (ev.mediaRefs) {
     for (const m of ev.mediaRefs) {
-      pushMediaRef(lines, 2, m, mediaCatalog);
+      pushMediaRef(lines, 2, m, mediaCatalog, mediaPathPrefix);
     }
   }
-  pushCitations(lines, 2, ev.citations, mediaCatalog);
+  pushCitations(lines, 2, ev.citations, mediaCatalog, mediaPathPrefix);
 }
 
 function sortByNumericId(a: string, b: string): number {
@@ -710,7 +724,8 @@ function sortByNumericId(a: string, b: string): number {
   return a.localeCompare(b);
 }
 
-export function packGedcom(data: FamilyTreeData): string {
+export function packGedcom(data: FamilyTreeData, options: PackGedcomOptions = {}): string {
+  const mediaPathPrefix = options.mediaPathPrefix;
   const lines: string[] = [];
   const today = new Date();
   const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
@@ -734,7 +749,7 @@ export function packGedcom(data: FamilyTreeData): string {
     lines.push(`1 NAME ${gedName}`);
     if (p.givenName) lines.push(`2 GIVN ${p.givenName}`);
     if (p.surname) lines.push(`2 SURN ${p.surname}`);
-    pushCitations(lines, 2, p.nameCitations, data.media);
+    pushCitations(lines, 2, p.nameCitations, data.media, mediaPathPrefix);
 
     if (p.sex && p.sex !== 'U') lines.push(`1 SEX ${p.sex}`);
     if (p.uid) lines.push(`1 _UID ${p.uid}`);
@@ -744,12 +759,12 @@ export function packGedcom(data: FamilyTreeData): string {
       lines.push(`2 DATE ${p.changedDate}`);
     }
 
-    if (p.birth) pushEvent(lines, 'BIRT', p.birth, data.media);
-    if (p.death?.deceased) pushEvent(lines, 'DEAT', p.death, data.media, true);
-    if (p.burial) pushEvent(lines, 'BURI', p.burial, data.media);
+    if (p.birth) pushEvent(lines, 'BIRT', p.birth, data.media, false, mediaPathPrefix);
+    if (p.death?.deceased) pushEvent(lines, 'DEAT', p.death, data.media, true, mediaPathPrefix);
+    if (p.burial) pushEvent(lines, 'BURI', p.burial, data.media, false, mediaPathPrefix);
 
     for (const resi of p.residences) {
-      pushEvent(lines, 'RESI', resi, data.media);
+      pushEvent(lines, 'RESI', resi, data.media, false, mediaPathPrefix);
     }
 
     for (const ev of p.events) {
@@ -757,17 +772,17 @@ export function packGedcom(data: FamilyTreeData): string {
       if (ev.type) lines.push(`2 TYPE ${ev.type}`);
       if (ev.date) lines.push(`2 DATE ${ev.date}`);
       if (ev.place) lines.push(`2 PLAC ${ev.place}`);
-      pushCitations(lines, 2, ev.citations, data.media);
+      pushCitations(lines, 2, ev.citations, data.media, mediaPathPrefix);
     }
 
     for (const note of p.notes) {
       pushMultiline(lines, 1, 'NOTE', note);
     }
 
-    pushCitations(lines, 1, p.citations, data.media);
+    pushCitations(lines, 1, p.citations, data.media, mediaPathPrefix);
 
     for (const m of p.media) {
-      pushMediaRef(lines, 1, m, data.media);
+      pushMediaRef(lines, 1, m, data.media, mediaPathPrefix);
     }
 
     for (const famId of p.familyAsSpouseIds) {
@@ -788,7 +803,7 @@ export function packGedcom(data: FamilyTreeData): string {
       lines.push(`1 CHIL @${childId}@`);
     }
     if (f.marriage) {
-      pushEvent(lines, 'MARR', f.marriage, data.media);
+      pushEvent(lines, 'MARR', f.marriage, data.media, false, mediaPathPrefix);
     }
   }
 

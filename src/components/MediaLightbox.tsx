@@ -37,6 +37,18 @@ interface MediaLightboxProps {
   onUpdateHighlights?: (mediaId: string, highlights: MediaHighlight[]) => void;
 }
 
+function stripLegacyInlineColors(styleText: string): string {
+  return styleText
+    .split(';')
+    .map((decl) => decl.trim())
+    .filter((decl) => {
+      if (!decl) return false;
+      const prop = decl.split(':')[0]?.trim().toLowerCase() || '';
+      return !['color', 'background', 'background-color', 'mso-highlight', 'font-family'].includes(prop);
+    })
+    .join('; ');
+}
+
 function sanitizeArchivalHtml(raw: string): string {
   const contentMatch = raw.match(/<content>([\s\S]*?)<\/content>/i);
   const bodyMatch = raw.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
@@ -44,8 +56,20 @@ function sanitizeArchivalHtml(raw: string): string {
   html = html
     .replace(/<script[\s\S]*?<\/script>/gi, '')
     .replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<(?:meta|link)[^>]*>/gi, '')
     .replace(/\son\w+="[^"]*"/gi, '')
-    .replace(/\son\w+='[^']*'/gi, '');
+    .replace(/\son\w+='[^']*'/gi, '')
+    // Strip legacy HTML presentational color/background attributes (<font color="blue">, bgcolor, etc.)
+    .replace(/\s(?:color|bgcolor|background|text|link|vlink|alink)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    // Strip inline color/background/font-family CSS declarations so documents follow light/dark theme cleanly
+    .replace(/\sstyle\s*=\s*"([^"]*)"/gi, (_m, css: string) => {
+      const cleaned = stripLegacyInlineColors(css);
+      return cleaned ? ` style="${cleaned}"` : '';
+    })
+    .replace(/\sstyle\s*=\s*'([^']*)'/gi, (_m, css: string) => {
+      const cleaned = stripLegacyInlineColors(css);
+      return cleaned ? ` style='${cleaned}'` : '';
+    });
   return html.trim();
 }
 
@@ -67,12 +91,14 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
   const [isDragging, setIsDragging] = useState(false);
   const [showHighlights, setShowHighlights] = useState(true);
   const [markingRow, setMarkingRow] = useState(false);
-  const [markDraft, setMarkDraft] = useState<{ y1: number; y2: number } | null>(null);
+  const [markDraft, setMarkDraft] = useState<{ x1: number; y1: number; x2: number; y2: number } | null>(null);
+  const [vpSize, setVpSize] = useState<{ w: number; h: number } | null>(null);
   const [docHtml, setDocHtml] = useState<string | null>(null);
   const [docError, setDocError] = useState<string | null>(null);
 
   const viewportRef = useRef<HTMLDivElement>(null);
   const imageWrapRef = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const dragRef = useRef<{ startX: number; startY: number; panX: number; panY: number } | null>(null);
 
@@ -101,17 +127,40 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
 
   const focusHighlight = useCallback((h: MediaHighlight) => {
     const vp = viewportRef.current;
-    const imgWrap = imageWrapRef.current;
-    if (!vp || !imgWrap) return;
+    const imgEl = imgRef.current || imageWrapRef.current;
+    if (!vp || !imgEl) return;
     const targetZoom = 2.2;
-    const midPct = (h.yStartPct + h.yEndPct) / 2;
-    // Shift vertically so the highlighted row sits near the center of the viewport
-    const imgH = imgWrap.offsetHeight || vp.clientHeight * 0.7;
-    const offsetY = (0.5 - midPct / 100) * imgH * targetZoom;
+    const midY = (h.yStartPct + h.yEndPct) / 2;
+    const midX = ((h.xStartPct ?? 2) + (h.xEndPct ?? 98)) / 2;
+    // Shift so the highlighted row sits near the center of the viewport
+    const imgW = imgEl.offsetWidth || vp.clientWidth * 0.7;
+    const imgH = imgEl.offsetHeight || vp.clientHeight * 0.7;
+    const offsetX = (0.5 - midX / 100) * imgW * targetZoom;
+    const offsetY = (0.5 - midY / 100) * imgH * targetZoom;
     setRotation(0);
     setZoom(targetZoom);
-    setPan({ x: 0, y: offsetY });
+    setPan({ x: offsetX, y: offsetY });
   }, []);
+
+  // Measure the viewport so <img> fits strictly inside it and imageWrapRef matches <img> 1:1
+  useEffect(() => {
+    if (!isImage) return;
+    const vp = viewportRef.current;
+    if (!vp) return;
+    const update = () => {
+      const w = Math.max(120, vp.clientWidth - 32);
+      const h = Math.max(120, vp.clientHeight - 32);
+      setVpSize((prev) => (prev && prev.w === w && prev.h === h ? prev : { w, h }));
+    };
+    update();
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(update);
+      ro.observe(vp);
+      return () => ro.disconnect();
+    }
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, [isImage]);
 
   // Reset pan/zoom when switching items
   useEffect(() => {
@@ -214,15 +263,73 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
     return () => vp.removeEventListener('wheel', onWheel);
   }, [isImage]);
 
+  // Map client pointer coordinates into exact image-local percentages (accounts for zoom, pan, and rotation)
+  const clientToImagePct = useCallback(
+    (clientX: number, clientY: number): { xPct: number; yPct: number } | null => {
+      const target = imgRef.current || imageWrapRef.current;
+      if (!target) return null;
+      const rect = target.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return null;
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = clientX - cx;
+      const dy = clientY - cy;
+      const normRot = ((rotation % 360) + 360) % 360;
+      const rad = (-normRot * Math.PI) / 180;
+      const cos = Math.cos(rad);
+      const sin = Math.sin(rad);
+      const localX = dx * cos - dy * sin;
+      const localY = dx * sin + dy * cos;
+      const swapped = normRot === 90 || normRot === 270;
+      const unrotatedW = swapped ? rect.height : rect.width;
+      const unrotatedH = swapped ? rect.width : rect.height;
+      const xPct = Math.max(0, Math.min(100, (localX / unrotatedW + 0.5) * 100));
+      const yPct = Math.max(0, Math.min(100, (localY / unrotatedH + 0.5) * 100));
+      return { xPct, yPct };
+    },
+    [rotation],
+  );
+
+  // Single geometry calculation shared by both live drag preview and saved highlight
+  const resolveDraftBox = useCallback(
+    (draft: { x1: number; y1: number; x2: number; y2: number }, finalize: boolean) => {
+      const rawYStart = Math.min(draft.y1, draft.y2);
+      const rawYEnd = Math.max(draft.y1, draft.y2);
+      const ySpan = rawYEnd - rawYStart;
+      const yStartPct =
+        finalize && ySpan < 0.5 ? Math.max(0, rawYStart - 0.8) : rawYStart;
+      const yEndPct =
+        finalize && ySpan < 0.5
+          ? Math.min(100, yStartPct + 1.6)
+          : Math.min(100, Math.max(rawYEnd, rawYStart + (finalize ? 0.5 : 0.4)));
+
+      const xSpan = Math.abs(draft.x2 - draft.x1);
+      // Mostly vertical drag highlights full row width; horizontal/diagonal drag preserves exact box width
+      const useCustomX = xSpan >= 6;
+      const xStartPct = useCustomX ? Math.min(draft.x1, draft.x2) : 2;
+      const xEndPct = useCustomX ? Math.max(draft.x1, draft.x2) : 98;
+
+      return {
+        yStartPct: Number(yStartPct.toFixed(2)),
+        yEndPct: Number(yEndPct.toFixed(2)),
+        xStartPct: Number(xStartPct.toFixed(2)),
+        xEndPct: Number(xEndPct.toFixed(2)),
+        useCustomX,
+      };
+    },
+    [],
+  );
+
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!isImage || e.button !== 0) return;
 
-    // Row-marking mode: drag vertically over the image to highlight a row band
-    if (markingRow && imageWrapRef.current) {
-      const rect = imageWrapRef.current.getBoundingClientRect();
-      const yPct = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
-      setMarkDraft({ y1: yPct, y2: yPct });
-      e.currentTarget.setPointerCapture(e.pointerId);
+    // Row-marking mode: drag vertically (full row) or diagonally (exact box) over the image
+    if (markingRow) {
+      const pt = clientToImagePct(e.clientX, e.clientY);
+      if (pt) {
+        setMarkDraft({ x1: pt.xPct, y1: pt.yPct, x2: pt.xPct, y2: pt.yPct });
+        e.currentTarget.setPointerCapture(e.pointerId);
+      }
       return;
     }
 
@@ -238,10 +345,11 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (markingRow && markDraft && imageWrapRef.current) {
-      const rect = imageWrapRef.current.getBoundingClientRect();
-      const yPct = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
-      setMarkDraft((prev) => (prev ? { ...prev, y2: yPct } : null));
+    if (markingRow && markDraft) {
+      const pt = clientToImagePct(e.clientX, e.clientY);
+      if (pt) {
+        setMarkDraft((prev) => (prev ? { ...prev, x2: pt.xPct, y2: pt.yPct } : null));
+      }
       return;
     }
 
@@ -255,16 +363,15 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
 
   const handlePointerUp = () => {
     if (markingRow && markDraft && onUpdateHighlights) {
-      const yStartPct = Number(Math.min(markDraft.y1, markDraft.y2).toFixed(2));
-      const rawEnd = Math.max(markDraft.y1, markDraft.y2);
-      const yEndPct = Number(Math.min(100, rawEnd - yStartPct < 1.2 ? yStartPct + 2.4 : rawEnd).toFixed(2));
+      const box = resolveDraftBox(markDraft, true);
       const activePerson = linkedPeople.find((p) => p.id === activePersonId);
       const label = activePerson?.fullName || linkedPeople[0]?.fullName || 'Highlighted row';
       const nextHighlight: MediaHighlight = {
         ...(activePersonId ? { personId: activePersonId } : {}),
         label,
-        yStartPct,
-        yEndPct,
+        yStartPct: box.yStartPct,
+        yEndPct: box.yEndPct,
+        ...(box.useCustomX ? { xStartPct: box.xStartPct, xEndPct: box.xEndPct } : {}),
       };
       onUpdateHighlights(item.id, [...highlights, nextHighlight]);
       setMarkDraft(null);
@@ -506,15 +613,21 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
                 ref={imageWrapRef}
                 style={{
                   transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom}) rotate(${rotation}deg)`,
-                  transition: isDragging ? 'none' : 'transform 120ms ease-out',
+                  transition: isDragging || markingRow ? 'none' : 'transform 120ms ease-out',
                 }}
-                className="relative inline-block max-h-full max-w-full will-change-transform"
+                className="relative inline-block leading-none will-change-transform"
               >
                 <img
+                  ref={imgRef}
                   src={mediaUrl}
                   alt={item.title}
                   draggable={false}
-                  className="block max-h-[76vh] max-w-full rounded shadow-2xl"
+                  style={
+                    vpSize
+                      ? { maxWidth: `${vpSize.w}px`, maxHeight: `${vpSize.h}px` }
+                      : { maxWidth: '100%', maxHeight: '70vh' }
+                  }
+                  className="block rounded shadow-2xl"
                 />
 
                 {/* Saved Row Highlights */}
@@ -525,20 +638,20 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
                     // When viewing a specific person who has an exact highlight, keep non-matching rows subtle without colliding label pills
                     const showLabel = isPrimary || !hasExactMatch;
                     const left = h.xStartPct ?? 2;
-                    const width = (h.xEndPct ?? 98) - left;
+                    const width = Math.max(0.5, (h.xEndPct ?? 98) - left);
                     return (
                       <div
                         key={idx}
                         style={{
                           top: `${h.yStartPct}%`,
-                          height: `${Math.max(1.2, h.yEndPct - h.yStartPct)}%`,
+                          height: `${Math.max(0.4, h.yEndPct - h.yStartPct)}%`,
                           left: `${left}%`,
                           width: `${width}%`,
                         }}
                         className={`pointer-events-none absolute rounded-xs transition ${
                           isPrimary
-                            ? 'border-y-2 border-amber-400 bg-amber-300/28 shadow-[0_0_0_1px_rgba(245,158,11,0.35)]'
-                            : 'border-y border-emerald-400/50 bg-emerald-300/10'
+                            ? 'border-2 border-amber-400 bg-amber-300/28 shadow-[0_0_0_1px_rgba(245,158,11,0.35)]'
+                            : 'border border-emerald-400/50 bg-emerald-300/10'
                         }`}
                       >
                         {showLabel && (
@@ -558,23 +671,26 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
                   })}
 
                 {/* Active Drag Preview while Marking a Row */}
-                {markDraft && (
-                  <div
-                    style={{
-                      top: `${Math.min(markDraft.y1, markDraft.y2)}%`,
-                      height: `${Math.max(1.5, Math.abs(markDraft.y2 - markDraft.y1))}%`,
-                      left: '2%',
-                      width: '96%',
-                    }}
-                    className="pointer-events-none absolute rounded-xs border-y-2 border-dashed border-amber-300 bg-amber-300/35"
-                  />
-                )}
+                {markDraft && (() => {
+                  const box = resolveDraftBox(markDraft, false);
+                  return (
+                    <div
+                      style={{
+                        top: `${box.yStartPct}%`,
+                        height: `${Math.max(0.4, box.yEndPct - box.yStartPct)}%`,
+                        left: `${box.xStartPct}%`,
+                        width: `${Math.max(0.5, box.xEndPct - box.xStartPct)}%`,
+                      }}
+                      className="pointer-events-none absolute rounded-xs border-2 border-dashed border-amber-300 bg-amber-300/35"
+                    />
+                  );
+                })()}
               </div>
 
               {/* Subtle Pan/Zoom Hint Pill */}
               <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/60 px-3 py-1 text-[11px] text-white/85 backdrop-blur-xs">
                 {markingRow
-                  ? 'Click and drag vertically across the row to highlight it (Esc to cancel)'
+                  ? 'Drag vertically for a full row or diagonally for an exact box (Esc to cancel)'
                   : zoom > 1
                     ? 'Drag to pan · Scroll to zoom · Double-click to reset'
                     : 'Scroll or double-click to zoom in and pan'}

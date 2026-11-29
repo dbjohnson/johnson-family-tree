@@ -1,7 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { Readable } from 'node:stream';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { packGedcom, unpackGedcom } from '../lib/gedcom.ts';
+import { generateZipStream, type ZipStreamEntry } from '../lib/zipStream.ts';
 import type { FamilyTreeData, MediaItem } from '../types/familyTree.ts';
 
 const MIME_TYPES: Record<string, string> = {
@@ -319,6 +321,73 @@ export function createTreeMiddleware(rootDir: string) {
         res.setHeader('Content-Type', 'text/plain; charset=utf-8');
         res.setHeader('Content-Disposition', `attachment; filename="${fileName}"`);
         res.end(gedcom);
+        return;
+      }
+
+      if (pathname === '/api/export/gedcom-zip' && req.method === 'GET') {
+        const data = loadTreeFromDisk(rootDir);
+        const includeVideos = urlObj.searchParams.get('includeVideos') !== '0';
+        const gedFileName = (data.meta.sourceFile || 'Johnson.ged').replace(/[^A-Za-z0-9._-]/g, '_');
+        const stem = gedFileName.replace(/\.ged$/i, '') || 'Johnson';
+        const zipName = includeVideos ? `${stem}-with-media.zip` : `${stem}-with-photos.zip`;
+
+        const gedcomBytes = Buffer.from(packGedcom(data, { mediaPathPrefix: 'media/' }), 'utf-8');
+        const entries: ZipStreamEntry[] = [
+          {
+            name: gedFileName,
+            openStream: () => [gedcomBytes],
+          },
+        ];
+
+        const seenNames = new Set<string>([gedFileName.toLowerCase()]);
+        const resolvedMediaRoot = path.resolve(mediaDir);
+
+        for (const item of Object.values(data.media)) {
+          const ext = (item.format || path.extname(item.filename).replace(/^\./, '')).toLowerCase();
+          if (!includeVideos && (item.type === 'VIDEO' || VIDEO_EXTS.has(ext))) continue;
+
+          const rel = item.file.replace(/^\.\/media\//, '').replace(/^media\//, '');
+          if (!rel) continue;
+
+          let diskPath: string | null = null;
+          if (item.remoteUrl) {
+            const safeExt = ext.replace(/[^a-z0-9]/gi, '') || 'jpg';
+            const cached = path.join(cacheDir, `${item.id}.${safeExt}`);
+            if (fs.existsSync(cached) && fs.statSync(cached).isFile()) {
+              diskPath = cached;
+            }
+          } else {
+            const candidate = path.resolve(mediaDir, rel);
+            if (
+              candidate.startsWith(resolvedMediaRoot + path.sep) &&
+              fs.existsSync(candidate) &&
+              fs.statSync(candidate).isFile()
+            ) {
+              diskPath = candidate;
+            }
+          }
+
+          if (!diskPath) continue;
+          const entryName = `media/${rel}`;
+          if (seenNames.has(entryName.toLowerCase())) continue;
+          seenNames.add(entryName.toLowerCase());
+
+          const stat = fs.statSync(diskPath);
+          const filePathForStream = diskPath;
+          entries.push({
+            name: entryName,
+            mtime: stat.mtime,
+            openStream: () => fs.createReadStream(filePathForStream),
+          });
+        }
+
+        res.statusCode = 200;
+        res.setHeader('Content-Type', 'application/zip');
+        res.setHeader('Cache-Control', 'no-store');
+        res.setHeader('Content-Disposition', `attachment; filename="${zipName}"`);
+        const zipStream = Readable.from(generateZipStream(entries));
+        res.on('close', () => zipStream.destroy());
+        zipStream.pipe(res);
         return;
       }
 

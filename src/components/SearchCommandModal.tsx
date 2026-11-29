@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { FileText, Image as ImageIcon, Search, User, X } from 'lucide-react';
 import type { FamilyTreeData, MediaItem, Person } from '../types/familyTree.ts';
 import { formatLifespan, formatShortPlace } from '../lib/dates.ts';
+import { getGrandparentalLinesForPerson } from '../lib/relationships.ts';
+import { GrandparentLineChips } from './GrandparentLineChip.tsx';
 
 interface SearchCommandModalProps {
   data: FamilyTreeData;
@@ -130,6 +132,7 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({
                 const active = idx === activeIdx;
                 const life = formatLifespan(person.birth?.date, person.death?.date, person.death?.deceased);
                 const place = formatShortPlace(person.birth?.place || person.death?.place);
+                const gpLines = getGrandparentalLinesForPerson(data, data.meta.rootPersonId, person.id);
                 return (
                   <button
                     key={person.id}
@@ -154,6 +157,11 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({
                         </div>
                       </div>
                     </div>
+                    {gpLines.length > 0 && (
+                      <div className="flex shrink-0 flex-wrap justify-end gap-1">
+                        <GrandparentLineChips lines={gpLines} compact />
+                      </div>
+                    )}
                   </button>
                 );
               })}
