@@ -8,6 +8,7 @@ import type {
   MediaItem,
   MediaRef,
   Person,
+  PersonNote,
   RepositoryRecord,
   ResidenceEvent,
   Sex,
@@ -15,6 +16,7 @@ import type {
   SourceTemplateField,
   WebTag,
 } from '../types/familyTree.ts';
+import { getNoteBody, getNoteTitle, toPersonNote } from './noteFormat.ts';
 
 export interface GedcomNode {
   level: number;
@@ -192,16 +194,23 @@ export function formatFullName(givenName: string, surname: string): string {
   return parts.join(' ').replace(/\s+/g, ' ') || 'Unknown';
 }
 
-function parseGedcomName(nameNode?: GedcomNode): { givenName: string; surname: string; fullName: string } {
+function parseGedcomName(nameNode?: GedcomNode): {
+  givenName: string;
+  surname: string;
+  fullName: string;
+  nickname?: string;
+} {
   if (!nameNode) {
     return { givenName: '', surname: '', fullName: 'Unknown' };
   }
   const raw = nameNode.value.trim();
   const givnNode = getChild(nameNode, 'GIVN');
   const surnNode = getChild(nameNode, 'SURN');
+  const nickNode = getChild(nameNode, 'NICK');
 
   let givenName = givnNode ? givnNode.value.trim() : '';
   let surname = surnNode ? surnNode.value.trim() : '';
+  const nickname = nickNode ? nickNode.value.replace(/\s+/g, ' ').trim() || undefined : undefined;
 
   if (!givenName && !surname && raw) {
     const match = raw.match(/^(.*?)\/([^/]*)\/(.*)$/);
@@ -220,6 +229,7 @@ function parseGedcomName(nameNode?: GedcomNode): { givenName: string; surname: s
     givenName,
     surname,
     fullName: formatFullName(givenName, surname),
+    ...(nickname ? { nickname } : {}),
   };
 }
 
@@ -449,7 +459,7 @@ export function unpackGedcom(gedcomText: string, options: UnpackOptions = {}): F
       };
     } else if (rec.tag === 'INDI' && rec.xref) {
       const nameNode = getChild(rec, 'NAME');
-      const { givenName, surname, fullName } = parseGedcomName(nameNode);
+      const { givenName, surname, fullName, nickname } = parseGedcomName(nameNode);
       const nameCitations = nameNode ? parseCitations(nameNode) : [];
 
       const sexRaw = getChild(rec, 'SEX')?.value.trim().toUpperCase();
@@ -487,8 +497,12 @@ export function unpackGedcom(gedcomText: string, options: UnpackOptions = {}): F
       });
 
       const notes = getChildren(rec, 'NOTE')
-        .map((n) => readNodeText(n))
-        .filter(Boolean);
+        .map((n) => {
+          const body = readNodeText(n);
+          const title = getChild(n, '_TITL')?.value.trim() || getChild(n, 'TITL')?.value.trim() || '';
+          return toPersonNote(title, body);
+        })
+        .filter((n): n is PersonNote => n !== null);
 
       const citations = parseCitations(rec);
 
@@ -515,6 +529,7 @@ export function unpackGedcom(gedcomText: string, options: UnpackOptions = {}): F
         givenName,
         surname,
         fullName,
+        ...(nickname ? { nickname } : {}),
         sex,
         ...(birth ? { birth } : {}),
         ...(death ? { death } : {}),
@@ -749,6 +764,7 @@ export function packGedcom(data: FamilyTreeData, options: PackGedcomOptions = {}
     lines.push(`1 NAME ${gedName}`);
     if (p.givenName) lines.push(`2 GIVN ${p.givenName}`);
     if (p.surname) lines.push(`2 SURN ${p.surname}`);
+    if (p.nickname) lines.push(`2 NICK ${p.nickname}`);
     pushCitations(lines, 2, p.nameCitations, data.media, mediaPathPrefix);
 
     if (p.sex && p.sex !== 'U') lines.push(`1 SEX ${p.sex}`);
@@ -776,7 +792,10 @@ export function packGedcom(data: FamilyTreeData, options: PackGedcomOptions = {}
     }
 
     for (const note of p.notes) {
-      pushMultiline(lines, 1, 'NOTE', note);
+      const title = getNoteTitle(note);
+      const body = getNoteBody(note);
+      pushMultiline(lines, 1, 'NOTE', body);
+      if (title) lines.push(`2 _TITL ${title}`);
     }
 
     pushCitations(lines, 1, p.citations, data.media, mediaPathPrefix);

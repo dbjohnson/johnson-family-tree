@@ -734,7 +734,9 @@ export const TreeCanvas: React.FC<TreeCanvasProps> = ({
                 onFocusPerson(person.id);
                 onSelectPerson(person.id);
               }}
-              className={`group absolute flex cursor-pointer items-center gap-2 overflow-visible rounded-xl border bg-[#FFFDF9] px-2.5 py-2 text-left transition-all ${
+              className={`group absolute flex cursor-pointer items-center gap-2 overflow-visible rounded-xl border bg-[#FFFDF9] px-2.5 ${
+                person.nickname ? 'py-1.5' : 'py-2'
+              } text-left transition-all ${
                 isSelected
                   ? 'z-10 border-[#2C5B46] ring-2 ring-[#2C5B46]/25 shadow-md'
                   : isFocus
@@ -768,14 +770,22 @@ export const TreeCanvas: React.FC<TreeCanvasProps> = ({
                     {person.fullName}
                   </div>
                 </div>
+                {person.nickname && (
+                  <div
+                    title={`Known as "${person.nickname}"`}
+                    className="truncate text-[10px] font-medium leading-tight text-[#2C5B46]"
+                  >
+                    Known as "{person.nickname}"
+                  </div>
+                )}
                 {lifespan && (
-                  <div className="mt-0.5 truncate text-[11px] font-medium text-[#5B645E]">
+                  <div className="mt-0.5 truncate text-[11px] font-medium leading-tight text-[#5B645E]">
                     {lifespan}
                   </div>
                 )}
                 {shortPlace && (
                   <div className="mt-0.5 flex items-center gap-1.5">
-                    <span className="truncate text-[10px] text-[#7D847E]">{shortPlace}</span>
+                    <span className="truncate text-[10px] leading-tight text-[#7D847E]">{shortPlace}</span>
                   </div>
                 )}
               </div>

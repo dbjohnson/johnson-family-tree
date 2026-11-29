@@ -4,11 +4,14 @@ import type {
   Family,
   FamilyTreeData,
   MediaItem,
+  MediaPersonTag,
   MediaRef,
   Person,
+  PersonNote,
   RepositoryRecord,
   SourceRecord,
 } from '../types/familyTree.ts';
+import { noteMergeKey } from './noteFormat.ts';
 
 export type SyncCollection = 'people' | 'families' | 'sources' | 'repositories' | 'media';
 export type ConflictResolution = 'abort' | 'remote' | 'local';
@@ -234,6 +237,14 @@ function applyRemapToTree(tree: FamilyTreeData, maps: IdMaps): FamilyTreeData {
             })),
           }
         : {}),
+      ...(m.tags
+        ? {
+            tags: m.tags.map((t) => ({
+              ...t,
+              ...(t.personId ? { personId: mapId(maps.people, t.personId) } : {}),
+            })),
+          }
+        : {}),
     };
   }
 
@@ -249,6 +260,40 @@ function applyRemapToTree(tree: FamilyTreeData, maps: IdMaps): FamilyTreeData {
     repositories,
     media,
   };
+}
+
+function mergeNoteArray(
+  base: PersonNote[] | undefined,
+  local: PersonNote[],
+  remote: PersonNote[],
+): PersonNote[] {
+  const baseKeys = new Set((base ?? []).map(noteMergeKey));
+  const localKeys = new Set(local.map(noteMergeKey));
+  const remoteKeys = new Set(remote.map(noteMergeKey));
+
+  const out: PersonNote[] = [];
+  const seen = new Set<string>();
+  const push = (val: PersonNote) => {
+    const key = noteMergeKey(val);
+    if (!seen.has(key)) {
+      seen.add(key);
+      out.push(clone(val));
+    }
+  };
+
+  for (const item of local) {
+    const key = noteMergeKey(item);
+    if (remoteKeys.has(key) || !baseKeys.has(key)) {
+      push(item);
+    }
+  }
+  for (const item of remote) {
+    const key = noteMergeKey(item);
+    if (!localKeys.has(key) && !baseKeys.has(key)) {
+      push(item);
+    }
+  }
+  return out;
 }
 
 function mergeStringArray(base: string[] | undefined, local: string[], remote: string[]): string[] {
@@ -365,6 +410,64 @@ function mergeMediaRefs(
   return out;
 }
 
+function mergeMediaTags(
+  base: MediaPersonTag[] | undefined,
+  local: MediaPersonTag[],
+  remote: MediaPersonTag[],
+  conflictResolution: ConflictResolution,
+  onConflict: (subField: string, b: unknown, l: unknown, r: unknown) => void,
+): MediaPersonTag[] {
+  const keyOf = (t: MediaPersonTag) => (t.personId ? `person:${t.personId}` : `id:${t.id}`);
+  const baseByKey = new Map((base ?? []).map((t) => [keyOf(t), t]));
+  const localByKey = new Map(local.map((t) => [keyOf(t), t]));
+  const remoteByKey = new Map(remote.map((t) => [keyOf(t), t]));
+
+  const orderedKeys: string[] = [];
+  for (const t of [...local, ...remote]) {
+    const k = keyOf(t);
+    if (!orderedKeys.includes(k)) orderedKeys.push(k);
+  }
+
+  const out: MediaPersonTag[] = [];
+  for (const k of orderedKeys) {
+    const b = baseByKey.get(k);
+    const l = localByKey.get(k);
+    const r = remoteByKey.get(k);
+
+    if (l && !r) {
+      if (!b) {
+        out.push(clone(l));
+      } else if (!deepEqual(b, l)) {
+        onConflict(`tags[${k}]`, b, l, undefined);
+        if (conflictResolution === 'local') out.push(clone(l));
+      }
+      continue;
+    }
+    if (r && !l) {
+      if (!b) {
+        out.push(clone(r));
+      } else if (!deepEqual(b, r)) {
+        onConflict(`tags[${k}]`, b, undefined, r);
+        if (conflictResolution === 'remote') out.push(clone(r));
+      }
+      continue;
+    }
+    if (l && r) {
+      if (deepEqual(l, r)) {
+        out.push(clone(l));
+      } else if (b && deepEqual(b, l)) {
+        out.push(clone(r));
+      } else if (b && deepEqual(b, r)) {
+        out.push(clone(l));
+      } else {
+        onConflict(`tags[${k}]`, b, l, r);
+        out.push(clone(conflictResolution === 'remote' ? r : l));
+      }
+    }
+  }
+  return out;
+}
+
 function mergeRecord(
   collection: SyncCollection,
   id: string,
@@ -411,9 +514,19 @@ function mergeRecord(
     }
 
     // Smart array merges for common genealogy list fields
+    if (collection === 'people' && field === 'notes' && Array.isArray(lv) && Array.isArray(rv)) {
+      out[field] = mergeNoteArray(
+        Array.isArray(bv) ? (bv as PersonNote[]) : undefined,
+        lv as PersonNote[],
+        rv as PersonNote[],
+      );
+      if (!deepEqual(lv, out[field])) changedFields.push(field);
+      continue;
+    }
+
     if (
       collection === 'people' &&
-      (field === 'notes' || field === 'familyAsSpouseIds' || field === 'familyAsChildIds') &&
+      (field === 'familyAsSpouseIds' || field === 'familyAsChildIds') &&
       Array.isArray(lv) &&
       Array.isArray(rv)
     ) {
@@ -455,6 +568,29 @@ function mergeRecord(
         },
       );
       if (!deepEqual(lv, out[field])) changedFields.push(field);
+      continue;
+    }
+
+    if (collection === 'media' && field === 'tags' && (Array.isArray(lv) || Array.isArray(rv))) {
+      const mergedTags = mergeMediaTags(
+        Array.isArray(bv) ? (bv as MediaPersonTag[]) : undefined,
+        Array.isArray(lv) ? (lv as MediaPersonTag[]) : [],
+        Array.isArray(rv) ? (rv as MediaPersonTag[]) : [],
+        conflictResolution,
+        (subField, sb, sl, sr) => {
+          conflicts.push({
+            collection,
+            id,
+            label,
+            field: subField,
+            baseValue: sb,
+            localValue: sl,
+            remoteValue: sr,
+          });
+        },
+      );
+      if (mergedTags.length > 0) out[field] = mergedTags;
+      if (!deepEqual(lv ?? [], mergedTags)) changedFields.push(field);
       continue;
     }
 

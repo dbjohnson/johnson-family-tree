@@ -77,6 +77,7 @@ export const AddRelativeModal: React.FC<AddRelativeModalProps> = ({
 
   const [givenName, setGivenName] = useState('');
   const [surname, setSurname] = useState(defaultSurname);
+  const [nickname, setNickname] = useState('');
   const [sex, setSex] = useState<Sex>(defaultSex);
   const [birthDate, setBirthDate] = useState('');
   const [birthPlace, setBirthPlace] = useState('');
@@ -131,7 +132,11 @@ export const AddRelativeModal: React.FC<AddRelativeModalProps> = ({
   const linkPersonOptions = useMemo(() => {
     const q = linkQuery.trim().toLowerCase();
     return Object.values(data.people)
-      .filter((p) => (q ? `${p.fullName} ${p.id}`.toLowerCase().includes(q) : true))
+      .filter((p) => {
+        if (!q) return true;
+        const nickFull = p.nickname ? `${p.nickname} ${p.surname}` : '';
+        return `${p.fullName} ${p.nickname || ''} ${nickFull} ${p.id}`.toLowerCase().includes(q);
+      })
       .slice(0, 30);
   }, [data.people, linkQuery]);
 
@@ -142,7 +147,8 @@ export const AddRelativeModal: React.FC<AddRelativeModalProps> = ({
       .filter((p) => p.id !== anchorPersonId)
       .filter((p) => {
         if (!q) return true;
-        return `${p.fullName} ${p.id} ${p.birth?.date || ''} ${p.birth?.place || ''}`
+        const nickFull = p.nickname ? `${p.nickname} ${p.surname}` : '';
+        return `${p.fullName} ${p.nickname || ''} ${nickFull} ${p.id} ${p.birth?.date || ''} ${p.birth?.place || ''}`
           .toLowerCase()
           .includes(q);
       })
@@ -180,6 +186,7 @@ export const AddRelativeModal: React.FC<AddRelativeModalProps> = ({
       {
         givenName,
         surname,
+        nickname,
         sex,
         birthDate,
         birthPlace,
@@ -394,6 +401,18 @@ export const AddRelativeModal: React.FC<AddRelativeModalProps> = ({
               </div>
 
               <div>
+                <label className="block text-xs font-medium text-[#4E5751]">
+                  Known as / Nickname (optional)
+                </label>
+                <input
+                  value={nickname}
+                  onChange={(e) => setNickname(e.target.value)}
+                  placeholder="e.g. Bryan, Pap, Polly (call name or nickname)"
+                  className="mt-1 w-full rounded-lg border border-[#D8D0C2] bg-white px-3 py-1.5 text-sm outline-none focus:border-[#2C5B46]"
+                />
+              </div>
+
+              <div>
                 <label className="block text-xs font-medium text-[#4E5751]">Sex</label>
                 <div className="mt-1 flex gap-2">
                   {(
@@ -567,6 +586,11 @@ export const AddRelativeModal: React.FC<AddRelativeModalProps> = ({
                           <span className="truncate text-sm font-medium text-[#1E2420]">
                             {p.fullName}
                           </span>
+                          {p.nickname && (
+                            <span className="shrink-0 rounded bg-[#2C5B46]/10 px-1.5 py-0.5 text-[10px] font-medium text-[#2C5B46]">
+                              "{p.nickname}"
+                            </span>
+                          )}
                           {isUnlinked && (
                             <span className="inline-flex shrink-0 items-center gap-0.5 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-800">
                               <Unlink className="h-2.5 w-2.5" /> Unlinked

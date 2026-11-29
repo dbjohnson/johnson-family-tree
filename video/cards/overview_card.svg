@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <rect width="1920" height="1080" fill="#16201B"/>
+  <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.32" stroke-width="1.5"/>
+  <text x="960" y="108" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">DOCUMENTARY OVERVIEW  |  FOUR ACTS ACROSS 350 YEARS</text>
+  <text x="960" y="166" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">What Follows: Twelve Generations in Primary Records &amp; Voices</text>
+  <line x1="560" y1="196" x2="1360" y2="196" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.4"/>
+
+  <g transform="translate(120, 224)">
+    <rect x="0" y="0" width="800" height="270" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
+    <text x="36" y="50" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="3" fill="#D5BA82">ACT I  ·  1620 TO 1783</text>
+    <text x="36" y="94" font-family="Liberation Serif" font-size="31" font-weight="700" fill="#FAF6EE">European Roots, Colonies &amp; Revolution</text>
+    <text x="36" y="142" font-family="Noto Sans" font-size="20" fill="#E2DCD0">French Huguenots &amp; British Isles roots across all four</text>
+    <text x="36" y="174" font-family="Noto Sans" font-size="20" fill="#E2DCD0">main lines, Chesapeake planters, colonial Virginia, NC</text>
+    <text x="36" y="206" font-family="Noto Sans" font-size="20" fill="#C9C3B6">Regulators, and four ancestors in the American Revolution.</text>
+
+    <rect x="880" y="0" width="800" height="270" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
+    <text x="916" y="50" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="3" fill="#D5BA82">ACT II  ·  1794 TO 1850</text>
+    <text x="916" y="94" font-family="Liberation Serif" font-size="31" font-weight="700" fill="#FAF6EE">Across the Mountains to West Tennessee</text>
+    <text x="916" y="142" font-family="Noto Sans" font-size="20" fill="#E2DCD0">Roane County pioneers, Horseshoe Bend in the War of 1812,</text>
+    <text x="916" y="174" font-family="Noto Sans" font-size="20" fill="#E2DCD0">and the 1818 Chickasaw Cession drawing every ancestral</text>
+    <text x="916" y="206" font-family="Noto Sans" font-size="20" fill="#C9C3B6">branch onto Decatur, Henderson, McNairy &amp; Chester Counties.</text>
+
+    <rect x="0" y="300" width="800" height="270" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
+    <text x="36" y="350" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="3" fill="#D5BA82">ACT III  ·  1850 TO 1865</text>
+    <text x="36" y="394" font-family="Liberation Serif" font-size="31" font-weight="700" fill="#FAF6EE">Slavery, Secession &amp; Civil War</text>
+    <text x="36" y="442" font-family="Noto Sans" font-size="20" fill="#E2DCD0">Federal Slave Schedules vs. yeoman censuses, West</text>
+    <text x="36" y="474" font-family="Noto Sans" font-size="20" fill="#E2DCD0">Tennessee's Unionist pocket, Wiley Evans at Andersonville,</text>
+    <text x="36" y="506" font-family="Noto Sans" font-size="20" fill="#C9C3B6">and brothers who fought on opposite sides of the war.</text>
+
+    <rect x="880" y="300" width="800" height="270" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
+    <text x="916" y="350" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="3" fill="#D5BA82">ACT IV  ·  1865 TO 2026</text>
+    <text x="916" y="394" font-family="Liberation Serif" font-size="31" font-weight="700" fill="#FAF6EE">Civic Life, Naming Customs &amp; Living Voices</text>
+    <text x="916" y="442" font-family="Noto Sans" font-size="20" fill="#E2DCD0">County founders, 130 years of political given names,</text>
+    <text x="916" y="474" font-family="Noto Sans" font-size="20" fill="#E2DCD0">middle-name traditions, six faiths, and the June 2002</text>
+    <text x="916" y="506" font-family="Noto Sans" font-size="20" fill="#C9C3B6">recorded memories of Mamaw Lucille and Grandma Maye.</text>
+  </g>
+
+  <text x="960" y="838" text-anchor="middle" font-family="Noto Sans" font-size="13" font-weight="700" letter-spacing="3" fill="#D5BA82">COLOR KEY  ·  FOUR MAIN GRANDPARENT LINES FOLLOWED THROUGHOUT</text>
+  <g transform="translate(0, 854)">
+    <rect x="256" y="0" width="328" height="46" rx="10" fill="#1A362B" fill-opacity="0.88" stroke="#68C49C" stroke-opacity="0.6" stroke-width="1.2"/>
+        <circle cx="274" cy="17" r="4.5" fill="#68C49C"/>
+        <text x="286" y="21" font-family="Noto Sans" font-size="12" font-weight="700" letter-spacing="1.4" fill="#BCF2DA">PATERNAL · JOHNSON</text>
+        <text x="274" y="38" font-family="Noto Sans" font-size="11.5" fill="#D5D0C5">Johnson · Brashear · Creasy · Adkisson</text>
+<rect x="604" y="0" width="328" height="46" rx="10" fill="#192F40" fill-opacity="0.88" stroke="#6CB5DF" stroke-opacity="0.6" stroke-width="1.2"/>
+        <circle cx="622" cy="17" r="4.5" fill="#6CB5DF"/>
+        <text x="634" y="21" font-family="Noto Sans" font-size="12" font-weight="700" letter-spacing="1.4" fill="#C5E8FC">PATERNAL · EVANS</text>
+        <text x="622" y="38" font-family="Noto Sans" font-size="11.5" fill="#D5D0C5">Evans · Rains · Hays · Cole</text>
+<rect x="952" y="0" width="344" height="46" rx="10" fill="#3A2C16" fill-opacity="0.88" stroke="#E5B75B" stroke-opacity="0.6" stroke-width="1.2"/>
+        <circle cx="970" cy="17" r="4.5" fill="#E5B75B"/>
+        <text x="982" y="21" font-family="Noto Sans" font-size="12" font-weight="700" letter-spacing="1.4" fill="#FCE5B2">MATERNAL · GOODWIN</text>
+        <text x="970" y="38" font-family="Noto Sans" font-size="11.5" fill="#D5D0C5">Goodwin · Jarman · Sewell · Bishop</text>
+<rect x="1316" y="0" width="348" height="46" rx="10" fill="#3D201E" fill-opacity="0.88" stroke="#E38472" stroke-opacity="0.6" stroke-width="1.2"/>
+        <circle cx="1334" cy="17" r="4.5" fill="#E38472"/>
+        <text x="1346" y="21" font-family="Noto Sans" font-size="12" font-weight="700" letter-spacing="1.4" fill="#FCD5CD">MATERNAL · YOUNG</text>
+        <text x="1334" y="38" font-family="Noto Sans" font-size="11.5" fill="#D5D0C5">Young · Bailey · Hodges · Echols · Moss</text>
+  </g>
+</svg>

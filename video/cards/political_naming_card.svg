@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <rect width="1920" height="1080" fill="#16201B"/>
+  <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.32" stroke-width="1.5"/>
+  <text x="960" y="108" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">ACT IV  |  POLITICAL MEMORY IN GIVEN NAMES</text>
+  <text x="960" y="166" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">130 Years of Politics Preserved in Family Names</text>
+  <g transform="translate(100, 214)">
+    <rect x="0" y="0" width="1720" height="638" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.35" stroke-width="1.3"/>
+    <text x="34" y="50" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">YEAR</text>
+    <text x="154" y="50" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">LINE</text>
+    <text x="404" y="50" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">RELATIVE</text>
+    <text x="836" y="50" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">NAMED AFTER &amp; HISTORICAL MOMENT</text>
+    <line x1="30" y1="68" x2="1690" y2="68" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.2"/>
+
+    <text x="34" y="124" font-family="Noto Sans" font-size="20" font-weight="700" fill="#D5BA82">c. 1793</text>
+    <g transform="translate(154, 104)">
+    <rect x="0" y="0" width="196" height="24" rx="12" fill="#3A2C16" stroke="#E5B75B" stroke-width="1.2"/>
+    <circle cx="12" cy="12" r="3.5" fill="#E5B75B"/>
+    <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#FCE5B2">MATERNAL · GOODWIN</text>
+  </g>
+    <text x="404" y="124" font-family="Liberation Serif" font-size="25" font-weight="700" fill="#FAF6EE">German Washington Sewell</text>
+    <text x="836" y="124" font-family="Noto Sans" font-size="20" fill="#E2DCD0">George Washington · Early Republic patriotism</text>
+
+    <text x="34" y="198" font-family="Noto Sans" font-size="20" font-weight="700" fill="#D5BA82">1828</text>
+    <g transform="translate(154, 178)">
+    <rect x="0" y="0" width="178" height="24" rx="12" fill="#3D201E" stroke="#E38472" stroke-width="1.2"/>
+    <circle cx="12" cy="12" r="3.5" fill="#E38472"/>
+    <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#FCD5CD">MATERNAL · YOUNG</text>
+  </g>
+    <text x="404" y="198" font-family="Liberation Serif" font-size="25" font-weight="700" fill="#FAF6EE">Marquis D. L. Hodges</text>
+    <text x="836" y="198" font-family="Noto Sans" font-size="20" fill="#E2DCD0">Marquis de Lafayette · Following Lafayette's 1824 to 1825 U.S. tour</text>
+
+    <text x="34" y="272" font-family="Noto Sans" font-size="20" font-weight="700" fill="#D5BA82">1830s</text>
+    <g transform="translate(154, 252)">
+    <rect x="0" y="0" width="196" height="24" rx="12" fill="#3A2C16" stroke="#E5B75B" stroke-width="1.2"/>
+    <circle cx="12" cy="12" r="3.5" fill="#E5B75B"/>
+    <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#FCE5B2">MATERNAL · GOODWIN</text>
+  </g>
+    <text x="404" y="272" font-family="Liberation Serif" font-size="25" font-weight="700" fill="#FAF6EE">Hugh L. W. Bishop</text>
+    <text x="836" y="272" font-family="Noto Sans" font-size="20" fill="#E2DCD0">Hugh Lawson White · Tennessee Whig opposition to Jackson</text>
+
+    <text x="34" y="346" font-family="Noto Sans" font-size="20" font-weight="700" fill="#D5BA82">1840s</text>
+    <g transform="translate(154, 326)">
+    <rect x="0" y="0" width="196" height="24" rx="12" fill="#1A362B" stroke="#68C49C" stroke-width="1.2"/>
+    <circle cx="12" cy="12" r="3.5" fill="#68C49C"/>
+    <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#BCF2DA">PATERNAL · JOHNSON</text>
+  </g>
+    <text x="404" y="346" font-family="Liberation Serif" font-size="25" font-weight="700" fill="#FAF6EE">Jefferson &amp; Benjamin Brasher</text>
+    <text x="836" y="346" font-family="Noto Sans" font-size="20" fill="#E2DCD0">Thomas Jefferson &amp; Benjamin Franklin (Judge Samuel Brasher's sons)</text>
+
+    <text x="34" y="420" font-family="Noto Sans" font-size="20" font-weight="700" fill="#D5BA82">1848/56</text>
+    <g transform="translate(154, 400)">
+    <rect x="0" y="0" width="97" height="24" rx="12" fill="#1A362B" stroke="#68C49C" stroke-width="1.2"/>
+    <circle cx="12" cy="12" r="3.5" fill="#68C49C"/>
+    <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#BCF2DA">JOHNSON</text>
+  </g>
+    <g transform="translate(274, 400)">
+    <rect x="0" y="0" width="79" height="24" rx="12" fill="#3D201E" stroke="#E38472" stroke-width="1.2"/>
+    <circle cx="12" cy="12" r="3.5" fill="#E38472"/>
+    <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#FCD5CD">YOUNG</text>
+  </g>
+    <text x="404" y="420" font-family="Liberation Serif" font-size="25" font-weight="700" fill="#FAF6EE">Martin V. Brasher &amp; Young</text>
+    <text x="836" y="420" font-family="Noto Sans" font-size="20" fill="#E2DCD0">Martin Van Buren · 8th President &amp; 1848 Free Soil nominee</text>
+
+    <text x="34" y="494" font-family="Noto Sans" font-size="20" font-weight="700" fill="#D5BA82">1865/68</text>
+    <g transform="translate(154, 474)">
+    <rect x="0" y="0" width="196" height="24" rx="12" fill="#1A362B" stroke="#68C49C" stroke-width="1.2"/>
+    <circle cx="12" cy="12" r="3.5" fill="#68C49C"/>
+    <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#BCF2DA">PATERNAL · JOHNSON</text>
+  </g>
+    <text x="404" y="494" font-family="Liberation Serif" font-size="25" font-weight="700" fill="#FAF6EE">Allice Grant &amp; Margarett Sherman</text>
+    <text x="836" y="494" font-family="Noto Sans" font-size="20" fill="#E2DCD0">Union Generals Ulysses S. Grant &amp; William Tecumseh Sherman</text>
+
+    <text x="34" y="568" font-family="Noto Sans" font-size="20" font-weight="700" fill="#D5BA82">c. 1921</text>
+    <g transform="translate(154, 548)">
+    <rect x="0" y="0" width="196" height="24" rx="12" fill="#3A2C16" stroke="#E5B75B" stroke-width="1.2"/>
+    <circle cx="12" cy="12" r="3.5" fill="#E5B75B"/>
+    <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#FCE5B2">MATERNAL · GOODWIN</text>
+  </g>
+    <text x="404" y="568" font-family="Liberation Serif" font-size="25" font-weight="700" fill="#FAF6EE">Warren G. Goodwin</text>
+    <text x="836" y="568" font-family="Noto Sans" font-size="20" fill="#E2DCD0">Warren G. Harding · First Republican nominee to carry TN since 1868</text>
+  </g>
+</svg>

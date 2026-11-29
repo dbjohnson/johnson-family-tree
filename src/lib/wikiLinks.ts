@@ -1353,6 +1353,30 @@ export const WIKI_TOPICS: Record<string, WikiTopicFallback> = {
     summary:
       'Prairie county in east-central Illinois encompassing Champaign and Urbana, home to the University of Illinois.',
   },
+  'Knoxville,_Tennessee': {
+    slug: 'Knoxville,_Tennessee',
+    title: 'Knoxville, Tennessee',
+    kind: 'location',
+    subtitle: 'Knox County, East Tennessee · Founded 1791',
+    summary:
+      'First capital of Tennessee on the Tennessee River and home to the University of Tennessee, just east of early Brashear settlements in Roane County.',
+  },
+  'Columbus,_Ohio': {
+    slug: 'Columbus,_Ohio',
+    title: 'Columbus, Ohio',
+    kind: 'location',
+    subtitle: 'Franklin County, Central Ohio · Founded 1812',
+    summary:
+      'State capital of Ohio at the confluence of the Scioto and Olentangy Rivers, where Jay and Linda Johnson settled in 1974.',
+  },
+  'Chelsea,_Michigan': {
+    slug: 'Chelsea,_Michigan',
+    title: 'Chelsea, Michigan',
+    kind: 'location',
+    subtitle: 'Washtenaw County, Southeast Michigan · Founded 1834',
+    summary:
+      'Historic railroad town west of Ann Arbor in Washtenaw County, Michigan, home to Bryan and Susan Johnson and their family.',
+  },
   Great_Smoky_Mountains: {
     slug: 'Great_Smoky_Mountains',
     title: 'Great Smoky Mountains',
@@ -1674,6 +1698,9 @@ const AUTO_LINK_RULES: Array<[RegExp, string]> = [
   [/\bCorinth, Mississippi\b/, 'Corinth,_Mississippi'],
   [/\bCorinth\b/, 'Corinth,_Mississippi'],
   [/\bChampaign County, Illinois\b/, 'Champaign_County,_Illinois'],
+  [/\bKnoxville, Tennessee\b/, 'Knoxville,_Tennessee'],
+  [/\bColumbus, Ohio\b/, 'Columbus,_Ohio'],
+  [/\bChelsea, Michigan\b/, 'Chelsea,_Michigan'],
   [/\bSmoky Mountains\b/, 'Great_Smoky_Mountains'],
   [/\bWest Tennessee\b/, 'West_Tennessee'],
 

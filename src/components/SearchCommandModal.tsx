@@ -37,6 +37,8 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({
           .filter((p) => {
             const hay = [
               p.fullName,
+              p.nickname,
+              p.nickname ? `${p.nickname} ${p.surname}` : undefined,
               p.id,
               p.birth?.date,
               p.birth?.place,
@@ -149,8 +151,13 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({
                     <div className="flex min-w-0 items-center gap-2.5">
                       <User className="h-4 w-4 shrink-0 text-[#6B736D]" />
                       <div className="min-w-0">
-                        <div className="truncate text-sm font-medium text-[#1E2420]">
-                          {person.fullName}
+                        <div className="flex items-center gap-1.5 text-sm font-medium text-[#1E2420]">
+                          <span className="truncate">{person.fullName}</span>
+                          {person.nickname && (
+                            <span className="shrink-0 rounded bg-[#2C5B46]/10 px-1.5 py-0.5 text-[10px] font-medium text-[#2C5B46]">
+                              "{person.nickname}"
+                            </span>
+                          )}
                         </div>
                         <div className="truncate text-xs text-[#6B736D]">
                           {[life, place].filter(Boolean).join(' · ') || 'No vitals recorded'}

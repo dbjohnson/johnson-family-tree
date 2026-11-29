@@ -1,5 +1,9 @@
 node_modules/
 dist/
 .cache/
+.env
+.env.*
 *.export.ged
 .DS_Store
+Johnson_Family_History.mp4
+Johnson_Family_History.mov

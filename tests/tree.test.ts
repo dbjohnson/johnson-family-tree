@@ -20,10 +20,14 @@ import {
   addSpouseToPerson,
   createPerson,
   deletePerson,
+  getMediaBacklinks,
   getPrimaryPortrait,
+  removeMediaPersonTag,
   unlinkChildFromFamily,
   updateFamilyMarriage,
+  updatePerson,
   updatePersonMediaCrop,
+  upsertMediaPersonTag,
 } from '../src/lib/treeOps.ts';
 import { createTreeMiddleware, loadTreeFromDisk, saveTreeToDisk } from '../src/server/treeApi.ts';
 import {
@@ -1417,29 +1421,47 @@ test('buildMigrationData derives live settlements, chronological routes, and era
   const data = loadTreeFromDisk(rootDir);
 
   assert.equal(resolveRawPlace('France')?.hubId, 'france');
+  assert.equal(resolveRawPlace('Nansemond County, Virginia, USA')?.hubId, 'nansemond');
+  assert.equal(resolveRawPlace('Knoxville, Tennessee, USA')?.hubId, 'knoxville');
   assert.equal(resolveRawPlace('Civil District 6, Decatur County, Tennessee, USA')?.hubId, 'westtn');
   assert.equal(resolveRawPlace('Andersonville, Sumter County, Georgia, USA')?.hubId, 'andersonville');
   assert.equal(resolveRawPlace('Champaign County, Illinois, USA')?.hubId, 'champaign');
+  assert.equal(resolveRawPlace('Columbus, Ohio, USA')?.hubId, 'ohio');
+  assert.equal(resolveRawPlace('Chelsea, Michigan, USA')?.hubId, 'michigan');
 
   const anc = buildMigrationData(data, 'I1', 'ancestors');
   assert.equal(anc.rootPersonId, 'I1');
   assert.equal(anc.totalScopePeople, 130);
   assert.equal(anc.lines.length, 4);
   assert.ok(anc.hubById.france, 'Expected France hub');
+  assert.ok(anc.hubById.nansemond, 'Expected Nansemond Co. VA hub');
   assert.ok(anc.hubById.calvert, 'Expected Chesapeake MD hub');
   assert.ok(anc.hubById.guilford, 'Expected Guilford/Randolph NC hub');
   assert.ok(anc.hubById.roane, 'Expected Roane Co. TN hub');
+  assert.ok(anc.hubById.knoxville, 'Expected Knoxville TN hub');
   assert.ok(anc.hubById.westtn, 'Expected West Tennessee hub');
   assert.ok(anc.hubById.andersonville, 'Expected Andersonville GA hub');
   assert.ok(anc.hubById.champaign, 'Expected Champaign Co. IL hub');
+  assert.ok(anc.hubById.ohio, 'Expected Columbus OH hub');
+  assert.ok(anc.hubById.michigan, 'Expected Chelsea MI hub');
 
-  // Verify no spurious backward routes or same-state general-to-county routes
+  // Verify no spurious backward routes, bypasses, or same-state general-to-county routes
   assert.ok(!anc.routes.some((r) => r.fromHubId === 'westtn' && r.toHubId === 'anson'));
   assert.ok(!anc.routes.some((r) => r.fromHubId === 'guilford' && r.toHubId === 'nc_general'));
-  assert.ok(anc.routes.some((r) => r.fromHubId === 'france' && r.toHubId === 'calvert'));
+  assert.ok(!anc.routes.some((r) => r.fromHubId === 'france' && r.toHubId === 'calvert'));
+  assert.ok(!anc.routes.some((r) => r.fromHubId === 'champaign' && r.toHubId === 'knoxville'));
+  assert.ok(!anc.routes.some((r) => r.fromHubId === 'ohio' && r.toHubId === 'champaign'));
+
+  // Verify documentary-aligned chronological paths: France -> Nansemond VA -> Chesapeake MD
+  // and West TN -> Knoxville -> Champaign -> Columbus -> Chelsea
+  assert.ok(anc.routes.some((r) => r.fromHubId === 'france' && r.toHubId === 'nansemond'));
+  assert.ok(anc.routes.some((r) => r.fromHubId === 'nansemond' && r.toHubId === 'calvert'));
   assert.ok(anc.routes.some((r) => r.fromHubId === 'calvert' && r.toHubId === 'duplin'));
   assert.ok(anc.routes.some((r) => r.fromHubId === 'westtn' && r.toHubId === 'andersonville'));
-  assert.ok(anc.routes.some((r) => r.fromHubId === 'westtn' && r.toHubId === 'champaign'));
+  assert.ok(anc.routes.some((r) => r.fromHubId === 'westtn' && r.toHubId === 'knoxville'));
+  assert.ok(anc.routes.some((r) => r.fromHubId === 'knoxville' && r.toHubId === 'champaign'));
+  assert.ok(anc.routes.some((r) => r.fromHubId === 'champaign' && r.toHubId === 'ohio'));
+  assert.ok(anc.routes.some((r) => r.fromHubId === 'ohio' && r.toHubId === 'michigan'));
 
   // Era birthplace totals match sum of segments
   const eraSum = anc.eraBirthplaces.reduce((acc, row) => acc + row.total, 0);
@@ -1451,24 +1473,177 @@ test('buildMigrationData derives live settlements, chronological routes, and era
   assert.ok(all.totalScopePeople > anc.totalScopePeople);
   assert.ok(all.hubById.corinth, 'Expected Corinth MS hub in entire-tree scope');
 
-  // URL state round-trips ?section=migration
-  const parsed = parseUiStateFromSearch(data, '?section=migration');
-  assert.equal(parsed.section, 'migration');
-  const url = buildUiStateUrl(
-    data,
-    {
-      section: 'migration',
-      rootPersonId: 'I1',
-      focusPersonId: 'I1',
-      selectedPersonId: null,
-      drawerTab: 'overview',
-      viewMode: 'horizontal',
-      ancestorDepth: 4,
-      descendantDepth: 2,
-      viewport: { zoom: 'fit' },
-    },
-    'http://localhost:5174/',
-    { defaultRootPersonId: 'I1' },
+  // Supports scoping to any person's lineage (for embedded History view)
+  const jayMig = buildMigrationData(data, 'I2', 'ancestors');
+  assert.equal(jayMig.rootPersonId, 'I2');
+  assert.ok(jayMig.totalScopePeople > 0 && jayMig.totalScopePeople < anc.totalScopePeople);
+  assert.ok(jayMig.hubById.westtn, 'Expected West TN hub for Jay');
+});
+
+test('person nickname (GEDCOM 2 NICK) persists through treeOps, GEDCOM pack/unpack, and sync', () => {
+  const disk = loadTreeFromDisk(rootDir);
+  assert.equal(disk.people.I1?.nickname, 'Bryan');
+  assert.equal(disk.people.I6?.nickname, 'Pap');
+
+  const created = createPerson(disk, {
+    givenName: 'James Edward',
+    surname: 'Tester',
+    nickname: '  Ed  ',
+    sex: 'M',
+  });
+  assert.equal(created.data.people[created.personId].nickname, 'Ed');
+
+  const ged = packGedcom(created.data);
+  assert.ok(ged.includes('2 NICK Bryan'));
+  assert.ok(ged.includes('2 NICK Ed'));
+
+  const unpacked = unpackGedcom(ged);
+  assert.equal(unpacked.people.I1?.nickname, 'Bryan');
+  assert.equal(unpacked.people[created.personId]?.nickname, 'Ed');
+  assert.equal(unpacked.people[created.personId]?.fullName, 'James Edward Tester');
+
+  const cleared = updatePerson(created.data, created.personId, (p) => ({
+    ...p,
+    nickname: '   ',
+  }));
+  assert.equal(cleared.people[created.personId].nickname, undefined);
+  assert.ok(!Object.prototype.hasOwnProperty.call(cleared.people[created.personId], 'nickname'));
+
+  // 3-way merge propagates remote nickname edit without conflict
+  const base = structuredClone(disk);
+  const local = structuredClone(disk);
+  const remote = updatePerson(structuredClone(disk), 'I2', (p) => ({ ...p, nickname: 'Jay' }));
+  const merged = mergeTrees(base, local, remote);
+  assert.equal(merged.conflicts.length, 0);
+  assert.equal(merged.merged.people.I2?.nickname, 'Jay');
+});
+
+test('person notes support optional titles, migrated Summary labels, GEDCOM round-trip, and 3-way merge', () => {
+  const disk = loadTreeFromDisk(rootDir);
+  const i1First = disk.people.I1?.notes[0];
+  assert.ok(i1First && typeof i1First === 'object');
+  assert.equal(i1First.title, 'Summary');
+  assert.ok(!i1First.body.startsWith('**Summary.**'));
+
+  const updated = updatePerson(structuredClone(disk), 'I1', (p) => ({
+    ...p,
+    notes: [...p.notes, { title: 'Oral History', body: 'Shared on June 2002 video.' }, 'Plain untitled note'],
+  }));
+
+  const ged = packGedcom(updated);
+  assert.ok(ged.includes('2 _TITL Summary'));
+  assert.ok(ged.includes('2 _TITL Oral History'));
+
+  const unpacked = unpackGedcom(ged);
+  const unpackedNotes = unpacked.people.I1?.notes || [];
+  assert.ok(unpackedNotes.some((n) => typeof n === 'object' && n.title === 'Summary'));
+  assert.ok(
+    unpackedNotes.some(
+      (n) => typeof n === 'object' && n.title === 'Oral History' && n.body === 'Shared on June 2002 video.',
+    ),
   );
-  assert.ok(url.includes('section=migration'));
+  assert.ok(unpackedNotes.includes('Plain untitled note'));
+
+  // 3-way merge keeps both local and remote titled notes without duplicates
+  const base = structuredClone(disk);
+  const local = updatePerson(structuredClone(disk), 'I1', (p) => ({
+    ...p,
+    notes: [...p.notes, { title: 'Local Title', body: 'Local body' }],
+  }));
+  const remote = updatePerson(structuredClone(disk), 'I1', (p) => ({
+    ...p,
+    notes: [...p.notes, { title: 'Remote Title', body: 'Remote body' }],
+  }));
+  const merged = mergeTrees(base, local, remote);
+  assert.equal(merged.conflicts.length, 0);
+  const mergedNotes = merged.merged.people.I1.notes;
+  assert.ok(mergedNotes.some((n) => typeof n === 'object' && n.title === 'Local Title' && n.body === 'Local body'));
+  assert.ok(mergedNotes.some((n) => typeof n === 'object' && n.title === 'Remote Title' && n.body === 'Remote body'));
+});
+
+test('photo person tags support click placement, auto-linking, repositioning, deletion, and 3-way merge', () => {
+  const disk = loadTreeFromDisk(rootDir);
+  const photo = Object.values(disk.media).find((m) => m.type === 'PHOTO');
+  assert.ok(photo, 'Expected at least one photo in media');
+  const mediaId = photo.id;
+
+  // Tag a tree member not yet linked to this photo -> creates pin and auto-links media to person
+  const unlinkedPerson = Object.values(disk.people).find(
+    (p) => !p.media.some((ref) => ref.mediaId === mediaId),
+  );
+  assert.ok(unlinkedPerson, 'Expected a person not yet linked to the photo');
+
+  let state = upsertMediaPersonTag(structuredClone(disk), mediaId, {
+    xPct: 34.567,
+    yPct: 41.234,
+    personId: unlinkedPerson.id,
+    label: unlinkedPerson.fullName,
+  });
+  assert.equal(state.media[mediaId].tags?.length, 1);
+  assert.equal(state.media[mediaId].tags?.[0].xPct, 34.57);
+  assert.equal(state.media[mediaId].tags?.[0].yPct, 41.23);
+  assert.equal(state.media[mediaId].tags?.[0].personId, unlinkedPerson.id);
+  assert.ok(
+    state.people[unlinkedPerson.id].media.some((m) => m.mediaId === mediaId),
+    'Expected tagging a person to auto-link the photo to their profile',
+  );
+  assert.ok(
+    (getMediaBacklinks(state).get(mediaId) || []).some((p) => p.id === unlinkedPerson.id),
+    'Expected media backlinks to include the tagged person',
+  );
+
+  // Re-tagging the same person moves their existing pin instead of duplicating it
+  state = upsertMediaPersonTag(state, mediaId, {
+    xPct: 52.1,
+    yPct: 28.4,
+    personId: unlinkedPerson.id,
+    label: unlinkedPerson.fullName,
+  });
+  assert.equal(state.media[mediaId].tags?.length, 1);
+  assert.equal(state.media[mediaId].tags?.[0].xPct, 52.1);
+  assert.equal(state.media[mediaId].tags?.[0].yPct, 28.4);
+
+  // Free-text tag for someone not in the tree
+  state = upsertMediaPersonTag(state, mediaId, {
+    xPct: 75,
+    yPct: 45,
+    label: 'Family Friend',
+  });
+  assert.equal(state.media[mediaId].tags?.length, 2);
+  assert.equal(state.media[mediaId].tags?.[1].personId, undefined);
+  assert.equal(state.media[mediaId].tags?.[1].label, 'Family Friend');
+
+  // Deleting a tagged person clears personId on the tag while keeping the label
+  const afterDelete = deletePerson(state, unlinkedPerson.id);
+  const preservedTag = afterDelete.media[mediaId].tags?.find((t) => t.label === unlinkedPerson.fullName);
+  assert.ok(preservedTag);
+  assert.equal(preservedTag.personId, undefined);
+
+  // Removing tags cleans up the tags array when empty
+  const firstId = state.media[mediaId].tags![0].id;
+  const secondId = state.media[mediaId].tags![1].id;
+  const removedOne = removeMediaPersonTag(state, mediaId, firstId);
+  assert.equal(removedOne.media[mediaId].tags?.length, 1);
+  const removedAll = removeMediaPersonTag(removedOne, mediaId, secondId);
+  assert.equal(removedAll.media[mediaId].tags, undefined);
+
+  // 3-way merge combines non-overlapping photo tags added locally and remotely without conflict
+  const base = structuredClone(disk);
+  const local = upsertMediaPersonTag(structuredClone(disk), mediaId, {
+    xPct: 25,
+    yPct: 35,
+    personId: 'I1',
+    label: disk.people.I1.fullName,
+  });
+  const remote = upsertMediaPersonTag(structuredClone(disk), mediaId, {
+    xPct: 70,
+    yPct: 38,
+    personId: 'I2',
+    label: disk.people.I2.fullName,
+  });
+  const merged = mergeTrees(base, local, remote);
+  assert.equal(merged.conflicts.length, 0);
+  const mergedTags = merged.merged.media[mediaId].tags || [];
+  assert.ok(mergedTags.some((t) => t.personId === 'I1' && t.xPct === 25));
+  assert.ok(mergedTags.some((t) => t.personId === 'I2' && t.xPct === 70));
 });

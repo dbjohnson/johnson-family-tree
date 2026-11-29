@@ -8,14 +8,11 @@ import {
   Image as ImageIcon,
   Loader2,
   Lock,
-  Map as MapIcon,
   Moon,
   Network,
-  Redo2,
   Search,
   Sun,
   Trees,
-  Undo2,
   Upload,
   UserPlus,
   Users,
@@ -31,22 +28,23 @@ import {
   createSource,
   deletePerson,
   getMediaBacklinks,
+  removeMediaPersonTag,
   unlinkChildFromFamily,
   updateFamilyMarriage,
   updatePerson,
   updatePersonMediaCrop,
   updateSource,
+  upsertMediaPersonTag,
   type NewPersonDraft,
 } from './lib/treeOps.ts';
 import { TreeCanvas, type ViewportCommand } from './components/TreeCanvas.tsx';
 import { PersonDrawer } from './components/PersonDrawer.tsx';
 import { AddRelativeModal, type RelativeKind } from './components/AddRelativeModal.tsx';
-import { MediaLightbox } from './components/MediaLightbox.tsx';
+import { MediaLightbox, type LightboxMediaEntry } from './components/MediaLightbox.tsx';
 import { PeopleDirectory } from './components/PeopleDirectory.tsx';
 import { MediaGallery } from './components/MediaGallery.tsx';
 import { SourcesView } from './components/SourcesView.tsx';
 import { StatsView } from './components/StatsView.tsx';
-import { MigrationView } from './components/MigrationView.tsx';
 import { packGedcom } from './lib/gedcom.ts';
 import {
   buildUiStateUrl,
@@ -140,6 +138,7 @@ export function App() {
   const [lightboxState, setLightboxState] = useState<{
     item: MediaItem;
     contextNote?: string;
+    gallery?: LightboxMediaEntry[];
   } | null>(null);
   const [addRelativeState, setAddRelativeState] = useState<{
     anchorPersonId?: string;
@@ -539,22 +538,26 @@ export function App() {
     return () => window.removeEventListener('mousedown', onPointer);
   }, [fileMenuOpen]);
 
-  // Global keyboard shortcuts (Cmd/Ctrl+K search, Cmd/Ctrl+Z undo)
+  // Global keyboard shortcuts (Cmd/Ctrl+K search, Cmd/Ctrl+Z undo, Cmd/Ctrl+Shift+Z redo)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setSearchOpen((v) => !v);
-      } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
+      } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
         const tag = (e.target as HTMLElement)?.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA') return;
         e.preventDefault();
-        handleUndo();
+        if (e.shiftKey) {
+          handleRedo();
+        } else {
+          handleUndo();
+        }
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [handleUndo]);
+  }, [handleUndo, handleRedo]);
 
   const navigateFocus = useCallback(
     (personId: string) => {
@@ -819,7 +822,6 @@ export function App() {
               [
                 { id: 'tree', label: 'Tree', icon: Network },
                 { id: 'people', label: 'People', icon: Users },
-                { id: 'migration', label: 'Migration', icon: MapIcon },
                 { id: 'media', label: 'Media', icon: ImageIcon },
                 { id: 'sources', label: 'Sources', icon: BookOpen },
                 { id: 'stats', label: 'Overview', icon: BarChart3 },
@@ -859,31 +861,6 @@ export function App() {
               Ctrl K
             </kbd>
           </button>
-
-          {/* Undo / Redo */}
-          {!readOnly && (
-            <div className="hidden h-8 items-center overflow-hidden rounded-lg border border-[#DDD5C7] bg-white sm:flex">
-              <button
-                type="button"
-                disabled={past.length === 0}
-                onClick={handleUndo}
-                title="Undo (Ctrl+Z)"
-                className="flex h-full w-7.5 items-center justify-center text-[#4E5751] transition hover:bg-[#F3EEE4] disabled:opacity-30"
-              >
-                <Undo2 className="h-3.5 w-3.5" />
-              </button>
-              <div className="h-4 w-px bg-[#E5DDD0]" />
-              <button
-                type="button"
-                disabled={future.length === 0}
-                onClick={handleRedo}
-                title="Redo"
-                className="flex h-full w-7.5 items-center justify-center text-[#4E5751] transition hover:bg-[#F3EEE4] disabled:opacity-30"
-              >
-                <Redo2 className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          )}
 
           {/* Theme Toggle */}
           <button
@@ -995,25 +972,32 @@ export function App() {
             )}
           </div>
 
-          {/* Save Status Indicator (only shown while actively saving or on error) */}
-          {!readOnly && saveState !== 'saved' && (
+          {/* Fixed-width Save Status Slot (reserved so buttons never shift while saving) */}
+          {!readOnly && (
             <div
               title={
                 saveState === 'saving'
                   ? siteConfig?.editable
                     ? 'Saving changes to cloud archive'
                     : 'Saving changes'
-                  : 'Failed to save changes'
+                  : saveState === 'error'
+                    ? 'Failed to save changes'
+                    : 'All changes saved'
               }
-              className="hidden h-8 items-center gap-1 rounded-lg px-1.5 text-[11px] font-medium whitespace-nowrap text-[#7D847E] md:flex"
+              aria-live="polite"
+              className="hidden h-8 w-[64px] shrink-0 items-center justify-end gap-1 text-[11px] font-medium whitespace-nowrap text-[#7D847E] md:flex"
             >
               {saveState === 'saving' ? (
                 <>
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#2C5B46]" />
+                  <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-[#2C5B46]" />
                   <span>Saving</span>
                 </>
-              ) : (
+              ) : saveState === 'error' ? (
                 <span className="text-red-600">Error</span>
+              ) : (
+                <span className="opacity-0 select-none" aria-hidden="true">
+                  Saved
+                </span>
               )}
             </div>
           )}
@@ -1085,23 +1069,10 @@ export function App() {
             />
           )}
 
-          {section === 'migration' && (
-            <MigrationView
-              data={data}
-              selectedPersonId={selectedPersonId}
-              onSelectPerson={(id) => setSelectedPersonId(id)}
-              onFocusInTree={(id) => {
-                navigateFocus(id);
-                setSelectedPersonId(id);
-                setSection('tree');
-              }}
-            />
-          )}
-
           {section === 'media' && (
             <MediaGallery
               data={data}
-              onOpenMedia={(item) => setLightboxState({ item })}
+              onOpenMedia={(item, gallery) => setLightboxState({ item, gallery })}
               onUploadStandaloneMedia={readOnly ? undefined : (file) => handleUploadMedia(file)}
             />
           )}
@@ -1110,13 +1081,20 @@ export function App() {
             <SourcesView
               data={data}
               onSelectPerson={(id) => setSelectedPersonId(id)}
-              onUpdateSource={(sourceId, patch) =>
-                commitChange(updateSource(data, sourceId, patch))
+              onOpenMedia={(item, gallery) => setLightboxState({ item, gallery })}
+              onUpdateSource={
+                readOnly
+                  ? undefined
+                  : (sourceId, patch) => commitChange(updateSource(data, sourceId, patch))
               }
-              onCreateSource={(draft) => {
-                const { data: next } = createSource(data, draft);
-                commitChange(next);
-              }}
+              onCreateSource={
+                readOnly
+                  ? undefined
+                  : (draft) => {
+                      const { data: next } = createSource(data, draft);
+                      commitChange(next);
+                    }
+              }
             />
           )}
 
@@ -1195,7 +1173,9 @@ export function App() {
             onOpenAddRelative={(anchorPersonId, kind, preferredFamilyId) =>
               setAddRelativeState({ anchorPersonId, kind, preferredFamilyId })
             }
-            onOpenMedia={(item, contextNote) => setLightboxState({ item, contextNote })}
+            onOpenMedia={(item, contextNote, gallery) =>
+              setLightboxState({ item, contextNote, gallery })
+            }
             onUploadMediaForPerson={(pid, file) => handleUploadMedia(file, pid)}
             onUpdateMediaCrop={
               readOnly
@@ -1291,39 +1271,75 @@ export function App() {
       )}
 
       {/* Photo & Historical Document Lightbox */}
-      {lightboxState && (
-        <MediaLightbox
-          item={data.media[lightboxState.item.id] || lightboxState.item}
-          activePersonId={selectedPersonId}
-          contextNote={lightboxState.contextNote}
-          linkedPeople={mediaBacklinks.get(lightboxState.item.id) || []}
-          onClose={() => setLightboxState(null)}
-          onSelectPerson={(id) => {
-            setSelectedPersonId(id);
-            navigateFocus(id);
-            setSection('tree');
-          }}
-          onUpdateHighlights={
-            readOnly
-              ? undefined
-              : (mediaId, highlights) => {
-                  const existing = data.media[mediaId];
-                  if (!existing) return;
-                  const next: FamilyTreeData = {
-                    ...data,
-                    media: {
-                      ...data.media,
-                      [mediaId]: {
-                        ...existing,
-                        highlights: highlights.length > 0 ? highlights : undefined,
+      {lightboxState && (() => {
+        const gallery = lightboxState.gallery;
+        const currentIdx = gallery
+          ? gallery.findIndex((entry) => entry.item.id === lightboxState.item.id)
+          : -1;
+        const canStep = Boolean(gallery && gallery.length > 1 && currentIdx >= 0);
+        const stepLightbox = (delta: -1 | 1) => {
+          if (!gallery || gallery.length < 2 || currentIdx < 0) return;
+          const nextIdx = (currentIdx + delta + gallery.length) % gallery.length;
+          const nextEntry = gallery[nextIdx];
+          if (!nextEntry) return;
+          setLightboxState({
+            item: nextEntry.item,
+            contextNote: nextEntry.contextNote,
+            gallery,
+          });
+        };
+        return (
+          <MediaLightbox
+            item={data.media[lightboxState.item.id] || lightboxState.item}
+            activePersonId={selectedPersonId}
+            contextNote={lightboxState.contextNote}
+            positionLabel={canStep && gallery ? `${currentIdx + 1} / ${gallery.length}` : undefined}
+            onPrev={canStep ? () => stepLightbox(-1) : undefined}
+            onNext={canStep ? () => stepLightbox(1) : undefined}
+            linkedPeople={mediaBacklinks.get(lightboxState.item.id) || []}
+            allPeople={Object.values(data.people)}
+            onClose={() => setLightboxState(null)}
+            onSelectPerson={(id) => {
+              setSelectedPersonId(id);
+              navigateFocus(id);
+              setSection('tree');
+            }}
+            onUpdateHighlights={
+              readOnly
+                ? undefined
+                : (mediaId, highlights) => {
+                    const existing = data.media[mediaId];
+                    if (!existing) return;
+                    const next: FamilyTreeData = {
+                      ...data,
+                      media: {
+                        ...data.media,
+                        [mediaId]: {
+                          ...existing,
+                          highlights: highlights.length > 0 ? highlights : undefined,
+                        },
                       },
-                    },
-                  };
-                  commitChange(next);
-                }
-          }
-        />
-      )}
+                    };
+                    commitChange(next);
+                  }
+            }
+            onUpsertTag={
+              readOnly
+                ? undefined
+                : (mediaId, tagInput) => {
+                    commitChange(upsertMediaPersonTag(data, mediaId, tagInput));
+                  }
+            }
+            onRemoveTag={
+              readOnly
+                ? undefined
+                : (mediaId, tagId) => {
+                    commitChange(removeMediaPersonTag(data, mediaId, tagId));
+                  }
+            }
+          />
+        );
+      })()}
     </div>
   );
 }

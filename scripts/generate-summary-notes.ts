@@ -8,8 +8,9 @@
  * Preserves all existing hand-written notes and updates any existing "**Summary.**" note
  * in place so the script is safe to re-run.
  */
-import type { Family, FamilyTreeData, MediaItem, Person } from '../src/types/familyTree.ts';
+import type { Family, FamilyTreeData, MediaItem, Person, PersonNote } from '../src/types/familyTree.ts';
 import { extractYear, parseGenealogyDate } from '../src/lib/dates.ts';
+import { getNoteBody, getNoteTitle } from '../src/lib/noteFormat.ts';
 import { getAllMediaForPerson } from '../src/lib/treeOps.ts';
 import { loadTreeFromDisk, saveTreeToDisk } from '../src/server/treeApi.ts';
 
@@ -287,7 +288,7 @@ function summarizeMediaSources(person: Person, data: FamilyTreeData): string {
   return `Documented in ${joinList(bits)}.`;
 }
 
-function buildSummaryNote(person: Person, data: FamilyTreeData): string {
+function buildSummaryNote(person: Person, data: FamilyTreeData): PersonNote {
   const deceased = isLikelyDeceased(person, data);
   const sentences: string[] = [];
 
@@ -457,7 +458,7 @@ function buildSummaryNote(person: Person, data: FamilyTreeData): string {
     sentences.push(`${person.fullName} is recorded in the family tree without recorded dates or residence details.`);
   }
 
-  return `**Summary.** ${sentences.join(' ')}`;
+  return { title: 'Summary', body: sentences.join(' ') };
 }
 
 function main() {
@@ -472,8 +473,10 @@ function main() {
     if (MEDIA_ENRICHMENTS[id]) enrichedFromMedia++;
 
     const existingNotes = person.notes || [];
-    const existingSummaryIdx = existingNotes.findIndex((n) => n.trim().startsWith('**Summary.**'));
-    let nextNotes: string[];
+    const existingSummaryIdx = existingNotes.findIndex(
+      (n) => getNoteTitle(n).toLowerCase() === 'summary' || getNoteBody(n).trim().startsWith('**Summary.**'),
+    );
+    let nextNotes: PersonNote[];
     if (existingSummaryIdx >= 0) {
       nextNotes = existingNotes.map((n, i) => (i === existingSummaryIdx ? summaryNote : n));
       updatedExisting++;

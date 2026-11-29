@@ -9,9 +9,11 @@ import type {
   MediaItem,
   MediaRef,
   Person,
+  PersonNote,
   ResidenceEvent,
   WebTag,
 } from '../src/types/familyTree.ts';
+import { getNoteBody, getNoteTitle, noteMergeKey, toPersonNote } from '../src/lib/noteFormat.ts';
 
 const ROOT = process.cwd();
 
@@ -355,7 +357,17 @@ function main() {
     p.events = ev.list;
     prunedEvents += ev.removed;
 
-    const uniqueNotes = [...new Set((p.notes || []).map((n) => n.trim()).filter(Boolean))];
+    const seenNoteKeys = new Set<string>();
+    const uniqueNotes: PersonNote[] = [];
+    for (const rawNote of p.notes || []) {
+      const normalized = toPersonNote(getNoteTitle(rawNote), getNoteBody(rawNote));
+      if (!normalized) continue;
+      const key = noteMergeKey(normalized);
+      if (!seenNoteKeys.has(key)) {
+        seenNoteKeys.add(key);
+        uniqueNotes.push(normalized);
+      }
+    }
     prunedNotes += (p.notes || []).length - uniqueNotes.length;
     p.notes = uniqueNotes;
 

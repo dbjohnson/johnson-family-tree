@@ -26,8 +26,8 @@
         "label": "Floyd & Maynard Johnson household",
         "lineStart": 26,
         "lineEnd": 32,
-        "yStartPct": 57.01,
-        "yEndPct": 66.43,
+        "yStartPct": 56.3,
+        "yEndPct": 66.4,
         "xStartPct": 5.8,
         "xEndPct": 93.69
       }
@@ -70,7 +70,7 @@
         "lineStart": 41,
         "lineEnd": 44,
         "yStartPct": 23,
-        "yEndPct": 28.69,
+        "yEndPct": 28.8,
         "xStartPct": 6.76,
         "xEndPct": 93.24
       },
@@ -83,7 +83,7 @@
         "lineStart": 52,
         "lineEnd": 53,
         "yStartPct": 37.76,
-        "yEndPct": 40.77,
+        "yEndPct": 40.85,
         "xStartPct": 6.76,
         "xEndPct": 93.24
       }
@@ -104,10 +104,22 @@
     "sourceLabel": "NARA: 1930 U.S. Census (T626 Roll 2245, local copy retained)",
     "highlights": [
       {
-        "personId": "I5",
-        "label": "Lucille Evans",
-        "yStartPct": 69.62,
-        "yEndPct": 79.61
+        "personIds": [
+          "I8",
+          "I22",
+          "I18",
+          "I19",
+          "I20",
+          "I21",
+          "I5"
+        ],
+        "label": "Clint C. & Lina Evans household",
+        "lineStart": 36,
+        "lineEnd": 42,
+        "yStartPct": 69.6,
+        "yEndPct": 79.6,
+        "xStartPct": 5.8,
+        "xEndPct": 93.69
       }
     ]
   },
@@ -221,8 +233,8 @@
         "label": "Floyd & Maynard Johnson",
         "lineStart": 39,
         "lineEnd": 40,
-        "yStartPct": 74.19,
-        "yEndPct": 77.26,
+        "yStartPct": 75.5,
+        "yEndPct": 78.5,
         "xStartPct": 6.28,
         "xEndPct": 93.22
       }
@@ -274,7 +286,29 @@
     "remoteUrl": "https://iiif.archive.org/iiif/14thcensusofpopu1737unit$103/full/2400,/0/default.jpg",
     "sourceUrl": "https://archive.org/details/14thcensusofpopu1737unit/page/n103/mode/1up",
     "sourceLabel": "Internet Archive: 1920 U.S. Census (T625 Roll 1737, Page n103)",
-    "missing": false
+    "missing": false,
+    "highlights": [
+      {
+        "personIds": [
+          "I8",
+          "I22",
+          "I23",
+          "I24",
+          "I25",
+          "I18",
+          "I19",
+          "I20",
+          "I21"
+        ],
+        "label": "Clint C. & Lina Evans household (incl. Tennie)",
+        "lineStart": 89,
+        "lineEnd": 97,
+        "yStartPct": 76.6,
+        "yEndPct": 89.6,
+        "xStartPct": 8,
+        "xEndPct": 95
+      }
+    ]
   },
   "M13": {
     "id": "M13",
@@ -370,8 +404,8 @@
         "label": "Jessie W. & Mary E. Goodwin household",
         "lineStart": 23,
         "lineEnd": 27,
-        "yStartPct": 52.7,
-        "yEndPct": 59.37,
+        "yStartPct": 52.3,
+        "yEndPct": 59.3,
         "xStartPct": 8.17,
         "xEndPct": 91.83
       },
@@ -386,8 +420,8 @@
         "label": "Robert T. & Zada M. Goodwin household",
         "lineStart": 28,
         "lineEnd": 32,
-        "yStartPct": 59.06,
-        "yEndPct": 65.74,
+        "yStartPct": 59.4,
+        "yEndPct": 66.2,
         "xStartPct": 8.17,
         "xEndPct": 91.83
       }
@@ -419,8 +453,8 @@
         "label": "Robert T., Zada, Malcolm & Robert L. Goodwin",
         "lineStart": 10,
         "lineEnd": 13,
-        "yStartPct": 35.66,
-        "yEndPct": 41.42,
+        "yStartPct": 36,
+        "yEndPct": 41.5,
         "xStartPct": 7.69,
         "xEndPct": 91.81
       },
@@ -432,8 +466,8 @@
         "label": "Marcus L. & Mary Goodwin",
         "lineStart": 18,
         "lineEnd": 19,
-        "yStartPct": 46.53,
-        "yEndPct": 49.57,
+        "yStartPct": 47,
+        "yEndPct": 49.8,
         "xStartPct": 7.69,
         "xEndPct": 91.81
       }
@@ -464,8 +498,8 @@
         "label": "Robert T., Zada M., Malcolm, Lyman & Warren Goodwin",
         "lineStart": 9,
         "lineEnd": 13,
-        "yStartPct": 33.53,
-        "yEndPct": 40.51,
+        "yStartPct": 33.6,
+        "yEndPct": 40.6,
         "xStartPct": 6.75,
         "xEndPct": 92.75
       }
@@ -618,8 +652,8 @@
         "label": "Hugh Calvin & Luvenia Young household",
         "lineStart": 15,
         "lineEnd": 20,
-        "yStartPct": 42.17,
-        "yEndPct": 50.58,
+        "yStartPct": 42.2,
+        "yEndPct": 51.3,
         "xStartPct": 12.54,
         "xEndPct": 91.97
       }
@@ -677,8 +711,8 @@
         "label": "Hugh C., Luvenia, Ray & May Young",
         "lineStart": 56,
         "lineEnd": 59,
-        "yStartPct": 42.74,
-        "yEndPct": 48.48,
+        "yStartPct": 42.9,
+        "yEndPct": 48.9,
         "xStartPct": 6.26,
         "xEndPct": 92.74
       }
@@ -771,8 +805,8 @@
         "label": "Ephraim H. & Missouri E. Creasy household",
         "lineStart": 69,
         "lineEnd": 78,
-        "yStartPct": 52.14,
-        "yEndPct": 64.8,
+        "yStartPct": 52.1,
+        "yEndPct": 65.8,
         "xStartPct": 7.23,
         "xEndPct": 92.77
       }
@@ -3390,5 +3424,174 @@
     "type": "PHOTO",
     "title": "IMG_9464",
     "sizeBytes": 764388
+  },
+  "M225": {
+    "id": "M225",
+    "file": "./media/IMG_2967.jpeg",
+    "filename": "IMG_2967.jpeg",
+    "format": "jpeg",
+    "type": "PHOTO",
+    "title": "IMG_2967",
+    "sizeBytes": 51700
+  },
+  "M226": {
+    "id": "M226",
+    "file": "./media/_MG_4668.jpg",
+    "filename": "_MG_4668.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "_MG_4668",
+    "sizeBytes": 615950,
+    "tags": [
+      {
+        "id": "T1",
+        "xPct": 41.04,
+        "yPct": 32.89,
+        "personId": "I3",
+        "label": "Linda Evonne Goodwin"
+      },
+      {
+        "id": "T2",
+        "xPct": 30.37,
+        "yPct": 15.9,
+        "personId": "I334",
+        "label": "Brent Paul Johnson"
+      },
+      {
+        "id": "T3",
+        "xPct": 16.75,
+        "yPct": 20.86,
+        "personId": "I393",
+        "label": "Tori Sateren"
+      },
+      {
+        "id": "T4",
+        "xPct": 24.28,
+        "yPct": 33.52,
+        "personId": "I2",
+        "label": "Jay Wolbert Johnson"
+      },
+      {
+        "id": "T5",
+        "xPct": 31.32,
+        "yPct": 70.19,
+        "personId": "I396",
+        "label": "Maia Elizabeth Johnson"
+      },
+      {
+        "id": "T6",
+        "xPct": 51.86,
+        "yPct": 79.98,
+        "personId": "I335",
+        "label": "Clara Mae Johnson"
+      },
+      {
+        "id": "T7",
+        "xPct": 60.81,
+        "yPct": 59.2,
+        "personId": "I333",
+        "label": "Susan Michelle Orlandi"
+      },
+      {
+        "id": "T8",
+        "xPct": 78.03,
+        "yPct": 59.26,
+        "personId": "I1",
+        "label": "David Bryan Johnson"
+      },
+      {
+        "id": "T9",
+        "xPct": 57.29,
+        "yPct": 44.5,
+        "personId": "I397",
+        "label": "Jay Clinton Johnson"
+      },
+      {
+        "id": "T10",
+        "xPct": 63.99,
+        "yPct": 16.93,
+        "personId": "I395",
+        "label": "Sarah Michelle Johnson"
+      },
+      {
+        "id": "T11",
+        "xPct": 76.24,
+        "yPct": 13.71,
+        "personId": "I394",
+        "label": "Casey Allen Johnson"
+      }
+    ]
+  },
+  "M227": {
+    "id": "M227",
+    "file": "./media/IMG_9458.JPG",
+    "filename": "IMG_9458.JPG",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "IMG_9458",
+    "sizeBytes": 1049446
+  },
+  "M228": {
+    "id": "M228",
+    "file": "./media/IMG_6995.jpg",
+    "filename": "IMG_6995.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "IMG_6995",
+    "sizeBytes": 2247794
+  },
+  "M229": {
+    "id": "M229",
+    "file": "./media/IMG_6994.jpg",
+    "filename": "IMG_6994.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "IMG_6994",
+    "sizeBytes": 3780541
+  },
+  "M230": {
+    "id": "M230",
+    "file": "./media/IMG_6997.jpg",
+    "filename": "IMG_6997.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "IMG_6997",
+    "sizeBytes": 4774246
+  },
+  "M231": {
+    "id": "M231",
+    "file": "./media/IMG_6996.jpg",
+    "filename": "IMG_6996.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "IMG_6996",
+    "sizeBytes": 4979407
+  },
+  "M232": {
+    "id": "M232",
+    "file": "./media/IMG_7111.jpg",
+    "filename": "IMG_7111.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "IMG_7111",
+    "sizeBytes": 730802
+  },
+  "M233": {
+    "id": "M233",
+    "file": "./media/IMG_7111-1795967029901.jpg",
+    "filename": "IMG_7111-1795967029901.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "IMG_7111",
+    "sizeBytes": 730802
+  },
+  "M234": {
+    "id": "M234",
+    "file": "./media/IMG_6998.jpg",
+    "filename": "IMG_6998.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "IMG_6998",
+    "sizeBytes": 5097613
   }
 }

@@ -14,7 +14,6 @@ import {
   buildMigrationData,
   describeMigrationEra,
   projectLonLat,
-  TENNESSEE_RIVER_PTS,
   US_STATES_GEO,
   type MigrationHubNode,
   type MigrationLineKey,
@@ -25,7 +24,9 @@ import {
 
 interface MigrationViewProps {
   data: FamilyTreeData;
+  rootPersonId?: string;
   selectedPersonId: string | null;
+  embedded?: boolean;
   onSelectPerson: (personId: string) => void;
   onFocusInTree: (personId: string) => void;
 }
@@ -59,6 +60,26 @@ type Selection =
   | { kind: 'route'; id: string }
   | null;
 
+function easeInOut(t: number): number {
+  const c = Math.max(0, Math.min(1, t));
+  return c < 0.5 ? 2 * c * c : 1 - Math.pow(-2 * c + 2, 2) / 2;
+}
+
+function quadControlPoint(
+  p1: [number, number],
+  p2: [number, number],
+  bend: number,
+): [number, number] {
+  const mx = (p1[0] + p2[0]) / 2;
+  const my = (p1[1] + p2[1]) / 2;
+  const dx = p2[0] - p1[0];
+  const dy = p2[1] - p1[1];
+  const len = Math.hypot(dx, dy) || 1;
+  const nx = -dy / len;
+  const ny = dx / len;
+  return [mx + nx * bend, my + ny * bend];
+}
+
 function buildQuadPath(
   fromLon: number,
   fromLat: number,
@@ -66,27 +87,49 @@ function buildQuadPath(
   toLat: number,
   bend: number,
 ): string {
-  const [x1, y1] = projectLonLat(fromLon, fromLat);
-  const [x2, y2] = projectLonLat(toLon, toLat);
-  const mx = (x1 + x2) / 2;
-  const my = (y1 + y2) / 2;
-  const dx = x2 - x1;
-  const dy = y2 - y1;
-  const len = Math.hypot(dx, dy) || 1;
-  const nx = -dy / len;
-  const ny = dx / len;
-  const cx = (mx + nx * bend).toFixed(1);
-  const cy = (my + ny * bend).toFixed(1);
-  return `M ${x1},${y1} Q ${cx},${cy} ${x2},${y2}`;
+  const p1 = projectLonLat(fromLon, fromLat);
+  const p2 = projectLonLat(toLon, toLat);
+  const [cx, cy] = quadControlPoint(p1, p2, bend);
+  return `M ${p1[0]},${p1[1]} Q ${cx.toFixed(1)},${cy.toFixed(1)} ${p2[0]},${p2[1]}`;
+}
+
+/**
+ * Exact De Casteljau subdivision of a quadratic Bezier from t=0 to t=tEnd.
+ * Matches video/render_maps.ts so dashed and solid routes sweep smoothly along the curve.
+ */
+function buildPartialQuadPath(
+  fromLon: number,
+  fromLat: number,
+  toLon: number,
+  toLat: number,
+  bend: number,
+  tEnd: number,
+): { d: string; tip: [number, number] } {
+  const p1 = projectLonLat(fromLon, fromLat);
+  const p2 = projectLonLat(toLon, toLat);
+  const t = Math.max(0.001, Math.min(1, tEnd));
+  const [cx, cy] = quadControlPoint(p1, p2, bend);
+  const q1x = p1[0] + (cx - p1[0]) * t;
+  const q1y = p1[1] + (cy - p1[1]) * t;
+  const r1x = cx + (p2[0] - cx) * t;
+  const r1y = cy + (p2[1] - cy) * t;
+  const q2x = q1x + (r1x - q1x) * t;
+  const q2y = q1y + (r1y - q1y) * t;
+  return {
+    d: `M ${p1[0]},${p1[1]} Q ${q1x.toFixed(1)},${q1y.toFixed(1)} ${q2x.toFixed(1)},${q2y.toFixed(1)}`,
+    tip: [q2x, q2y],
+  };
 }
 
 export const MigrationView: React.FC<MigrationViewProps> = ({
   data,
+  rootPersonId,
   selectedPersonId,
+  embedded = false,
   onSelectPerson,
   onFocusInTree,
 }) => {
-  const rootId = data.meta.rootPersonId;
+  const rootId = rootPersonId || data.meta.rootPersonId;
   const [scope, setScope] = useState<MigrationScope>('ancestors');
 
   const dataset = useMemo(
@@ -94,7 +137,8 @@ export const MigrationView: React.FC<MigrationViewProps> = ({
     [data, rootId, scope],
   );
 
-  const [currentYear, setCurrentYear] = useState<number>(dataset.maxYear);
+  const [playYear, setPlayYear] = useState<number>(dataset.maxYear);
+  const currentYear = Math.min(dataset.maxYear, Math.round(playYear));
   const [playing, setPlaying] = useState(false);
   const [disabledLines, setDisabledLines] = useState<Set<GrandparentSlot>>(() => new Set());
   const [selection, setSelection] = useState<Selection>(() =>
@@ -106,10 +150,10 @@ export const MigrationView: React.FC<MigrationViewProps> = ({
   );
   const [hoveredRouteId, setHoveredRouteId] = useState<string | null>(null);
 
-  // Keep currentYear within bounds when root or scope changes
+  // Keep playYear within bounds when root or scope changes
   useEffect(() => {
     setPlaying(false);
-    setCurrentYear(dataset.maxYear);
+    setPlayYear(dataset.maxYear);
     setDisabledLines(new Set());
     setSelection((prev) => {
       if (prev?.kind === 'hub' && dataset.hubById[prev.id]) return prev;
@@ -118,19 +162,40 @@ export const MigrationView: React.FC<MigrationViewProps> = ({
     });
   }, [dataset.rootPersonId, dataset.scope, dataset.maxYear, dataset.hubById, dataset.hubs]);
 
-  // Playback timer
+  // Smooth requestAnimationFrame playback matching the documentary's progressive curve sweep
   useEffect(() => {
     if (!playing) return;
-    const id = window.setInterval(() => {
-      setCurrentYear((prev) => {
-        if (prev >= dataset.maxYear) {
-          setPlaying(false);
+    let rafId = 0;
+    let lastTs: number | null = null;
+    const step = (ts: number) => {
+      if (lastTs === null) lastTs = ts;
+      const dt = Math.min(0.08, (ts - lastTs) / 1000);
+      lastTs = ts;
+      let done = false;
+      setPlayYear((prev) => {
+        // Slow down gently during the 1640-1670 colonial arrival and post-1964 modern moves
+        // so Knoxville -> Champaign -> Columbus -> Chelsea visibly unfold one leg at a time
+        const rate =
+          prev >= 1962
+            ? 10.5
+            : prev <= 1672
+              ? 14
+              : 28;
+        const next = prev + rate * dt;
+        if (next >= dataset.maxYear) {
+          done = true;
           return dataset.maxYear;
         }
-        return Math.min(dataset.maxYear, prev + 6);
+        return next;
       });
-    }, 90);
-    return () => window.clearInterval(id);
+      if (done) {
+        setPlaying(false);
+        return;
+      }
+      rafId = window.requestAnimationFrame(step);
+    };
+    rafId = window.requestAnimationFrame(step);
+    return () => window.cancelAnimationFrame(rafId);
   }, [playing, dataset.maxYear]);
 
   const activeLineSlots = useMemo(() => {
@@ -150,7 +215,7 @@ export const MigrationView: React.FC<MigrationViewProps> = ({
   };
 
   const isHubVisible = (hub: MigrationHubNode): boolean => {
-    if (hub.earliestYear > currentYear) return false;
+    if (hub.earliestYear > playYear) return false;
     if (!hasLineFilter) return true;
     if (hub.lineSlots.length === 0) return activeLineSlots.size > 0;
     return hub.lineSlots.some((s) => activeLineSlots.has(s));
@@ -159,18 +224,18 @@ export const MigrationView: React.FC<MigrationViewProps> = ({
   const visibleRoutes = useMemo(() => {
     return dataset.routes.filter(
       (r) =>
-        r.earliestYear <= currentYear &&
+        r.earliestYear <= playYear &&
         isLineVisible(r.lineKey) &&
         dataset.hubById[r.fromHubId] &&
         dataset.hubById[r.toHubId],
     );
-  }, [dataset.routes, dataset.hubById, currentYear, activeLineSlots, hasLineFilter]);
+  }, [dataset.routes, dataset.hubById, playYear, activeLineSlots, hasLineFilter]);
 
   const visibleHubs = useMemo(() => {
     return dataset.hubs.filter((h) => isHubVisible(h));
-  }, [dataset.hubs, currentYear, activeLineSlots, hasLineFilter]);
+  }, [dataset.hubs, playYear, activeLineSlots, hasLineFilter]);
 
-  // Static SVG paths for real Census Bureau state boundaries and Tennessee River
+  // Static SVG paths for real Census Bureau state boundaries
   const statePaths = useMemo(
     () =>
       US_STATES_GEO.map((st) => ({
@@ -188,16 +253,8 @@ export const MigrationView: React.FC<MigrationViewProps> = ({
     [],
   );
 
-  const riverPath = useMemo(
-    () =>
-      TENNESSEE_RIVER_PTS.map(
-        (pt, i) => `${i === 0 ? 'M' : 'L'}${projectLonLat(pt[0], pt[1]).join(',')}`,
-      ).join(' '),
-    [],
-  );
-
   const eraPresets = useMemo(() => {
-    const candidates = [1774, 1818, 1860, 1865];
+    const candidates = [1662, 1775, 1818, 1865, 1974];
     const valid = candidates.filter((y) => y >= dataset.minYear && y < dataset.maxYear);
     return [
       ...valid.map((y) => ({ label: String(y), year: y })),
@@ -258,30 +315,44 @@ export const MigrationView: React.FC<MigrationViewProps> = ({
       setPlaying(false);
       return;
     }
-    if (currentYear >= dataset.maxYear) {
-      setCurrentYear(dataset.minYear);
+    if (playYear >= dataset.maxYear - 0.1) {
+      setPlayYear(dataset.minYear);
     }
     setPlaying(true);
   };
 
+  if (embedded && dataset.hubs.length === 0) {
+    return null;
+  }
+
   return (
-    <div className="h-full overflow-y-auto bg-[#F6F2EA] p-6">
-      <div className="mx-auto max-w-5xl space-y-5">
+    <div className={embedded ? 'my-4' : 'h-full overflow-y-auto bg-[#F6F2EA] p-6'}>
+      <div className={embedded ? 'space-y-4' : 'mx-auto max-w-5xl space-y-5'}>
         {/* Header */}
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="font-display text-3xl font-bold text-[#1E2420]">
-              Ancestral migration
-            </h1>
+            {embedded ? (
+              <h2 className="font-display text-xl font-bold leading-snug tracking-tight text-[#1E2420] sm:text-[22px]">
+                Interactive migration map
+              </h2>
+            ) : (
+              <h1 className="font-display text-3xl font-bold text-[#1E2420]">
+                Ancestral migration
+              </h1>
+            )}
             <p className="mt-0.5 text-xs text-[#6B736D]">
               Derived live from{' '}
-              <button
-                type="button"
-                onClick={() => onSelectPerson(dataset.rootPersonId)}
-                className="font-semibold text-[#2C5B46] underline decoration-[#2C5B46]/40 underline-offset-2 hover:decoration-[#2C5B46]"
-              >
-                {dataset.rootPersonName}
-              </button>
+              {embedded ? (
+                <span className="font-semibold text-[#1E2420]">{dataset.rootPersonName}</span>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => onSelectPerson(dataset.rootPersonId)}
+                  className="font-semibold text-[#2C5B46] underline decoration-[#2C5B46]/40 underline-offset-2 hover:decoration-[#2C5B46]"
+                >
+                  {dataset.rootPersonName}
+                </button>
+              )}
               {' · '}
               {dataset.totalScopePeople - dataset.unlocatedPeopleCount} of {dataset.totalScopePeople}{' '}
               {scope === 'ancestors' ? 'direct ancestors' : 'people'} mapped across{' '}
@@ -333,25 +404,24 @@ export const MigrationView: React.FC<MigrationViewProps> = ({
               <button
                 type="button"
                 onClick={handleTogglePlay}
-                className="inline-flex h-7 items-center gap-1.5 rounded-full bg-[#2C5B46] px-3 text-xs font-semibold text-white shadow-2xs transition hover:bg-[#224837]"
+                className="inline-flex h-7 w-[76px] shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#2C5B46] px-3 text-xs font-semibold text-white shadow-2xs transition hover:bg-[#224837]"
               >
-                {playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
+                {playing ? <Pause className="h-3 w-3 shrink-0" /> : <Play className="h-3 w-3 shrink-0" />}
                 <span>{playing ? 'Pause' : 'Play'}</span>
               </button>
 
-              {currentYear < dataset.maxYear && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPlaying(false);
-                    setCurrentYear(dataset.maxYear);
-                  }}
-                  title="Reset to all years"
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#DDD5C7] bg-[#FAF6EE] text-[#5C655F] transition hover:border-[#B9AF9E] hover:text-[#1E2420]"
-                >
-                  <RotateCcw className="h-3 w-3" />
-                </button>
-              )}
+              <button
+                type="button"
+                disabled={currentYear >= dataset.maxYear}
+                onClick={() => {
+                  setPlaying(false);
+                  setPlayYear(dataset.maxYear);
+                }}
+                title="Reset to all years"
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#DDD5C7] bg-[#FAF6EE] text-[#5C655F] transition hover:border-[#B9AF9E] hover:text-[#1E2420] disabled:pointer-events-none disabled:opacity-30"
+              >
+                <RotateCcw className="h-3 w-3" />
+              </button>
 
               <div className="mx-0.5 hidden h-4 w-px bg-[#E5DDD0] sm:block" />
 
@@ -363,7 +433,7 @@ export const MigrationView: React.FC<MigrationViewProps> = ({
                     type="button"
                     onClick={() => {
                       setPlaying(false);
-                      setCurrentYear(preset.year);
+                      setPlayYear(preset.year);
                     }}
                     className={`h-7 rounded-full border px-2.5 font-mono-code text-[11px] font-semibold transition ${
                       active
@@ -392,7 +462,7 @@ export const MigrationView: React.FC<MigrationViewProps> = ({
               aria-label="Migration timeline year"
               onChange={(e) => {
                 setPlaying(false);
-                setCurrentYear(Number(e.target.value));
+                setPlayYear(Number(e.target.value));
               }}
               className="h-1.5 flex-1 cursor-pointer accent-[#2C5B46]"
             />
@@ -503,15 +573,6 @@ export const MigrationView: React.FC<MigrationViewProps> = ({
                       )}
                   </g>
                 ))}
-                {/* Tennessee River */}
-                <path
-                  d={riverPath}
-                  fill="none"
-                  stroke="var(--mig-river)"
-                  strokeWidth={2}
-                  strokeLinecap="round"
-                  style={{ pointerEvents: 'none' }}
-                />
               </g>
 
               {/* Migration Arcs */}
@@ -520,24 +581,52 @@ export const MigrationView: React.FC<MigrationViewProps> = ({
                   const fromHub = dataset.hubById[route.fromHubId];
                   const toHub = dataset.hubById[route.toHubId];
                   if (!fromHub || !toHub) return null;
-                  const d = buildQuadPath(
+
+                  // Smooth De Casteljau sweep during playback or scrubbing (full curve when viewing all years)
+                  const drawWindow =
+                    route.earliestYear >= 1960
+                      ? 3.2
+                      : route.earliestYear <= 1670
+                        ? 8.5
+                        : 14;
+                  const rawProgress =
+                    playYear >= dataset.maxYear
+                      ? 1
+                      : Math.max(0.02, Math.min(1, (playYear - route.earliestYear) / drawWindow));
+                  const progress = rawProgress >= 1 ? 1 : easeInOut(rawProgress);
+
+                  const fullPath = buildQuadPath(
                     fromHub.spec.lon,
                     fromHub.spec.lat,
                     toHub.spec.lon,
                     toHub.spec.lat,
                     route.curve,
                   );
+                  const partial =
+                    progress < 1
+                      ? buildPartialQuadPath(
+                          fromHub.spec.lon,
+                          fromHub.spec.lat,
+                          toHub.spec.lon,
+                          toHub.spec.lat,
+                          route.curve,
+                          progress,
+                        )
+                      : null;
+                  const drawPath = partial ? partial.d : fullPath;
+
                   const isSelected = selection?.kind === 'route' && selection.id === route.id;
                   const isHovered = hoveredRouteId === route.id;
-                  const isRecent = currentYear - route.earliestYear <= 25;
+                  const isDrawing = progress < 0.98;
+                  const isRecent = playYear - route.earliestYear <= 25;
                   const baseWidth = Math.min(3.4, 1.45 + route.moves.length * 0.25);
-                  const strokeWidth = isSelected || isHovered ? baseWidth + 1.2 : baseWidth;
+                  const strokeWidth = isSelected || isHovered || isDrawing ? baseWidth + 1.1 : baseWidth;
 
                   return (
                     <g key={route.id}>
                       {/* Invisible wider hit target for easy clicking */}
                       <path
-                        d={d}
+                        d={fullPath}
                         fill="none"
                         stroke="transparent"
                         strokeWidth={12}
@@ -546,19 +635,42 @@ export const MigrationView: React.FC<MigrationViewProps> = ({
                         onMouseEnter={() => setHoveredRouteId(route.id)}
                         onMouseLeave={() => setHoveredRouteId(null)}
                       />
+                      {/* Soft documentary glow underlay */}
+                      {(isDrawing || isSelected || isHovered || isRecent) && (
+                        <path
+                          d={drawPath}
+                          fill="none"
+                          stroke={LINE_COLOR_VAR[route.lineKey]}
+                          strokeWidth={strokeWidth + 4}
+                          strokeOpacity={isDrawing || isSelected ? 0.2 : 0.12}
+                          strokeLinecap="round"
+                          style={{ pointerEvents: 'none' }}
+                        />
+                      )}
                       <path
-                        d={d}
+                        d={drawPath}
                         fill="none"
                         stroke={LINE_COLOR_VAR[route.lineKey]}
                         strokeWidth={strokeWidth}
                         strokeOpacity={
-                          isSelected || isHovered ? 1 : isRecent ? 0.9 : 0.68
+                          isSelected || isHovered || isDrawing ? 0.98 : isRecent ? 0.9 : 0.68
                         }
                         strokeDasharray={route.dashed ? '5 4' : undefined}
                         strokeLinecap="round"
-                        markerEnd={`url(#mig-arrow-${route.lineKey})`}
-                        style={{ pointerEvents: 'none', transition: 'stroke-width 0.15s, stroke-opacity 0.2s' }}
+                        markerEnd={progress >= 0.96 ? `url(#mig-arrow-${route.lineKey})` : undefined}
+                        style={{ pointerEvents: 'none' }}
                       />
+                      {partial && isDrawing && (
+                        <circle
+                          cx={partial.tip[0]}
+                          cy={partial.tip[1]}
+                          r={3.2}
+                          fill={LINE_COLOR_VAR[route.lineKey]}
+                          stroke="var(--mig-map-bg)"
+                          strokeWidth={1.3}
+                          style={{ pointerEvents: 'none' }}
+                        />
+                      )}
                     </g>
                   );
                 })}
@@ -582,6 +694,10 @@ export const MigrationView: React.FC<MigrationViewProps> = ({
                       : 4.3;
                   const r = isSelected ? baseRadius + 1.8 : baseRadius;
                   const [ox, oy, anchor] = hub.spec.labelOffset;
+                  const age = playYear - hub.earliestYear;
+                  const arrivalWindow = hub.earliestYear >= 1960 ? 6 : 16;
+                  const isArriving = playYear < dataset.maxYear && age >= 0 && age <= arrivalWindow;
+                  const arrivalFrac = isArriving ? age / arrivalWindow : 1;
 
                   return (
                     <g
@@ -589,6 +705,18 @@ export const MigrationView: React.FC<MigrationViewProps> = ({
                       className="cursor-pointer"
                       onClick={() => setSelection({ kind: 'hub', id: hub.spec.id })}
                     >
+                      {isArriving && (
+                        <circle
+                          cx={x}
+                          cy={y}
+                          r={r + 3 + arrivalFrac * 9}
+                          fill="none"
+                          stroke={dotColor}
+                          strokeWidth={1.8}
+                          opacity={Number(((1 - arrivalFrac) * 0.72).toFixed(2))}
+                          style={{ pointerEvents: 'none' }}
+                        />
+                      )}
                       {(isSelected || hub.spec.id === 'westtn') && (
                         <circle
                           cx={x}

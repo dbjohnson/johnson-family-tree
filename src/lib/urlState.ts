@@ -2,7 +2,7 @@ import type { FamilyTreeData } from '../types/familyTree.ts';
 import type { TreeViewMode } from './treeLayout.ts';
 import { getPersonSlug, resolvePersonFromParam } from './personLinks.ts';
 
-export type ActiveSection = 'tree' | 'people' | 'migration' | 'media' | 'sources' | 'stats';
+export type ActiveSection = 'tree' | 'people' | 'media' | 'sources' | 'stats';
 export type DrawerTab = 'overview' | 'timeline' | 'media' | 'edit';
 
 export interface CanvasViewportState {
@@ -42,7 +42,7 @@ export const DEFAULT_ZOOM = 'fit' as const;
 export const MIN_ZOOM = 0.18;
 export const MAX_ZOOM = 2.2;
 
-const VALID_SECTIONS = new Set<ActiveSection>(['tree', 'people', 'migration', 'media', 'sources', 'stats']);
+const VALID_SECTIONS = new Set<ActiveSection>(['tree', 'people', 'media', 'sources', 'stats']);
 const VALID_DRAWER_TABS = new Set<DrawerTab>(['overview', 'timeline', 'media', 'edit']);
 
 function parseViewMode(raw: string | null): TreeViewMode {

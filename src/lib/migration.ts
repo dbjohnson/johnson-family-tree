@@ -145,10 +145,10 @@ export const MIGRATION_HUB_SPECS: Record<string, MigrationHubSpec> = {
     id: 'france',
     name: 'France (Atlantic arrival)',
     shortLabel: 'From France',
-    lon: -72.6,
-    lat: 38.6,
+    lon: -72.2,
+    lat: 37.3,
     region: 'fr-md',
-    labelOffset: [0, -10, 'middle'],
+    labelOffset: [-4, -10, 'middle'],
   },
   calvert: {
     id: 'calvert',
@@ -163,11 +163,11 @@ export const MIGRATION_HUB_SPECS: Record<string, MigrationHubSpec> = {
   nansemond: {
     id: 'nansemond',
     name: 'Nansemond County, Virginia',
-    shortLabel: 'Nansemond, VA',
+    shortLabel: 'Nansemond Co., VA',
     lon: -76.58,
     lat: 36.73,
     region: 'va',
-    labelOffset: [8, 5, 'start'],
+    labelOffset: [-9, 5, 'end'],
     stateCode: 'VA',
   },
   caroline: {
@@ -267,7 +267,17 @@ export const MIGRATION_HUB_SPECS: Record<string, MigrationHubSpec> = {
     lon: -84.51,
     lat: 35.87,
     region: 'tn',
-    labelOffset: [0, 15, 'middle'],
+    labelOffset: [-6, -9, 'end'],
+    stateCode: 'TN',
+  },
+  knoxville: {
+    id: 'knoxville',
+    name: 'Knoxville, Knox County, Tennessee',
+    shortLabel: 'Knoxville, TN',
+    lon: -83.92,
+    lat: 35.96,
+    region: 'tn',
+    labelOffset: [9, 6, 'start'],
     stateCode: 'TN',
   },
   wilson: {
@@ -343,7 +353,7 @@ export const MIGRATION_HUB_SPECS: Record<string, MigrationHubSpec> = {
   ohio: {
     id: 'ohio',
     name: 'Columbus, Ohio',
-    shortLabel: 'Ohio',
+    shortLabel: 'Columbus, OH',
     lon: -82.99,
     lat: 39.96,
     region: 'other',
@@ -352,10 +362,10 @@ export const MIGRATION_HUB_SPECS: Record<string, MigrationHubSpec> = {
   },
   michigan: {
     id: 'michigan',
-    name: 'Southeastern Michigan (Ann Arbor & Rochester)',
-    shortLabel: 'Michigan',
-    lon: -83.74,
-    lat: 42.3,
+    name: 'Chelsea & Ann Arbor, Michigan',
+    shortLabel: 'Chelsea, MI',
+    lon: -84.02,
+    lat: 42.32,
     region: 'other',
     labelOffset: [9, 4, 'start'],
     stateCode: 'MI',
@@ -456,7 +466,10 @@ export function resolveRawPlace(
 
   if (p.includes('south carolina') || p.includes('newberry')) return { hubId: 'sc96', isStateOnly: false, stateCode: 'SC' };
 
-  if (p.includes('roane') || p.includes('knox') || p.includes('sullivan') || p.includes('sugar grove') || p.includes('kingston')) {
+  if (p.includes('knoxville') || p.includes('knox county') || p.includes('knox,')) {
+    return { hubId: 'knoxville', isStateOnly: false, stateCode: 'TN' };
+  }
+  if (p.includes('roane') || p.includes('sullivan') || p.includes('sugar grove') || p.includes('kingston')) {
     return { hubId: 'roane', isStateOnly: false, stateCode: 'TN' };
   }
   if (p.includes('wilson') || p.includes('lebanon')) {
@@ -498,7 +511,7 @@ export function resolveRawPlace(
   if (p.includes('kentucky')) return { hubId: 'ky', isStateOnly: false, stateCode: 'KY' };
   if (p.includes('alabama')) return { hubId: 'alabama', isStateOnly: false, stateCode: 'AL' };
   if (p.includes('ohio') || p.includes('columbus')) return { hubId: 'ohio', isStateOnly: false, stateCode: 'OH' };
-  if (p.includes('michigan') || p.includes('ann arbor') || p.includes('rochester')) {
+  if (p.includes('michigan') || p.includes('chelsea') || p.includes('ann arbor') || p.includes('rochester')) {
     return { hubId: 'michigan', isStateOnly: false, stateCode: 'MI' };
   }
   if (p.includes('arkansas') || p.includes('jonesboro')) {
@@ -551,7 +564,7 @@ interface PersonTimedStop {
   stateCode?: string;
 }
 
-function extractPersonStops(person: Person): PersonTimedStop[] {
+function extractPersonStops(person: Person, data?: FamilyTreeData): PersonTimedStop[] {
   const raw: PersonTimedStop[] = [];
   const birthYear = extractYear(person.birth?.date) ?? null;
   const deathYear = extractYear(person.death?.date) ?? null;
@@ -570,10 +583,23 @@ function extractPersonStops(person: Person): PersonTimedStop[] {
     }
   }
 
-  const sortedRes = [...person.residences]
+  const livedCandidates: Array<{ place: string; year: number | null }> = person.residences
     .map((r) => ({ place: r.place, year: extractYear(r.date) ?? null }))
-    .filter((r): r is { place: string; year: number | null } => Boolean(r.place))
-    .sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999));
+    .filter((r): r is { place: string; year: number | null } => Boolean(r.place));
+
+  // Include dated marriage places as chronological stops (e.g., 1964 Henderson Co., TN marriage)
+  if (data) {
+    for (const famId of person.familyAsSpouseIds) {
+      const fam = data.families[famId];
+      if (!fam?.marriage?.place) continue;
+      const mYear = extractYear(fam.marriage.date) ?? null;
+      if (mYear !== null) {
+        livedCandidates.push({ place: fam.marriage.place, year: mYear });
+      }
+    }
+  }
+
+  const sortedRes = livedCandidates.sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999));
 
   for (const resItem of sortedRes) {
     const resolved = resolveRawPlace(resItem.place, resItem.year ?? birthYear);
@@ -658,14 +684,16 @@ const REGION_ORDER: Array<{ region: MigrationRegion; label: string }> = [
 
 export function describeMigrationEra(year: number, maxYear: number): string {
   if (year >= maxYear) return `All documented eras (through ${maxYear})`;
-  if (year <= 1675) return 'Huguenot arrival & Chesapeake colonial settlement';
-  if (year <= 1774) return 'Colonial Maryland, Virginia & Carolina Piedmont';
-  if (year <= 1785) return 'American Revolution & Guilford Court House';
-  if (year <= 1817) return 'Crossing the Appalachians into East & Middle Tennessee';
+  if (year <= 1657) return 'Huguenot flight from France to Nansemond County, Virginia';
+  if (year <= 1675) return 'North across the Potomac to Calvert & Anne Arundel, Maryland';
+  if (year <= 1775) return 'Colonial Maryland, Piedmont Virginia & Carolina Piedmont';
+  if (year <= 1785) return 'American Revolution & Battle of Guilford Court House';
+  if (year <= 1817) return 'Crossing the Appalachians into Roane County & East Tennessee';
   if (year <= 1860) return 'Post-1818 Chickasaw Cession convergence on West Tennessee';
   if (year <= 1865) return 'Civil War years: West Tennessee, Corinth & Andersonville';
-  if (year <= 1963) return 'Post-Civil War generations in rural West Tennessee';
-  return 'Modern migration northward to the Midwest';
+  if (year <= 1966) return 'Post-Civil War generations in rural West Tennessee';
+  if (year <= 1973) return 'West Tennessee to Knoxville (1967) & Champaign, Illinois (1969)';
+  return 'Settling in Columbus, Ohio (1974) & Chelsea, Michigan';
 }
 
 export function buildMigrationData(
@@ -701,7 +729,7 @@ export function buildMigrationData(
     for (const l of pLines) {
       linePersonCounts[l.slot] += 1;
     }
-    const stops = extractPersonStops(person);
+    const stops = extractPersonStops(person, data);
     if (stops.length === 0) {
       unlocatedPeopleCount += 1;
     }
@@ -972,19 +1000,39 @@ export function buildMigrationData(
     for (const famId of child.familyAsChildIds) {
       const fam = data.families[famId];
       if (!fam) continue;
-      for (const parentId of [fam.husbandId, fam.wifeId]) {
-        if (!parentId) continue;
+      const famParents = [fam.husbandId, fam.wifeId].filter((pid): pid is string => Boolean(pid));
+
+      const parentAlreadyAtHub = (pid: string): boolean => {
+        const pStops = (stopsByPerson.get(pid) || []).filter((s) => s.role !== 'died');
+        if (pStops.length === 0) return false;
+        // If parent has any non-death stop at childBirthStop.hubId on or before childYear, they were already there
+        return pStops.some(
+          (s) => s.hubId === childBirthStop.hubId && (s.year === null || s.year <= childYear),
+        );
+      };
+      const anyParentAlreadyAtHub = famParents.some(parentAlreadyAtHub);
+
+      for (const parentId of famParents) {
         const parent = data.people[parentId];
         if (!parent) continue;
         const parentStops = stopsByPerson.get(parentId) || [];
         if (parentStops.length === 0) continue;
-        // Pick the parent's latest birth/residence hub on or before childYear (never use a death place)
+
+        // If this parent was already documented at the child's birth hub by childYear, no move occurred
+        if (parentAlreadyAtHub(parentId)) continue;
+
+        // If both parents share the combined/root line and the other parent already documented the move there,
+        // skip emitting a competing shortcut arc from this parent's older birthplace.
+        const parentLines = gpIndex.personLines.get(parentId) || [];
+        if (parentLines.length === 0 && anyParentAlreadyAtHub) continue;
+
+        // Pick the parent's latest birth/residence hub strictly before childYear (avoiding same-year post-birth moves)
         const nonDeathParentStops = parentStops.filter((s) => s.role !== 'died');
         if (nonDeathParentStops.length === 0) continue;
         const priorStop =
           [...nonDeathParentStops]
             .reverse()
-            .find((s) => s.year !== null && s.year <= childYear) ||
+            .find((s) => s.year !== null && s.year < childYear) ||
           nonDeathParentStops.find((s) => s.role === 'born') ||
           nonDeathParentStops[0];
         if (!priorStop || priorStop.hubId === childBirthStop.hubId) continue;
@@ -1024,17 +1072,30 @@ export function buildMigrationData(
       const siblings = pairGroups.get(pairKey) || [routeId];
       const idx = siblings.indexOf(routeId);
       const centered = idx - (siblings.length - 1) / 2;
-      const baseCurve = r.fromHubId === 'westtn' && r.toHubId === 'andersonville'
-        ? 30
-        : r.fromHubId === 'westtn' && r.toHubId === 'champaign'
-          ? -22
-          : r.fromHubId === 'bedford' && r.toHubId === 'westtn'
-            ? -34
-            : r.fromHubId === 'duplin' && r.toHubId === 'westtn'
-              ? 36
-              : r.fromHubId === 'sc96' && r.toHubId === 'westtn'
-                ? 24
-                : -18;
+      const baseCurve =
+        r.fromHubId === 'france' && r.toHubId === 'nansemond'
+          ? 16
+          : r.fromHubId === 'nansemond' && r.toHubId === 'calvert'
+            ? -22
+            : r.fromHubId === 'westtn' && r.toHubId === 'andersonville'
+              ? 30
+              : r.fromHubId === 'westtn' && r.toHubId === 'knoxville'
+                ? -20
+                : r.fromHubId === 'knoxville' && r.toHubId === 'champaign'
+                  ? -22
+                  : r.fromHubId === 'champaign' && r.toHubId === 'ohio'
+                    ? -18
+                    : r.fromHubId === 'ohio' && r.toHubId === 'michigan'
+                      ? -16
+                      : r.fromHubId === 'westtn' && r.toHubId === 'champaign'
+                        ? -22
+                        : r.fromHubId === 'bedford' && r.toHubId === 'westtn'
+                          ? -34
+                          : r.fromHubId === 'duplin' && r.toHubId === 'westtn'
+                            ? 36
+                            : r.fromHubId === 'sc96' && r.toHubId === 'westtn'
+                              ? 24
+                              : -18;
       const curve = siblings.length === 1 ? baseCurve : baseCurve + centered * 18;
       const moves = [...r.movesByPerson.values()].sort((a, b) => a.year - b.year);
       return {
@@ -1072,7 +1133,16 @@ export function buildMigrationData(
         people,
         lineSlots: [...acc.lineSlotSet],
         countyCounts,
-        isMajorHub: people.length >= 8 || hubId === 'westtn' || hubId === 'calvert' || hubId === 'guilford' || hubId === 'champaign',
+        isMajorHub:
+          people.length >= 8 ||
+          hubId === 'westtn' ||
+          hubId === 'nansemond' ||
+          hubId === 'calvert' ||
+          hubId === 'guilford' ||
+          hubId === 'knoxville' ||
+          hubId === 'champaign' ||
+          hubId === 'ohio' ||
+          hubId === 'michigan',
       };
     })
     .sort((a, b) => a.earliestYear - b.earliestYear);

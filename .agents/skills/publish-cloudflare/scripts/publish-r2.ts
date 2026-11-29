@@ -41,6 +41,31 @@ import { mergeTrees, type ConflictResolution } from '../../../../src/lib/treeSyn
 import { loadTreeFromDisk, saveTreeToDisk } from '../../../../src/server/treeApi.ts';
 
 const ROOT = process.cwd();
+
+function loadDotEnvFiles() {
+  for (const name of ['.env', '.env.local']) {
+    const filePath = path.join(ROOT, name);
+    if (!fs.existsSync(filePath)) continue;
+    const raw = fs.readFileSync(filePath, 'utf8');
+    for (const line of raw.split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith('#')) continue;
+      const cleaned = trimmed.startsWith('export ') ? trimmed.slice(7).trim() : trimmed;
+      const eq = cleaned.indexOf('=');
+      if (eq <= 0) continue;
+      const key = cleaned.slice(0, eq).trim();
+      let val = cleaned.slice(eq + 1).trim();
+      if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+        val = val.slice(1, -1);
+      }
+      if (key && process.env[key] === undefined) {
+        process.env[key] = val;
+      }
+    }
+  }
+}
+
+loadDotEnvFiles();
 const API_BASE = 'https://api.cloudflare.com/client/v4';
 const DEFAULT_BUCKET = 'johnson-family-tree';
 const STATE_PATH = path.join(ROOT, '.cache', 'r2-publish.json');
@@ -100,6 +125,7 @@ interface PublishState {
   address?: string;
   salt?: string;
   iterations?: number;
+  authHash?: string;
   protected: boolean;
   secretPrefix?: string;
   remoteTreeEtag?: string;
@@ -131,7 +157,7 @@ function parseArgs(argv: string[], prevState: PublishState | null): CliOptions {
     bucket: process.env.R2_BUCKET || prevState?.bucket || DEFAULT_BUCKET,
     slug: (process.env.R2_SLUG ?? prevState?.slug ?? '').replace(/^\/+|\/+$/g, ''),
     publicUrl: (process.env.R2_PUBLIC_URL || '').replace(/\/+$/, ''),
-    password: process.env.PUBLISH_PASSWORD || undefined,
+    password: process.env.PUBLISH_PASSWORD || process.env.PASSWORD || undefined,
     clearPassword: false,
     editable: process.env.R2_EDITABLE === '1' || Boolean(prevState?.editable),
     workerName: process.env.R2_WORKER || prevState?.workerName || undefined,
@@ -282,6 +308,11 @@ function buildStaticBundle(opts: CliOptions, prevState: PublishState | null) {
     // In static read-only R2 mode, hide data inside the derived secret folder.
     // In editable Worker mode, the Worker enforces auth on clean paths and R2 is private.
     secretPrefix = opts.editable ? '' : `${derivedToken}/`;
+  } else if (!opts.clearPassword && opts.editable && prevState?.protected && prevState.salt && prevState.authHash) {
+    isProtected = true;
+    salt = prevState.salt;
+    authHash = prevState.authHash;
+    secretPrefix = '';
   }
 
   const siteConfig = isProtected
@@ -1301,6 +1332,7 @@ async function main() {
     ...(opts.editable && opts.workerName ? { workerName: opts.workerName } : {}),
     address: publicBase,
     ...(built.salt ? { salt: built.salt, iterations: PASSWORD_ITERATIONS } : {}),
+    ...(built.authHash ? { authHash: built.authHash } : {}),
     protected: built.isProtected,
     ...(built.secretPrefix ? { secretPrefix: built.secretPrefix } : {}),
     remoteTreeEtag: treeEtag,

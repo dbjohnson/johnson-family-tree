@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <rect width="1920" height="1080" fill="#16201B"/>
+  <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.32" stroke-width="1.5"/>
+  <text x="960" y="114" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">ACT IV  |  A SOUTHERN NAMING TRADITION</text>
+  <text x="960" y="172" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">Why Both Sides of the Tree Went by Their Middle Names</text>
+
+  <g transform="translate(110, 228)">
+    <rect x="0" y="0" width="800" height="606" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.38" stroke-width="1.3"/>
+    <text x="36" y="52" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">THE HISTORICAL SHIFT IN THIS ARCHIVE</text>
+    <text x="36" y="98" font-family="Liberation Serif" font-size="30" font-weight="700" fill="#FAF6EE">From Rare in 1650 to Standard by 1890</text>
+    <text x="36" y="154" font-family="Noto Sans" font-size="20" fill="#E2DCD0">•  1600s: Only 7% of dated relatives carried a middle name</text>
+    <text x="36" y="192" font-family="Noto Sans" font-size="20" fill="#E2DCD0">•  1700s: 24%   ·   1800 to 1849: 42%   ·   1850 to 1899: 65%</text>
+    <line x1="36" y1="232" x2="764" y2="232" stroke="#C9B382" stroke-opacity="0.3" stroke-width="1.2"/>
+    <text x="36" y="280" font-family="Liberation Serif" font-size="26" font-weight="700" fill="#F2E4C6">Why Families Used the Middle Name</text>
+    <text x="36" y="330" font-family="Noto Sans" font-size="20" fill="#E2DCD0">•  Disambiguating repeated ancestral first names shared</text>
+    <text x="36" y="362" font-family="Noto Sans" font-size="20" fill="#C9C3B6">   by cousins and uncles across tight-knit rural counties</text>
+    <text x="36" y="416" font-family="Noto Sans" font-size="20" fill="#E2DCD0">•  Carrying surname-style middle names (Byrd, Woodson,</text>
+    <text x="36" y="448" font-family="Noto Sans" font-size="20" fill="#C9C3B6">   Tillman, Kinchin) alongside traditional first names</text>
+    <text x="36" y="504" font-family="Noto Sans" font-size="20" fill="#E2DCD0">•  A lasting Upland South cadence passed across generations</text>
+
+    <rect x="840" y="0" width="860" height="606" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.38" stroke-width="1.3"/>
+    <text x="876" y="52" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">TWO CENTURIES ACROSS THE LINES</text>
+    <text x="876" y="98" font-family="Liberation Serif" font-size="30" font-weight="700" fill="#FAF6EE">Documented Call Names in the Lineage</text>
+
+    <rect x="860" y="128" width="6" height="108" rx="3" fill="#68C49C"/>
+    <g transform="translate(880, 128)">
+    <rect x="0" y="0" width="196" height="24" rx="12" fill="#1A362B" stroke="#68C49C" stroke-width="1.2"/>
+    <circle cx="12" cy="12" r="3.5" fill="#68C49C"/>
+    <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#BCF2DA">PATERNAL · JOHNSON</text>
+  </g>
+    <text x="880" y="182" font-family="Noto Sans" font-size="19.5" fill="#E2DCD0">Vernon Byrd "Bird" Creasy (1766)  ·  Mary "Polly" Dowdy (1780)</text>
+    <text x="880" y="216" font-family="Noto Sans" font-size="19.5" fill="#E2DCD0">Albert "Thomas" Creasy (1863)  ·  E. "Maynard" Creasy (1899)</text>
+
+    <line x1="876" y1="254" x2="1664" y2="254" stroke="#C9B382" stroke-opacity="0.28" stroke-width="1.1"/>
+    <rect x="860" y="276" width="6" height="108" rx="3" fill="#E38472"/>
+    <g transform="translate(880, 276)">
+    <rect x="0" y="0" width="178" height="24" rx="12" fill="#3D201E" stroke="#E38472" stroke-width="1.2"/>
+    <circle cx="12" cy="12" r="3.5" fill="#E38472"/>
+    <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#FCD5CD">MATERNAL · YOUNG</text>
+  </g>
+    <text x="880" y="330" font-family="Noto Sans" font-size="19.5" fill="#E2DCD0">L. "Margaret" Holly (1857)  ·  Matilda "Luvenia" Bailey (1886)</text>
+    <text x="880" y="364" font-family="Noto Sans" font-size="19.5" fill="#E2DCD0">Ruby "Maye" Young (1923)</text>
+
+    <line x1="876" y1="400" x2="1664" y2="400" stroke="#C9B382" stroke-opacity="0.28" stroke-width="1.1"/>
+    <rect x="860" y="420" width="6" height="56" rx="3" fill="#E5B75B"/>
+    <g transform="translate(880, 420)">
+    <rect x="0" y="0" width="196" height="24" rx="12" fill="#3A2C16" stroke="#E5B75B" stroke-width="1.2"/>
+    <circle cx="12" cy="12" r="3.5" fill="#E5B75B"/>
+    <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#FCE5B2">MATERNAL · GOODWIN</text>
+  </g>
+    <text x="1106" y="440" font-family="Noto Sans" font-size="19.5" fill="#E2DCD0">Malcolm "Paul" Goodwin (1915)</text>
+
+    <line x1="876" y1="494" x2="1664" y2="494" stroke="#C9B382" stroke-opacity="0.28" stroke-width="1.1"/>
+    <text x="880" y="526" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="2" fill="#D5BA82">MODERN GENERATIONS · ALL FOUR LINES UNITED</text>
+    <text x="880" y="564" font-family="Liberation Serif" font-size="25" font-weight="700" fill="#FAF6EE">David "Bryan" Johnson (1974)  ·  Eliza "Jane" Johnson (2012)</text>
+  </g>
+</svg>

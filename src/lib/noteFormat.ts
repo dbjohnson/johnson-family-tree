@@ -1,3 +1,26 @@
+import type { PersonNote } from '../types/familyTree.ts';
+
+export function getNoteTitle(note: PersonNote): string {
+  return typeof note === 'string' ? '' : (note.title || '').trim();
+}
+
+export function getNoteBody(note: PersonNote): string {
+  return typeof note === 'string' ? note : note.body;
+}
+
+export function toPersonNote(title: string, body: string): PersonNote | null {
+  const cleanBody = body.trim();
+  if (!cleanBody) return null;
+  const cleanTitle = title.trim();
+  return cleanTitle ? { title: cleanTitle, body: cleanBody } : cleanBody;
+}
+
+export function noteMergeKey(note: PersonNote): string {
+  const title = getNoteTitle(note);
+  const body = getNoteBody(note);
+  return title ? `${title}\0${body}` : body;
+}
+
 export type InlineToken =
   | { kind: 'text'; text: string }
   | { kind: 'link'; label: string; url: string; bold?: boolean }

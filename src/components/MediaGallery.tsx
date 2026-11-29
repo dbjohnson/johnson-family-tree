@@ -1,12 +1,13 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { FileText, Film, Image as ImageIcon, Play, Search, Upload, Users } from 'lucide-react';
+import { FileText, Film, Image as ImageIcon, Play, Search, Tag, Upload, Users } from 'lucide-react';
 import type { FamilyTreeData, MediaItem } from '../types/familyTree.ts';
 import { formatBytes, getMediaAssetUrl, isDocumentMedia, isVideoMedia } from '../lib/dates.ts';
 import { getMediaBacklinks } from '../lib/treeOps.ts';
+import type { LightboxMediaEntry } from './MediaLightbox.tsx';
 
 interface MediaGalleryProps {
   data: FamilyTreeData;
-  onOpenMedia: (item: MediaItem) => void;
+  onOpenMedia: (item: MediaItem, gallery?: LightboxMediaEntry[]) => void;
   onUploadStandaloneMedia?: (file: File) => Promise<void>;
 }
 
@@ -33,7 +34,8 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
         if (kind === 'documents' && !isDoc) return false;
         if (q) {
           const peopleNames = (backlinks.get(m.id) || []).map((p) => p.fullName).join(' ');
-          const hay = `${m.title} ${m.filename} ${m.note || ''} ${peopleNames}`.toLowerCase();
+          const tagLabels = (m.tags || []).map((t) => t.label).join(' ');
+          const hay = `${m.title} ${m.filename} ${m.note || ''} ${peopleNames} ${tagLabels}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -57,6 +59,14 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
       e.target.value = '';
     }
   };
+
+  const imageGallery: LightboxMediaEntry[] = useMemo(
+    () =>
+      items
+        .filter((m) => !isDocumentMedia(m) && !isVideoMedia(m))
+        .map((m) => ({ item: m })),
+    [items],
+  );
 
   return (
     <div className="flex h-full flex-col bg-[#F6F2EA]">
@@ -137,7 +147,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
               <button
                 key={item.id}
                 type="button"
-                onClick={() => onOpenMedia(item)}
+                onClick={() => onOpenMedia(item, !isDoc && !isVid ? imageGallery : undefined)}
                 className="group flex flex-col overflow-hidden rounded-xl border border-[#E2DACB] bg-[#FFFDF9] text-left shadow-2xs transition hover:-translate-y-0.5 hover:border-[#2C5B46] hover:shadow-md"
               >
                 <div className="relative h-36 w-full overflow-hidden bg-[#EFE9DC]">
@@ -173,6 +183,12 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
                     {isVid && <Film className="h-2.5 w-2.5" />}
                     {item.format}
                   </span>
+                  {item.tags && item.tags.length > 0 && (
+                    <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-[#1E2420]/75 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur-xs">
+                      <Tag className="h-2.5 w-2.5" />
+                      {item.tags.length}
+                    </span>
+                  )}
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-3">
                   <div>

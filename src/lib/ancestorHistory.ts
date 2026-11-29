@@ -336,7 +336,7 @@ export function generateAncestorHistory(data: FamilyTreeData, rootId: string): s
     const robert = nodeOf('I435');
     colonialBlocks.push(
       `### French Huguenot immigration to Virginia and Maryland\n` +
-        `The earliest documented immigrant in this lineage is ${personWithYears(benois.person, true)} (${describeNodeRelation(benois)}), whose French name was anglicized in colonial English records as Benjamin Brashear. Born in France during the early seventeenth-century persecution of French Reformed Protestants (Huguenots) under Louis XIII, he settled first in Nansemond County, Virginia${
+        `The earliest documented immigrant in this lineage is ${personWithYears(benois.person, true)} (${describeNodeRelation(benois)}), whose French name was anglicized in colonial English records as Benjamin Brashear. Born in France during the early seventeenth-century persecution of French Reformed Protestants (Huguenots), when King Louis XIII and Cardinal Richelieu eroded the 1598 Edict of Nantes and crushed the Protestant stronghold of La Rochelle in a 14-month siege (1627 to 1628), he settled first in Nansemond County, Virginia${
           robert ? `, where his son ${personWithYears(robert.person)} was born about 1646` : ''
         }. Around 1658 he relocated with ${
           maryR ? `his wife ${personWithYears(maryR.person)}` : 'his family'
@@ -345,6 +345,50 @@ export function generateAncestorHistory(data: FamilyTreeData, rootId: string): s
             ? ` Colonial headright records show a Brasseur paid Atlantic passage for a Mary Richford from England, and Huguenot genealogies place the couple in the Isle of Thanet, Kent, England before emigration, though Charles Brashear (*A Brashear(s) Family History*) notes that her maiden name rests on matching that headright entry rather than an explicit English marriage record.`
             : ''
         } On **December 4, 1662**, Governor Charles Calvert issued a formal proclamation of denization recorded in the *Archives of Maryland* (Vol. 3, p. 465), declaring Benois, his wife, and his children free denizens of Maryland. Before his death in May 1663, he served as a Calvert County commissioner and justice of the peace.`,
+    );
+  }
+
+  // Four-line fade-point and European origins summary when multiple ancestral lines appear
+  const fadeLines: string[] = [];
+  if (hasAny('I190', 'I436')) {
+    fadeLines.push(
+      `**Paternal Johnson line:** The Johnson surname stops in late-1800s Decatur County with ${
+        has('I190') ? personWithYears(nodeOf('I190')!.person) : 'William Johnson (1878 to c. 1905)'
+      }, while the connected Brashear branch reaches back to ${
+        has('I436') ? personWithYears(nodeOf('I436')!.person) : 'Benois Brasseuir (c. 1620, France)'
+      } alongside English and Scottish colonial kin (Creasy, Tydings, Dowell).`,
+    );
+  }
+  if (hasAny('I189', 'I448')) {
+    fadeLines.push(
+      `**Paternal Evans line:** The Evans surname reaches ${
+        has('I189') ? personWithYears(nodeOf('I189')!.person) : 'Thomas Evans (b. 1797, NC)'
+      } before fading in sparse pre-1850 North Carolina records, while connected Rains kin reach ${
+        has('I448') ? personWithYears(nodeOf('I448')!.person) : 'Henry Rains (c. 1730, Caroline Co., VA)'
+      } (pointing to Welsh, English, and Scots-Irish roots across Evans, Rains, Hays, and Graham).`,
+    );
+  }
+  if (hasAny('I40', 'I463')) {
+    fadeLines.push(
+      `**Maternal Goodwin line:** The Goodwin surname reaches ${
+        has('I40') ? personWithYears(nodeOf('I40')!.person) : 'Marcus L. Goodwin (b. 1850, TN)'
+      } in pre-Civil War West Tennessee, while connected Jarman and Meade ancestors reach ${
+        has('I463') ? personWithYears(nodeOf('I463')!.person) : 'Robert Jarman (c. 1679, Calvert Co., MD)'
+      } (pointing to English and Welsh origins across Goodwin, Sewell, Jarman, and Meade).`,
+    );
+  }
+  if (hasAny('I60', 'I459')) {
+    fadeLines.push(
+      `**Maternal Young line:** The Young surname stops with ${
+        has('I60') ? personWithYears(nodeOf('I60')!.person) : 'Martin Van Buren Young (b. 1856)'
+      } in the antebellum South, while the maternal Echols branch reaches ${
+        has('I459') ? personWithYears(nodeOf('I459')!.person) : 'John Echols (c. 1650, VA)'
+      } (remembered in an 1850 family history as an Englishman, alongside English and Scots-Irish kin like Hodges, Bailey, Moss, and Puckett).`,
+    );
+  }
+  if (fadeLines.length >= 2) {
+    colonialBlocks.push(
+      `### How far back each main line reaches\n${fadeLines.map((l) => `- ${l}`).join('\n')}`,
     );
   }
 
@@ -412,7 +456,7 @@ export function generateAncestorHistory(data: FamilyTreeData, rootId: string): s
     }
     if (mdBullets.length > 0) {
       colonialBlocks.push(
-        `### Colonial Maryland planters and immigrants (1659 to 1753)\n${mdBullets.map((b) => `- ${b}`).join('\n')}`,
+        `### Colonial Maryland planters and immigrants (1659 to 1753)\nFor roughly 90 years (three generations, late 1650s into the 1740s), these Chesapeake planter families raised tobacco for export to England across Calvert, Anne Arundel, Prince George's, Talbot, and Queen Anne's Counties until depleted coastal soils pushed younger generations southwest toward Virginia and Carolina:\n\n${mdBullets.map((b) => `- ${b}`).join('\n')}`,
       );
     }
   }
@@ -443,7 +487,7 @@ export function generateAncestorHistory(data: FamilyTreeData, rootId: string): s
           : ''
       } ${
         has('I445')
-          ? `${personLink(nodeOf('I445')!.person)} appeared on the 1748 Lunenburg County tithe list before moving to Newberry County, South Carolina (will proved June 1787), and a January 1799 Halifax County chancery suit names ${
+          ? `${personLink(nodeOf('I445')!.person)} farmed near Bradley Creek and appeared on the 1748 Lunenburg County tithe list before moving to Newberry County, South Carolina (will proved June 1787), and a January 1799 Halifax County chancery suit names ${
               has('I244') ? personLink(nodeOf('I244')!.person) : 'Jesse Hodges'
             } among his heirs.`
           : ''
@@ -456,7 +500,7 @@ export function generateAncestorHistory(data: FamilyTreeData, rootId: string): s
       .filter((n): n is AncestorNode => Boolean(n))
       .map((n) => personWithYears(n.person));
     vaLines.push(
-      `**Bedford County, Virginia (Creasy and Dowdy):** ${parts.join(', ')} farmed in the Blue Ridge foothills along Goose Creek, documented in Bedford County marriage bonds (1794) and the 1820 will of ${
+      `**Bedford County, Virginia (Creasy and Dowdy):** ${parts.join(', ')} farmed adjoining smallholdings in the Blue Ridge foothills along Goose Creek for three generations (1735 to 1830), raising corn, grain, and livestock, documented in Bedford County marriage bonds (1794) and the 1820 will of ${
         has('I442') ? personLink(nodeOf('I442')!.person) : 'John Creasy IV'
       }.${
         has('I443')
@@ -471,14 +515,14 @@ export function generateAncestorHistory(data: FamilyTreeData, rootId: string): s
       .filter((n): n is AncestorNode => Boolean(n))
       .map((n) => personWithYears(n.person));
     vaLines.push(
-      `**Halifax and Pittsylvania Counties, Virginia (Southside Piedmont):** ${parts.join(', ')} lived along the Virginia and North Carolina borderlands before pushing west into Tennessee.`,
+      `**Halifax and Pittsylvania Counties, Virginia (Southside Piedmont):** ${parts.join(', ')} worked yeoman farms along the Virginia and North Carolina borderlands before pushing west into Tennessee.`,
     );
   }
   if (hasAny('I448', 'I195')) {
     vaLines.push(
       `**Caroline County, Virginia:** ${
         has('I448') ? `${personWithYears(nodeOf('I448')!.person)} and his son ` : ''
-      }${has('I195') ? personWithYears(nodeOf('I195')!.person) : ''} originated in Tidewater Caroline County before moving south into Randolph County, North Carolina.`,
+      }${has('I195') ? personWithYears(nodeOf('I195')!.person) : ''} farmed in Tidewater Caroline County before moving south into Randolph County, North Carolina for fresh backcountry land.`,
     );
   }
   if (vaLines.length > 0) {
@@ -535,7 +579,15 @@ export function generateAncestorHistory(data: FamilyTreeData, rootId: string): s
     ncLines.push(`**Duplin, Onslow, and Craven Counties (Coastal Plain):** ${names.join(', ')} farmed in eastern North Carolina (with the Jarman line arriving from colonial Maryland) before moving to West Tennessee.`);
   }
   if (ncLines.length > 0) {
-    colonialBlocks.push(`### North Carolina Piedmont and Coastal Plain\n${ncLines.map((l) => `- ${l}`).join('\n')}`);
+    const ncCorridors: string[] = [];
+    if (hasAny('I269', 'I118', 'I120')) ncCorridors.push('Calvert and Talbot Counties, Maryland to Guilford County, North Carolina (1746 to 1782, Brashear and Nicks)');
+    if (hasAny('I463', 'I462', 'I283')) ncCorridors.push("Calvert and Queen Anne's Counties, Maryland to Duplin and Onslow Counties, North Carolina (1730 to 1761, Jarman and Meade)");
+    if (hasAny('I448', 'I195')) ncCorridors.push('Caroline County, Virginia to Guilford and Randolph Counties, North Carolina (by 1779, Henry and Anthony Rains)');
+    const corridorIntro =
+      ncCorridors.length >= 2
+        ? `Ancestral branches entered North Carolina along distinct colonial corridors: ${ncCorridors.join('; ')}.\n\n`
+        : '';
+    colonialBlocks.push(`### North Carolina Piedmont and Coastal Plain\n${corridorIntro}${ncLines.map((l) => `- ${l}`).join('\n')}`);
   }
 
   // Generic early origins fallback for lines outside the historical clusters above
@@ -1036,6 +1088,24 @@ export function generateAncestorHistory(data: FamilyTreeData, rootId: string): s
         `### Political alignments reflected in naming patterns\n` +
           `Because individual 19th-century voter rolls rarely survive for rural farmers, children's given names offer one of the clearest surviving clues to how families aligned in national politics:\n\n` +
           `| Relative | Born | Named after | Political context |\n| --- | --- | --- | --- |\n${namingRows.join('\n')}`,
+      );
+    }
+    const middleCallers = [...pedigree.values()]
+      .filter((n) => {
+        const nick = n.person.nickname?.trim().toLowerCase();
+        const parts = n.person.givenName.trim().split(/\s+/);
+        if (!nick || parts.length < 2) return false;
+        const rest = parts.slice(1).map((p) => p.toLowerCase());
+        return rest.includes(nick) || (nick === 'bird' && rest.includes('byrd'));
+      })
+      .sort((a, b) => (extractYear(a.person.birth?.date) ?? 9999) - (extractYear(b.person.birth?.date) ?? 9999));
+    if (middleCallers.length >= 2) {
+      const callerList = middleCallers
+        .map((n) => `${personWithYears(n.person, true)} ("${n.person.nickname}")`)
+        .join(', ');
+      blocks.push(
+        `### Going by middle names: a Southern naming tradition\n` +
+          `Middle names were rare in colonial America (under 5 percent before the Revolution) and spread rapidly during the 1800s. Across Virginia, the Carolinas, and Tennessee, English and Scots-Irish families recycled a small pool of ancestral first names and often paired them with surname-style middle names, making the middle name the everyday call name to tell relatives apart in daily life. In this lineage, that custom appears across multiple generations, including ${callerList}.`,
       );
     }
     if (churches.length > 0) {

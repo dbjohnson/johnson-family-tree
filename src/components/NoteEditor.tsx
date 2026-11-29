@@ -1,8 +1,10 @@
 import React, { useRef, useState } from 'react';
-import { Bold, Eye, Italic, Link2, List, Pencil, Quote } from 'lucide-react';
+import { Bold, Eye, Italic, Link2, List, Pencil, Quote, Save } from 'lucide-react';
 import { NoteContent } from './NoteContent.tsx';
 
 interface NoteEditorProps {
+  title?: string;
+  onTitleChange?: (next: string) => void;
   value: string;
   onChange: (next: string) => void;
   placeholder?: string;
@@ -14,6 +16,8 @@ interface NoteEditorProps {
 }
 
 export const NoteEditor: React.FC<NoteEditorProps> = ({
+  title = '',
+  onTitleChange,
   value,
   onChange,
   placeholder = 'Write a note... Supports links ([Label](https://...) or pasted URLs), **bold**, *italic*, and - lists',
@@ -21,7 +25,7 @@ export const NoteEditor: React.FC<NoteEditorProps> = ({
   autoFocus = false,
   onSubmit,
   onCancel,
-  submitLabel = 'Save Note',
+  submitLabel = 'Save note',
 }) => {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [preview, setPreview] = useState(false);
@@ -226,9 +230,29 @@ export const NoteEditor: React.FC<NoteEditorProps> = ({
         </div>
       )}
 
+      {/* Optional Note Title */}
+      {onTitleChange && !preview && (
+        <input
+          type="text"
+          value={title}
+          onChange={(e) => onTitleChange(e.target.value)}
+          onKeyDown={(e) => {
+            if (onSubmit && (e.metaKey || e.ctrlKey) && e.key === 'Enter' && value.trim()) {
+              e.preventDefault();
+              onSubmit();
+            }
+          }}
+          placeholder="Title (optional)"
+          className="block w-full border-b border-[#E7E0D3] bg-[#FFFDF9] px-2.5 py-1.5 text-xs font-semibold text-[#1E2420] placeholder:font-normal placeholder:text-[#969D98] outline-none"
+        />
+      )}
+
       {/* Body: Editor or Live Preview */}
       {preview ? (
         <div className="min-h-[82px] p-2.5">
+          {title.trim() && (
+            <div className="mb-1 text-xs font-semibold text-[#5C4426]">{title.trim()}</div>
+          )}
           {value.trim() ? (
             <NoteContent text={value} />
           ) : (
@@ -274,9 +298,11 @@ export const NoteEditor: React.FC<NoteEditorProps> = ({
                 type="button"
                 disabled={!value.trim()}
                 onClick={onSubmit}
-                className="rounded bg-[#2C5B46] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#224837] disabled:opacity-40"
+                title={submitLabel}
+                aria-label={submitLabel}
+                className="inline-flex h-7 w-7 items-center justify-center rounded bg-[#2C5B46] text-white hover:bg-[#224837] disabled:opacity-40"
               >
-                {submitLabel}
+                <Save className="h-3.5 w-3.5" />
               </button>
             )}
           </div>

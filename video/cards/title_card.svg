@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <rect width="1920" height="1080" fill="#16201B"/>
+  <rect x="44" y="44" width="1832" height="992" fill="none" stroke="#C9B382" stroke-opacity="0.42" stroke-width="2"/>
+  <rect x="58" y="58" width="1804" height="964" fill="none" stroke="#C9B382" stroke-opacity="0.22" stroke-width="1"/>
+  <text x="960" y="366" text-anchor="middle" font-family="Noto Sans" font-size="21" font-weight="600" letter-spacing="7" fill="#D5BA82">FROM THE JOHNSON FAMILY ARCHIVE</text>
+  <line x1="740" y1="398" x2="1180" y2="398" stroke="#C9B382" stroke-opacity="0.55" stroke-width="1.5"/>
+  <text x="960" y="498" text-anchor="middle" font-family="Liberation Serif" font-size="90" font-weight="700" letter-spacing="2" fill="#FAF6EE">The Johnson Family History</text>
+  <text x="960" y="574" text-anchor="middle" font-family="Liberation Serif" font-size="36" font-style="italic" fill="#DFD5C0">Twelve Generations from France and Britain to West Tennessee</text>
+  <line x1="820" y1="624" x2="1100" y2="624" stroke="#C9B382" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="960" y="680" text-anchor="middle" font-family="Noto Sans" font-size="23" font-weight="500" letter-spacing="5" fill="#C9B382">1620  ·  2026</text>
+</svg>

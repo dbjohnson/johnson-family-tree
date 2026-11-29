@@ -4,6 +4,7 @@ import type {
   FamilyTreeData,
   MediaCrop,
   MediaItem,
+  MediaPersonTag,
   MediaRef,
   Person,
   Sex,
@@ -30,6 +31,7 @@ function todayGedcomDate(): string {
 export interface NewPersonDraft {
   givenName: string;
   surname: string;
+  nickname?: string;
   sex: Sex;
   birthDate?: string;
   birthPlace?: string;
@@ -46,6 +48,7 @@ export function createPerson(
   const id = nextNumericId(data.people, 'I');
   const givenName = draft.givenName.trim();
   const surname = draft.surname.trim();
+  const nickname = draft.nickname?.trim() || undefined;
   const normBirthDate = normalizeDate(draft.birthDate).value;
   const normBirthPlace = normalizePlace(draft.birthPlace);
   const normDeathDate = normalizeDate(draft.deathDate).value;
@@ -56,6 +59,7 @@ export function createPerson(
     givenName,
     surname,
     fullName: formatFullName(givenName, surname),
+    ...(nickname ? { nickname } : {}),
     sex: draft.sex,
     ...(normBirthDate || normBirthPlace
       ? {
@@ -106,6 +110,7 @@ export function updatePerson(
   if (!existing) return data;
   const next = updater(existing);
   const fullName = formatFullName(next.givenName, next.surname);
+  const nickname = next.nickname?.trim() || undefined;
 
   const normEv = <T extends { date?: string; place?: string }>(ev?: T): T | undefined => {
     if (!ev) return undefined;
@@ -116,20 +121,27 @@ export function updatePerson(
     };
   };
 
+  const updated: Person = {
+    ...next,
+    birth: normEv(next.birth),
+    death: normEv(next.death),
+    burial: normEv(next.burial),
+    residences: next.residences.map((r) => normEv(r)!),
+    events: next.events.map((e) => normEv(e)!),
+    fullName,
+    changedDate: todayGedcomDate(),
+  };
+  if (nickname) {
+    updated.nickname = nickname;
+  } else {
+    delete updated.nickname;
+  }
+
   return {
     ...data,
     people: {
       ...data.people,
-      [personId]: {
-        ...next,
-        birth: normEv(next.birth),
-        death: normEv(next.death),
-        burial: normEv(next.burial),
-        residences: next.residences.map((r) => normEv(r)!),
-        events: next.events.map((e) => normEv(e)!),
-        fullName,
-        changedDate: todayGedcomDate(),
-      },
+      [personId]: updated,
     },
   };
 }
@@ -164,6 +176,22 @@ export function deletePerson(data: FamilyTreeData, personId: string): FamilyTree
     }
   }
 
+  const media: Record<string, MediaItem> = {};
+  for (const [mid, item] of Object.entries(data.media)) {
+    if (item.tags && item.tags.some((t) => t.personId === personId)) {
+      media[mid] = {
+        ...item,
+        tags: item.tags.map((t) => {
+          if (t.personId !== personId) return t;
+          const { personId: _removed, ...rest } = t;
+          return rest;
+        }),
+      };
+    } else {
+      media[mid] = item;
+    }
+  }
+
   const rootPersonId =
     data.meta.rootPersonId === personId ? Object.keys(people)[0] || '' : data.meta.rootPersonId;
 
@@ -172,6 +200,7 @@ export function deletePerson(data: FamilyTreeData, personId: string): FamilyTree
     meta: { ...data.meta, rootPersonId },
     people,
     families,
+    media,
   };
 }
 
@@ -732,16 +761,149 @@ export function updatePersonMediaCrop(
   };
 }
 
+export interface MediaPersonTagInput {
+  id?: string;
+  xPct: number;
+  yPct: number;
+  personId?: string;
+  label: string;
+}
+
+function nextTagId(existing: MediaPersonTag[]): string {
+  let max = 0;
+  for (const t of existing) {
+    const n = Number(t.id.replace(/^\D+/, ''));
+    if (!Number.isNaN(n) && n > max) max = n;
+  }
+  return `T${max + 1}`;
+}
+
+export function upsertMediaPersonTag(
+  data: FamilyTreeData,
+  mediaId: string,
+  tagInput: MediaPersonTagInput,
+  options: { linkToPerson?: boolean } = {},
+): FamilyTreeData {
+  const mediaItem = data.media[mediaId];
+  if (!mediaItem) return data;
+
+  const xPct = Number(Math.max(0, Math.min(100, tagInput.xPct)).toFixed(2));
+  const yPct = Number(Math.max(0, Math.min(100, tagInput.yPct)).toFixed(2));
+  const linkedPerson =
+    tagInput.personId && data.people[tagInput.personId]
+      ? data.people[tagInput.personId]
+      : undefined;
+  const label = tagInput.label.trim() || linkedPerson?.fullName || '';
+  if (!label) return data;
+
+  const existingTags = mediaItem.tags || [];
+  let nextTags: MediaPersonTag[];
+
+  if (tagInput.id && existingTags.some((t) => t.id === tagInput.id)) {
+    // Update existing tag by ID (e.g. repositioning or relabeling)
+    nextTags = existingTags.map((t) =>
+      t.id === tagInput.id
+        ? {
+            id: t.id,
+            xPct,
+            yPct,
+            ...(linkedPerson ? { personId: linkedPerson.id } : {}),
+            label,
+          }
+        : t,
+    );
+    // Avoid creating duplicate tags for the same person on the same photo
+    if (linkedPerson) {
+      nextTags = nextTags.filter(
+        (t) => t.id === tagInput.id || t.personId !== linkedPerson.id,
+      );
+    }
+  } else if (linkedPerson && existingTags.some((t) => t.personId === linkedPerson.id)) {
+    // Re-tagging someone already tagged on this photo moves their existing pin
+    nextTags = existingTags.map((t) =>
+      t.personId === linkedPerson.id
+        ? { id: t.id, xPct, yPct, personId: linkedPerson.id, label }
+        : t,
+    );
+  } else {
+    const newTag: MediaPersonTag = {
+      id: tagInput.id?.trim() || nextTagId(existingTags),
+      xPct,
+      yPct,
+      ...(linkedPerson ? { personId: linkedPerson.id } : {}),
+      label,
+    };
+    nextTags = [...existingTags, newTag];
+  }
+
+  let nextPeople = data.people;
+  const shouldLink = options.linkToPerson !== false;
+  if (shouldLink && linkedPerson && !linkedPerson.media.some((m) => m.mediaId === mediaId)) {
+    nextPeople = {
+      ...data.people,
+      [linkedPerson.id]: {
+        ...linkedPerson,
+        media: [...linkedPerson.media, { mediaId }],
+        changedDate: todayGedcomDate(),
+      },
+    };
+  }
+
+  return {
+    ...data,
+    meta: { ...data.meta, updatedAt: new Date().toISOString() },
+    people: nextPeople,
+    media: {
+      ...data.media,
+      [mediaId]: {
+        ...mediaItem,
+        tags: nextTags,
+      },
+    },
+  };
+}
+
+export function removeMediaPersonTag(
+  data: FamilyTreeData,
+  mediaId: string,
+  tagId: string,
+): FamilyTreeData {
+  const mediaItem = data.media[mediaId];
+  if (!mediaItem || !mediaItem.tags) return data;
+  const nextTags = mediaItem.tags.filter((t) => t.id !== tagId);
+  if (nextTags.length === mediaItem.tags.length) return data;
+
+  const { tags: _prev, ...rest } = mediaItem;
+  return {
+    ...data,
+    meta: { ...data.meta, updatedAt: new Date().toISOString() },
+    media: {
+      ...data.media,
+      [mediaId]: nextTags.length > 0 ? { ...rest, tags: nextTags } : rest,
+    },
+  };
+}
+
 export function getMediaBacklinks(data: FamilyTreeData): Map<string, Person[]> {
   const map = new Map<string, Map<string, Person>>();
+  const addLink = (mediaId: string, person: Person) => {
+    let set = map.get(mediaId);
+    if (!set) {
+      set = new Map<string, Person>();
+      map.set(mediaId, set);
+    }
+    set.set(person.id, person);
+  };
   for (const person of Object.values(data.people)) {
     for (const entry of getAllMediaForPerson(data, person.id)) {
-      let set = map.get(entry.media.id);
-      if (!set) {
-        set = new Map<string, Person>();
-        map.set(entry.media.id, set);
+      addLink(entry.media.id, person);
+    }
+  }
+  for (const media of Object.values(data.media)) {
+    for (const tag of media.tags || []) {
+      if (tag.personId && data.people[tag.personId]) {
+        addLink(media.id, data.people[tag.personId]);
       }
-      set.set(person.id, person);
     }
   }
   const out = new Map<string, Person[]>();

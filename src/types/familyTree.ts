@@ -52,18 +52,26 @@ export interface CustomEvent {
   citations?: Citation[];
 }
 
+export interface PersonNoteObject {
+  title?: string;
+  body: string;
+}
+
+export type PersonNote = string | PersonNoteObject;
+
 export interface Person {
   id: string;
   givenName: string;
   surname: string;
   fullName: string;
+  nickname?: string;
   sex: Sex;
   birth?: EventDetail;
   death?: DeathDetail;
   burial?: EventDetail;
   residences: ResidenceEvent[];
   events: CustomEvent[];
-  notes: string[];
+  notes: PersonNote[];
   ancestorHistory?: string;
   nameCitations: Citation[];
   citations: Citation[];
@@ -120,6 +128,18 @@ export interface MediaHighlight {
   lineEnd?: number;
 }
 
+export interface MediaPersonTag {
+  id: string;
+  /** Horizontal anchor as percentage of source image width (0-100). */
+  xPct: number;
+  /** Vertical anchor as percentage of source image height (0-100). */
+  yPct: number;
+  /** Linked person record ID in data.people, when tagged to a tree member. */
+  personId?: string;
+  /** Display label (synced with linked person name, or custom name if not in tree). */
+  label: string;
+}
+
 export interface MediaCrop {
   /** Horizontal focal center as percentage of source image width (0-100). */
   x: number;
@@ -149,6 +169,7 @@ export interface MediaItem {
   iconFile?: string; // Optional cropped face icon path (e.g. ./media/icons/I1-face.jpg) for avatars
   iconCrop?: MediaCrop; // Legacy fallback crop on the media item; per-person crops live on MediaRef.crop
   highlights?: MediaHighlight[];
+  tags?: MediaPersonTag[];
 }
 
 export interface TreeMeta {

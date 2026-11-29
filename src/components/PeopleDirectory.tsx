@@ -103,7 +103,8 @@ export const PeopleDirectory: React.FC<PeopleDirectoryProps> = ({
         if (!pLines.some((l) => l.slot === lineFilter)) return false;
       }
       if (q) {
-        const hay = `${p.fullName} ${p.id} ${p.birth?.date || ''} ${p.birth?.place || ''} ${p.death?.date || ''} ${p.death?.place || ''}`.toLowerCase();
+        const nickFull = p.nickname ? `${p.nickname} ${p.surname}` : '';
+        const hay = `${p.fullName} ${p.nickname || ''} ${nickFull} ${p.id} ${p.birth?.date || ''} ${p.birth?.place || ''} ${p.death?.date || ''} ${p.death?.place || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -307,6 +308,11 @@ export const PeopleDirectory: React.FC<PeopleDirectoryProps> = ({
                           />
                         )}
                         <span className="font-semibold text-[#1E2420]">{p.fullName}</span>
+                        {p.nickname && (
+                          <span className="rounded bg-[#2C5B46]/10 px-1.5 py-0.5 text-[10px] font-medium text-[#2C5B46]">
+                            "{p.nickname}"
+                          </span>
+                        )}
                         {isUnlinked && (
                           <span
                             title="Not connected to the main family tree"

@@ -34,9 +34,11 @@ import type {
   MediaCrop,
   MediaItem,
   Person,
+  PersonNote,
   ResidenceEvent,
   Sex,
 } from '../types/familyTree.ts';
+import { getNoteBody, getNoteTitle, toPersonNote } from '../lib/noteFormat.ts';
 import {
   formatLifespan,
   getMediaAssetUrl,
@@ -62,6 +64,8 @@ import { NoteEditor } from './NoteEditor.tsx';
 import { PersonAvatar } from './PersonAvatar.tsx';
 import { PortraitCropModal } from './PortraitCropModal.tsx';
 import { AttachMediaModal } from './AttachMediaModal.tsx';
+import type { LightboxMediaEntry } from './MediaLightbox.tsx';
+import { MigrationView } from './MigrationView.tsx';
 
 interface PersonDrawerProps {
   data: FamilyTreeData;
@@ -78,7 +82,7 @@ interface PersonDrawerProps {
   onUpdateMarriage: (familyId: string, date: string, place: string) => void;
   onUnlinkChild: (familyId: string, childId: string) => void;
   onOpenAddRelative: (anchorPersonId: string, kind: RelativeKind, preferredFamilyId?: string) => void;
-  onOpenMedia: (item: MediaItem, contextNote?: string) => void;
+  onOpenMedia: (item: MediaItem, contextNote?: string, gallery?: LightboxMediaEntry[]) => void;
   onUploadMediaForPerson: (personId: string, file: File) => Promise<void>;
   onUpdateMediaCrop?: (personId: string, mediaId: string, crop: MediaCrop | undefined) => void;
 }
@@ -129,8 +133,10 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
   const [uploading, setUploading] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [addingNote, setAddingNote] = useState(false);
+  const [newNoteTitle, setNewNoteTitle] = useState('');
   const [newNoteText, setNewNoteText] = useState('');
   const [editingNoteIdx, setEditingNoteIdx] = useState<number | null>(null);
+  const [editingNoteTitle, setEditingNoteTitle] = useState('');
   const [editingNoteText, setEditingNoteText] = useState('');
   const [editingHistory, setEditingHistory] = useState(false);
   const [historyDraft, setHistoryDraft] = useState('');
@@ -143,6 +149,7 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
   const [draft, setDraft] = useState({
     givenName: '',
     surname: '',
+    nickname: '',
     sex: 'U' as Sex,
     birthDate: '',
     birthPlace: '',
@@ -152,7 +159,7 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
     deathCause: '',
     burialDate: '',
     burialPlace: '',
-    notes: [] as string[],
+    notes: [] as Array<{ title: string; body: string }>,
     residences: [] as ResidenceEvent[],
     events: [] as CustomEvent[],
   });
@@ -162,6 +169,7 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
     setDraft({
       givenName: person.givenName,
       surname: person.surname,
+      nickname: person.nickname || '',
       sex: person.sex,
       birthDate: person.birth?.date || '',
       birthPlace: person.birth?.place || '',
@@ -171,7 +179,7 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
       deathCause: person.death?.cause || '',
       burialDate: person.burial?.date || '',
       burialPlace: person.burial?.place || '',
-      notes: [...person.notes],
+      notes: person.notes.map((n) => ({ title: getNoteTitle(n), body: getNoteBody(n) })),
       residences: person.residences.map((r) => ({ ...r })),
       events: person.events.map((e) => ({ ...e })),
     });
@@ -179,8 +187,10 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
     setEditingMarriageFamId(null);
     setShowAttachExisting(false);
     setAddingNote(false);
+    setNewNoteTitle('');
     setNewNoteText('');
     setEditingNoteIdx(null);
+    setEditingNoteTitle('');
     setEditingNoteText('');
     setEditingHistory(false);
     setHistoryDraft('');
@@ -247,6 +257,14 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
   const allMedia: PersonMediaEntry[] = useMemo(
     () => (person ? getAllMediaForPerson(data, person.id) : []),
     [data, person],
+  );
+
+  const imageGallery: LightboxMediaEntry[] = useMemo(
+    () =>
+      allMedia
+        .filter((entry) => !isDocumentMedia(entry.media) && !isVideoMedia(entry.media))
+        .map((entry) => ({ item: entry.media, contextNote: entry.context })),
+    [allMedia],
   );
 
   const timeline = useMemo<TimelineItem[]>(() => {
@@ -364,6 +382,7 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
       ...prev,
       givenName: draft.givenName.trim(),
       surname: draft.surname.trim(),
+      nickname: draft.nickname.trim() || undefined,
       sex: draft.sex,
       birth:
         draft.birthDate.trim() || draft.birthPlace.trim() || prev.birth?.citations?.length
@@ -390,7 +409,9 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
               place: draft.burialPlace.trim() || undefined,
             }
           : undefined,
-      notes: draft.notes.map((n) => n.trim()).filter(Boolean),
+      notes: draft.notes
+        .map((n) => toPersonNote(n.title, n.body))
+        .filter((n): n is PersonNote => n !== null),
       residences: draft.residences.filter((r) => r.date?.trim() || r.place?.trim()),
       events: draft.events.filter((ev) => ev.type.trim() || ev.description?.trim()),
     }));
@@ -508,6 +529,11 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
                   {person.fullName}
                 </h2>
               </div>
+              {person.nickname && (
+                <div className="mt-0.5 truncate text-xs font-medium text-[#2C5B46]">
+                  Known as "{person.nickname}"
+                </div>
+              )}
               <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-[#646D67]">
                 {lifespan && <span className="font-medium text-[#37403A]">{lifespan}</span>}
                 {relationshipLabel && (
@@ -699,6 +725,7 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
                     type="button"
                     onClick={() => {
                       setEditingNoteIdx(null);
+                      setNewNoteTitle('');
                       setNewNoteText('');
                       setAddingNote(true);
                     }}
@@ -712,22 +739,26 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
               {addingNote && (
                 <div className="mb-2.5">
                   <NoteEditor
+                    title={newNoteTitle}
+                    onTitleChange={setNewNoteTitle}
                     value={newNoteText}
                     onChange={setNewNoteText}
                     autoFocus
-                    submitLabel="Save Note"
+                    submitLabel="Save note"
                     onCancel={() => {
                       setAddingNote(false);
+                      setNewNoteTitle('');
                       setNewNoteText('');
                     }}
                     onSubmit={() => {
-                      const trimmed = newNoteText.trim();
-                      if (!trimmed) return;
+                      const nextNote = toPersonNote(newNoteTitle, newNoteText);
+                      if (!nextNote) return;
                       onUpdatePerson(person.id, (p) => ({
                         ...p,
-                        notes: [...p.notes, trimmed],
+                        notes: [...p.notes, nextNote],
                       }));
                       setAddingNote(false);
+                      setNewNoteTitle('');
                       setNewNoteText('');
                     }}
                   />
@@ -740,27 +771,33 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
                 </div>
               ) : (
                 <div className="space-y-2.5">
-                  {person.notes.map((n, i) =>
-                    editingNoteIdx === i ? (
+                  {person.notes.map((n, i) => {
+                    const noteTitle = getNoteTitle(n);
+                    const noteBody = getNoteBody(n);
+                    return editingNoteIdx === i ? (
                       <NoteEditor
                         key={i}
+                        title={editingNoteTitle}
+                        onTitleChange={setEditingNoteTitle}
                         value={editingNoteText}
                         onChange={setEditingNoteText}
                         autoFocus
-                        submitLabel="Update"
+                        submitLabel="Save note"
                         onCancel={() => {
                           setEditingNoteIdx(null);
+                          setEditingNoteTitle('');
                           setEditingNoteText('');
                         }}
                         onSubmit={() => {
-                          const trimmed = editingNoteText.trim();
+                          const nextNote = toPersonNote(editingNoteTitle, editingNoteText);
                           onUpdatePerson(person.id, (p) => ({
                             ...p,
-                            notes: trimmed
-                              ? p.notes.map((item, idx) => (idx === i ? trimmed : item))
+                            notes: nextNote
+                              ? p.notes.map((item, idx) => (idx === i ? nextNote : item))
                               : p.notes.filter((_, idx) => idx !== i),
                           }));
                           setEditingNoteIdx(null);
+                          setEditingNoteTitle('');
                           setEditingNoteText('');
                         }}
                       />
@@ -769,8 +806,13 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
                         key={i}
                         className="group relative rounded-lg border border-[#E8DEC9]/80 bg-[#FFFDF9]/80 p-2.5 pr-12"
                       >
+                        {noteTitle && (
+                          <div className="mb-1 text-xs font-semibold text-[#6F4C24]">
+                            {noteTitle}
+                          </div>
+                        )}
                         <NoteContent
-                          text={n}
+                          text={noteBody}
                           treeData={data}
                           onSelectPerson={onSelectPerson}
                           onOpenMediaById={handleOpenMediaById}
@@ -782,7 +824,8 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
                               onClick={() => {
                                 setAddingNote(false);
                                 setEditingNoteIdx(i);
-                                setEditingNoteText(n);
+                                setEditingNoteTitle(noteTitle);
+                                setEditingNoteText(noteBody);
                               }}
                               title="Edit note"
                               className="rounded p-1 text-[#7D847E] hover:bg-[#EFE9DC] hover:text-[#2C5B46]"
@@ -805,8 +848,8 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
                           </div>
                         )}
                       </div>
-                    ),
-                  )}
+                    );
+                  })}
                 </div>
               )}
             </section>
@@ -1259,7 +1302,13 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
                     >
                       <button
                         type="button"
-                        onClick={() => onOpenMedia(entry.media, entry.context)}
+                        onClick={() =>
+                          onOpenMedia(
+                            entry.media,
+                            entry.context,
+                            !isDoc && !isVideo ? imageGallery : undefined,
+                          )
+                        }
                         className="relative block h-28 w-full overflow-hidden bg-[#F1ECE2]"
                       >
                         {isDoc ? (
@@ -1368,6 +1417,18 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
                   className="mt-1 w-full rounded-lg border border-[#D8D0C2] bg-white px-2.5 py-1.5 text-sm outline-none focus:border-[#2C5B46]"
                 />
               </div>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-semibold text-[#4E5751]">
+                Known as / Nickname
+              </label>
+              <input
+                value={draft.nickname}
+                onChange={(e) => setDraft((d) => ({ ...d, nickname: e.target.value }))}
+                placeholder="e.g. Bryan, Pap, Polly (call name or nickname)"
+                className="mt-1 w-full rounded-lg border border-[#D8D0C2] bg-white px-2.5 py-1.5 text-sm outline-none focus:border-[#2C5B46]"
+              />
             </div>
 
             <div>
@@ -1628,7 +1689,7 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
                 </span>
                 <button
                   type="button"
-                  onClick={() => setDraft((d) => ({ ...d, notes: [...d.notes, ''] }))}
+                  onClick={() => setDraft((d) => ({ ...d, notes: [...d.notes, { title: '', body: '' }] }))}
                   className="text-[11px] font-medium text-[#2C5B46] hover:underline"
                 >
                   + Add Note
@@ -1649,11 +1710,18 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
                   </div>
                   <NoteEditor
                     rows={3}
-                    value={n}
+                    title={n.title}
+                    onTitleChange={(nextTitle) =>
+                      setDraft((d) => ({
+                        ...d,
+                        notes: d.notes.map((item, idx) => (idx === i ? { ...item, title: nextTitle } : item)),
+                      }))
+                    }
+                    value={n.body}
                     onChange={(val) =>
                       setDraft((d) => ({
                         ...d,
-                        notes: d.notes.map((item, idx) => (idx === i ? val : item)),
+                        notes: d.notes.map((item, idx) => (idx === i ? { ...item, body: val } : item)),
                       }))
                     }
                   />
@@ -1743,7 +1811,7 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
           }}
         >
           <div
-            className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#DDD5C7] bg-[#FFFDF9] shadow-2xl"
+            className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#DDD5C7] bg-[#FFFDF9] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5DDD0] bg-[#FAF6EE] px-6 py-3.5">
@@ -1852,6 +1920,26 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
                   className="space-y-3 text-[14px] leading-7"
                   treeData={data}
                   showToc
+                  bottomLabel="Interactive migration map"
+                  bottomSlot={
+                    <MigrationView
+                      data={data}
+                      rootPersonId={person.id}
+                      selectedPersonId={person.id}
+                      embedded
+                      onSelectPerson={(targetId) => {
+                        setHistoryReaderOpen(false);
+                        setEditingHistory(false);
+                        onSelectPerson(targetId);
+                      }}
+                      onFocusInTree={(targetId) => {
+                        setHistoryReaderOpen(false);
+                        setEditingHistory(false);
+                        onSelectPerson(targetId);
+                        onFocusPerson(targetId);
+                      }}
+                    />
+                  }
                   onSelectPerson={(targetId) => {
                     setHistoryReaderOpen(false);
                     setEditingHistory(false);
@@ -1893,7 +1981,14 @@ const RelativeChip: React.FC<{
       <div className="flex min-w-0 items-center gap-2">
         <span className={`h-2 w-2 shrink-0 rounded-full ${dot}`} />
         <div className="min-w-0">
-          <div className="truncate text-xs font-semibold text-[#1E2420]">{person.fullName}</div>
+          <div className="flex items-center gap-1.5">
+            <span className="truncate text-xs font-semibold text-[#1E2420]">{person.fullName}</span>
+            {person.nickname && (
+              <span className="shrink-0 rounded bg-[#2C5B46]/10 px-1 py-0.5 text-[10px] font-medium text-[#2C5B46]">
+                "{person.nickname}"
+              </span>
+            )}
+          </div>
           {life && <div className="truncate text-[10px] text-[#727A74]">{life}</div>}
         </div>
       </div>

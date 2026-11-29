@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { BookOpen, Calendar, ExternalLink, FileText, Globe, List, MapPin } from 'lucide-react';
 import type { FamilyTreeData, MediaItem, Person } from '../types/familyTree.ts';
 import { formatLifespan, formatShortPlace } from '../lib/dates.ts';
-import { parseNoteBlocks, type InlineToken } from '../lib/noteFormat.ts';
+import { getNoteBody, parseNoteBlocks, type InlineToken } from '../lib/noteFormat.ts';
 import { describeRelationship, getGrandparentalLinesForPerson } from '../lib/relationships.ts';
 import { getPrimaryPortrait } from '../lib/treeOps.ts';
 import {
@@ -21,6 +21,8 @@ interface NoteContentProps {
   className?: string;
   treeData?: FamilyTreeData;
   showToc?: boolean;
+  bottomSlot?: React.ReactNode;
+  bottomLabel?: string;
   onSelectPerson?: (personId: string) => void;
   onOpenMediaById?: (mediaId: string) => void;
   peopleById?: Record<string, Person>;
@@ -39,9 +41,9 @@ type HoverCardState =
   | { kind: 'wiki'; slug: string; fallbackLabel: string; rect: AnchorRect };
 
 function extractPlainSummary(person: Person): string {
-  const firstNote = person.notes.find((n) => n.trim().length > 0);
+  const firstNote = person.notes.find((n) => getNoteBody(n).trim().length > 0);
   if (!firstNote) return '';
-  let text = firstNote
+  let text = getNoteBody(firstNote)
     .replace(/^\s*\*\*Summary\.\*\*\s*/i, '')
     .replace(/\*\*\[([^\]]+)\]\([^)]+\)\*\*/g, '$1')
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
@@ -439,6 +441,8 @@ export const NoteContent: React.FC<NoteContentProps> = ({
   className = '',
   treeData,
   showToc = false,
+  bottomSlot,
+  bottomLabel,
   onSelectPerson,
   onOpenMediaById,
   peopleById,
@@ -447,6 +451,7 @@ export const NoteContent: React.FC<NoteContentProps> = ({
   const [hoverState, setHoverState] = useState<HoverCardState | null>(null);
   const hoverTimerRef = useRef<number | null>(null);
   const headingRefs = useRef<Record<number, HTMLDivElement | null>>({});
+  const bottomSlotRef = useRef<HTMLDivElement | null>(null);
 
   const clearHoverTimer = () => {
     if (hoverTimerRef.current !== null) {
@@ -536,9 +541,31 @@ export const NoteContent: React.FC<NoteContentProps> = ({
               </button>
             </li>
           ))}
+          {bottomSlot && bottomLabel && (
+            <li>
+              <button
+                type="button"
+                onClick={() => {
+                  bottomSlotRef.current?.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start',
+                  });
+                }}
+                className="cursor-pointer text-left text-xs font-medium text-[#2C5B46] underline decoration-[#2C5B46]/35 underline-offset-2 transition hover:text-[#1D4030] hover:decoration-[#2C5B46]"
+              >
+                {bottomLabel}
+              </button>
+            </li>
+          )}
         </ul>
       </nav>
     ) : null;
+
+  const bottomNode = bottomSlot ? (
+    <div ref={bottomSlotRef} className="scroll-mt-3 pt-4">
+      {bottomSlot}
+    </div>
+  ) : null;
 
   const resolvedPeople = treeData?.people || peopleById;
   const resolvedMedia = treeData?.media || mediaById;
@@ -654,6 +681,7 @@ export const NoteContent: React.FC<NoteContentProps> = ({
               );
           }
         })}
+        {bottomNode}
       </div>
 
       {hoverState?.kind === 'person' && (
