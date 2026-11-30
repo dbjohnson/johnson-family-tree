@@ -2,6 +2,7 @@ import React, { useId, useMemo } from 'react';
 import { US_STATES_GEO } from '../lib/migration.ts';
 import { EUROPE_COUNTRIES_GEO } from '../lib/europeGeo.ts';
 import {
+  EVENT_MARKER_COLOR,
   INSET_LINE_COLORS,
   type HistoryInsetMapSpec,
 } from '../lib/historyInsetMaps.ts';
@@ -226,7 +227,7 @@ export const HistoryInsetMap: React.FC<HistoryInsetMapProps> = ({ spec }) => {
   }, [spec]);
 
   return (
-    <figure className="my-3 overflow-hidden rounded-xl border border-[#D8D0C2] bg-[#FAF6EE] shadow-sm dark:border-[#343C37] dark:bg-[#19201C]">
+    <figure className="history-print-map my-3 overflow-hidden rounded-xl border border-[#D8D0C2] bg-[#FAF6EE] shadow-sm dark:border-[#343C37] dark:bg-[#19201C]">
       <svg
         viewBox={`0 0 ${SVG_W} ${SVG_H}`}
         className="block h-auto w-full"
@@ -270,7 +271,7 @@ export const HistoryInsetMap: React.FC<HistoryInsetMapProps> = ({ spec }) => {
                   color: INSET_LINE_COLORS[lineKey].pillDot,
                 })),
                 ...(rendered.hasEventPins
-                  ? [{ key: 'event', label: 'Event', color: '#D5D0C5', diamond: true }]
+                  ? [{ key: 'event', label: 'Event', color: EVENT_MARKER_COLOR, diamond: true }]
                   : []),
               ];
               const compact = items.length >= 5;
@@ -291,6 +292,8 @@ export const HistoryInsetMap: React.FC<HistoryInsetMapProps> = ({ spec }) => {
                       <polygon
                         points={compact ? '3.5,-3.8 7.3,0 3.5,3.8 -0.3,0' : '4,-4.2 8.2,0 4,4.2 -0.2,0'}
                         fill={item.color}
+                        stroke="#D5D0C5"
+                        strokeWidth={1.25}
                       />
                     ) : (
                       <circle cx={compact ? 3.5 : 4} cy={0} r={compact ? 3.2 : 3.5} fill={item.color} />
@@ -442,23 +445,10 @@ export const HistoryInsetMap: React.FC<HistoryInsetMapProps> = ({ spec }) => {
             return (
               <g key={pin.key}>
                 {pin.shape === 'diamond' ? (
-                  pin.col2 ? (
-                    <>
-                      <polygon
-                        points={`${pin.px},${(pin.py - dr).toFixed(1)} ${(pin.px - dr).toFixed(1)},${pin.py} ${pin.px},${(pin.py + dr).toFixed(1)}`}
-                        fill={pin.col}
-                      />
-                      <polygon
-                        points={`${pin.px},${(pin.py - dr).toFixed(1)} ${(pin.px + dr).toFixed(1)},${pin.py} ${pin.px},${(pin.py + dr).toFixed(1)}`}
-                        fill={pin.col2}
-                      />
-                    </>
-                  ) : (
-                    <polygon
-                      points={`${pin.px},${(pin.py - dr).toFixed(1)} ${(pin.px + dr).toFixed(1)},${pin.py} ${pin.px},${(pin.py + dr).toFixed(1)} ${(pin.px - dr).toFixed(1)},${pin.py}`}
-                      fill={pin.col}
-                    />
-                  )
+                  <polygon
+                    points={`${pin.px},${(pin.py - dr).toFixed(1)} ${(pin.px + dr).toFixed(1)},${pin.py} ${pin.px},${(pin.py + dr).toFixed(1)} ${(pin.px - dr).toFixed(1)},${pin.py}`}
+                    fill={EVENT_MARKER_COLOR}
+                  />
                 ) : pin.col2 ? (
                   <>
                     <path

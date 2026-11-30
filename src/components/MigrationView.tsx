@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useId, useMemo, useState } from 'react';
 import {
   ArrowRight,
   Compass,
@@ -961,5 +961,229 @@ export const MigrationView: React.FC<MigrationViewProps> = ({
         </section>
       </div>
     </div>
+  );
+};
+
+const PRINT_LINE_COLORS: Record<MigrationLineKey, string> = {
+  'paternal-grandfather': '#2c5b46',
+  'paternal-grandmother': '#2e6a8a',
+  'maternal-grandfather': '#b87324',
+  'maternal-grandmother': '#a94a42',
+  combined: '#634f94',
+};
+
+export const StaticMigrationMap: React.FC<{
+  data: FamilyTreeData;
+  rootPersonId?: string;
+}> = ({ data, rootPersonId }) => {
+  const rootId = rootPersonId || data.meta.rootPersonId;
+  const rawUid = useId();
+  const uid = `mig-print-${rawUid.replace(/[^a-zA-Z0-9_-]/g, '')}`;
+
+  const dataset = useMemo(() => buildMigrationData(data, rootId, 'ancestors'), [data, rootId]);
+
+  const statePaths = useMemo(
+    () =>
+      US_STATES_GEO.map((st) => ({
+        abbr: st.abbr,
+        d: st.rings
+          .map(
+            (ring) =>
+              ring
+                .map((pt, i) => `${i === 0 ? 'M' : 'L'}${projectLonLat(pt[0], pt[1]).join(',')}`)
+                .join(' ') + ' Z',
+          )
+          .join(' '),
+        labelPos: st.label ? projectLonLat(st.label[0], st.label[1]) : null,
+      })),
+    [],
+  );
+
+  if (dataset.hubs.length === 0) return null;
+
+  const hasCombined = dataset.hubs.some((h) => h.spec.id !== 'westtn' && h.lineSlots.length !== 1);
+
+  return (
+    <section className="history-print-map mt-5 pt-2">
+      <div className="history-print-heading mb-2 font-display text-xl font-bold leading-snug tracking-tight text-[#1E2420]">
+        Ancestral migration map
+      </div>
+      <figure className="overflow-hidden rounded-xl border border-[#CFC6B6] bg-[#FAF6EE]">
+        <div className="flex flex-wrap items-center justify-between gap-2 bg-[#18221D] px-4 py-2">
+          <span className="text-[10.5px] font-bold tracking-[0.14em] text-[#D5BA82] uppercase">
+            ANCESTRAL MIGRATION ROUTES · {dataset.minYear} TO {dataset.maxYear}
+          </span>
+          <span className="text-[10px] text-[#D5D0C5]">
+            {dataset.hubs.length} hubs · {dataset.routes.length} documented routes
+          </span>
+        </div>
+
+        <svg
+          viewBox="0 0 700 410"
+          className="block h-auto w-full"
+          style={{ backgroundColor: '#e7eff2' }}
+          role="img"
+          aria-label={`Static ancestral migration map from ${dataset.minYear} to ${dataset.maxYear}`}
+        >
+          <defs>
+            <clipPath id={`${uid}-clip`}>
+              <rect x="0" y="0" width="700" height="410" />
+            </clipPath>
+            {(Object.keys(PRINT_LINE_COLORS) as MigrationLineKey[]).map((key) => (
+              <marker
+                key={key}
+                id={`${uid}-arrow-${key}`}
+                viewBox="0 0 10 10"
+                refX="8.5"
+                refY="5"
+                markerWidth="5.5"
+                markerHeight="5.5"
+                orient="auto-start-reverse"
+              >
+                <path d="M 0 1.2 L 9.5 5 L 0 8.8 L 2.2 5 z" fill={PRINT_LINE_COLORS[key]} />
+              </marker>
+            ))}
+          </defs>
+
+          <g clipPath={`url(#${uid}-clip)`}>
+            <g>
+              {statePaths.map((st) => (
+                <g key={st.abbr}>
+                  <path
+                    d={st.d}
+                    fill="#f6f1e6"
+                    stroke="#c9bfa9"
+                    strokeWidth={0.9}
+                    strokeLinejoin="round"
+                  />
+                  {st.labelPos &&
+                    st.labelPos[0] > 18 &&
+                    st.labelPos[0] < 682 &&
+                    st.labelPos[1] > 16 &&
+                    st.labelPos[1] < 398 && (
+                      <text
+                        x={st.labelPos[0]}
+                        y={st.labelPos[1]}
+                        textAnchor="middle"
+                        fontSize={9}
+                        fontWeight={600}
+                        fill="#7a827c"
+                        opacity={0.75}
+                      >
+                        {st.abbr}
+                      </text>
+                    )}
+                </g>
+              ))}
+            </g>
+
+            <g>
+              {dataset.routes.map((route) => {
+                const fromHub = dataset.hubById[route.fromHubId];
+                const toHub = dataset.hubById[route.toHubId];
+                if (!fromHub || !toHub) return null;
+
+                const pFrom = projectLonLat(fromHub.spec.lon, fromHub.spec.lat);
+                const pTo = projectLonLat(toHub.spec.lon, toHub.spec.lat);
+                const segDist = Math.hypot(pTo[0] - pFrom[0], pTo[1] - pFrom[1]) || 1;
+                const toHubRadius =
+                  toHub.spec.id === 'westtn'
+                    ? 9
+                    : Math.min(7.5, 3.8 + Math.sqrt(toHub.people.length) * 0.7);
+                const maxT = Math.max(0.62, Math.min(0.96, 1 - (toHubRadius + 4.5) / segDist));
+                const partial = buildPartialQuadPath(
+                  fromHub.spec.lon,
+                  fromHub.spec.lat,
+                  toHub.spec.lon,
+                  toHub.spec.lat,
+                  route.curve,
+                  maxT,
+                );
+                const strokeWidth = Math.min(3.2, 1.5 + route.moves.length * 0.25);
+
+                return (
+                  <path
+                    key={route.id}
+                    d={partial.d}
+                    fill="none"
+                    stroke={PRINT_LINE_COLORS[route.lineKey]}
+                    strokeWidth={strokeWidth}
+                    strokeOpacity={0.85}
+                    strokeDasharray={route.dashed ? '5 4' : undefined}
+                    strokeLinecap="round"
+                    markerEnd={`url(#${uid}-arrow-${route.lineKey})`}
+                  />
+                );
+              })}
+            </g>
+
+            <g>
+              {dataset.hubs.map((hub) => {
+                const [x, y] = projectLonLat(hub.spec.lon, hub.spec.lat);
+                const colorKey: MigrationLineKey =
+                  hub.lineSlots.length === 1 ? hub.lineSlots[0] : 'combined';
+                const dotColor =
+                  hub.spec.id === 'westtn'
+                    ? PRINT_LINE_COLORS['paternal-grandfather']
+                    : PRINT_LINE_COLORS[colorKey];
+                const r =
+                  hub.spec.id === 'westtn'
+                    ? 6.8
+                    : hub.isMajorHub
+                      ? 5.6
+                      : 4.3;
+                const [ox, oy, anchor] = hub.spec.labelOffset;
+
+                return (
+                  <g key={hub.spec.id}>
+                    <circle cx={x} cy={y} r={r} fill={dotColor} />
+                    <text
+                      x={x + ox}
+                      y={y + oy}
+                      textAnchor={anchor}
+                      fontSize={9.5}
+                      fontWeight={600}
+                      fill="#1e2420"
+                      stroke="#f6f1e6"
+                      strokeWidth={3.2}
+                      strokeLinejoin="round"
+                      paintOrder="stroke"
+                    >
+                      {hub.spec.shortLabel}
+                    </text>
+                  </g>
+                );
+              })}
+            </g>
+          </g>
+        </svg>
+
+        {dataset.lines.length > 0 && (
+          <figcaption className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-[#D8D0C2] bg-[#FAF8F4] px-4 py-2 text-[10.5px] text-[#2A312C]">
+            {dataset.lines.map((line) => (
+              <span key={line.slot} className="inline-flex items-center gap-1.5 font-medium">
+                <span
+                  className="inline-block h-2.5 w-2.5 shrink-0 rounded-full"
+                  style={{ backgroundColor: PRINT_LINE_COLORS[line.slot] }}
+                />
+                <span>{line.label}</span>
+                <span className="font-mono-code text-[10px] text-[#5C655F]">
+                  ({dataset.linePersonCounts[line.slot] || 0})
+                </span>
+              </span>
+            ))}
+            {hasCombined && (
+              <span className="inline-flex items-center gap-1.5 font-medium">
+                <span
+                  className="inline-block h-2.5 w-2.5 shrink-0 rounded-full"
+                  style={{ backgroundColor: PRINT_LINE_COLORS.combined }}
+                />
+                <span>Multiple lines</span>
+              </span>
+            )}
+          </figcaption>
+        )}
+      </figure>
+    </section>
   );
 };

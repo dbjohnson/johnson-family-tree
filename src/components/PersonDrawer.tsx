@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
+  ArrowLeft,
   BookOpen,
   Calendar,
   Check,
@@ -17,6 +19,7 @@ import {
   MapPin,
   Paperclip,
   Plus,
+  Printer,
   RefreshCw,
   Save,
   ScrollText,
@@ -51,7 +54,7 @@ import {
   getGrandparentalLinesForPerson,
   getImmediateRelatives,
 } from '../lib/relationships.ts';
-import { generateAncestorHistory } from '../lib/ancestorHistory.ts';
+import { generateAncestorHistory, resolvePersonAncestorHistory } from '../lib/ancestorHistory.ts';
 import { buildRootPersonUrl } from '../lib/personLinks.ts';
 import type { DrawerTab } from '../lib/urlState.ts';
 import { getAllMediaForPerson, getPrimaryPortrait, type PersonMediaEntry } from '../lib/treeOps.ts';
@@ -65,7 +68,7 @@ import { PersonAvatar } from './PersonAvatar.tsx';
 import { PortraitCropModal } from './PortraitCropModal.tsx';
 import { AttachMediaModal } from './AttachMediaModal.tsx';
 import type { LightboxMediaEntry } from './MediaLightbox.tsx';
-import { MigrationView } from './MigrationView.tsx';
+import { MigrationView, StaticMigrationMap } from './MigrationView.tsx';
 
 interface PersonDrawerProps {
   data: FamilyTreeData;
@@ -141,6 +144,9 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
   const [editingHistory, setEditingHistory] = useState(false);
   const [historyDraft, setHistoryDraft] = useState('');
   const [historyReaderOpen, setHistoryReaderOpen] = useState(false);
+  const [historyPrintView, setHistoryPrintView] = useState(false);
+  const [printIncludeMaps, setPrintIncludeMaps] = useState(true);
+  const [printIncludeToc, setPrintIncludeToc] = useState(true);
   const [linkCopied, setLinkCopied] = useState(false);
   const [croppingPhoto, setCroppingPhoto] = useState<MediaItem | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -195,29 +201,46 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
     setEditingHistory(false);
     setHistoryDraft('');
     setHistoryReaderOpen(false);
+    setHistoryPrintView(false);
     setLinkCopied(false);
     setCroppingPhoto(null);
   }, [person]);
 
-  const generatedHistory = useMemo(() => {
-    if (!person || !historyReaderOpen) return '';
-    return generateAncestorHistory(data, person.id);
+  const resolvedHistory = useMemo(() => {
+    if (!person || !historyReaderOpen) {
+      return { markdown: '', source: 'generated' as const };
+    }
+    return resolvePersonAncestorHistory(data, person.id);
   }, [data, person, historyReaderOpen]);
 
-  const hasSavedHistory = Boolean(person?.ancestorHistory?.trim());
-  const activeHistoryMarkdown = hasSavedHistory ? (person?.ancestorHistory || '') : generatedHistory;
+  const hasSavedHistory = resolvedHistory.source === 'own';
+  const sharedHistoryFrom =
+    resolvedHistory.source === 'sibling' ? resolvedHistory.sourcePerson : undefined;
+  const activeHistoryMarkdown = resolvedHistory.markdown;
 
   useEffect(() => {
     if (!historyReaderOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setHistoryReaderOpen(false);
-        setEditingHistory(false);
+        if (historyPrintView) {
+          setHistoryPrintView(false);
+        } else {
+          setHistoryReaderOpen(false);
+          setEditingHistory(false);
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [historyReaderOpen]);
+  }, [historyReaderOpen, historyPrintView]);
+
+  useEffect(() => {
+    const active = historyReaderOpen && !editingHistory;
+    document.body.classList.toggle('has-history-print', active);
+    return () => {
+      document.body.classList.remove('has-history-print');
+    };
+  }, [historyReaderOpen, editingHistory]);
 
   const handleOpenMediaById = (mediaId: string) => {
     const item = data.media[mediaId];
@@ -1822,12 +1845,23 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
                 </h3>
               </div>
               <div className="flex shrink-0 items-center gap-1.5">
+                {!editingHistory && (
+                  <button
+                    type="button"
+                    onClick={() => setHistoryPrintView(true)}
+                    title="Open clean print-ready view or save as PDF"
+                    className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-[#D8D0C2] bg-white px-2.5 text-[11px] font-medium text-[#2D3530] transition hover:border-[#2C5B46] hover:text-[#2C5B46]"
+                  >
+                    <Printer className="h-3 w-3" />
+                    Print View
+                  </button>
+                )}
                 {!readOnly && !editingHistory && (
                   <>
-                    {!hasSavedHistory ? (
+                    {!hasSavedHistory && !sharedHistoryFrom ? (
                       <button
                         type="button"
-                        onClick={() => handleSaveGeneratedHistory(generatedHistory)}
+                        onClick={() => handleSaveGeneratedHistory(activeHistoryMarkdown)}
                         className="inline-flex h-7 items-center gap-1.5 rounded-lg bg-[#2C5B46] px-2.5 text-[11px] font-semibold text-white transition hover:bg-[#224837]"
                       >
                         <Save className="h-3 w-3" />
@@ -1838,7 +1872,7 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
                         <button
                           type="button"
                           onClick={() => {
-                            setHistoryDraft(person.ancestorHistory || '');
+                            setHistoryDraft(activeHistoryMarkdown);
                             setEditingHistory(true);
                           }}
                           className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-[#D8D0C2] bg-white px-2.5 text-[11px] font-medium text-[#2D3530] transition hover:border-[#2C5B46] hover:text-[#2C5B46]"
@@ -1867,6 +1901,7 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
                   type="button"
                   onClick={() => {
                     setHistoryReaderOpen(false);
+                    setHistoryPrintView(false);
                     setEditingHistory(false);
                   }}
                   aria-label="Close reader view"
@@ -1943,6 +1978,7 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
                   }
                   onSelectPerson={(targetId) => {
                     setHistoryReaderOpen(false);
+                    setHistoryPrintView(false);
                     setEditingHistory(false);
                     onSelectPerson(targetId);
                   }}
@@ -1953,6 +1989,102 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
           </div>
         </div>
       )}
+
+      {historyReaderOpen &&
+        !editingHistory &&
+        createPortal(
+          <div
+            className={
+              historyPrintView
+                ? 'history-print-portal fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-[#E5E0D7]'
+                : 'history-print-portal'
+            }
+            data-preview={historyPrintView ? 'true' : 'false'}
+          >
+            <div className="history-print-toolbar sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#D5CEC2] bg-[#FAF6EE]/95 px-5 py-3 shadow-sm backdrop-blur-sm">
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setHistoryPrintView(false)}
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#D4CBB9] bg-white px-3 text-xs font-medium text-[#2D3530] transition hover:border-[#2C5B46] hover:text-[#2C5B46]"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  Back to Reader
+                </button>
+                <span className="hidden text-xs font-semibold text-[#4E5751] sm:inline">
+                  Printable History View: {person.fullName}
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-[#383F3A] select-none">
+                  <input
+                    type="checkbox"
+                    checked={printIncludeMaps}
+                    onChange={(e) => setPrintIncludeMaps(e.target.checked)}
+                    className="h-3.5 w-3.5 rounded border-[#C7BEB0] accent-[#2C5B46]"
+                  />
+                  Include maps
+                </label>
+                <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-[#383F3A] select-none">
+                  <input
+                    type="checkbox"
+                    checked={printIncludeToc}
+                    onChange={(e) => setPrintIncludeToc(e.target.checked)}
+                    className="h-3.5 w-3.5 rounded border-[#C7BEB0] accent-[#2C5B46]"
+                  />
+                  Include contents
+                </label>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#2C5B46] px-3.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#224837]"
+                >
+                  <Printer className="h-3.5 w-3.5" />
+                  Print / Save PDF
+                </button>
+              </div>
+            </div>
+
+            <div className={historyPrintView ? 'mx-auto w-full max-w-[8.5in] px-4 py-8 sm:px-6' : ''}>
+              <article className="history-print-document mx-auto rounded-lg border border-[#D8D0C2] bg-white px-8 py-10 shadow-lg sm:px-12 sm:py-12">
+                <header className="mb-6 border-b-2 border-[#D8D0C2] pb-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <span className="text-[10px] font-bold tracking-[0.18em] text-[#234B39] uppercase">
+                      Family Archive · Ancestor History
+                    </span>
+                    <span className="text-[10.5px] text-[#5C655F]">
+                      {new Date().toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric',
+                      })}
+                    </span>
+                  </div>
+                  <div className="mt-1 text-xs text-[#4A4338]">
+                    {person.fullName}
+                    {lifespan ? ` (${lifespan})` : ''}
+                  </div>
+                </header>
+
+                <NoteContent
+                  text={activeHistoryMarkdown}
+                  className="space-y-3 text-[13.5px] leading-[1.68]"
+                  treeData={data}
+                  showToc={printIncludeToc}
+                  showInsetMaps={printIncludeMaps}
+                  bottomLabel={printIncludeMaps ? 'Ancestral migration map' : undefined}
+                  bottomSlot={
+                    printIncludeMaps ? (
+                      <StaticMigrationMap data={data} rootPersonId={person.id} />
+                    ) : undefined
+                  }
+                  printable
+                />
+              </article>
+            </div>
+          </div>,
+          document.body,
+        )}
     </aside>
   );
 };

@@ -1158,6 +1158,15 @@ export function generateAncestorHistory(data: FamilyTreeData, rootId: string): s
       `| ${personLink(data.people.I478, true)} | 1845 | Thomas Jefferson | Older brother of Marcus L. Goodwin, born in Alabama to Jesse W. Goodwin and Sarah Bailey |`,
     );
   }
+  if (has('I101') || has('I60')) {
+    const vbPeople = ['I101', 'I60']
+      .map((id) => nodeOf(id)?.person)
+      .filter((p): p is Person => Boolean(p));
+    const years = vbPeople.map((p) => extractYear(p.birth?.date)).filter(Boolean).join(' and ');
+    namingRows.push(
+      `| ${vbPeople.map((p) => personLink(p, true)).join(' and ')} | ${years || '1848 and 1856'} | Martin Van Buren | 8th U.S. President, Democratic Party co-founder, and 1848 Free Soil nominee |`,
+    );
+  }
   if (has('I40') || has('I65')) {
     const lafPeople = ['I40', 'I65']
       .map((id) => nodeOf(id)?.person)
@@ -1165,15 +1174,6 @@ export function generateAncestorHistory(data: FamilyTreeData, rootId: string): s
     const years = lafPeople.map((p) => extractYear(p.birth?.date)).filter(Boolean).join(' and ');
     namingRows.push(
       `| ${lafPeople.map((p) => personLink(p, true)).join(' and ')} | ${years || '1850 and 1859'} | Marquis de Lafayette | West Tennessee Lafayette namesakes on the maternal Goodwin line (Marcus recorded as Marquis Loyfet Goodwin in 1924) |`,
-    );
-  }
-  if (has('I101') || has('I60')) {
-    const vbPeople = ['I101', 'I60']
-      .map((id) => nodeOf(id)?.person)
-      .filter((p): p is Person => Boolean(p));
-    const years = vbPeople.map((p) => extractYear(p.birth?.date)).filter(Boolean).join(' and ');
-    namingRows.push(
-      `| ${vbPeople.map((p) => personLink(p, true)).join(' and ')} | ${years || '1848 to 1856'} | Martin Van Buren | 8th U.S. President, Democratic Party co-founder, and 1848 Free Soil nominee |`,
     );
   }
   if (has('I43') && data.people.I46 && data.people.I47) {
@@ -1333,6 +1333,157 @@ export function exportHistoryAsMarkdown(
     }
     return label;
   });
+}
+
+const MONTH_NAMES: Record<string, string> = {
+  JAN: 'January',
+  FEB: 'February',
+  MAR: 'March',
+  APR: 'April',
+  MAY: 'May',
+  JUN: 'June',
+  JUL: 'July',
+  AUG: 'August',
+  SEP: 'September',
+  OCT: 'October',
+  NOV: 'November',
+  DEC: 'December',
+};
+
+function formatHumanDate(raw?: string): string {
+  if (!raw) return '';
+  const trimmed = raw.trim();
+  const full = trimmed.match(/^(\d{1,2})\s+([A-Z]{3})\s+(\d{4})$/i);
+  if (full) {
+    const mon = MONTH_NAMES[full[2].toUpperCase()];
+    if (mon) return `${mon} ${Number(full[1])}, ${full[3]}`;
+  }
+  const monYear = trimmed.match(/^([A-Z]{3})\s+(\d{4})$/i);
+  if (monYear) {
+    const mon = MONTH_NAMES[monYear[1].toUpperCase()];
+    if (mon) return `${mon} ${monYear[2]}`;
+  }
+  return trimmed;
+}
+
+function escapeRegExp(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function getCallName(person: Person): string {
+  if (person.nickname?.trim()) return person.nickname.trim();
+  const first = (person.givenName || person.fullName || '').trim().split(/\s+/)[0];
+  return first || person.fullName || 'Unknown';
+}
+
+function adaptSiblingSavedHistory(
+  savedMarkdown: string,
+  sourcePerson: Person,
+  targetPerson: Person,
+): string {
+  const lines = savedMarkdown.split('\n');
+  if (lines.length === 0) return savedMarkdown;
+
+  const targetFull = targetPerson.fullName || 'Unknown';
+  const sourceFull = sourcePerson.fullName || 'Unknown';
+
+  // 1) Update opening H1 heading
+  if (lines[0].startsWith('# ')) {
+    lines[0] = `# History of the ancestors of ${targetFull}`;
+  }
+
+  // 2) Update the opening intro paragraph referencing the source sibling as subject
+  const introIdx = lines.findIndex((line, i) => i > 0 && line.trim().length > 0);
+  if (introIdx !== -1) {
+    const humanDate = formatHumanDate(targetPerson.birth?.date);
+    const cleanPlace = (targetPerson.birth?.place || '')
+      .replace(/,\s*(?:USA|United States)$/i, '')
+      .trim();
+    const birthParts: string[] = [];
+    if (humanDate) birthParts.push(humanDate);
+    if (cleanPlace) birthParts.push(`in ${cleanPlace}`);
+    const birthParen = birthParts.length > 0 ? ` (born ${birthParts.join(', ')})` : '';
+
+    const subjectLinkRe = new RegExp(
+      `\\*\\*\\[${escapeRegExp(sourceFull)}\\]\\(person:${escapeRegExp(sourcePerson.id)}\\)\\*\\*(?:\\s*\\(born(?:[^()]|\\([^()]*\\))*\\))?`,
+    );
+    let introLine = lines[introIdx].replace(
+      subjectLinkRe,
+      `${personLink(targetPerson, true)}${birthParen}`,
+    );
+
+    const sourceCall = getCallName(sourcePerson);
+    const targetCall = getCallName(targetPerson);
+    if (sourceCall && targetCall && sourceCall !== targetCall) {
+      introLine = introLine.replace(
+        new RegExp(`\\b${escapeRegExp(sourceCall)}'s direct lineage\\b`),
+        `${targetCall}'s direct lineage`,
+      );
+    }
+
+    lines[introIdx] = linkWikipediaTopicsInMarkdown(introLine);
+  }
+
+  return lines.join('\n');
+}
+
+/**
+ * Resolve the ancestor history for `personId`:
+ * 1) Use `person.ancestorHistory` when saved directly on the person.
+ * 2) Otherwise, if a full sibling (exact same mother and father) has a saved
+ *    `ancestorHistory`, share that full curated narrative automatically with
+ *    the opening heading and birth line adapted for `personId`.
+ * 3) Otherwise, fall back to live `generateAncestorHistory(data, personId)`.
+ */
+export function resolvePersonAncestorHistory(
+  data: FamilyTreeData,
+  personId: string,
+): {
+  markdown: string;
+  source: 'own' | 'sibling' | 'generated';
+  sourcePerson?: Person;
+} {
+  const person = data.people[personId];
+  if (!person) return { markdown: '', source: 'generated' };
+
+  if (person.ancestorHistory?.trim()) {
+    return {
+      markdown: person.ancestorHistory,
+      source: 'own',
+      sourcePerson: person,
+    };
+  }
+
+  // Find full parent pairs (both husbandId and wifeId present) for this person
+  const parentPairs = new Set<string>();
+  for (const fam of Object.values(data.families)) {
+    if (fam.husbandId && fam.wifeId && fam.childIds.includes(person.id)) {
+      parentPairs.add(`${fam.husbandId}|${fam.wifeId}`);
+    }
+  }
+
+  if (parentPairs.size > 0) {
+    for (const fam of Object.values(data.families)) {
+      if (!fam.husbandId || !fam.wifeId) continue;
+      if (!parentPairs.has(`${fam.husbandId}|${fam.wifeId}`)) continue;
+      for (const siblingId of fam.childIds) {
+        if (siblingId === person.id) continue;
+        const sibling = data.people[siblingId];
+        if (sibling?.ancestorHistory?.trim()) {
+          return {
+            markdown: adaptSiblingSavedHistory(sibling.ancestorHistory, sibling, person),
+            source: 'sibling',
+            sourcePerson: sibling,
+          };
+        }
+      }
+    }
+  }
+
+  return {
+    markdown: generateAncestorHistory(data, person.id),
+    source: 'generated',
+  };
 }
 
 /**

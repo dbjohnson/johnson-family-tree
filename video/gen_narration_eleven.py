@@ -160,9 +160,10 @@ CHAPTER_PARTS = {
         ('ch09b_political_names_p0.mp3', [
             "Even children's given names preserve one hundred and thirty years of shifting political loyalties across both sides of the tree.",
             "In 1793 came German Washington Sewell, followed by Marquis de Lafayette Hodges in 1828, Hugh Lawson White Bishop for the Tennessee Whigs in the 1830s, and Judge Samuel Brasher's sons Jefferson and Benjamin in the 1840s.",
-            'On the maternal lines, Jesse Goodwin named sons Thomas Jefferson Goodwin in 1845 and Marquis Lafayette Goodwin in 1850, followed by Frederick Lafayette Smith in 1859.',
-            'Two separate lines also named sons for eighth President and 1848 Free Soil nominee Martin Van Buren: Martin Van Buren Brasher in 1848, and Martin Van Buren Young in 1856.',
-            'After the Civil War came Allice Grant and Margarett Sherman Creasy, and finally Warren G. Goodwin in 1921, honoring the first Republican presidential nominee to carry Tennessee since Reconstruction.',
+            'In 1845, Jesse Goodwin named his son Thomas Jefferson Goodwin.',
+            'Then two separate lines named sons for eighth President and 1848 Free Soil nominee Martin Van Buren: Martin Van Buren Brasher in 1848, and Martin Van Buren Young in 1856.',
+            'That same decade brought two more West Tennessee Lafayette namesakes on the maternal Goodwin line: Marquis Lafayette Goodwin in 1850, and Frederick Lafayette Smith in 1859.',
+            'After the Civil War came Allice Grant in 1865 and Margarett Sherman Creasy in 1868, and finally Warren G. Goodwin in 1921, honoring the first Republican presidential nominee to carry Tennessee since Reconstruction.',
         ]),
     ],
     'ch09c_middle_names': [
@@ -195,21 +196,34 @@ CHAPTER_PARTS = {
     ],
     'ch12_modern': [
         ('ch12_modern_p0.mp3', [
-            "On October 15, 1964, O. C. and Lucille's son Jay married Paul and Maye's daughter Linda in Henderson County, uniting all eight West Tennessee ancestral lines in a single family.",
-            'After more than a century in West Tennessee, Jay and Linda moved east to Knoxville, where Brent was born in 1969, then north to Champaign County, Illinois, where Bryan was born in 1974, before settling in Columbus, Ohio that same year, where Brent and his wife Tori raised Casey, Sarah, Maia, and Jay.',
-            'Bryan and his wife Susan later made their home in Chelsea, Michigan, raising Clara, Lucy, and Jane.',
+            "On October 15, 1964, O. C. and Lucille's son Jay married Paul and Maye's daughter Linda in Henderson County.",
+            'After more than a century in West Tennessee, they moved to pursue college education, with Jay becoming the first in his family to attend college.',
+            "They headed first to Knoxville for Jay's studies at the University of Tennessee, where Brent was born in 1969, and then north to Champaign County, Illinois, where Jay continued at the University of Illinois and Bryan was born in 1974.",
+            'Later that same year they settled in Columbus, Ohio, where Linda followed her sister Paulette, the first in her family to attend college, by pursuing college education at Ohio State University.',
+            'In Columbus, Brent and his wife Tori raised Casey, Sarah, Maia, and Jay, while Bryan and his wife Susan later made their home in Chelsea, Michigan, raising Clara, Lucy, and Jane.',
             "Today, across Jay and Linda's children and seven grandchildren, a twelve-generation story stretching from seventeenth-century France, Britain, Maryland, and Virginia continues forward.",
         ]),
     ],
 }
 
 
+def apply_tts_pronunciations(text: str) -> str:
+    """TTS-only phonetic substitutions (never alters caption text)."""
+    text = re.sub(r"\bHuguenots\b", "Hyoo-guh-nots", text)
+    text = re.sub(r"\bHuguenot\b", "Hyoo-guh-not", text)
+    text = re.sub(r"\bMamaw\b", "Ma'am-aw", text)
+    text = re.sub(r"\bmamaw\b", "ma'am-aw", text)
+    text = re.sub(r"\bCabo\b", "Kaybo", text)
+    return text
+
+
 def synthesize_paragraph(api_key: str, text: str, out_mp3: Path):
     if out_mp3.exists() and out_mp3.stat().st_size > 10_000:
         return
+    tts_text = apply_tts_pronunciations(text)
     payload = json.dumps({
         "model": MODEL,
-        "input": text,
+        "input": tts_text,
         "voice": VOICE,
         "response_format": "mp3",
     }).encode("utf-8")

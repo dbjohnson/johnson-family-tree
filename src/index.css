@@ -335,3 +335,132 @@
 .dark .text-red-800,
 .dark .text-red-900,
 .dark .text-red-950 { color: #fca5a5; }
+
+/* Printable Ancestor History sheet: always light archival paper, even in dark mode */
+.history-print-document {
+  background-color: #ffffff !important;
+  color: #1a1f1c !important;
+  color-scheme: light;
+}
+.history-print-document .text-\[\#1E2420\],
+.history-print-document .text-\[\#2E3631\],
+.history-print-document .text-\[\#383F3A\],
+.history-print-document .text-\[\#2A312C\],
+.history-print-document .text-\[\#1A1F1C\] {
+  color: #1a1f1c !important;
+}
+.history-print-document .text-\[\#4E5650\],
+.history-print-document .text-\[\#6B736D\],
+.history-print-document .text-\[\#4A4338\] {
+  color: #4a4338 !important;
+}
+.history-print-document .text-\[\#2C5B46\] {
+  color: #234b39 !important;
+}
+.history-print-document .bg-\[\#FAF8F4\],
+.history-print-document .bg-\[\#FAF6EE\] {
+  background-color: #faf8f4 !important;
+}
+.history-print-document .bg-\[\#F3EEE4\] {
+  background-color: #f4f1ea !important;
+}
+.history-print-document .bg-white,
+.history-print-document .bg-\[\#FCF9F3\] {
+  background-color: #ffffff !important;
+}
+.history-print-document .bg-\[\#EFE9DC\] {
+  background-color: #f3efe7 !important;
+}
+.history-print-document .border-\[\#D9D2C5\],
+.history-print-document .border-\[\#E5DDD0\],
+.history-print-document .border-\[\#D8D0C2\] {
+  border-color: #d8d0c2 !important;
+}
+.history-print-document .divide-\[\#ECE5D8\] > :not(:last-child) {
+  border-color: #e7e1d5 !important;
+}
+.history-print-document .history-print-map {
+  border-color: #cfc6b6 !important;
+  background-color: #faf6ee !important;
+  box-shadow: none !important;
+}
+
+/* Off-screen print portal stays hidden on screen unless previewing Print View */
+.history-print-portal[data-preview="false"] {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.6in 0.65in;
+  }
+
+  html,
+  body {
+    overflow: visible !important;
+    height: auto !important;
+    background-color: #ffffff !important;
+    color: #1a1f1c !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body.has-history-print #root {
+    display: none !important;
+  }
+
+  body.has-history-print .history-print-portal {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    overflow: visible !important;
+    height: auto !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+
+  .history-print-toolbar {
+    display: none !important;
+  }
+
+  .history-print-document {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .history-print-heading {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .history-print-map,
+  .history-print-toc {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .history-print-table {
+    overflow: visible !important;
+  }
+
+  .history-print-table thead {
+    display: table-header-group;
+  }
+
+  .history-print-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .history-print-document p,
+  .history-print-document li {
+    orphans: 3;
+    widows: 3;
+  }
+}

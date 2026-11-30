@@ -64,6 +64,8 @@ export interface HistoryInsetMapSpec {
   legendLines?: LineColorKey[];
 }
 
+export const EVENT_MARKER_COLOR = '#3B3A37';
+
 const C = {
   johnson: INSET_LINE_COLORS.johnson.color,
   evans: INSET_LINE_COLORS.evans.color,
@@ -107,8 +109,8 @@ export const HISTORY_INSET_MAPS: Record<string, HistoryInsetMapSpec> = {
       { from: [-1.15, 46.16], to: [-7.6, 45.4], color: C.johnson, curve: 0.14, dashed: true, arrow: true },
     ],
     pins: [
-      { lon: -1.15, lat: 46.16, label: 'La Rochelle', sub: 'Siege 1627 to 1628', dx: 12, dy: 6, anchor: 'start', color: '#A33A2E', r: 7, shape: 'diamond' },
-      { lon: -1.55, lat: 47.22, label: 'Nantes', sub: '1598 Edict', dx: -12, dy: -8, anchor: 'end', color: C.johnson, shape: 'diamond' },
+      { lon: -1.15, lat: 46.16, label: 'La Rochelle', sub: 'Siege 1627 to 1628', dx: 12, dy: 6, anchor: 'start', color: EVENT_MARKER_COLOR, r: 7, shape: 'diamond' },
+      { lon: -1.55, lat: 47.22, label: 'Nantes', sub: '1598 Edict', dx: -12, dy: -8, anchor: 'end', color: EVENT_MARKER_COLOR, shape: 'diamond' },
       { lon: 2.35, lat: 48.86, label: 'Paris', dx: 10, dy: 4, anchor: 'start', color: '#6E6656', muted: true },
       { lon: 1.4, lat: 51.35, label: 'Kent, England', sub: 'Huguenot refuge', dx: 12, dy: 6, anchor: 'start', color: '#35607A', ring: true },
       { lon: 4.9, lat: 52.37, label: 'Dutch Republic', dx: 10, dy: -4, anchor: 'start', color: '#6E6656', muted: true },
@@ -189,7 +191,7 @@ export const HISTORY_INSET_MAPS: Record<string, HistoryInsetMapSpec> = {
     regions: [{ lon: -79.7, lat: 35.85, rx: 56, ry: 38, color: '#8C4D2D', label: 'Regulator backcountry', labelDx: 68, labelDy: 24 }],
     pins: [
       { lon: -79.79, lat: 36.1, label: 'Buffalo Creek', sub: 'Brashear (Johnson)', dx: -14, dy: -12, anchor: 'end', color: C.johnson },
-      { lon: -79.52, lat: 36.02, label: 'Alamance Creek', sub: 'May 16, 1771', dx: 14, dy: -6, anchor: 'start', color: '#A33A2E', r: 7, shape: 'diamond' },
+      { lon: -79.52, lat: 36.02, label: 'Alamance Creek', sub: 'May 16, 1771', dx: 14, dy: -6, anchor: 'start', color: EVENT_MARKER_COLOR, r: 7, shape: 'diamond' },
       { lon: -79.81, lat: 35.71, label: 'Randolph Co.', sub: 'Rains & Hays (Evans)', dx: -14, dy: 14, anchor: 'end', color: C.evans },
       { lon: -80.42, lat: 34.98, label: 'Union & Anson Cos.', sub: 'Holley, Bennett & Stewart (Young)', dx: 12, dy: 16, anchor: 'start', color: C.young },
       { lon: -77.9, lat: 34.95, label: 'Duplin & Onslow', sub: 'Sewell & Jarman (Goodwin)', dx: 12, dy: -8, anchor: 'start', color: C.goodwin },
@@ -217,9 +219,9 @@ export const HISTORY_INSET_MAPS: Record<string, HistoryInsetMapSpec> = {
     pins: [
       { lon: -79.4, lat: 36.82, label: 'Pittsylvania Co., VA', sub: 'Jesse Hodges (Young)', dx: -14, dy: -8, anchor: 'end', color: C.young, ring: true },
       { lon: -79.72, lat: 36.31, label: 'Troublesome Iron Works', sub: 'Greene supply camp (Young)', dx: 14, dy: -4, anchor: 'start', color: C.young, r: 5, ring: true },
-      { lon: -79.84, lat: 36.13, label: 'Guilford Court House', sub: 'March 15, 1781', dx: -16, dy: 4, anchor: 'end', color: C.young, color2: C.evans, r: 7.5, shape: 'diamond' },
+      { lon: -79.84, lat: 36.13, label: 'Guilford Court House', sub: 'March 15, 1781', dx: -16, dy: 4, anchor: 'end', color: EVENT_MARKER_COLOR, r: 7.5, shape: 'diamond' },
       { lon: -79.81, lat: 35.58, label: 'Randolph Co., NC', sub: 'Anthony Rains (Evans)', dx: 14, dy: 6, anchor: 'start', color: C.evans },
-      { lon: -76.51, lat: 37.23, label: 'Yorktown, VA', sub: 'British surrender · Oct 1781', dx: -12, dy: -20, anchor: 'end', color: '#6E6656', muted: true, r: 5.5, shape: 'diamond' },
+      { lon: -76.51, lat: 37.23, label: 'Yorktown, VA', sub: 'British surrender · Oct 1781', dx: -12, dy: -20, anchor: 'end', color: EVENT_MARKER_COLOR, muted: true, r: 6, shape: 'diamond' },
     ],
   },
 
@@ -259,7 +261,7 @@ export const HISTORY_INSET_MAPS: Record<string, HistoryInsetMapSpec> = {
     ],
     pins: [
       { lon: -84.52, lat: 35.86, label: 'Roane County, TN', sub: 'Brashear & Adkisson (Johnson)', dx: 12, dy: -8, anchor: 'start', color: C.johnson },
-      { lon: -85.74, lat: 32.98, label: 'Horseshoe Bend, AL', sub: 'Mar 27, 1814 · Red Stick Creeks defeated', dx: 14, dy: 4, anchor: 'start', color: '#A33A2E', r: 7.5, shape: 'diamond' },
+      { lon: -85.74, lat: 32.98, label: 'Horseshoe Bend, AL', sub: 'Mar 27, 1814 · Red Stick Creeks defeated', dx: 14, dy: 4, anchor: 'start', color: EVENT_MARKER_COLOR, r: 7.5, shape: 'diamond' },
       { lon: -88.12, lat: 35.61, label: 'Decatur Co., TN', sub: 'Brashear & Adkisson (Johnson)', dx: 12, dy: 18, anchor: 'start', color: C.johnson },
     ],
   },
@@ -275,7 +277,7 @@ export const HISTORY_INSET_MAPS: Record<string, HistoryInsetMapSpec> = {
     stateLabels: ['TN', 'MS', 'AR', 'KY'],
     legendLines: ['johnson', 'evans', 'goodwin', 'young'],
     regions: [
-      { lon: -89.45, lat: 35.38, rx: 66, ry: 54, color: '#A33A2E', label: 'Cotton plantation belt', labelDx: -16, labelDy: -64, labelAnchor: 'middle' },
+      { lon: -89.45, lat: 35.38, rx: 66, ry: 54, color: '#5A5346', label: 'Cotton plantation belt', labelDx: -16, labelDy: -64, labelAnchor: 'middle' },
       { lon: -88.36, lat: 35.46, rx: 64, ry: 54, color: C.johnson, label: 'Tennessee River counties', labelDx: 10, labelDy: -86, labelAnchor: 'middle' },
     ],
     pins: [
@@ -302,7 +304,7 @@ export const HISTORY_INSET_MAPS: Record<string, HistoryInsetMapSpec> = {
       { lon: -88.12, lat: 35.61, label: 'Decatur Co.', sub: '64.0% Unionist (Johnson)', dx: 12, dy: -6, anchor: 'start', color: C.johnson, ring: true },
       { lon: -88.39, lat: 35.65, label: 'Henderson Co.', sub: '55.9% Unionist (Evans)', dx: -14, dy: -12, anchor: 'end', color: C.evans, ring: true },
       { lon: -88.56, lat: 35.18, label: 'McNairy Co.', sub: 'Divided (Goodwin & Young)', dx: 14, dy: 12, anchor: 'start', color: C.goodwin, color2: C.young, ring: true },
-      { lon: -90.05, lat: 35.15, label: 'Memphis', sub: 'Strongly Confederate', dx: 10, dy: 4, anchor: 'start', color: '#A33A2E', muted: true },
+      { lon: -90.05, lat: 35.15, label: 'Memphis', sub: 'Strongly Confederate', dx: 10, dy: 4, anchor: 'start', color: '#5A5346', muted: true },
     ],
   },
 
@@ -317,11 +319,11 @@ export const HISTORY_INSET_MAPS: Record<string, HistoryInsetMapSpec> = {
     stateLabels: ['TN', 'MS', 'AL'],
     legendLines: ['johnson', 'evans', 'goodwin', 'young'],
     pins: [
-      { lon: -88.39, lat: 35.8, label: "Parker's Cross Roads", sub: 'Dec 31, 1862', dx: 14, dy: -10, anchor: 'start', color: '#A33A2E', r: 7, shape: 'diamond' },
+      { lon: -88.39, lat: 35.8, label: "Parker's Cross Roads", sub: 'Dec 31, 1862', dx: 14, dy: -10, anchor: 'start', color: EVENT_MARKER_COLOR, r: 7, shape: 'diamond' },
       { lon: -88.39, lat: 35.65, label: 'Henderson Co.', sub: 'Evans (Evans) · Holley & Moss (Young)', dx: -14, dy: 4, anchor: 'end', color: C.evans, color2: C.young },
       { lon: -88.12, lat: 35.61, label: 'Decatur Co.', sub: 'Creasy & Brasher (Johnson)', dx: 14, dy: 8, anchor: 'start', color: C.johnson },
       { lon: -88.56, lat: 35.18, label: 'McNairy Co.', sub: 'Sewell (Goodwin)', dx: -14, dy: -4, anchor: 'end', color: C.goodwin },
-      { lon: -88.34, lat: 35.15, label: 'Battle of Shiloh', sub: 'April 6 to 7, 1862', dx: 14, dy: 2, anchor: 'start', color: '#A33A2E', r: 7, shape: 'diamond' },
+      { lon: -88.34, lat: 35.15, label: 'Battle of Shiloh', sub: 'April 6 to 7, 1862', dx: 14, dy: 2, anchor: 'start', color: EVENT_MARKER_COLOR, r: 7, shape: 'diamond' },
       { lon: -88.52, lat: 34.93, label: 'Corinth, MS', sub: 'Joseph Moss (Young)', dx: -14, dy: 14, anchor: 'end', color: C.young },
     ],
   },

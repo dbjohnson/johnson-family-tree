@@ -53,6 +53,7 @@
   <g clip-path="url(#map_slavery_1860_outer)">
     <rect x="1108" y="214" width="716" height="44" fill="#141C18"/>
     <text x="1130" y="242" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#D5BA82">1860 CENSUS  |  WEST TENNESSEE REGIONAL DIVIDE</text>
+    
     <rect x="1108" y="258" width="716" height="590" fill="#C8D6D0"/>
     <g clip-path="url(#map_slavery_1860)">
       <path d="M1548.4,674.6 L1548.4,672.6 L1637.4,674.6 L1673.6,674.6 L1769.2,676.6 L1823.5,676.6 L1845,676.6 L1938.9,676.6 L1975.1,678.6 L1985,733.3 L1998.2,810.3 L2008.1,877.2 L2016.3,927.9 L2024.5,982.6 L2044.3,1106.2 L2050.9,1112.3 L2047.6,1118.3 L2055.8,1126.5 L2059.1,1150.8 L2064.1,1165 L2074,1177.1 L2075.6,1191.3 L2082.2,1197.4 L2075.6,1217.6 L2085.5,1221.7 L2093.7,1229.8 L2087.2,1237.9 L2080.6,1237.9 L2082.2,1242 L2074,1246 L2065.7,1254.1 L2067.4,1264.2 L2067.4,1280.5 L2062.4,1294.6 L2054.2,1306.8 L2052.6,1314.9 L2055.8,1337.2 L2054.2,1345.3 L2065.7,1359.5 L2067.4,1379.7 L2064.1,1389.9 L2065.7,1398 L2060.8,1412.2 L2060.8,1426.4 L2055.8,1428.4 L2059.1,1438.5 L2057.5,1446.6 L2069,1462.8 L2074,1475 L2075.6,1485.1 L2036.1,1485.1 L1993.2,1485.1 L1929,1487.1 L1825.2,1487.1 L1746.1,1485.1 L1647.2,1485.1 L1648.9,1493.2 L1642.3,1511.5 L1642.3,1515.5 L1657.1,1529.7 L1658.8,1537.8 L1680.2,1552 L1681.8,1562.1 L1672,1580.4 L1673.6,1590.5 L1685.1,1598.6 L1675.2,1604.7 L1670.3,1618.9 L1665.4,1622.9 L1668.7,1627 L1660.4,1631 L1637.4,1637.1 L1614.3,1641.1 L1581.3,1641.1 L1591.2,1635.1 L1599.5,1639.1 L1619.2,1635.1 L1620.9,1629 L1612.6,1620.9 L1607.7,1612.8 L1596.2,1604.7 L1592.9,1588.5 L1597.8,1576.3 L1596.2,1562.1 L1591.2,1554 L1579.7,1550 L1571.4,1556 L1573.1,1564.1 L1566.5,1574.3 L1568.2,1580.4 L1564.9,1586.4 L1563.2,1610.7 L1558.3,1622.9 L1550,1622.9 L1550,1616.8 L1538.5,1610.7 L1530.3,1612.8 L1527,1608.7 L1515.4,1612.8 L1513.8,1574.3 L1512.1,1511.5 L1508.8,1438.5 L1503.9,1304.8 L1508.8,1254.1 L1520.4,1130.5 L1523.7,1094 L1543.4,899.5 L1546.7,871.1 L1558.3,759.7 L1564.9,696.9 L1555,690.8 L1548.4,674.6 Z" fill="#E0D7C5" stroke="#9E937D" stroke-width="1.5" stroke-linejoin="round"/>
@@ -88,8 +89,8 @@
 <text x="1301.2" y="1120.4" text-anchor="middle" font-family="Liberation Serif" font-size="15" font-weight="700" letter-spacing="2" fill="#7C725E" opacity="0.58">MS</text>
 <text x="1795.5" y="573.3" text-anchor="middle" font-family="Liberation Serif" font-size="15" font-weight="700" letter-spacing="2" fill="#7C725E" opacity="0.58">TN</text>
       
-        <ellipse cx="1342.4" cy="597.6" rx="68" ry="56" fill="#A33A2E" fill-opacity="0.20" stroke="#A33A2E" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="5 4"/>
-        <text x="1326.4" y="523.6" text-anchor="middle" font-family="Liberation Serif" font-size="13" font-style="italic" font-weight="600" fill="#A33A2E" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Cotton plantation belt</text>
+        <ellipse cx="1342.4" cy="597.6" rx="68" ry="56" fill="#5A5346" fill-opacity="0.20" stroke="#5A5346" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="1326.4" y="523.6" text-anchor="middle" font-family="Liberation Serif" font-size="13" font-style="italic" font-weight="600" fill="#5A5346" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Cotton plantation belt</text>
       
 
         <ellipse cx="1522" cy="581.4" rx="66" ry="56" fill="#2C5B46" fill-opacity="0.20" stroke="#2C5B46" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="5 4"/>

@@ -24,6 +24,7 @@ interface NoteContentProps {
   treeData?: FamilyTreeData;
   showToc?: boolean;
   showInsetMaps?: boolean;
+  printable?: boolean;
   bottomSlot?: React.ReactNode;
   bottomLabel?: string;
   onSelectPerson?: (personId: string) => void;
@@ -283,11 +284,41 @@ function renderTokens(
     onHoverPerson: (personId: string, el: HTMLElement) => void;
     onHoverWiki: (slug: string, label: string, el: HTMLElement) => void;
     onLeaveHover: () => void;
+    printable?: boolean;
   },
 ): React.ReactNode {
   return tokens.map((tok, idx) => {
     switch (tok.kind) {
       case 'link': {
+        if (opts.printable) {
+          if (tok.url.startsWith('person:')) {
+            return tok.bold ? (
+              <strong key={idx} className="font-semibold text-[#1A1F1C]">
+                {tok.label}
+              </strong>
+            ) : (
+              <span key={idx} className="font-medium text-[#1A1F1C]">
+                {tok.label}
+              </span>
+            );
+          }
+          if (tok.url.startsWith('media:')) {
+            return (
+              <span key={idx} className="italic text-[#4A4338]">
+                {tok.label}
+              </span>
+            );
+          }
+          return tok.bold ? (
+            <strong key={idx} className="font-semibold text-[#1A1F1C]">
+              {tok.label}
+            </strong>
+          ) : (
+            <span key={idx} className="text-[#1A1F1C]">
+              {tok.label}
+            </span>
+          );
+        }
         if (tok.url.startsWith('person:')) {
           const targetId = tok.url.slice('person:'.length);
           const targetPerson = opts.peopleById?.[targetId];
@@ -445,6 +476,7 @@ export const NoteContent: React.FC<NoteContentProps> = ({
   treeData,
   showToc = false,
   showInsetMaps = false,
+  printable = false,
   bottomSlot,
   bottomLabel,
   onSelectPerson,
@@ -535,49 +567,78 @@ export const NoteContent: React.FC<NoteContentProps> = ({
   const firstH1Index = blocks.findIndex((b) => b.kind === 'heading' && b.level === 1);
   const tocNode =
     showToc && tocItems.length >= 2 ? (
-      <nav
-        aria-label="Table of contents"
-        className="my-2.5 rounded-xl border border-[#E5DDD0] bg-[#FAF6EE] px-3.5 py-3"
-      >
-        <div className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#5C655F] uppercase">
-          <List className="h-3.5 w-3.5 text-[#2C5B46]" />
-          <span>Contents</span>
-        </div>
-        <ul className="space-y-1">
-          {tocItems.map((item) => (
-            <li key={item.blockIdx}>
-              <button
-                type="button"
-                onClick={() => {
-                  headingRefs.current[item.blockIdx]?.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start',
-                  });
-                }}
-                className="cursor-pointer text-left text-xs font-medium text-[#2C5B46] underline decoration-[#2C5B46]/35 underline-offset-2 transition hover:text-[#1D4030] hover:decoration-[#2C5B46]"
-              >
-                {item.label}
-              </button>
-            </li>
-          ))}
-          {bottomSlot && bottomLabel && (
-            <li>
-              <button
-                type="button"
-                onClick={() => {
-                  bottomSlotRef.current?.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start',
-                  });
-                }}
-                className="cursor-pointer text-left text-xs font-medium text-[#2C5B46] underline decoration-[#2C5B46]/35 underline-offset-2 transition hover:text-[#1D4030] hover:decoration-[#2C5B46]"
-              >
-                {bottomLabel}
-              </button>
-            </li>
-          )}
-        </ul>
-      </nav>
+      printable ? (
+        <nav
+          aria-label="Table of contents"
+          className="history-print-toc my-4 rounded-lg border border-[#D9D2C5] bg-[#FAF8F4] px-4 py-3"
+        >
+          <div className="mb-2 text-[10px] font-bold tracking-[0.14em] text-[#4E5650] uppercase">
+            Contents
+          </div>
+          <ol className="columns-1 gap-x-8 space-y-1 text-[11.5px] leading-snug text-[#2A312C] sm:columns-2">
+            {tocItems.map((item, i) => (
+              <li key={item.blockIdx} className="break-inside-avoid">
+                <span className="mr-1.5 font-mono-code text-[10px] text-[#6B736D]">
+                  {String(i + 1).padStart(2, '0')}.
+                </span>
+                <span>{item.label}</span>
+              </li>
+            ))}
+            {bottomSlot && bottomLabel && (
+              <li className="break-inside-avoid">
+                <span className="mr-1.5 font-mono-code text-[10px] text-[#6B736D]">
+                  {String(tocItems.length + 1).padStart(2, '0')}.
+                </span>
+                <span>{bottomLabel}</span>
+              </li>
+            )}
+          </ol>
+        </nav>
+      ) : (
+        <nav
+          aria-label="Table of contents"
+          className="my-2.5 rounded-xl border border-[#E5DDD0] bg-[#FAF6EE] px-3.5 py-3"
+        >
+          <div className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#5C655F] uppercase">
+            <List className="h-3.5 w-3.5 text-[#2C5B46]" />
+            <span>Contents</span>
+          </div>
+          <ul className="space-y-1">
+            {tocItems.map((item) => (
+              <li key={item.blockIdx}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    headingRefs.current[item.blockIdx]?.scrollIntoView({
+                      behavior: 'smooth',
+                      block: 'start',
+                    });
+                  }}
+                  className="cursor-pointer text-left text-xs font-medium text-[#2C5B46] underline decoration-[#2C5B46]/35 underline-offset-2 transition hover:text-[#1D4030] hover:decoration-[#2C5B46]"
+                >
+                  {item.label}
+                </button>
+              </li>
+            ))}
+            {bottomSlot && bottomLabel && (
+              <li>
+                <button
+                  type="button"
+                  onClick={() => {
+                    bottomSlotRef.current?.scrollIntoView({
+                      behavior: 'smooth',
+                      block: 'start',
+                    });
+                  }}
+                  className="cursor-pointer text-left text-xs font-medium text-[#2C5B46] underline decoration-[#2C5B46]/35 underline-offset-2 transition hover:text-[#1D4030] hover:decoration-[#2C5B46]"
+                >
+                  {bottomLabel}
+                </button>
+              </li>
+            )}
+          </ul>
+        </nav>
+      )
     ) : null;
 
   const bottomNode = bottomSlot ? (
@@ -596,6 +657,7 @@ export const NoteContent: React.FC<NoteContentProps> = ({
     onHoverPerson: handleHoverPerson,
     onHoverWiki: handleHoverWiki,
     onLeaveHover: handleLeaveHover,
+    printable,
   };
 
   return (
@@ -609,10 +671,10 @@ export const NoteContent: React.FC<NoteContentProps> = ({
             case 'heading': {
               const sizeClass =
                 block.level === 1
-                  ? 'font-display text-2xl sm:text-[26px] font-bold leading-tight tracking-tight text-[#1E2420] pt-1 scroll-mt-3'
+                  ? 'history-print-heading font-display text-2xl sm:text-[26px] font-bold leading-tight tracking-tight text-[#1E2420] pt-1 scroll-mt-3'
                   : block.level === 2
-                    ? 'font-display text-xl sm:text-[22px] font-bold leading-snug tracking-tight text-[#1E2420] pt-3 scroll-mt-3'
-                    : 'font-display text-base sm:text-[17px] font-semibold leading-snug text-[#2C5B46] pt-2 scroll-mt-3';
+                    ? 'history-print-heading font-display text-xl sm:text-[22px] font-bold leading-snug tracking-tight text-[#1E2420] pt-3 scroll-mt-3'
+                    : 'history-print-heading font-display text-base sm:text-[17px] font-semibold leading-snug text-[#2C5B46] pt-2 scroll-mt-3';
               return (
                 <React.Fragment key={idx}>
                   <div
@@ -634,7 +696,11 @@ export const NoteContent: React.FC<NoteContentProps> = ({
               return (
                 <div
                   key={idx}
-                  className="my-2 overflow-x-auto rounded-lg border border-[#E5DDD0] bg-[#FCF9F3]"
+                  className={
+                    printable
+                      ? 'history-print-table my-3 rounded-lg border border-[#D9D2C5] bg-white'
+                      : 'my-2 overflow-x-auto rounded-lg border border-[#E5DDD0] bg-[#FCF9F3]'
+                  }
                 >
                   <table className="w-full border-collapse text-left text-[11px]">
                     <thead>

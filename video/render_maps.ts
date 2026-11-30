@@ -255,7 +255,7 @@ const ACTS: MapAct[] = [
     revealHubs: [{ id: 'andersonville', atFrac: 0.55 }],
     staticArcs: [],
     animateArcs: [
-      { from: 'westtn', to: 'andersonville', color: COL_WAR, curve: 0.18, dashed: true, startFrac: 0.12, endFrac: 0.78 },
+      { from: 'westtn', to: 'andersonville', color: COL_EVANS, curve: 0.18, dashed: true, startFrac: 0.12, endFrac: 0.78 },
     ],
   },
   {
@@ -330,7 +330,7 @@ function renderSvgFrame(act: MapAct, frac: number): string {
       const hub = HUBS[id];
       if (!hub) return '';
       const [x, y] = proj1080(hub.lon, hub.lat);
-      return `<circle cx="${x}" cy="${y}" r="4.5" fill="${hub.color}" fill-opacity="0.48" stroke="#F7F2E7" stroke-width="1.5" stroke-opacity="0.7"/>`;
+      return `<circle cx="${x}" cy="${y}" r="4.5" fill="${hub.color}" fill-opacity="0.52"/>`;
     })
     .join('\n');
 
@@ -346,7 +346,7 @@ function renderSvgFrame(act: MapAct, frac: number): string {
       const dashAttr = a.dashed ? ` stroke-dasharray="14 10"` : '';
       const tipDot =
         ep < 0.98
-          ? `<circle cx="${tip[0].toFixed(1)}" cy="${tip[1].toFixed(1)}" r="4.8" fill="${a.color}" stroke="#FAF6EE" stroke-width="1.8" opacity="0.92"/>`
+          ? `<circle cx="${tip[0].toFixed(1)}" cy="${tip[1].toFixed(1)}" r="4.6" fill="${a.color}" opacity="0.95"/>`
           : '';
       return `
         <path d="${d}" fill="none" stroke="${a.color}" stroke-width="9" stroke-opacity="0.16" stroke-linecap="round"/>
@@ -368,31 +368,18 @@ function renderSvgFrame(act: MapAct, frac: number): string {
   }
 
   const hubsSvg = hubItems
-    .map(({ hub, alpha, highlight }) => {
+    .map(({ hub, alpha }) => {
       const [x, y] = proj1080(hub.lon, hub.lat);
       const r = hub.major ? 9 : 6.5;
-      const ringR = highlight ? r + 8 + 3 * Math.sin(frac * Math.PI * 6) : r + 6.5;
-      const ringOp = (alpha * (highlight ? 0.62 : 0.44)).toFixed(2);
-      const ring = hub.allFour
-        ? `<path d="M ${x},${(y - ringR).toFixed(1)} A ${ringR.toFixed(1)},${ringR.toFixed(1)} 0 0,1 ${(x + ringR).toFixed(1)},${y}" fill="none" stroke="${COL_JOHNSON}" stroke-width="2.4" opacity="${ringOp}"/>
-           <path d="M ${(x + ringR).toFixed(1)},${y} A ${ringR.toFixed(1)},${ringR.toFixed(1)} 0 0,1 ${x},${(y + ringR).toFixed(1)}" fill="none" stroke="${COL_EVANS}" stroke-width="2.4" opacity="${ringOp}"/>
-           <path d="M ${x},${(y + ringR).toFixed(1)} A ${ringR.toFixed(1)},${ringR.toFixed(1)} 0 0,1 ${(x - ringR).toFixed(1)},${y}" fill="none" stroke="${COL_GOODWIN}" stroke-width="2.4" opacity="${ringOp}"/>
-           <path d="M ${(x - ringR).toFixed(1)},${y} A ${ringR.toFixed(1)},${ringR.toFixed(1)} 0 0,1 ${x},${(y - ringR).toFixed(1)}" fill="none" stroke="${COL_YOUNG}" stroke-width="2.4" opacity="${ringOp}"/>`
-        : hub.color2
-          ? `<path d="M ${x},${(y - ringR).toFixed(1)} A ${ringR.toFixed(1)},${ringR.toFixed(1)} 0 0,0 ${x},${(y + ringR).toFixed(1)}" fill="none" stroke="${hub.color}" stroke-width="2.4" opacity="${ringOp}"/>
-             <path d="M ${x},${(y - ringR).toFixed(1)} A ${ringR.toFixed(1)},${ringR.toFixed(1)} 0 0,1 ${x},${(y + ringR).toFixed(1)}" fill="none" stroke="${hub.color2}" stroke-width="2.4" opacity="${ringOp}"/>`
-          : `<circle cx="${x}" cy="${y}" r="${ringR.toFixed(1)}" fill="none" stroke="${hub.color}" stroke-width="2.2" opacity="${ringOp}"/>`;
       const dot = hub.allFour
         ? `<path d="M ${x},${y} L ${x},${(y - r).toFixed(1)} A ${r},${r} 0 0,1 ${(x + r).toFixed(1)},${y} Z" fill="${COL_JOHNSON}"/>
            <path d="M ${x},${y} L ${(x + r).toFixed(1)},${y} A ${r},${r} 0 0,1 ${x},${(y + r).toFixed(1)} Z" fill="${COL_EVANS}"/>
            <path d="M ${x},${y} L ${x},${(y + r).toFixed(1)} A ${r},${r} 0 0,1 ${(x - r).toFixed(1)},${y} Z" fill="${COL_GOODWIN}"/>
-           <path d="M ${x},${y} L ${(x - r).toFixed(1)},${y} A ${r},${r} 0 0,1 ${x},${(y - r).toFixed(1)} Z" fill="${COL_YOUNG}"/>
-           <circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#F7F2E7" stroke-width="2.6"/>`
+           <path d="M ${x},${y} L ${(x - r).toFixed(1)},${y} A ${r},${r} 0 0,1 ${x},${(y - r).toFixed(1)} Z" fill="${COL_YOUNG}"/>`
         : hub.color2
           ? `<path d="M ${x},${(y - r).toFixed(1)} A ${r},${r} 0 0,0 ${x},${(y + r).toFixed(1)} Z" fill="${hub.color}"/>
-             <path d="M ${x},${(y - r).toFixed(1)} A ${r},${r} 0 0,1 ${x},${(y + r).toFixed(1)} Z" fill="${hub.color2}"/>
-             <circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#F7F2E7" stroke-width="2.6"/>`
-          : `<circle cx="${x}" cy="${y}" r="${r}" fill="${hub.color}" stroke="#F7F2E7" stroke-width="2.6"/>`;
+             <path d="M ${x},${(y - r).toFixed(1)} A ${r},${r} 0 0,1 ${x},${(y + r).toFixed(1)} Z" fill="${hub.color2}"/>`
+          : `<circle cx="${x}" cy="${y}" r="${r}" fill="${hub.color}"/>`;
       const ov = act.hubLabelOverrides?.[hub.id];
       const dx = ov?.dx ?? hub.dx;
       const dy = ov?.dy ?? hub.dy;
@@ -402,7 +389,6 @@ function renderSvgFrame(act: MapAct, frac: number): string {
         : '';
       return `
         <g opacity="${alpha.toFixed(2)}">
-          ${ring}
           ${dot}
           <text x="${x + dx}" y="${y + dy}" text-anchor="${anchor}" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#1E2420" stroke="#F4EFE4" stroke-width="5" paint-order="stroke">${escapeXml(hub.label)}</text>
           ${subSvg}

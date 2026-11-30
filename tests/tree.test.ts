@@ -45,6 +45,7 @@ import {
   exportHistoryAsMarkdown,
   findVisibleRawRecordIds,
   generateAncestorHistory,
+  resolvePersonAncestorHistory,
 } from '../src/lib/ancestorHistory.ts';
 import {
   getLocalWikiFallback,
@@ -1278,6 +1279,27 @@ test('ancestor history docs link people and media directly without visible recor
   assert.ok(ocDoc.includes('(person:I110)'), 'OC history should include Samuel Brasher');
   assert.ok(ocDoc.includes('(media:M91)'), 'OC history should link 1850 Slave Schedule');
   assert.ok(!ocDoc.includes('(person:I244)'), 'OC history should not claim Jesse Hodges');
+
+  // Full sibling saved-history sharing: Brent (I334) inherits Bryan's (I1) full saved history
+  const bryanResolved = resolvePersonAncestorHistory(data, 'I1');
+  const brentResolved = resolvePersonAncestorHistory(data, 'I334');
+  assert.equal(bryanResolved.source, 'own');
+  assert.equal(brentResolved.source, 'sibling');
+  assert.equal(brentResolved.sourcePerson?.id, 'I1');
+  assert.ok(brentResolved.markdown.startsWith('# History of the ancestors of Brent Paul Johnson\n'));
+  assert.ok(
+    brentResolved.markdown.includes(
+      '**[Brent Paul Johnson](person:I334)** (born June 16, 1969, in [Knoxville, Tennessee](https://en.wikipedia.org/wiki/Knoxville,_Tennessee))',
+    ),
+  );
+  assert.deepEqual(findVisibleRawRecordIds(brentResolved.markdown), []);
+  const bryanLines = bryanResolved.markdown.split('\n');
+  const brentLines = brentResolved.markdown.split('\n');
+  assert.equal(brentLines.length, bryanLines.length);
+  assert.deepEqual(brentLines.slice(3), bryanLines.slice(3), 'Body after intro must match Bryan verbatim');
+  // Non-sibling does not inherit I1's saved history
+  const lindaResolved = resolvePersonAncestorHistory(data, 'I3');
+  assert.equal(lindaResolved.source, 'generated');
 
   // 3. Newly updated primary-source records on tree people
   assert.ok(
