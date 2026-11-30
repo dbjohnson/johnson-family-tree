@@ -101,33 +101,28 @@
       
       
       
-        <circle cx="1616.7" cy="499.4" r="12.5" fill="none" stroke="#2B5B78" stroke-width="2" stroke-opacity="0.52"/>
-        <circle cx="1616.7" cy="499.4" r="6.5" fill="#2B5B78" stroke="#FAF6EE" stroke-width="2.2"/>
-        <text x="1628.7" y="493.4" text-anchor="start" font-family="Liberation Serif" font-size="16" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Caroline Co.</text>
+        <circle cx="1616.7" cy="499.4" r="6.5" fill="#2B5B78"/>
+        <text x="1628.7" y="493.4" text-anchor="start" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Caroline Co.</text>
         <text x="1628.7" y="510.4" text-anchor="start" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Rains (Evans)</text>
       
 
-        <circle cx="1374.5" cy="598.1" r="12.5" fill="none" stroke="#2C5B46" stroke-width="2" stroke-opacity="0.52"/>
-        <circle cx="1374.5" cy="598.1" r="6.5" fill="#2C5B46" stroke="#FAF6EE" stroke-width="2.2"/>
-        <text x="1362.5" y="590.1" text-anchor="end" font-family="Liberation Serif" font-size="16" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Bedford Co.</text>
+        <circle cx="1374.5" cy="598.1" r="6.5" fill="#2C5B46"/>
+        <text x="1362.5" y="590.1" text-anchor="end" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Bedford Co.</text>
         <text x="1362.5" y="607.1" text-anchor="end" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Creasy &amp; Dowdy (Johnson)</text>
       
 
-        <circle cx="1517.3" cy="651.7" r="12.5" fill="none" stroke="#9E3E31" stroke-width="2" stroke-opacity="0.52"/>
-        <circle cx="1517.3" cy="651.7" r="6.5" fill="#9E3E31" stroke="#FAF6EE" stroke-width="2.2"/>
-        <text x="1529.3" y="653.7" text-anchor="start" font-family="Liberation Serif" font-size="16" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Lunenburg Co.</text>
+        <circle cx="1517.3" cy="651.7" r="6.5" fill="#9E3E31"/>
+        <text x="1529.3" y="653.7" text-anchor="start" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Lunenburg Co.</text>
         <text x="1529.3" y="670.7" text-anchor="start" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Hodges &amp; Echols (Young)</text>
       
 
-        <circle cx="1440.3" cy="677.1" r="12.5" fill="none" stroke="#9E3E31" stroke-width="2" stroke-opacity="0.52"/>
-        <circle cx="1440.3" cy="677.1" r="6.5" fill="#9E3E31" stroke="#FAF6EE" stroke-width="2.2"/>
-        <text x="1452.3" y="695.1" text-anchor="start" font-family="Liberation Serif" font-size="16" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Halifax Co.</text>
+        <circle cx="1440.3" cy="677.1" r="6.5" fill="#9E3E31"/>
+        <text x="1452.3" y="695.1" text-anchor="start" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Halifax Co.</text>
         <text x="1452.3" y="712.1" text-anchor="start" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Hodges &amp; Moss (Young)</text>
       
 
-        <circle cx="1387.9" cy="670" r="12.5" fill="none" stroke="#9E3E31" stroke-width="2" stroke-opacity="0.52"/>
-        <circle cx="1387.9" cy="670" r="6.5" fill="#9E3E31" stroke="#FAF6EE" stroke-width="2.2"/>
-        <text x="1375.9" y="684" text-anchor="end" font-family="Liberation Serif" font-size="16" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Pittsylvania Co.</text>
+        <circle cx="1387.9" cy="670" r="6.5" fill="#9E3E31"/>
+        <text x="1375.9" y="684" text-anchor="end" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Pittsylvania Co.</text>
         <text x="1375.9" y="701" text-anchor="end" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Hodges &amp; Puckett (Young)</text>
       
       <g transform="translate(1790, 814)" opacity="0.62">

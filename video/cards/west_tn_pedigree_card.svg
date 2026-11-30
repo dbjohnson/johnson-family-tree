@@ -102,41 +102,35 @@
 <text x="2032.2" y="156.2" text-anchor="middle" font-family="Liberation Serif" font-size="15" font-weight="700" letter-spacing="2" fill="#7C725E" opacity="0.58">KY</text>
 <text x="1261.5" y="1104.6" text-anchor="middle" font-family="Liberation Serif" font-size="15" font-weight="700" letter-spacing="2" fill="#7C725E" opacity="0.58">MS</text>
 <text x="1733.4" y="582" text-anchor="middle" font-family="Liberation Serif" font-size="15" font-weight="700" letter-spacing="2" fill="#7C725E" opacity="0.58">TN</text>
-      <ellipse cx="1458.1" cy="585.9" rx="88" ry="74" fill="#2C5B46" fill-opacity="0.20" stroke="#2C5B46" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="5 4"/>
       
       
-        <circle cx="1510" cy="560.7" r="12.5" fill="none" stroke="#2C5B46" stroke-width="2" stroke-opacity="0.52"/>
-        <circle cx="1510" cy="560.7" r="6.5" fill="#2C5B46" stroke="#FAF6EE" stroke-width="2.2"/>
-        <text x="1522" y="554.7" text-anchor="start" font-family="Liberation Serif" font-size="16" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Decatur Co.</text>
+      
+        <circle cx="1510" cy="560.7" r="6.5" fill="#2C5B46"/>
+        <text x="1522" y="554.7" text-anchor="start" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Decatur Co.</text>
         <text x="1522" y="571.7" text-anchor="start" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Paternal Johnson</text>
       
 
-        <circle cx="1467.6" cy="553" r="12.5" fill="none" stroke="#2B5B78" stroke-width="2" stroke-opacity="0.52"/>
-        <circle cx="1467.6" cy="553" r="6.5" fill="#2B5B78" stroke="#FAF6EE" stroke-width="2.2"/>
-        <text x="1453.6" y="537" text-anchor="end" font-family="Liberation Serif" font-size="16" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Henderson Co.</text>
+        <circle cx="1467.6" cy="553" r="6.5" fill="#2B5B78"/>
+        <text x="1453.6" y="537" text-anchor="end" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Henderson Co.</text>
         <text x="1453.6" y="554" text-anchor="end" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Paternal Evans</text>
       
 
-        <circle cx="1431.4" cy="593.6" r="12.5" fill="none" stroke="#A6721B" stroke-width="2" stroke-opacity="0.52"/>
-        <circle cx="1431.4" cy="593.6" r="6.5" fill="#A6721B" stroke="#FAF6EE" stroke-width="2.2"/>
-        <text x="1417.4" y="599.6" text-anchor="end" font-family="Liberation Serif" font-size="16" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Chester Co.</text>
+        <circle cx="1431.4" cy="593.6" r="6.5" fill="#A6721B"/>
+        <text x="1417.4" y="599.6" text-anchor="end" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Chester Co.</text>
         <text x="1417.4" y="616.6" text-anchor="end" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Maternal Goodwin</text>
       
 
-        <circle cx="1440.8" cy="644" r="12.5" fill="none" stroke="#9E3E31" stroke-width="2" stroke-opacity="0.52"/>
-        <circle cx="1440.8" cy="644" r="6.5" fill="#9E3E31" stroke="#FAF6EE" stroke-width="2.2"/>
-        <text x="1452.8" y="658" text-anchor="start" font-family="Liberation Serif" font-size="16" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">McNairy Co.</text>
+        <circle cx="1440.8" cy="644" r="6.5" fill="#9E3E31"/>
+        <text x="1452.8" y="658" text-anchor="start" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">McNairy Co.</text>
         <text x="1452.8" y="675" text-anchor="start" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Maternal Young</text>
       
 
-        
-        <circle cx="1206.5" cy="649.8" r="4.5" fill="#6E6656" stroke="#FAF6EE" stroke-width="2.2"/>
+        <circle cx="1206.5" cy="649.8" r="4.5" fill="#6E6656"/>
         <text x="1216.5" y="653.8" text-anchor="start" font-family="Liberation Serif" font-size="13" font-weight="600" fill="#5A5346" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Memphis</text>
         
       
 
-        
-        <circle cx="1720.8" cy="454.3" r="4.5" fill="#6E6656" stroke="#FAF6EE" stroke-width="2.2"/>
+        <circle cx="1720.8" cy="454.3" r="4.5" fill="#6E6656"/>
         <text x="1710.8" y="446.3" text-anchor="end" font-family="Liberation Serif" font-size="13" font-weight="600" fill="#5A5346" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Nashville</text>
         
       

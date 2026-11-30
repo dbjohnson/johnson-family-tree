@@ -130,6 +130,7 @@ interface MapPin {
   r?: number;
   ring?: boolean;
   muted?: boolean;
+  shape?: 'circle' | 'diamond';
 }
 
 interface MapArc {
@@ -139,6 +140,10 @@ interface MapArc {
   curve?: number;
   dashed?: boolean;
   arrow?: boolean;
+  label?: string;
+  labelDx?: number;
+  labelDy?: number;
+  labelAnchor?: 'start' | 'middle' | 'end';
 }
 
 interface MapRegion {
@@ -147,6 +152,10 @@ interface MapRegion {
   rx: number;
   ry: number;
   color: string;
+  label?: string;
+  labelDx?: number;
+  labelDy?: number;
+  labelAnchor?: 'start' | 'middle' | 'end';
 }
 
 interface InsetMapSpec {
@@ -253,9 +262,26 @@ function renderInsetMap(spec: InsetMapSpec): string {
   const regionsSvg = (spec.regions ?? [])
     .map((rg) => {
       const [rx, ry] = proj(rg.lon, rg.lat);
-      return `<ellipse cx="${rx}" cy="${ry}" rx="${rg.rx}" ry="${rg.ry}" fill="${rg.color}" fill-opacity="0.20" stroke="${rg.color}" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+      const labelX = rx + (rg.labelDx ?? 0);
+      const labelY = ry + (rg.labelDy ?? rg.ry + 16);
+      const labelAnchor = rg.labelAnchor ?? 'start';
+      const labelSvg = rg.label
+        ? `<text x="${labelX}" y="${labelY}" text-anchor="${labelAnchor}" font-family="Liberation Serif" font-size="13" font-style="italic" font-weight="600" fill="${rg.color}" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">${esc(rg.label)}</text>`
+        : '';
+      return `
+        <ellipse cx="${rx}" cy="${ry}" rx="${rg.rx}" ry="${rg.ry}" fill="${rg.color}" fill-opacity="0.20" stroke="${rg.color}" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="5 4"/>
+        ${labelSvg}
+      `;
     })
     .join('\n');
+
+  // Pre-compute projected pin radii so arrowheads stop cleanly right outside each marker
+  const projectedPins = spec.pins.map((pin) => {
+    const [px, py] = proj(pin.lon, pin.lat);
+    const r = pin.r ?? (pin.muted ? 4.5 : 6.5);
+    const extra = pin.shape === 'diamond' ? 1.28 : 1;
+    return { px, py, clearR: r * extra + 3.5 };
+  });
 
   const arcsSvg = (spec.arcs ?? [])
     .map((a) => {
@@ -269,22 +295,69 @@ function renderInsetMap(spec: InsetMapSpec): string {
       const dist = Math.hypot(dx, dy) || 1;
       const cxp = mx + (-dy / dist) * curve * dist;
       const cyp = my + (dx / dist) * curve * dist;
-      const d = `M ${p1[0]},${p1[1]} Q ${cxp.toFixed(1)},${cyp.toFixed(1)} ${p2[0]},${p2[1]}`;
+
+      // Check destination pin clearance
+      const destPin = projectedPins.find((pp) => Math.hypot(pp.px - p2[0], pp.py - p2[1]) < 6);
+      const destClear = destPin ? destPin.clearR + 3 : 4;
+
+      const evalPoint = (t: number): [number, number] => [
+        (1 - t) * (1 - t) * p1[0] + 2 * (1 - t) * t * cxp + t * t * p2[0],
+        (1 - t) * (1 - t) * p1[1] + 2 * (1 - t) * t * cyp + t * t * p2[1],
+      ];
+      const evalTangent = (t: number): [number, number] => [
+        2 * (1 - t) * (cxp - p1[0]) + 2 * t * (p2[0] - cxp),
+        2 * (1 - t) * (cyp - p1[1]) + 2 * t * (p2[1] - cyp),
+      ];
+
+      const arcLen = Math.hypot(cxp - p1[0], cyp - p1[1]) + Math.hypot(p2[0] - cxp, p2[1] - cyp);
+      const effLen = (dist + arcLen) / 2;
+
+      const tTip = a.arrow
+        ? Math.max(0.58, Math.min(0.95, 1 - destClear / Math.max(effLen, 1)))
+        : 1;
+      const tLineEnd = a.arrow
+        ? Math.max(0.45, tTip - 4 / Math.max(effLen, 1))
+        : 1;
+
+      const q1x = p1[0] + (cxp - p1[0]) * tLineEnd;
+      const q1y = p1[1] + (cyp - p1[1]) * tLineEnd;
+      const r1x = cxp + (p2[0] - cxp) * tLineEnd;
+      const r1y = cyp + (p2[1] - cyp) * tLineEnd;
+      const q2x = q1x + (r1x - q1x) * tLineEnd;
+      const q2y = q1y + (r1y - q1y) * tLineEnd;
+      const d = `M ${p1[0]},${p1[1]} Q ${q1x.toFixed(1)},${q1y.toFixed(1)} ${q2x.toFixed(1)},${q2y.toFixed(1)}`;
       const dash = a.dashed ? ` stroke-dasharray="8 6"` : '';
+
       let arrowSvg = '';
       if (a.arrow) {
-        const ang = Math.atan2(p2[1] - cyp, p2[0] - cxp);
-        const s = 10;
-        const ax1 = p2[0] - s * Math.cos(ang - 0.45);
-        const ay1 = p2[1] - s * Math.sin(ang - 0.45);
-        const ax2 = p2[0] - s * Math.cos(ang + 0.45);
-        const ay2 = p2[1] - s * Math.sin(ang + 0.45);
-        arrowSvg = `<polygon points="${p2[0]},${p2[1]} ${ax1.toFixed(1)},${ay1.toFixed(1)} ${ax2.toFixed(1)},${ay2.toFixed(1)}" fill="${a.color}" opacity="0.92"/>`;
+        const [tipX, tipY] = evalPoint(tTip);
+        const [tx, ty] = evalTangent(tTip);
+        const ang = Math.atan2(ty, tx);
+        const s = 12;
+        const ax1 = tipX - s * Math.cos(ang - 0.44);
+        const ay1 = tipY - s * Math.sin(ang - 0.44);
+        const ax2 = tipX - s * Math.cos(ang + 0.44);
+        const ay2 = tipY - s * Math.sin(ang + 0.44);
+        const notchX = tipX - s * 0.72 * Math.cos(ang);
+        const notchY = tipY - s * 0.72 * Math.sin(ang);
+        const pts = `${tipX.toFixed(1)},${tipY.toFixed(1)} ${ax1.toFixed(1)},${ay1.toFixed(1)} ${notchX.toFixed(1)},${notchY.toFixed(1)} ${ax2.toFixed(1)},${ay2.toFixed(1)}`;
+        arrowSvg = `<polygon points="${pts}" fill="${a.color}" stroke="#FAF6EE" stroke-width="1.8" stroke-linejoin="round" paint-order="stroke" opacity="0.96"/>`;
       }
+
+      let labelSvg = '';
+      if (a.label) {
+        const [midX, midY] = evalPoint(0.5);
+        const lx = Number((midX + (a.labelDx ?? 0)).toFixed(1));
+        const ly = Number((midY + (a.labelDy ?? -8)).toFixed(1));
+        const la = a.labelAnchor ?? 'middle';
+        labelSvg = `<text x="${lx}" y="${ly}" text-anchor="${la}" font-family="Liberation Serif" font-size="13" font-style="italic" font-weight="600" fill="${a.color}" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">${esc(a.label)}</text>`;
+      }
+
       return `
         <path d="${d}" fill="none" stroke="${a.color}" stroke-width="7" stroke-opacity="0.14" stroke-linecap="round"/>
-        <path d="${d}" fill="none" stroke="${a.color}" stroke-width="3.2" stroke-opacity="0.90"${dash} stroke-linecap="round"/>
+        <path d="${d}" fill="none" stroke="${a.color}" stroke-width="3.0" stroke-opacity="0.90"${dash} stroke-linecap="round"/>
         ${arrowSvg}
+        ${labelSvg}
       `;
     })
     .join('\n');
@@ -295,31 +368,28 @@ function renderInsetMap(spec: InsetMapSpec): string {
       const col = pin.color ?? '#2C5B46';
       const col2 = pin.color2;
       const r = pin.r ?? (pin.muted ? 4.5 : 6.5);
+      const dr = r * 1.28;
       const dx = pin.dx ?? 12;
       const dy = pin.dy ?? 4;
       const anchor = pin.anchor ?? 'start';
-      const ringR = r + 6;
-      const showRing = !pin.muted && pin.ring !== false;
-      const ringSvg = !showRing
-        ? ''
-        : col2
-          ? `<path d="M ${px},${(py - ringR).toFixed(1)} A ${ringR},${ringR} 0 0,0 ${px},${(py + ringR).toFixed(1)}" fill="none" stroke="${col}" stroke-width="2.2" stroke-opacity="0.62"/>
-             <path d="M ${px},${(py - ringR).toFixed(1)} A ${ringR},${ringR} 0 0,1 ${px},${(py + ringR).toFixed(1)}" fill="none" stroke="${col2}" stroke-width="2.2" stroke-opacity="0.62"/>`
-          : `<circle cx="${px}" cy="${py}" r="${ringR}" fill="none" stroke="${col}" stroke-width="2" stroke-opacity="0.52"/>`;
-      const dotSvg = col2
-        ? `<path d="M ${px},${(py - r).toFixed(1)} A ${r},${r} 0 0,0 ${px},${(py + r).toFixed(1)} Z" fill="${col}"/>
-           <path d="M ${px},${(py - r).toFixed(1)} A ${r},${r} 0 0,1 ${px},${(py + r).toFixed(1)} Z" fill="${col2}"/>
-           <circle cx="${px}" cy="${py}" r="${r}" fill="none" stroke="#FAF6EE" stroke-width="2.2"/>`
-        : `<circle cx="${px}" cy="${py}" r="${r}" fill="${col}" stroke="#FAF6EE" stroke-width="2.2"/>`;
-      const fSize = pin.muted ? 13 : 16;
+      const markerSvg =
+        pin.shape === 'diamond'
+          ? col2
+            ? `<polygon points="${px},${(py - dr).toFixed(1)} ${(px - dr).toFixed(1)},${py} ${px},${(py + dr).toFixed(1)}" fill="${col}"/>
+               <polygon points="${px},${(py - dr).toFixed(1)} ${(px + dr).toFixed(1)},${py} ${px},${(py + dr).toFixed(1)}" fill="${col2}"/>`
+            : `<polygon points="${px},${(py - dr).toFixed(1)} ${(px + dr).toFixed(1)},${py} ${px},${(py + dr).toFixed(1)} ${(px - dr).toFixed(1)},${py}" fill="${col}"/>`
+          : col2
+            ? `<path d="M ${px},${(py - r).toFixed(1)} A ${r},${r} 0 0,0 ${px},${(py + r).toFixed(1)} Z" fill="${col}"/>
+               <path d="M ${px},${(py - r).toFixed(1)} A ${r},${r} 0 0,1 ${px},${(py + r).toFixed(1)} Z" fill="${col2}"/>`
+            : `<circle cx="${px}" cy="${py}" r="${r}" fill="${col}"/>`;
+      const fSize = pin.muted ? 13 : 15.5;
       const fWeight = pin.muted ? '600' : '700';
       const fFill = pin.muted ? '#5A5346' : '#1A211D';
       const subSvg = pin.sub
         ? `<text x="${px + dx}" y="${py + dy + 17}" text-anchor="${anchor}" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">${esc(pin.sub)}</text>`
         : '';
       return `
-        ${ringSvg}
-        ${dotSvg}
+        ${markerSvg}
         <text x="${px + dx}" y="${py + dy}" text-anchor="${anchor}" font-family="Liberation Serif" font-size="${fSize}" font-weight="${fWeight}" fill="${fFill}" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">${esc(pin.label)}</text>
         ${subSvg}
       `;
@@ -481,12 +551,11 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
         lonMin: -90.6, lonMax: -86.2, latMin: 34.4, latMax: 36.9,
         focalStates: ['TN'],
         stateLabels: ['TN', 'MS', 'AL', 'KY', 'AR'],
-        regions: [{ lon: -88.45, lat: 35.48, rx: 88, ry: 74, color: '#2C5B46' }],
         pins: [
-          { lon: -88.12, lat: 35.61, label: 'Decatur Co.', sub: 'Paternal Johnson', dx: 12, dy: -6, anchor: 'start', color: LINES.johnson.mapColor, ring: true },
-          { lon: -88.39, lat: 35.65, label: 'Henderson Co.', sub: 'Paternal Evans', dx: -14, dy: -16, anchor: 'end', color: LINES.evans.mapColor, ring: true },
-          { lon: -88.62, lat: 35.44, label: 'Chester Co.', sub: 'Maternal Goodwin', dx: -14, dy: 6, anchor: 'end', color: LINES.goodwin.mapColor, ring: true },
-          { lon: -88.56, lat: 35.18, label: 'McNairy Co.', sub: 'Maternal Young', dx: 12, dy: 14, anchor: 'start', color: LINES.young.mapColor, ring: true },
+          { lon: -88.12, lat: 35.61, label: 'Decatur Co.', sub: 'Paternal Johnson', dx: 12, dy: -6, anchor: 'start', color: LINES.johnson.mapColor },
+          { lon: -88.39, lat: 35.65, label: 'Henderson Co.', sub: 'Paternal Evans', dx: -14, dy: -16, anchor: 'end', color: LINES.evans.mapColor },
+          { lon: -88.62, lat: 35.44, label: 'Chester Co.', sub: 'Maternal Goodwin', dx: -14, dy: 6, anchor: 'end', color: LINES.goodwin.mapColor },
+          { lon: -88.56, lat: 35.18, label: 'McNairy Co.', sub: 'Maternal Young', dx: 12, dy: 14, anchor: 'start', color: LINES.young.mapColor },
           { lon: -90.05, lat: 35.15, label: 'Memphis', dx: 10, dy: 4, anchor: 'start', color: '#6E6656', muted: true },
           { lon: -86.78, lat: 36.16, label: 'Nashville', dx: -10, dy: -8, anchor: 'end', color: '#6E6656', muted: true },
         ],
@@ -532,24 +601,24 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
         lonMin: -8.5, lonMax: 9.2, latMin: 42.2, latMax: 54.4,
         borderColor: LINES.johnson.pillBorder,
         arcs: [
-          { from: [-1.15, 46.16], to: [-0.12, 51.5], color: '#35607A', curve: -0.22, dashed: true, arrow: true },
-          { from: [-1.15, 46.16], to: [4.9, 52.37], color: LINES.johnson.mapColor, curve: -0.18, dashed: true, arrow: true },
+          { from: [-1.15, 46.16], to: [1.4, 51.35], color: '#35607A', curve: -0.24, dashed: true, arrow: true },
+          { from: [-1.15, 46.16], to: [4.9, 52.37], color: LINES.johnson.mapColor, curve: 0.08, dashed: true, arrow: true },
           { from: [-1.15, 46.16], to: [-7.6, 45.4], color: LINES.johnson.mapColor, curve: 0.14, dashed: true, arrow: true },
         ],
         pins: [
-          { lon: -1.15, lat: 46.16, label: 'La Rochelle', sub: 'Siege 1627 to 1628', dx: 12, dy: 6, anchor: 'start', color: '#A33A2E', r: 7, ring: true },
-          { lon: -1.55, lat: 47.22, label: 'Nantes', sub: 'Edict of 1598', dx: -12, dy: -6, anchor: 'end', color: LINES.johnson.mapColor },
-          { lon: 2.35, lat: 48.86, label: 'Paris', sub: 'Royal Crown', dx: 12, dy: 4, anchor: 'start', color: '#6E6656', muted: true },
-          { lon: -0.12, lat: 51.5, label: 'England', sub: 'Protestant refuge', dx: -12, dy: -6, anchor: 'end', color: '#35607A' },
-          { lon: 4.9, lat: 52.37, label: 'Dutch Republic', sub: 'Protestant refuge', dx: 10, dy: -12, anchor: 'start', color: LINES.johnson.mapColor },
-          { lon: -7.5, lat: 45.3, label: 'To Virginia', sub: 'Brasseuir (Johnson · 1640s)', dx: 14, dy: -16, anchor: 'start', color: LINES.johnson.mapColor, r: 5 },
+          { lon: -1.15, lat: 46.16, label: 'La Rochelle', sub: 'Siege 1627 to 1628', dx: 12, dy: 6, anchor: 'start', color: '#A33A2E', r: 7.5, shape: 'diamond' },
+          { lon: -1.55, lat: 47.22, label: 'Nantes', sub: '1598 Edict', dx: -12, dy: -8, anchor: 'end', color: LINES.johnson.mapColor, shape: 'diamond' },
+          { lon: 2.35, lat: 48.86, label: 'Paris', dx: 10, dy: 4, anchor: 'start', color: '#6E6656', muted: true },
+          { lon: 1.4, lat: 51.35, label: 'Kent, England', sub: 'Huguenot refuge', dx: 12, dy: 6, anchor: 'start', color: '#35607A' },
+          { lon: 4.9, lat: 52.37, label: 'Dutch Republic', dx: 10, dy: -4, anchor: 'start', color: '#6E6656', muted: true },
+          { lon: -7.6, lat: 45.4, label: 'To Virginia & MD', sub: 'Brasseuir (Johnson)', dx: 6, dy: 24, anchor: 'start', color: LINES.johnson.mapColor },
         ],
       },
     }),
   },
 
   // ==========================================================================
-  // 2B. NEW SLIDE: ALL 4 MAIN LINES — EARLIEST RECORDS, FADE POINTS & EUROPEAN ROOTS
+  // 2B. ALL 4 MAIN LINES: EARLIEST RECORDS, FADE POINTS & EUROPEAN ROOTS
   // ==========================================================================
   {
     name: 'four_lines_europe_origins_card',
@@ -562,33 +631,33 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
         <rect x="0" y="0" width="980" height="148" rx="12" fill="${LINES.johnson.cardTint}" stroke="${LINES.johnson.pillBorder}" stroke-opacity="0.55" stroke-width="1.3"/>
         ${accentBar(0, 10, 128, 'johnson')}
         ${linePill('johnson', 26, 16, 'PATERNAL · JOHNSON', true)}
-        <text x="248" y="34" font-family="Liberation Serif" font-size="21.5" font-weight="700" fill="#FAF6EE">William Johnson (b. 1878, TN) &amp; Benois Brasseuir (1620)</text>
-        <text x="26" y="74" font-family="Noto Sans" font-size="18.5" fill="#E2DCD0"><tspan font-weight="700" fill="${LINES.johnson.pillText}">Fades:</tspan> Johnson name stops in late-1800s Decatur Co. (William d. c. 1905); Brasseuir reaches 1620s France.</text>
-        <text x="26" y="106" font-family="Noto Sans" font-size="18.5" fill="#C9C3B6"><tspan font-weight="700" fill="#F2E4C6">Likely European Roots:</tspan> French Huguenot (Brasseuir) plus English &amp; Scottish (Johnson, Creasy, Tydings).</text>
+        <text x="248" y="34" font-family="Liberation Serif" font-size="21" font-weight="700" fill="#FAF6EE">William Johnson (b. 1878, TN) &amp; Benois Brasseuir (1620)</text>
+        <text x="26" y="74" font-family="Noto Sans" font-size="18" fill="#E2DCD0"><tspan font-weight="700" fill="${LINES.johnson.pillText}">Fades:</tspan> Johnson name stops in late-1800s Decatur Co. (William d. c. 1905); Brasseuir reaches 1620s France.</text>
+        <text x="26" y="106" font-family="Noto Sans" font-size="18" fill="#C9C3B6"><tspan font-weight="700" fill="#F2E4C6">Likely European Roots:</tspan> French Huguenot (Brasseuir) plus English &amp; Scottish (Johnson, Creasy, Tydings).</text>
 
         <!-- Paternal Evans -->
         <rect x="0" y="162" width="980" height="148" rx="12" fill="${LINES.evans.cardTint}" stroke="${LINES.evans.pillBorder}" stroke-opacity="0.55" stroke-width="1.3"/>
         ${accentBar(0, 172, 128, 'evans')}
         ${linePill('evans', 26, 178, 'PATERNAL · EVANS', true)}
-        <text x="248" y="196" font-family="Liberation Serif" font-size="21.5" font-weight="700" fill="#FAF6EE">Thomas Evans (b. 1797, NC) &amp; Henry Rains (c. 1730, VA)</text>
-        <text x="26" y="236" font-family="Noto Sans" font-size="18.5" fill="#E2DCD0"><tspan font-weight="700" fill="${LINES.evans.pillText}">Fades:</tspan> Evans trail ends in sparse pre-1850 North Carolina records; Rains reaches 1730s Caroline Co., VA.</text>
-        <text x="26" y="268" font-family="Noto Sans" font-size="18.5" fill="#C9C3B6"><tspan font-weight="700" fill="#F2E4C6">Likely European Roots:</tspan> Welsh (Evans) alongside English &amp; Scots-Irish (Rains, Hays, Graham, Holder).</text>
+        <text x="248" y="196" font-family="Liberation Serif" font-size="21" font-weight="700" fill="#FAF6EE">Thomas Evans (b. 1797, NC) &amp; Henry Rains (c. 1730, VA)</text>
+        <text x="26" y="236" font-family="Noto Sans" font-size="18" fill="#E2DCD0"><tspan font-weight="700" fill="${LINES.evans.pillText}">Fades:</tspan> Evans trail ends in sparse pre-1850 NC records; Rains reaches 1730s Caroline Co., VA.</text>
+        <text x="26" y="268" font-family="Noto Sans" font-size="18" fill="#C9C3B6"><tspan font-weight="700" fill="#F2E4C6">Likely European Roots:</tspan> Welsh (Evans) alongside English &amp; Scots-Irish (Rains, Hays, Cole, Holder).</text>
 
         <!-- Maternal Goodwin -->
         <rect x="0" y="324" width="980" height="148" rx="12" fill="${LINES.goodwin.cardTint}" stroke="${LINES.goodwin.pillBorder}" stroke-opacity="0.55" stroke-width="1.3"/>
         ${accentBar(0, 334, 128, 'goodwin')}
         ${linePill('goodwin', 26, 340, 'MATERNAL · GOODWIN', true)}
-        <text x="248" y="358" font-family="Liberation Serif" font-size="21.5" font-weight="700" fill="#FAF6EE">Marcus L. Goodwin (b. 1850, TN) &amp; Robert Jarman (1679, MD)</text>
-        <text x="26" y="398" font-family="Noto Sans" font-size="18.5" fill="#E2DCD0"><tspan font-weight="700" fill="${LINES.goodwin.pillText}">Fades:</tspan> Goodwin trail ends in pre-Civil War West TN (burned records); Jarman &amp; Meade reach 1679 Maryland.</text>
-        <text x="26" y="430" font-family="Noto Sans" font-size="18.5" fill="#C9C3B6"><tspan font-weight="700" fill="#F2E4C6">Likely European Roots:</tspan> English (Goodwin, Sewell, Bishop) &amp; English/Welsh (Jarman, Meade).</text>
+        <text x="248" y="358" font-family="Liberation Serif" font-size="21" font-weight="700" fill="#FAF6EE">Jesse W. Goodwin (b. c. 1812, VA) &amp; Robert Jarman (1679, MD)</text>
+        <text x="26" y="398" font-family="Noto Sans" font-size="18" fill="#E2DCD0"><tspan font-weight="700" fill="${LINES.goodwin.pillText}">Fades:</tspan> Goodwin reaches 1812 VA (1836 MS marriage, 1850 Henderson Co.); Jarman &amp; Meade reach 1679 MD.</text>
+        <text x="26" y="430" font-family="Noto Sans" font-size="18" fill="#C9C3B6"><tspan font-weight="700" fill="#F2E4C6">Likely European Roots:</tspan> English (Goodwin, Sewell, Bishop) &amp; English/Welsh (Jarman, Meade).</text>
 
         <!-- Maternal Young -->
         <rect x="0" y="486" width="980" height="148" rx="12" fill="${LINES.young.cardTint}" stroke="${LINES.young.pillBorder}" stroke-opacity="0.55" stroke-width="1.3"/>
         ${accentBar(0, 496, 128, 'young')}
         ${linePill('young', 26, 502, 'MATERNAL · YOUNG', true)}
-        <text x="248" y="520" font-family="Liberation Serif" font-size="21.5" font-weight="700" fill="#FAF6EE">Martin Van Buren Young (b. 1856) &amp; John Echols (c. 1650, VA)</text>
-        <text x="26" y="560" font-family="Noto Sans" font-size="18.5" fill="#E2DCD0"><tspan font-weight="700" fill="${LINES.young.pillText}">Fades:</tspan> Young trail fades in 1850s MS/SC; Echols reaches 17th-century Virginia ("an Englishman," 1850 bio).</text>
-        <text x="26" y="592" font-family="Noto Sans" font-size="18.5" fill="#C9C3B6"><tspan font-weight="700" fill="#F2E4C6">Likely European Roots:</tspan> English &amp; Scots-Irish / Scottish (Young, Echols, Hodges, Bailey, Moss, Puckett).</text>
+        <text x="248" y="520" font-family="Liberation Serif" font-size="21" font-weight="700" fill="#FAF6EE">Presley M. Young (b. c. 1821, SC) &amp; John Echols (c. 1650, VA)</text>
+        <text x="26" y="560" font-family="Noto Sans" font-size="18" fill="#E2DCD0"><tspan font-weight="700" fill="${LINES.young.pillText}">Fades:</tspan> Young reaches 1821 SC / 1847 MS; Holley &amp; Bennett reach 1780 Union Co., NC; Echols c. 1650 VA.</text>
+        <text x="26" y="592" font-family="Noto Sans" font-size="18" fill="#C9C3B6"><tspan font-weight="700" fill="#F2E4C6">Likely European Roots:</tspan> English &amp; Scots-Irish / Scottish (Young, Holley, Echols, Hodges, Bailey, Moss).</text>
       </g>`,
       map: {
         x: 1108, y: 214, w: 716, h: 634,
@@ -737,7 +806,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
         </g>
         <g transform="translate(34, 240)">
           ${linePill('goodwin', 0, 0, 'GOODWIN: Sewell · Jarman', true)}
-          ${linePill('young', 304, 0, 'YOUNG: Stewart', true)}
+          ${linePill('young', 304, 0, 'YOUNG: Holley · Bennett · Stewart', true)}
         </g>
 
         <rect x="0" y="338" width="980" height="296" rx="14" fill="#231D18" stroke="#D5BA82" stroke-opacity="0.45" stroke-width="1.3"/>
@@ -752,16 +821,17 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
       map: {
         x: 1108, y: 214, w: 716, h: 634,
         clipId: 'map_nc_reg',
-        caption: 'NORTH CAROLINA  |  PIEDMONT BACKCOUNTRY (1746 TO 1775)',
+        caption: 'NORTH CAROLINA  |  PIEDMONT & COASTAL PLAIN',
         lonMin: -82.4, lonMax: -76.2, latMin: 33.8, latMax: 37.2,
         focalStates: ['NC'],
-        stateLabels: ['NC', 'VA', 'SC'],
-        regions: [{ lon: -79.7, lat: 35.85, rx: 66, ry: 48, color: '#8C4D2D' }],
+        stateLabels: ['NC', 'SC'],
+        regions: [{ lon: -79.7, lat: 35.85, rx: 60, ry: 42, color: '#8C4D2D', label: 'Regulator backcountry', labelDx: 72, labelDy: 24 }],
         pins: [
-          { lon: -79.79, lat: 36.10, label: 'Buffalo Creek', sub: 'Brashear (Johnson · 1746)', dx: -14, dy: -12, anchor: 'end', color: LINES.johnson.mapColor, ring: true },
-          { lon: -79.52, lat: 36.02, label: 'Alamance Creek', sub: 'May 16, 1771', dx: 12, dy: -6, anchor: 'start', color: '#A33A2E', ring: true },
-          { lon: -79.81, lat: 35.71, label: 'Randolph Co.', sub: 'Rains & Hays (Evans)', dx: -14, dy: 14, anchor: 'end', color: LINES.evans.mapColor, ring: true },
-          { lon: -77.90, lat: 34.95, label: 'Duplin & Onslow', sub: 'Sewell & Jarman (Goodwin)', dx: -12, dy: 16, anchor: 'end', color: LINES.goodwin.mapColor },
+          { lon: -79.79, lat: 36.10, label: 'Buffalo Creek', sub: 'Brashear (Johnson)', dx: -14, dy: -12, anchor: 'end', color: LINES.johnson.mapColor },
+          { lon: -79.52, lat: 36.02, label: 'Alamance Creek', sub: 'May 16, 1771', dx: 14, dy: -6, anchor: 'start', color: '#A33A2E', r: 7.5, shape: 'diamond' },
+          { lon: -79.81, lat: 35.71, label: 'Randolph Co.', sub: 'Rains & Hays (Evans)', dx: -14, dy: 14, anchor: 'end', color: LINES.evans.mapColor },
+          { lon: -80.42, lat: 34.98, label: 'Union & Anson Cos.', sub: 'Holley, Bennett & Stewart (Young)', dx: 12, dy: 18, anchor: 'start', color: LINES.young.mapColor },
+          { lon: -77.90, lat: 34.95, label: 'Duplin & Onslow', sub: 'Sewell & Jarman (Goodwin)', dx: 12, dy: -8, anchor: 'start', color: LINES.goodwin.mapColor },
         ],
       },
     }),
@@ -914,27 +984,28 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
       map: {
         x: 1108, y: 214, w: 716, h: 634,
         clipId: 'map_guilford_ch',
-        caption: '1781 SOUTHERN CAMPAIGN  |  VA & NC PIEDMONT',
-        lonMin: -82.0, lonMax: -75.8, latMin: 34.8, latMax: 38.0,
+        caption: '1781 SOUTHERN CAMPAIGN  |  GUILFORD COURT HOUSE',
+        lonMin: -82.4, lonMax: -75.8, latMin: 35.15, latMax: 37.75,
         focalStates: ['NC', 'VA'],
-        stateLabels: ['VA', 'NC', 'SC'],
+        stateLabels: ['VA'],
         arcs: [
-          { from: [-79.40, 36.82], to: [-79.84, 36.13], color: LINES.young.mapColor, curve: -0.18, dashed: true, arrow: true },
-          { from: [-79.84, 36.13], to: [-76.51, 37.23], color: LINES.evans.mapColor, curve: -0.15, dashed: true, arrow: true },
+          { from: [-79.4, 36.82], to: [-79.84, 36.13], color: LINES.young.mapColor, curve: 0.28, dashed: true, arrow: true },
+          { from: [-79.81, 35.58], to: [-79.84, 36.13], color: LINES.evans.mapColor, curve: -0.32, dashed: true, arrow: true },
+          { from: [-79.84, 36.13], to: [-76.51, 37.23], color: '#6E6656', curve: -0.14, dashed: true, arrow: true, label: "Cornwallis's retreat", labelDy: -10 },
         ],
         pins: [
-          { lon: -79.40, lat: 36.82, label: 'Pittsylvania Co., VA', sub: 'Jesse Hodges (Young)', dx: -12, dy: -8, anchor: 'end', color: LINES.young.mapColor, ring: true },
-          { lon: -79.72, lat: 36.28, label: 'Troublesome Iron Works', dx: 12, dy: -6, anchor: 'start', color: '#6E6656', muted: true },
-          { lon: -79.84, lat: 36.13, label: 'Guilford Court House', sub: 'Hodges (Young) & Rains (Evans)', dx: -14, dy: 4, anchor: 'end', color: LINES.young.mapColor, color2: LINES.evans.mapColor, r: 7.5, ring: true },
-          { lon: -79.65, lat: 35.74, label: "Ramseur's Mill", sub: 'Anthony Rains (Evans)', dx: 12, dy: 12, anchor: 'start', color: LINES.evans.mapColor },
-          { lon: -76.51, lat: 37.23, label: 'Yorktown, VA', sub: 'Oct 1781', dx: -10, dy: -12, anchor: 'end', color: '#6E6656', muted: true },
+          { lon: -79.4, lat: 36.82, label: 'Pittsylvania Co., VA', sub: 'Jesse Hodges (Young)', dx: -14, dy: -8, anchor: 'end', color: LINES.young.mapColor },
+          { lon: -79.72, lat: 36.31, label: 'Troublesome Iron Works', sub: 'Greene supply camp (Young)', dx: 14, dy: -4, anchor: 'start', color: LINES.young.mapColor, r: 5.5 },
+          { lon: -79.84, lat: 36.13, label: 'Guilford Court House', sub: 'March 15, 1781', dx: -16, dy: 4, anchor: 'end', color: LINES.young.mapColor, color2: LINES.evans.mapColor, r: 8, shape: 'diamond' },
+          { lon: -79.81, lat: 35.58, label: 'Randolph Co., NC', sub: 'Anthony Rains (Evans)', dx: 14, dy: 6, anchor: 'start', color: LINES.evans.mapColor },
+          { lon: -76.51, lat: 37.23, label: 'Yorktown, VA', sub: 'British surrender · Oct 1781', dx: -12, dy: -22, anchor: 'end', color: '#6E6656', muted: true, r: 6, shape: 'diamond' },
         ],
       },
     }),
   },
 
   // ==========================================================================
-  // 8. WAR OF 1812 — SGT. JOSEPH ADKISSON (Paternal Johnson!)
+  // 8. WAR OF 1812: SGT. JOSEPH ADKISSON (Paternal Johnson!)
   // ==========================================================================
   {
     name: 'frontier_1812_card',
@@ -962,19 +1033,39 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
       map: {
         x: 1108, y: 214, w: 716, h: 634,
         clipId: 'map_1812_creek',
-        caption: '1813 TO 1814  |  EAST TENNESSEE TO ALABAMA',
+        caption: '1794 TO 1818  |  ROANE CO., HORSESHOE BEND & DECATUR CO.',
         lonMin: -89.5, lonMax: -82.6, latMin: 31.6, latMax: 37.2,
         focalStates: ['TN', 'AL'],
-        stateLabels: ['AL', 'GA', 'MS', 'KY'],
+        stateLabels: ['MS', 'KY'],
         borderColor: LINES.johnson.pillBorder,
         arcs: [
-          { from: [-84.52, 35.86], to: [-85.74, 32.98], color: '#8C4D2D', curve: -0.18, dashed: true, arrow: true },
-          { from: [-84.52, 35.86], to: [-88.12, 35.61], color: LINES.johnson.mapColor, curve: 0.14, dashed: true, arrow: true },
+          {
+            from: [-84.52, 35.86],
+            to: [-85.74, 32.98],
+            color: '#8C4D2D',
+            curve: -0.18,
+            dashed: true,
+            arrow: true,
+            label: 'Sgt. Joseph Adkisson · Creek War march (1814)',
+            labelDx: -14,
+            labelDy: 4,
+            labelAnchor: 'end',
+          },
+          {
+            from: [-84.52, 35.86],
+            to: [-88.12, 35.61],
+            color: LINES.johnson.mapColor,
+            curve: 0.16,
+            dashed: true,
+            arrow: true,
+            label: 'After 1818 Chickasaw Cession',
+            labelDy: -12,
+          },
         ],
         pins: [
-          { lon: -84.52, lat: 35.86, label: 'Roane County, TN', sub: 'Adkisson (Johnson · 1813)', dx: 12, dy: -8, anchor: 'start', color: LINES.johnson.mapColor, ring: true },
-          { lon: -85.74, lat: 32.98, label: 'Horseshoe Bend, AL', sub: 'March 27, 1814', dx: -12, dy: 14, anchor: 'end', color: '#A33A2E', r: 7.5, ring: true },
-          { lon: -88.12, lat: 35.61, label: 'West Tennessee', sub: 'All 4 lines (Post-1818)', dx: 12, dy: 14, anchor: 'start', color: LINES.johnson.mapColor },
+          { lon: -84.52, lat: 35.86, label: 'Roane County, TN', sub: 'Brashear & Adkisson (Johnson)', dx: 12, dy: -8, anchor: 'start', color: LINES.johnson.mapColor },
+          { lon: -85.74, lat: 32.98, label: 'Horseshoe Bend, AL', sub: 'Mar 27, 1814 · Red Stick Creeks defeated', dx: 14, dy: 4, anchor: 'start', color: '#A33A2E', r: 8, shape: 'diamond' },
+          { lon: -88.12, lat: 35.61, label: 'Decatur Co., TN', sub: 'Brashear & Adkisson (Johnson)', dx: 12, dy: 18, anchor: 'start', color: LINES.johnson.mapColor },
         ],
       },
     }),
@@ -1022,14 +1113,15 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
         focalStates: ['TN'],
         stateLabels: ['TN', 'MS', 'AR', 'KY'],
         regions: [
-          { lon: -89.65, lat: 35.30, rx: 86, ry: 74, color: '#A33A2E' },
-          { lon: -88.35, lat: 35.42, rx: 74, ry: 68, color: LINES.johnson.mapColor },
+          { lon: -89.45, lat: 35.38, rx: 68, ry: 56, color: '#A33A2E', label: 'Cotton plantation belt', labelDx: -16, labelDy: -74, labelAnchor: 'middle' },
+          { lon: -88.36, lat: 35.46, rx: 66, ry: 56, color: LINES.johnson.mapColor, label: 'Tennessee River counties', labelDx: 10, labelDy: -96, labelAnchor: 'middle' },
         ],
         pins: [
-          { lon: -89.85, lat: 35.18, label: 'Shelby & Fayette', sub: '60%+ enslaved', dx: 4, dy: 24, anchor: 'middle', color: '#A33A2E', ring: true },
-          { lon: -89.28, lat: 35.58, label: 'Haywood Co.', dx: 10, dy: -8, anchor: 'start', color: '#A33A2E' },
-          { lon: -88.12, lat: 35.61, label: 'Decatur Co.', sub: '12.5% enslaved (Johnson)', dx: 12, dy: -4, anchor: 'start', color: LINES.johnson.mapColor, ring: true },
-          { lon: -88.56, lat: 35.18, label: 'McNairy Co.', sub: '12.9% enslaved (Goodwin & Young)', dx: 12, dy: 14, anchor: 'start', color: LINES.goodwin.mapColor, color2: LINES.young.mapColor, ring: true },
+          { lon: -89.41, lat: 35.2, label: 'Fayette Co.', sub: '63.6% enslaved', dx: -14, dy: 12, anchor: 'end', color: '#5A5346' },
+          { lon: -89.28, lat: 35.58, label: 'Haywood Co.', sub: '57.3% enslaved', dx: -14, dy: -6, anchor: 'end', color: '#5A5346' },
+          { lon: -88.39, lat: 35.65, label: 'Henderson Co.', sub: '22.7% enslaved (Evans)', dx: 0, dy: -32, anchor: 'middle', color: LINES.evans.mapColor },
+          { lon: -88.12, lat: 35.61, label: 'Decatur Co.', sub: '12.5% enslaved (Johnson)', dx: 14, dy: 2, anchor: 'start', color: LINES.johnson.mapColor },
+          { lon: -88.56, lat: 35.18, label: 'McNairy Co.', sub: '12.9% enslaved (Goodwin & Young)', dx: 14, dy: 14, anchor: 'start', color: LINES.goodwin.mapColor, color2: LINES.young.mapColor },
         ],
       },
     }),
@@ -1081,11 +1173,11 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
         focalStates: ['TN'],
         stateLabels: ['TN', 'MS', 'AL', 'KY', 'AR'],
         borderColor: '#E0A88A',
-        regions: [{ lon: -88.25, lat: 35.62, rx: 66, ry: 52, color: LINES.johnson.mapColor }],
+        regions: [{ lon: -88.25, lat: 35.62, rx: 58, ry: 46, color: LINES.johnson.mapColor }],
         pins: [
-          { lon: -88.12, lat: 35.61, label: 'Decatur Co.', sub: '64.0% Unionist (Johnson)', dx: 12, dy: -6, anchor: 'start', color: LINES.johnson.mapColor, ring: true },
-          { lon: -88.39, lat: 35.65, label: 'Henderson Co.', sub: '55.9% Unionist (Evans)', dx: -14, dy: -12, anchor: 'end', color: LINES.evans.mapColor, ring: true },
-          { lon: -88.56, lat: 35.18, label: 'McNairy Co.', sub: 'Divided (Goodwin & Young)', dx: -14, dy: 12, anchor: 'end', color: LINES.goodwin.mapColor, color2: LINES.young.mapColor, ring: true },
+          { lon: -88.12, lat: 35.61, label: 'Decatur Co.', sub: '64.0% Unionist (Johnson)', dx: 12, dy: -6, anchor: 'start', color: LINES.johnson.mapColor },
+          { lon: -88.39, lat: 35.65, label: 'Henderson Co.', sub: '55.9% Unionist (Evans)', dx: -14, dy: -12, anchor: 'end', color: LINES.evans.mapColor },
+          { lon: -88.56, lat: 35.18, label: 'McNairy Co.', sub: 'Divided (Goodwin & Young)', dx: 14, dy: 14, anchor: 'start', color: LINES.goodwin.mapColor, color2: LINES.young.mapColor },
           { lon: -90.05, lat: 35.15, label: 'Memphis', sub: 'Strongly Confederate', dx: 10, dy: 4, anchor: 'start', color: '#A33A2E', muted: true },
         ],
       },
@@ -1093,7 +1185,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
   },
 
   // ==========================================================================
-  // 11. DIVIDED LINES (Paternal Johnson/Evans vs Maternal Young color-coded!)
+  // 11. DIVIDED LINES (Union across Paternal & Maternal vs Confederate Moss!)
   // ==========================================================================
   {
     name: 'divided_lines_card',
@@ -1104,44 +1196,49 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
       title: 'Both Sides of the War Inside One Family Tree',
       leftContent: `
       <g transform="translate(96, 214)">
-        <rect x="0" y="0" width="980" height="242" rx="14" fill="${LINES.johnson.cardTint}" stroke="${LINES.johnson.pillBorder}" stroke-opacity="0.55" stroke-width="1.4"/>
-        ${accentBar(0, 12, 218, 'johnson')}
-        <text x="34" y="42" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#9FD0B9">PATERNAL LINES  ·  UNION LOYALTY</text>
-        ${linePill('evans', 514, 20, 'PATERNAL · EVANS', true)}
-        ${linePill('johnson', 718, 20, 'PATERNAL · JOHNSON', true)}
-        <text x="34" y="84" font-family="Liberation Serif" font-size="28" font-weight="700" fill="#FAF6EE">Wiley Evans &amp; Stephen Creasy</text>
-        <text x="34" y="130" font-family="Noto Sans" font-size="19" fill="#E2DCD0">•  Wiley Evans (Henderson Co.) served in Co. C, 7th TN Cavalry (USA)</text>
-        <text x="34" y="158" font-family="Noto Sans" font-size="19" fill="#C9C3B6">   and died at Andersonville Prison on May 3, 1864.</text>
-        <text x="34" y="198" font-family="Noto Sans" font-size="19" fill="#E2DCD0">•  Stephen Creasy (Decatur Co.) named his daughters Allice Grant (1865)</text>
-        <text x="34" y="226" font-family="Noto Sans" font-size="19" fill="#C9C3B6">   and Margarett Sherman (1868) for Union generals.</text>
+        <rect x="0" y="0" width="980" height="294" rx="14" fill="${LINES.johnson.cardTint}" stroke="${LINES.johnson.pillBorder}" stroke-opacity="0.55" stroke-width="1.4"/>
+        ${accentBar(0, 12, 270, 'johnson')}
+        <text x="34" y="38" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="2.0" fill="#9FD0B9">UNION LOYALTY · BOTH SIDES</text>
+        ${linePill('evans', 382, 18, 'PATERNAL · EVANS', true)}
+        ${linePill('johnson', 570, 18, 'PATERNAL · JOHNSON', true)}
+        ${linePill('young', 776, 18, 'MATERNAL · YOUNG', true)}
+        <text x="34" y="78" font-family="Liberation Serif" font-size="26.5" font-weight="700" fill="#FAF6EE">Wiley Evans, Thomas R. Holley &amp; Stephen Creasy</text>
+        <text x="34" y="118" font-family="Noto Sans" font-size="18" fill="#E2DCD0">•  Wiley Evans &amp; brother-in-law Charles James Johnson (Co. C, 7th TN Cavalry</text>
+        <text x="34" y="144" font-family="Noto Sans" font-size="18" fill="#C9C3B6">   USA, Henderson Co.); Wiley died at Andersonville Prison on May 3, 1864.</text>
+        <text x="34" y="182" font-family="Noto Sans" font-size="18" fill="#E2DCD0">•  Thomas R. Holley (Maternal Young line, Henderson Co.) served for the Union</text>
+        <text x="34" y="208" font-family="Noto Sans" font-size="18" fill="#C9C3B6">   in Co. C, 6th TN Cavalry (USA) and died in service in 1864.</text>
+        <text x="34" y="246" font-family="Noto Sans" font-size="18" fill="#E2DCD0">•  Stephen Creasy (Decatur Co.) named his daughters Allice Grant (1865)</text>
+        <text x="34" y="272" font-family="Noto Sans" font-size="18" fill="#C9C3B6">   and Margarett Sherman (1868) for Union generals.</text>
 
-        <rect x="0" y="262" width="980" height="214" rx="14" fill="${LINES.young.cardTint}" stroke="${LINES.young.pillBorder}" stroke-opacity="0.55" stroke-width="1.4"/>
-        ${accentBar(0, 274, 190, 'young')}
-        <text x="34" y="304" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#E0A88A">CONFEDERATE SERVICE</text>
-        ${linePill('young', 728, 282)}
-        <text x="34" y="346" font-family="Liberation Serif" font-size="28" font-weight="700" fill="#FAF6EE">Three Moss Brothers in Uniform</text>
-        <text x="34" y="392" font-family="Noto Sans" font-size="19" fill="#E2DCD0">•  Thompson, Joseph, and Edward Moss enlisted from West Tennessee.</text>
-        <text x="34" y="428" font-family="Noto Sans" font-size="19" fill="#E2DCD0">•  Joseph Moss died in camp at Corinth, MS on March 19, 1862, eighteen</text>
-        <text x="34" y="456" font-family="Noto Sans" font-size="19" fill="#C9C3B6">   days before the Battle of Shiloh erupted twenty miles north.</text>
+        <rect x="0" y="310" width="980" height="190" rx="14" fill="${LINES.young.cardTint}" stroke="${LINES.young.pillBorder}" stroke-opacity="0.55" stroke-width="1.4"/>
+        ${accentBar(0, 322, 166, 'young')}
+        <text x="34" y="348" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#E0A88A">CONFEDERATE SERVICE</text>
+        ${linePill('young', 728, 326)}
+        <text x="34" y="388" font-family="Liberation Serif" font-size="26.5" font-weight="700" fill="#FAF6EE">Three Moss Brothers in Uniform</text>
+        <text x="34" y="426" font-family="Noto Sans" font-size="18.5" fill="#E2DCD0">•  Thompson, Joseph, and Edward Moss enlisted from West Tennessee.</text>
+        <text x="34" y="458" font-family="Noto Sans" font-size="18.5" fill="#E2DCD0">•  Joseph Moss died in camp at Corinth, MS on March 19, 1862, eighteen</text>
+        <text x="34" y="484" font-family="Noto Sans" font-size="18.5" fill="#C9C3B6">   days before the Battle of Shiloh erupted twenty miles north.</text>
 
-        <rect x="0" y="496" width="980" height="138" rx="14" fill="#211B1A" stroke="#C9B382" stroke-opacity="0.38" stroke-width="1.3"/>
-        <text x="34" y="544" font-family="Liberation Serif" font-size="25" font-weight="700" fill="#F2E4C6">Farming Beside Active Battlefields</text>
-        <text x="34" y="582" font-family="Noto Sans" font-size="19" fill="#E2DCD0">Battle of Shiloh (Apr 1862) to the south  ·  Battle of Parker's Cross Roads</text>
-        <text x="34" y="610" font-family="Noto Sans" font-size="19" fill="#C9C3B6">fought right inside Henderson County (Dec 31, 1862).</text>
+        <rect x="0" y="516" width="980" height="118" rx="14" fill="#211B1A" stroke="#C9B382" stroke-opacity="0.38" stroke-width="1.3"/>
+        <text x="34" y="554" font-family="Liberation Serif" font-size="24" font-weight="700" fill="#F2E4C6">Farming Beside Active Battlefields</text>
+        <text x="34" y="588" font-family="Noto Sans" font-size="18.5" fill="#E2DCD0">Battle of Shiloh (Apr 1862) to the south  ·  Battle of Parker's Cross Roads</text>
+        <text x="34" y="614" font-family="Noto Sans" font-size="18.5" fill="#C9C3B6">fought right inside Henderson County (Dec 31, 1862).</text>
       </g>`,
       map: {
         x: 1108, y: 214, w: 716, h: 634,
         clipId: 'map_divided_1862',
-        caption: '1862  |  HOMEFRONT & BATTLEFIELDS',
+        caption: '1862  |  WEST TN HOMEFRONT & BATTLEFIELDS',
         lonMin: -89.8, lonMax: -87.0, latMin: 34.4, latMax: 36.4,
         focalStates: ['TN', 'MS'],
         stateLabels: ['TN', 'MS', 'AL'],
         borderColor: '#E0A88A',
         pins: [
-          { lon: -88.39, lat: 35.80, label: "Parker's Cross Roads", sub: 'Dec 31, 1862 (Evans)', dx: -12, dy: -12, anchor: 'end', color: LINES.evans.mapColor, r: 7, ring: true },
-          { lon: -88.12, lat: 35.61, label: 'Decatur Co.', sub: 'Creasy & Brasher (Johnson)', dx: 12, dy: 4, anchor: 'start', color: LINES.johnson.mapColor, ring: true },
-          { lon: -88.34, lat: 35.15, label: 'Battle of Shiloh', sub: 'April 6 to 7, 1862', dx: 12, dy: -4, anchor: 'start', color: '#A33A2E', r: 7, ring: true },
-          { lon: -88.52, lat: 34.93, label: 'Corinth, MS', sub: 'Joseph Moss (Young)', dx: -12, dy: 14, anchor: 'end', color: LINES.young.mapColor, ring: true },
+          { lon: -88.39, lat: 35.80, label: "Parker's Cross Roads", sub: 'Dec 31, 1862', dx: 14, dy: -10, anchor: 'start', color: '#A33A2E', r: 7.5, shape: 'diamond' },
+          { lon: -88.39, lat: 35.65, label: 'Henderson Co.', sub: 'Evans (Evans) · Holley & Moss (Young)', dx: -14, dy: 4, anchor: 'end', color: LINES.evans.mapColor, color2: LINES.young.mapColor },
+          { lon: -88.12, lat: 35.61, label: 'Decatur Co.', sub: 'Creasy & Brasher (Johnson)', dx: 14, dy: 8, anchor: 'start', color: LINES.johnson.mapColor },
+          { lon: -88.56, lat: 35.18, label: 'McNairy Co.', sub: 'Sewell (Goodwin)', dx: -14, dy: -4, anchor: 'end', color: LINES.goodwin.mapColor },
+          { lon: -88.34, lat: 35.15, label: 'Battle of Shiloh', sub: 'April 6 to 7, 1862', dx: 14, dy: 2, anchor: 'start', color: '#A33A2E', r: 7.5, shape: 'diamond' },
+          { lon: -88.52, lat: 34.93, label: 'Corinth, MS', sub: 'Joseph Moss (Young)', dx: -14, dy: 14, anchor: 'end', color: LINES.young.mapColor },
         ],
       },
     }),
@@ -1220,46 +1317,56 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
   <g transform="translate(100, 214)">
     <rect x="0" y="0" width="1720" height="638" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.35" stroke-width="1.3"/>
     <text x="34" y="50" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">YEAR</text>
-    <text x="154" y="50" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">LINE</text>
-    <text x="404" y="50" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">RELATIVE</text>
-    <text x="836" y="50" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">NAMED AFTER &amp; HISTORICAL MOMENT</text>
+    <text x="158" y="50" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">LINE</text>
+    <text x="394" y="50" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">RELATIVE</text>
+    <text x="932" y="50" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">NAMED AFTER &amp; HISTORICAL MOMENT</text>
     <line x1="30" y1="68" x2="1690" y2="68" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.2"/>
 
-    <text x="34" y="124" font-family="Noto Sans" font-size="20" font-weight="700" fill="#D5BA82">c. 1793</text>
-    ${linePill('goodwin', 154, 104, 'MATERNAL · GOODWIN', true)}
-    <text x="404" y="124" font-family="Liberation Serif" font-size="25" font-weight="700" fill="#FAF6EE">German Washington Sewell</text>
-    <text x="836" y="124" font-family="Noto Sans" font-size="20" fill="#E2DCD0">George Washington · Early Republic patriotism</text>
+    <text x="34" y="118" font-family="Noto Sans" font-size="19.5" font-weight="700" fill="#D5BA82">c. 1793</text>
+    ${linePill('goodwin', 158, 98, 'MATERNAL · GOODWIN', true)}
+    <text x="394" y="118" font-family="Liberation Serif" font-size="24" font-weight="700" fill="#FAF6EE">German Washington Sewell</text>
+    <text x="932" y="118" font-family="Noto Sans" font-size="19" fill="#E2DCD0">George Washington · Early Republic patriotism</text>
+    <line x1="30" y1="144" x2="1690" y2="144" stroke="#C9B382" stroke-opacity="0.16" stroke-width="1"/>
 
-    <text x="34" y="198" font-family="Noto Sans" font-size="20" font-weight="700" fill="#D5BA82">1828</text>
-    ${linePill('young', 154, 178, 'MATERNAL · YOUNG', true)}
-    <text x="404" y="198" font-family="Liberation Serif" font-size="25" font-weight="700" fill="#FAF6EE">Marquis D. L. Hodges</text>
-    <text x="836" y="198" font-family="Noto Sans" font-size="20" fill="#E2DCD0">Marquis de Lafayette · Following Lafayette's 1824 to 1825 U.S. tour</text>
+    <text x="34" y="198" font-family="Noto Sans" font-size="19.5" font-weight="700" fill="#D5BA82">1828/50/59</text>
+    ${linePill('young', 158, 178, 'YOUNG', true)}
+    ${linePill('goodwin', 252, 178, 'GOODWIN', true)}
+    <text x="394" y="186" font-family="Liberation Serif" font-size="23" font-weight="700" fill="#FAF6EE">Marquis D. L. Hodges (1828)</text>
+    <text x="394" y="214" font-family="Liberation Serif" font-size="20.5" font-weight="700" fill="#E9DFC8">Marquis L. Goodwin (1850) &amp; Frederick L. Smith (1859)</text>
+    <text x="932" y="198" font-family="Noto Sans" font-size="19" fill="#E2DCD0">Marquis de Lafayette · Following his 1824 to 1825 U.S. tour</text>
+    <line x1="30" y1="234" x2="1690" y2="234" stroke="#C9B382" stroke-opacity="0.16" stroke-width="1"/>
 
-    <text x="34" y="272" font-family="Noto Sans" font-size="20" font-weight="700" fill="#D5BA82">1830s</text>
-    ${linePill('goodwin', 154, 252, 'MATERNAL · GOODWIN', true)}
-    <text x="404" y="272" font-family="Liberation Serif" font-size="25" font-weight="700" fill="#FAF6EE">Hugh L. W. Bishop</text>
-    <text x="836" y="272" font-family="Noto Sans" font-size="20" fill="#E2DCD0">Hugh Lawson White · Tennessee Whig opposition to Jackson</text>
+    <text x="34" y="280" font-family="Noto Sans" font-size="19.5" font-weight="700" fill="#D5BA82">1830s</text>
+    ${linePill('goodwin', 158, 260, 'MATERNAL · GOODWIN', true)}
+    <text x="394" y="280" font-family="Liberation Serif" font-size="24" font-weight="700" fill="#FAF6EE">Hugh L. W. Bishop</text>
+    <text x="932" y="280" font-family="Noto Sans" font-size="19" fill="#E2DCD0">Hugh Lawson White · Tennessee Whig opposition to Jackson</text>
+    <line x1="30" y1="306" x2="1690" y2="306" stroke="#C9B382" stroke-opacity="0.16" stroke-width="1"/>
 
-    <text x="34" y="346" font-family="Noto Sans" font-size="20" font-weight="700" fill="#D5BA82">1840s</text>
-    ${linePill('johnson', 154, 326, 'PATERNAL · JOHNSON', true)}
-    <text x="404" y="346" font-family="Liberation Serif" font-size="25" font-weight="700" fill="#FAF6EE">Jefferson &amp; Benjamin Brasher</text>
-    <text x="836" y="346" font-family="Noto Sans" font-size="20" fill="#E2DCD0">Thomas Jefferson &amp; Benjamin Franklin (Judge Samuel Brasher's sons)</text>
+    <text x="34" y="360" font-family="Noto Sans" font-size="19.5" font-weight="700" fill="#D5BA82">1840s</text>
+    ${linePill('johnson', 158, 340, 'JOHNSON', true)}
+    ${linePill('goodwin', 268, 340, 'GOODWIN', true)}
+    <text x="394" y="348" font-family="Liberation Serif" font-size="23" font-weight="700" fill="#FAF6EE">Jefferson &amp; Benjamin Brasher</text>
+    <text x="394" y="376" font-family="Liberation Serif" font-size="20.5" font-weight="700" fill="#E9DFC8">Thomas Jefferson Goodwin (1845)</text>
+    <text x="932" y="360" font-family="Noto Sans" font-size="19" fill="#E2DCD0">Thomas Jefferson &amp; Benjamin Franklin (Founding Fathers)</text>
+    <line x1="30" y1="396" x2="1690" y2="396" stroke="#C9B382" stroke-opacity="0.16" stroke-width="1"/>
 
-    <text x="34" y="420" font-family="Noto Sans" font-size="20" font-weight="700" fill="#D5BA82">1848/56</text>
-    ${linePill('johnson', 154, 400, 'JOHNSON', true)}
-    ${linePill('young', 274, 400, 'YOUNG', true)}
-    <text x="404" y="420" font-family="Liberation Serif" font-size="25" font-weight="700" fill="#FAF6EE">Martin V. Brasher &amp; Young</text>
-    <text x="836" y="420" font-family="Noto Sans" font-size="20" fill="#E2DCD0">Martin Van Buren · 8th President &amp; 1848 Free Soil nominee</text>
+    <text x="34" y="442" font-family="Noto Sans" font-size="19.5" font-weight="700" fill="#D5BA82">1848/56</text>
+    ${linePill('johnson', 158, 422, 'JOHNSON', true)}
+    ${linePill('young', 268, 422, 'YOUNG', true)}
+    <text x="394" y="442" font-family="Liberation Serif" font-size="24" font-weight="700" fill="#FAF6EE">Martin V. Brasher &amp; Young</text>
+    <text x="932" y="442" font-family="Noto Sans" font-size="19" fill="#E2DCD0">Martin Van Buren · 8th President &amp; 1848 Free Soil nominee</text>
+    <line x1="30" y1="468" x2="1690" y2="468" stroke="#C9B382" stroke-opacity="0.16" stroke-width="1"/>
 
-    <text x="34" y="494" font-family="Noto Sans" font-size="20" font-weight="700" fill="#D5BA82">1865/68</text>
-    ${linePill('johnson', 154, 474, 'PATERNAL · JOHNSON', true)}
-    <text x="404" y="494" font-family="Liberation Serif" font-size="25" font-weight="700" fill="#FAF6EE">Allice Grant &amp; Margarett Sherman</text>
-    <text x="836" y="494" font-family="Noto Sans" font-size="20" fill="#E2DCD0">Union Generals Ulysses S. Grant &amp; William Tecumseh Sherman</text>
+    <text x="34" y="514" font-family="Noto Sans" font-size="19.5" font-weight="700" fill="#D5BA82">1865/68</text>
+    ${linePill('johnson', 158, 494, 'PATERNAL · JOHNSON', true)}
+    <text x="394" y="514" font-family="Liberation Serif" font-size="24" font-weight="700" fill="#FAF6EE">Allice Grant &amp; Margarett Sherman</text>
+    <text x="932" y="514" font-family="Noto Sans" font-size="19" fill="#E2DCD0">Union Generals Ulysses S. Grant &amp; William Tecumseh Sherman</text>
+    <line x1="30" y1="540" x2="1690" y2="540" stroke="#C9B382" stroke-opacity="0.16" stroke-width="1"/>
 
-    <text x="34" y="568" font-family="Noto Sans" font-size="20" font-weight="700" fill="#D5BA82">c. 1921</text>
-    ${linePill('goodwin', 154, 548, 'MATERNAL · GOODWIN', true)}
-    <text x="404" y="568" font-family="Liberation Serif" font-size="25" font-weight="700" fill="#FAF6EE">Warren G. Goodwin</text>
-    <text x="836" y="568" font-family="Noto Sans" font-size="20" fill="#E2DCD0">Warren G. Harding · First Republican nominee to carry TN since 1868</text>
+    <text x="34" y="588" font-family="Noto Sans" font-size="19.5" font-weight="700" fill="#D5BA82">c. 1921</text>
+    ${linePill('goodwin', 158, 568, 'MATERNAL · GOODWIN', true)}
+    <text x="394" y="588" font-family="Liberation Serif" font-size="24" font-weight="700" fill="#FAF6EE">Warren G. Goodwin</text>
+    <text x="932" y="588" font-family="Noto Sans" font-size="19" fill="#E2DCD0">Warren G. Harding · First Republican to carry TN since 1868</text>
   </g>
 </svg>`,
   },
@@ -1371,7 +1478,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
     <line x1="876" y1="254" x2="1664" y2="254" stroke="#C9B382" stroke-opacity="0.28" stroke-width="1.1"/>
     ${accentBar(860, 276, 108, 'young')}
     ${linePill('young', 880, 276, 'MATERNAL · YOUNG', true)}
-    <text x="880" y="330" font-family="Noto Sans" font-size="19.5" fill="#E2DCD0">L. "Margaret" Holly (1857)  ·  Matilda "Luvenia" Bailey (1886)</text>
+    <text x="880" y="330" font-family="Noto Sans" font-size="19.5" fill="#E2DCD0">Lydia "Margaret" Holley (1857)  ·  Matilda "Luvenia" Bailey (1886)</text>
     <text x="880" y="364" font-family="Noto Sans" font-size="19.5" fill="#E2DCD0">Ruby "Maye" Young (1923)</text>
 
     <line x1="876" y1="400" x2="1664" y2="400" stroke="#C9B382" stroke-opacity="0.28" stroke-width="1.1"/>

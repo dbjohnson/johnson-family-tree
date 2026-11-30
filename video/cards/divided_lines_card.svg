@@ -6,42 +6,49 @@
   <text x="960" y="164" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">Both Sides of the War Inside One Family Tree</text>
   
       <g transform="translate(96, 214)">
-        <rect x="0" y="0" width="980" height="242" rx="14" fill="#1B2922" stroke="#68C49C" stroke-opacity="0.55" stroke-width="1.4"/>
-        <rect x="0" y="12" width="6" height="218" rx="3" fill="#68C49C"/>
-        <text x="34" y="42" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#9FD0B9">PATERNAL LINES  ·  UNION LOYALTY</text>
-        <g transform="translate(514, 20)">
+        <rect x="0" y="0" width="980" height="294" rx="14" fill="#1B2922" stroke="#68C49C" stroke-opacity="0.55" stroke-width="1.4"/>
+        <rect x="0" y="12" width="6" height="270" rx="3" fill="#68C49C"/>
+        <text x="34" y="38" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="2.0" fill="#9FD0B9">UNION LOYALTY · BOTH SIDES</text>
+        <g transform="translate(382, 18)">
     <rect x="0" y="0" width="178" height="24" rx="12" fill="#192F40" stroke="#6CB5DF" stroke-width="1.2"/>
     <circle cx="12" cy="12" r="3.5" fill="#6CB5DF"/>
     <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#C5E8FC">PATERNAL · EVANS</text>
   </g>
-        <g transform="translate(718, 20)">
+        <g transform="translate(570, 18)">
     <rect x="0" y="0" width="196" height="24" rx="12" fill="#1A362B" stroke="#68C49C" stroke-width="1.2"/>
     <circle cx="12" cy="12" r="3.5" fill="#68C49C"/>
     <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#BCF2DA">PATERNAL · JOHNSON</text>
   </g>
-        <text x="34" y="84" font-family="Liberation Serif" font-size="28" font-weight="700" fill="#FAF6EE">Wiley Evans &amp; Stephen Creasy</text>
-        <text x="34" y="130" font-family="Noto Sans" font-size="19" fill="#E2DCD0">•  Wiley Evans (Henderson Co.) served in Co. C, 7th TN Cavalry (USA)</text>
-        <text x="34" y="158" font-family="Noto Sans" font-size="19" fill="#C9C3B6">   and died at Andersonville Prison on May 3, 1864.</text>
-        <text x="34" y="198" font-family="Noto Sans" font-size="19" fill="#E2DCD0">•  Stephen Creasy (Decatur Co.) named his daughters Allice Grant (1865)</text>
-        <text x="34" y="226" font-family="Noto Sans" font-size="19" fill="#C9C3B6">   and Margarett Sherman (1868) for Union generals.</text>
+        <g transform="translate(776, 18)">
+    <rect x="0" y="0" width="178" height="24" rx="12" fill="#3D201E" stroke="#E38472" stroke-width="1.2"/>
+    <circle cx="12" cy="12" r="3.5" fill="#E38472"/>
+    <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#FCD5CD">MATERNAL · YOUNG</text>
+  </g>
+        <text x="34" y="78" font-family="Liberation Serif" font-size="26.5" font-weight="700" fill="#FAF6EE">Wiley Evans, Thomas R. Holley &amp; Stephen Creasy</text>
+        <text x="34" y="118" font-family="Noto Sans" font-size="18" fill="#E2DCD0">•  Wiley Evans &amp; brother-in-law Charles James Johnson (Co. C, 7th TN Cavalry</text>
+        <text x="34" y="144" font-family="Noto Sans" font-size="18" fill="#C9C3B6">   USA, Henderson Co.); Wiley died at Andersonville Prison on May 3, 1864.</text>
+        <text x="34" y="182" font-family="Noto Sans" font-size="18" fill="#E2DCD0">•  Thomas R. Holley (Maternal Young line, Henderson Co.) served for the Union</text>
+        <text x="34" y="208" font-family="Noto Sans" font-size="18" fill="#C9C3B6">   in Co. C, 6th TN Cavalry (USA) and died in service in 1864.</text>
+        <text x="34" y="246" font-family="Noto Sans" font-size="18" fill="#E2DCD0">•  Stephen Creasy (Decatur Co.) named his daughters Allice Grant (1865)</text>
+        <text x="34" y="272" font-family="Noto Sans" font-size="18" fill="#C9C3B6">   and Margarett Sherman (1868) for Union generals.</text>
 
-        <rect x="0" y="262" width="980" height="214" rx="14" fill="#281D1B" stroke="#E38472" stroke-opacity="0.55" stroke-width="1.4"/>
-        <rect x="0" y="274" width="6" height="190" rx="3" fill="#E38472"/>
-        <text x="34" y="304" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#E0A88A">CONFEDERATE SERVICE</text>
-        <g transform="translate(728, 282)">
+        <rect x="0" y="310" width="980" height="190" rx="14" fill="#281D1B" stroke="#E38472" stroke-opacity="0.55" stroke-width="1.4"/>
+        <rect x="0" y="322" width="6" height="166" rx="3" fill="#E38472"/>
+        <text x="34" y="348" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#E0A88A">CONFEDERATE SERVICE</text>
+        <g transform="translate(728, 326)">
     <rect x="0" y="0" width="191" height="26" rx="13" fill="#3D201E" stroke="#E38472" stroke-width="1.2"/>
     <circle cx="12" cy="13" r="4" fill="#E38472"/>
     <text x="22" y="17.5" font-family="Noto Sans" font-size="12" font-weight="700" letter-spacing="1.0" fill="#FCD5CD">MATERNAL · YOUNG</text>
   </g>
-        <text x="34" y="346" font-family="Liberation Serif" font-size="28" font-weight="700" fill="#FAF6EE">Three Moss Brothers in Uniform</text>
-        <text x="34" y="392" font-family="Noto Sans" font-size="19" fill="#E2DCD0">•  Thompson, Joseph, and Edward Moss enlisted from West Tennessee.</text>
-        <text x="34" y="428" font-family="Noto Sans" font-size="19" fill="#E2DCD0">•  Joseph Moss died in camp at Corinth, MS on March 19, 1862, eighteen</text>
-        <text x="34" y="456" font-family="Noto Sans" font-size="19" fill="#C9C3B6">   days before the Battle of Shiloh erupted twenty miles north.</text>
+        <text x="34" y="388" font-family="Liberation Serif" font-size="26.5" font-weight="700" fill="#FAF6EE">Three Moss Brothers in Uniform</text>
+        <text x="34" y="426" font-family="Noto Sans" font-size="18.5" fill="#E2DCD0">•  Thompson, Joseph, and Edward Moss enlisted from West Tennessee.</text>
+        <text x="34" y="458" font-family="Noto Sans" font-size="18.5" fill="#E2DCD0">•  Joseph Moss died in camp at Corinth, MS on March 19, 1862, eighteen</text>
+        <text x="34" y="484" font-family="Noto Sans" font-size="18.5" fill="#C9C3B6">   days before the Battle of Shiloh erupted twenty miles north.</text>
 
-        <rect x="0" y="496" width="980" height="138" rx="14" fill="#211B1A" stroke="#C9B382" stroke-opacity="0.38" stroke-width="1.3"/>
-        <text x="34" y="544" font-family="Liberation Serif" font-size="25" font-weight="700" fill="#F2E4C6">Farming Beside Active Battlefields</text>
-        <text x="34" y="582" font-family="Noto Sans" font-size="19" fill="#E2DCD0">Battle of Shiloh (Apr 1862) to the south  ·  Battle of Parker's Cross Roads</text>
-        <text x="34" y="610" font-family="Noto Sans" font-size="19" fill="#C9C3B6">fought right inside Henderson County (Dec 31, 1862).</text>
+        <rect x="0" y="516" width="980" height="118" rx="14" fill="#211B1A" stroke="#C9B382" stroke-opacity="0.38" stroke-width="1.3"/>
+        <text x="34" y="554" font-family="Liberation Serif" font-size="24" font-weight="700" fill="#F2E4C6">Farming Beside Active Battlefields</text>
+        <text x="34" y="588" font-family="Noto Sans" font-size="18.5" fill="#E2DCD0">Battle of Shiloh (Apr 1862) to the south  ·  Battle of Parker's Cross Roads</text>
+        <text x="34" y="614" font-family="Noto Sans" font-size="18.5" fill="#C9C3B6">fought right inside Henderson County (Dec 31, 1862).</text>
       </g>
   
   <defs>
@@ -54,7 +61,7 @@
   </defs>
   <g clip-path="url(#map_divided_1862_outer)">
     <rect x="1108" y="214" width="716" height="44" fill="#141C18"/>
-    <text x="1130" y="242" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#D5BA82">1862  |  HOMEFRONT &amp; BATTLEFIELDS</text>
+    <text x="1130" y="242" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#D5BA82">1862  |  WEST TN HOMEFRONT &amp; BATTLEFIELDS</text>
     <rect x="1108" y="258" width="716" height="590" fill="#C8D6D0"/>
     <g clip-path="url(#map_divided_1862)">
       <path d="M1512.1,666.2 L1512.1,663.4 L1636.7,666.2 L1687.5,666.2 L1821.2,669 L1897.4,669 L1927.4,669 L2058.9,669 L2109.6,671.9 L2123.4,748.3 L2141.9,855.8 L2155.7,949.2 L2167.3,1019.9 L2178.8,1096.4 L2206.5,1269 L2215.7,1277.5 L2211.1,1286 L2222.6,1297.3 L2227.2,1331.3 L2234.2,1351.1 L2248,1368 L2250.3,1387.8 L2259.5,1396.3 L2250.3,1424.6 L2264.2,1430.3 L2275.7,1441.6 L2266.5,1452.9 L2257.2,1452.9 L2259.5,1458.6 L2248,1464.3 L2236.5,1475.6 L2238.8,1489.7 L2238.8,1512.4 L2231.9,1532.2 L2220.3,1549.2 L2218,1560.5 L2222.6,1591.6 L2220.3,1602.9 L2236.5,1622.7 L2238.8,1651 L2234.2,1665.2 L2236.5,1676.5 L2229.6,1696.3 L2229.6,1716.1 L2222.6,1719 L2227.2,1733.1 L2224.9,1744.4 L2241.1,1767.1 L2248,1784 L2250.3,1798.2 L2195,1798.2 L2135,1798.2 L2045,1801 L1899.7,1801 L1789,1798.2 L1650.5,1798.2 L1652.9,1809.5 L1643.6,1835 L1643.6,1840.6 L1664.4,1860.5 L1666.7,1871.8 L1696.7,1891.6 L1699,1905.7 L1685.1,1931.2 L1687.5,1945.4 L1703.6,1956.7 L1689.8,1965.2 L1682.8,1985 L1675.9,1990.6 L1680.5,1996.3 L1669,2002 L1636.7,2010.4 L1604.4,2016.1 L1558.3,2016.1 L1572.1,2007.6 L1583.6,2013.3 L1611.3,2007.6 L1613.6,1999.1 L1602.1,1987.8 L1595.2,1976.5 L1579,1965.2 L1574.4,1942.5 L1581.3,1925.5 L1579,1905.7 L1572.1,1894.4 L1556,1888.8 L1544.4,1897.3 L1546.7,1908.6 L1537.5,1922.7 L1539.8,1931.2 L1535.2,1939.7 L1532.9,1973.7 L1526,1990.6 L1514.4,1990.6 L1514.4,1982.1 L1498.3,1973.7 L1486.8,1976.5 L1482.1,1970.8 L1466,1976.5 L1463.7,1922.7 L1461.4,1835 L1456.8,1733.1 L1449.9,1546.3 L1456.8,1475.6 L1472.9,1302.9 L1477.5,1252 L1505.2,980.3 L1509.8,940.7 L1526,785.1 L1535.2,697.3 L1521.4,688.8 L1512.1,666.2 Z" fill="#E0D7C5" stroke="#9E937D" stroke-width="1.5" stroke-linejoin="round"/>
@@ -91,28 +98,35 @@
       
       
       
-        <circle cx="1468.3" cy="439.8" r="13" fill="none" stroke="#2B5B78" stroke-width="2" stroke-opacity="0.52"/>
-        <circle cx="1468.3" cy="439.8" r="7" fill="#2B5B78" stroke="#FAF6EE" stroke-width="2.2"/>
-        <text x="1456.3" y="427.8" text-anchor="end" font-family="Liberation Serif" font-size="16" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Parker's Cross Roads</text>
-        <text x="1456.3" y="444.8" text-anchor="end" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Dec 31, 1862 (Evans)</text>
+        <polygon points="1468.3,430.2 1477.9,439.8 1468.3,449.4 1458.7,439.8" fill="#A33A2E"/>
+        <text x="1482.3" y="429.8" text-anchor="start" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Parker's Cross Roads</text>
+        <text x="1482.3" y="446.8" text-anchor="start" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Dec 31, 1862</text>
       
 
-        <circle cx="1530.6" cy="493.6" r="12.5" fill="none" stroke="#2C5B46" stroke-width="2" stroke-opacity="0.52"/>
-        <circle cx="1530.6" cy="493.6" r="6.5" fill="#2C5B46" stroke="#FAF6EE" stroke-width="2.2"/>
-        <text x="1542.6" y="497.6" text-anchor="start" font-family="Liberation Serif" font-size="16" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Decatur Co.</text>
-        <text x="1542.6" y="514.6" text-anchor="start" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Creasy &amp; Brasher (Johnson)</text>
+        <path d="M 1468.3,475.8 A 6.5,6.5 0 0,0 1468.3,488.8 Z" fill="#2B5B78"/>
+               <path d="M 1468.3,475.8 A 6.5,6.5 0 0,1 1468.3,488.8 Z" fill="#9E3E31"/>
+        <text x="1454.3" y="486.3" text-anchor="end" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Henderson Co.</text>
+        <text x="1454.3" y="503.3" text-anchor="end" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Evans (Evans) · Holley &amp; Moss (Young)</text>
       
 
-        <circle cx="1479.8" cy="623.8" r="13" fill="none" stroke="#A33A2E" stroke-width="2" stroke-opacity="0.52"/>
-        <circle cx="1479.8" cy="623.8" r="7" fill="#A33A2E" stroke="#FAF6EE" stroke-width="2.2"/>
-        <text x="1491.8" y="619.8" text-anchor="start" font-family="Liberation Serif" font-size="16" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Battle of Shiloh</text>
-        <text x="1491.8" y="636.8" text-anchor="start" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">April 6 to 7, 1862</text>
+        <circle cx="1530.6" cy="493.6" r="6.5" fill="#2C5B46"/>
+        <text x="1544.6" y="501.6" text-anchor="start" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Decatur Co.</text>
+        <text x="1544.6" y="518.6" text-anchor="start" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Creasy &amp; Brasher (Johnson)</text>
       
 
-        <circle cx="1438.3" cy="686" r="12.5" fill="none" stroke="#9E3E31" stroke-width="2" stroke-opacity="0.52"/>
-        <circle cx="1438.3" cy="686" r="6.5" fill="#9E3E31" stroke="#FAF6EE" stroke-width="2.2"/>
-        <text x="1426.3" y="700" text-anchor="end" font-family="Liberation Serif" font-size="16" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Corinth, MS</text>
-        <text x="1426.3" y="717" text-anchor="end" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Joseph Moss (Young)</text>
+        <circle cx="1429.1" cy="615.3" r="6.5" fill="#A6721B"/>
+        <text x="1415.1" y="611.3" text-anchor="end" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">McNairy Co.</text>
+        <text x="1415.1" y="628.3" text-anchor="end" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Sewell (Goodwin)</text>
+      
+
+        <polygon points="1479.8,614.2 1489.4,623.8 1479.8,633.4 1470.2,623.8" fill="#A33A2E"/>
+        <text x="1493.8" y="625.8" text-anchor="start" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Battle of Shiloh</text>
+        <text x="1493.8" y="642.8" text-anchor="start" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">April 6 to 7, 1862</text>
+      
+
+        <circle cx="1438.3" cy="686" r="6.5" fill="#9E3E31"/>
+        <text x="1424.3" y="700" text-anchor="end" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Corinth, MS</text>
+        <text x="1424.3" y="717" text-anchor="end" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Joseph Moss (Young)</text>
       
       <g transform="translate(1790, 814)" opacity="0.62">
         <circle cx="0" cy="0" r="15" fill="#EFE7D6" fill-opacity="0.72" stroke="#7A705D" stroke-width="1"/>

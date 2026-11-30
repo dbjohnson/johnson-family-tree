@@ -1344,5 +1344,62 @@
     "abbr": "DAR Patriot Index & Virginia/North Carolina Early Records",
     "title": "Daughters of the American Revolution Patriot Index (Ancestor #A056171, Jesse Hodges), NARA Revolutionary War Pension Applications (R5087V), and Virginia/North Carolina county probate records.",
     "repositoryId": "R2"
+  },
+  "S61": {
+    "id": "S61",
+    "title": "Tishomingo County, Mississippi Marriage Records (Probate Court Register, Page 91, December 1847; indexed in FamilySearch Mississippi, Marriages, 1800 to 1911).",
+    "author": "Tishomingo County Probate Court / FamilySearch"
+  },
+  "S62": {
+    "id": "S62",
+    "title": "State of Tennessee, State Board of Health, Bureau of Vital Statistics. Certificate of Death (1924, Chester County, Civil District 11, File No. 435, Registered No. 5).",
+    "author": "Tennessee State Board of Health"
+  },
+  "S63": {
+    "id": "S63",
+    "title": "State of Tennessee, Department of Public Health. Certificate of Death (1948, Chester County, cn 28711, Mary Emaline Goodwin; indexed in FamilySearch Tennessee, Deaths, 1914 to 1966).",
+    "author": "Tennessee Department of Public Health / FamilySearch"
+  },
+  "S64": {
+    "id": "S64",
+    "abbr": "Tennessee, Deaths, 1914 to 1966",
+    "title": "Tennessee State Library and Archives. Tennessee, Deaths, 1914 to 1966. Digital images, FamilySearch (Collection 1417505).",
+    "repositoryId": "R4"
+  },
+  "S65": {
+    "id": "S65",
+    "abbr": "Texas, Deaths, 1890 to 1977",
+    "title": "Texas Department of State Health Services. Texas, Deaths, 1890 to 1977. Digital images, FamilySearch (Collection 1983324).",
+    "repositoryId": "R4"
+  },
+  "S66": {
+    "id": "S66",
+    "abbr": "North Carolina, Deaths, 1906 to 1930",
+    "title": "North Carolina State Archives. North Carolina, Deaths, 1906 to 1930. Digital images, FamilySearch.",
+    "repositoryId": "R4"
+  },
+  "S67": {
+    "id": "S67",
+    "abbr": "Tennessee, County Marriages, 1790 to 1950",
+    "title": "Tennessee County Court Clerks (Williamson, Marshall, Fayette, and McNairy Counties). Tennessee, County Marriages, 1790 to 1950. Digital images, FamilySearch (Collection 1619127).",
+    "repositoryId": "R4"
+  },
+  "S68": {
+    "id": "S68",
+    "abbr": "Mississippi, Marriages, 1800 to 1911",
+    "title": "Marshall County, Mississippi Probate and Circuit Court. Marriage Book A (1836 to 1841); indexed in FamilySearch Mississippi, Marriages, 1800 to 1911.",
+    "repositoryId": "R4"
+  },
+  "S69": {
+    "id": "S69",
+    "abbr": "Union County, North Carolina Probate Records and Wills",
+    "title": "North Carolina State Archives. Union County, North Carolina Original Wills (1663 to 1978) and Property Settlement Records (1880 to 1890). Digital images, FamilySearch.",
+    "repositoryId": "R4"
+  },
+  "S70": {
+    "id": "S70",
+    "abbr": "1890 Union Veterans Schedule and Civil War Pension Index",
+    "title": "National Archives and Records Administration (NARA). 1890 U.S. Census Special Schedule of Surviving Union Veterans and Widows (M123) and General Index to Pension Files, 1861 to 1934 (T288). Digital images, FamilySearch.",
+    "repositoryId": "R2"
   }
 }

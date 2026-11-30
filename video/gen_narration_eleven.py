@@ -41,8 +41,8 @@ CHAPTER_PARTS = {
     ],
     'ch02_prologue': [
         ('ch02_prologue_p0.mp3', [
-            'Twenty-four years after that afternoon in Henderson, Tennessee, sixty primary source collections, federal censuses, land patents, pension ledgers, and family Bibles have answered that question.',
-            "They trace the shared ancestry of Jay and Linda Johnson's family, passed down to their sons Brent and Bryan and their children, across twelve generations and more than three hundred and fifty years, documenting one hundred and thirty direct ancestors and more than four hundred relatives.",
+            'Twenty-four years after that afternoon in Henderson, Tennessee, seventy primary source collections, federal censuses, land patents, pension ledgers, and family Bibles have answered that question.',
+            "They trace the shared ancestry of Jay and Linda Johnson's family, passed down to their sons Brent and Bryan and their children, across twelve generations and more than three hundred and fifty years, documenting one hundred and forty-six direct ancestors and nearly five hundred relatives.",
         ]),
         ('ch02_prologue_p1.mp3', [
             'Nearly every branch of the tree eventually converges on four neighboring counties in West Tennessee: Decatur, Henderson, McNairy, and Chester.',
@@ -53,10 +53,11 @@ CHAPTER_PARTS = {
             'The Johnson name stops in late-nineteenth-century Decatur County with William Johnson, born in 1878, who died young around 1905 and left his son Floyd orphaned, leaving the earlier English or Scottish Johnson branch unproven.',
             'On the paternal Evans line, the earliest proven Evans is Thomas Evans, born in North Carolina in 1797, before the paper trail disappears into sparse pre-1850 Carolina records.',
             'Deeper branches inside the Evans line reach Henry Rains in 1730s Caroline County, Virginia, and the Evans surname points to Welsh origins alongside English and Scots-Irish kin like Rains, Hays, and Graham.',
-            'On the maternal Goodwin line, the Goodwin surname reaches back to Marcus L. Goodwin, born in Tennessee in 1850, fading in pre-Civil War West Tennessee where scattered and burned county records cut off earlier proof.',
-            'Yet connected ancestors Robert Jarman and Mary Meade push that same line back to 1679 in Calvert County, Maryland, pointing to English and Welsh origins across Goodwin, Sewell, Jarman, and Meade.',
-            'On the maternal Young line, the Young surname fades in the antebellum Deep South with Martin Van Buren Young, born in Mississippi or South Carolina in 1856.',
-            'Behind him, however, the maternal Echols branch reaches all the way back to John Echols in seventeenth-century Virginia, remembered in an 1850 family history as an Englishman, reflecting the broader English and Scots-Irish migration from Britain that populated Virginia and the Carolinas alongside the French Huguenots.',
+            'On the maternal Goodwin line, the Goodwin surname reaches back to Jesse W. Goodwin, born in Virginia about 1812, who married Sarah Bailey in Mississippi in 1836 and settled in Henderson County, Tennessee by 1850.',
+            'Connected ancestors Robert Jarman and Mary Meade push that same line back to 1679 in Calvert County, Maryland, pointing to English and Welsh origins across Goodwin, Sewell, Jarman, and Meade.',
+            'On the maternal Young line, the Young surname reaches back to Presley M. Young, born in South Carolina about 1821, who married Elizabeth Calvery in Tishomingo County, Mississippi in 1847.',
+            'Alongside him, the Holley and Bennett branch reaches back to 1780 in Union County, North Carolina, while the maternal Echols branch reaches all the way back to John Echols in seventeenth-century Virginia.',
+            'Remembered in an 1850 family history as an Englishman, Echols reflects the broader English and Scots-Irish migration from Britain that populated Virginia and the Carolinas alongside the French Huguenots.',
         ]),
     ],
     'ch03_colonial_md': [
@@ -136,11 +137,12 @@ CHAPTER_PARTS = {
             'Decatur County voted sixty-four percent against secession, and Henderson County voted nearly fifty-six percent against.',
             'Third great-grandfather Wiley Evans enlisted for the Union in Company C of the Seventh Tennessee Volunteer Cavalry.',
             "On March 24, 1864, during Nathan Bedford Forrest's West Tennessee raid, Confederate cavalry bluffed the Union garrison at Union City into surrendering using a fake cannon made from a log mounted on wagon wheels.",
-            'Sent south as a Southern Unionist prisoner to Andersonville, Georgia, Wiley Evans died of pneumonia on May 3, 1864, just forty days after capture, and rests in Grave 848, leaving his widow Sarah Cole to raise their nine children in Henderson County.',
+            'Sent south as a Southern Unionist prisoner to Andersonville, Georgia, Wiley Evans died of pneumonia on May 3, 1864, just forty days after capture, and rests in Grave 848, leaving his widow Sarah Johnson, whose brother Charles James Johnson fought alongside Wiley in the same regiment, to raise their nine children in Henderson County.',
         ]),
         ('ch08_civil_war_p1.mp3', [
             "Yet the war literally divided the family's own ancestral lines.",
-            "While Decatur County's Stephen Creasy named his newborn daughters Allice Grant and Margarett Sherman in tribute to Union generals, three brothers on the maternal Moss line fought for the Confederacy, and Joseph Moss died at Corinth, Mississippi, just eighteen days before the Battle of Shiloh.",
+            "On the Union side, maternal fourth great-grandfather Thomas R. Holley of Henderson County enlisted in Company C of the Sixth Tennessee Cavalry and died in service in 1864, while Decatur County's Stephen Creasy named his newborn daughters Allice Grant and Margarett Sherman in tribute to Union generals.",
+            'Across the same divide, three brothers on the maternal Moss line fought for the Confederacy, and Joseph Moss died at Corinth, Mississippi, just eighteen days before the Battle of Shiloh.',
             "Families at home farmed beside major battlefields: Shiloh to the south, and Parker's Cross Roads right inside Henderson County.",
             "Union commissioners levied the 1862 Federal Direct Tax on Decatur County farms like Judge Samuel Brasher's five hundred and fifty-five acres, and guerrilla raids terrorized the countryside until the war's end.",
         ]),
@@ -158,7 +160,8 @@ CHAPTER_PARTS = {
         ('ch09b_political_names_p0.mp3', [
             "Even children's given names preserve one hundred and thirty years of shifting political loyalties across both sides of the tree.",
             "In 1793 came German Washington Sewell, followed by Marquis de Lafayette Hodges in 1828, Hugh Lawson White Bishop for the Tennessee Whigs in the 1830s, and Judge Samuel Brasher's sons Jefferson and Benjamin in the 1840s.",
-            'Two separate lines named sons for eighth President and 1848 Free Soil nominee Martin Van Buren: Martin Van Buren Brasher in 1848, and Martin Van Buren Young in 1856.',
+            'On the maternal lines, Jesse Goodwin named sons Thomas Jefferson Goodwin in 1845 and Marquis Lafayette Goodwin in 1850, followed by Frederick Lafayette Smith in 1859.',
+            'Two separate lines also named sons for eighth President and 1848 Free Soil nominee Martin Van Buren: Martin Van Buren Brasher in 1848, and Martin Van Buren Young in 1856.',
             'After the Civil War came Allice Grant and Margarett Sherman Creasy, and finally Warren G. Goodwin in 1921, honoring the first Republican presidential nominee to carry Tennessee since Reconstruction.',
         ]),
     ],
@@ -168,13 +171,13 @@ CHAPTER_PARTS = {
             'In colonial English America, fewer than five percent of residents had a middle name at all, and this archive mirrors that shift, climbing from seven percent in the sixteen hundreds to sixty-five percent by the late eighteen hundreds.',
             'Across Virginia, the Carolinas, and Tennessee, English and Scots-Irish families recycled a small pool of ancestral first names and often paired them with surname-style middle names like Byrd, Woodson, and Tillman, making the middle name the everyday way to tell relatives apart.',
             'On the paternal line, Vernon Byrd Creasy went by Bird, Mary Polly Dowdy by Polly, Albert Thomas Creasy by Thomas, and E. Maynard Creasy by Maynard.',
-            'On the maternal line, L. Margaret Holly went by Margaret, Matilda Luvenia Bailey by Luvenia, Malcolm Paul Goodwin by Paul, and Ruby Maye Young by Maye, a tradition that continues today with David Bryan Johnson and Eliza Jane Johnson.',
+            'On the maternal line, Lydia Margaret Holley went by Margaret, Matilda Luvenia Bailey by Luvenia, Malcolm Paul Goodwin by Paul, and Ruby Maye Young by Maye, a tradition that continues today with David Bryan Johnson and Eliza Jane Johnson.',
         ]),
     ],
     'ch10a_chester_bailey': [
         ('ch10a_chester_bailey_p0.mp3', [
             'Between 1879 and 1882, Tennessee carved Chester County out of Henderson and McNairy, shifting Goodwin, Young, Moss, and Bailey farms onto a new county map without anyone moving an inch.',
-            'Near Reagan, Robert Tillman Bailey and Parthenia Stewart stayed married sixty-two years and lived in the same home for seventy-two years, remembered as avid readers of newspapers, history, and the Bible who belonged to no church yet earned the respect of everyone around them.',
+            'Near Reagan, Robert Tillman Bailey and Parthenia Stewart stayed married sixty-one years and lived in the same home for seventy-two years, remembered as avid readers of newspapers, history, and the Bible who belonged to no church yet earned the respect of everyone around them.',
         ]),
     ],
     'ch10b_wwi_creasy': [

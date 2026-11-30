@@ -1920,6 +1920,7 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
                   className="space-y-3 text-[14px] leading-7"
                   treeData={data}
                   showToc
+                  showInsetMaps
                   bottomLabel="Interactive migration map"
                   bottomSlot={
                     <MigrationView

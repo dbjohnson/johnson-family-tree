@@ -15,12 +15,15 @@ import {
 } from '../lib/wikiLinks.ts';
 import { GrandparentLineChips } from './GrandparentLineChip.tsx';
 import { PersonAvatar } from './PersonAvatar.tsx';
+import { HistoryInsetMap } from './HistoryInsetMap.tsx';
+import { HISTORY_INSET_MAPS, matchHistoryInsetMapId } from '../lib/historyInsetMaps.ts';
 
 interface NoteContentProps {
   text: string;
   className?: string;
   treeData?: FamilyTreeData;
   showToc?: boolean;
+  showInsetMaps?: boolean;
   bottomSlot?: React.ReactNode;
   bottomLabel?: string;
   onSelectPerson?: (personId: string) => void;
@@ -441,6 +444,7 @@ export const NoteContent: React.FC<NoteContentProps> = ({
   className = '',
   treeData,
   showToc = false,
+  showInsetMaps = false,
   bottomSlot,
   bottomLabel,
   onSelectPerson,
@@ -510,6 +514,21 @@ export const NoteContent: React.FC<NoteContentProps> = ({
       )
       .filter((x): x is { blockIdx: number; label: string } => x !== null);
   }, [blocks, showToc]);
+
+  const insetMapByBlockIdx = useMemo(() => {
+    if (!showInsetMaps) return new Map<number, string>();
+    const map = new Map<number, string>();
+    const used = new Set<string>();
+    blocks.forEach((block, idx) => {
+      if (block.kind !== 'heading' || block.level === 1) return;
+      const mapId = matchHistoryInsetMapId(tokensToPlainText(block.tokens));
+      if (mapId && !used.has(mapId) && HISTORY_INSET_MAPS[mapId]) {
+        used.add(mapId);
+        map.set(idx, mapId);
+      }
+    });
+    return map;
+  }, [blocks, showInsetMaps]);
 
   if (blocks.length === 0) return null;
 
@@ -605,6 +624,9 @@ export const NoteContent: React.FC<NoteContentProps> = ({
                     {renderTokens(block.tokens, tokenOpts)}
                   </div>
                   {idx === firstH1Index && tocNode}
+                  {insetMapByBlockIdx.has(idx) && (
+                    <HistoryInsetMap spec={HISTORY_INSET_MAPS[insetMapByBlockIdx.get(idx)!]} />
+                  )}
                 </React.Fragment>
               );
             }

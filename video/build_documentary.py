@@ -570,11 +570,21 @@ def main():
     static_card_clip(CARDS / "regional_slavery_1860_card.png", CLIPS / "b07_3.mp4", b[2])
     c07_dur = join_video_xfade([CLIPS / f"b07_{i}.mp4" for i in range(1, 4)], b, CLIPS / "ch07.mp4")
 
-    # --- Ch 08: Civil War (ch08_civil_war: 112.45s, pad_in=1.0) ---
-    # 0..20.73s Secession vote, 20.73..44.65s Wiley Evans & Union City, 44.65..54.5s Andersonville map,
-    # 54.5..64.77s Andersonville Register Grave 848, 64.77..98.17s Divided lines (Creasy vs Moss + Shiloh/Parkers), 98.17..112.45s 1862 Direct Tax
+    # --- Ch 08: Civil War (dynamic cap_start sync for updated narration, pad_in=1.0) ---
+    # Secession vote -> Wiley Evans & Union City -> Andersonville map -> Andersonville Register Grave 848
+    # -> Divided lines (Thomas R. Holley, Stephen Creasy, Moss brothers, Shiloh/Parkers) -> 1862 Direct Tax
     d = meta["ch08_civil_war"]["duration"] + 2.4
-    b = beats_from_cuts(d, [1.0 + 20.73, 1.0 + 44.65, 1.0 + 54.50, 1.0 + 64.77, 1.0 + 98.17])
+    c08_wiley = cap_start("ch08_civil_war", "Third great-grandfather Wiley Evans")
+    c08_sent_south = cap_start("ch08_civil_war", "Sent south as a Southern Unionist")
+    c08_divided = cap_start("ch08_civil_war", "Yet the war literally divided")
+    c08_tax = cap_start("ch08_civil_war", "Union commissioners levied")
+    b = beats_from_cuts(d, [
+        1.0 + c08_wiley,
+        1.0 + c08_sent_south,
+        1.0 + c08_sent_south + (c08_divided - c08_sent_south) * 0.44,
+        1.0 + c08_divided,
+        1.0 + c08_tax,
+    ])
     static_card_clip(CARDS / "secession_homefront_card.png", CLIPS / "b08_1.mp4", b[0])
     static_card_clip(CARDS / "wiley_andersonville_card.png", CLIPS / "b08_2.mp4", b[1])
     trim_map_clip(MAPS / "map_04_civil_war.mp4", CLIPS / "b08_3.mp4", b[2])

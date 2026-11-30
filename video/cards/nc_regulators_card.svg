@@ -36,9 +36,9 @@
     <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#FCE5B2">GOODWIN: Sewell · Jarman</text>
   </g>
           <g transform="translate(304, 0)">
-    <rect x="0" y="0" width="160" height="24" rx="12" fill="#3D201E" stroke="#E38472" stroke-width="1.2"/>
+    <rect x="0" y="0" width="331" height="24" rx="12" fill="#3D201E" stroke="#E38472" stroke-width="1.2"/>
     <circle cx="12" cy="12" r="3.5" fill="#E38472"/>
-    <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#FCD5CD">YOUNG: Stewart</text>
+    <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#FCD5CD">YOUNG: Holley · Bennett · Stewart</text>
   </g>
         </g>
 
@@ -62,7 +62,7 @@
   </defs>
   <g clip-path="url(#map_nc_reg_outer)">
     <rect x="1108" y="214" width="716" height="44" fill="#141C18"/>
-    <text x="1130" y="242" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#D5BA82">NORTH CAROLINA  |  PIEDMONT BACKCOUNTRY (1746 TO 1775)</text>
+    <text x="1130" y="242" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#D5BA82">NORTH CAROLINA  |  PIEDMONT &amp; COASTAL PLAIN</text>
     <rect x="1108" y="258" width="716" height="590" fill="#C8D6D0"/>
     <g clip-path="url(#map_nc_reg)">
       <path d="M472.6,621.5 L472.6,620.2 L532.9,621.5 L557.5,621.5 L622.2,622.9 L659,622.9 L673.5,622.9 L737.2,622.9 L761.7,624.3 L768.4,661.3 L777.3,713.4 L784,758.6 L789.6,792.9 L795.2,829.9 L808.6,913.6 L813.1,917.7 L810.8,921.8 L816.4,927.3 L818.6,943.7 L822,953.3 L828.7,961.5 L829.8,971.1 L834.3,975.3 L829.8,989 L836.5,991.7 L842.1,997.2 L837.6,1002.7 L833.2,1002.7 L834.3,1005.4 L828.7,1008.2 L823.1,1013.6 L824.2,1020.5 L824.2,1031.5 L820.9,1041.1 L815.3,1049.3 L814.2,1054.8 L816.4,1069.9 L815.3,1075.3 L823.1,1084.9 L824.2,1098.6 L822,1105.5 L823.1,1111 L819.8,1120.6 L819.8,1130.2 L816.4,1131.5 L818.6,1138.4 L817.5,1143.9 L825.3,1154.9 L828.7,1163.1 L829.8,1169.9 L803,1169.9 L774,1169.9 L730.5,1171.3 L660.2,1171.3 L606.6,1169.9 L539.6,1169.9 L540.7,1175.4 L536.3,1187.8 L536.3,1190.5 L546.3,1200.1 L547.4,1205.6 L561.9,1215.2 L563.1,1222 L556.4,1234.4 L557.5,1241.2 L565.3,1246.7 L558.6,1250.8 L555.2,1260.4 L551.9,1263.2 L554.1,1265.9 L548.5,1268.6 L532.9,1272.8 L517.3,1275.5 L495,1275.5 L501.7,1271.4 L507.2,1274.1 L520.6,1271.4 L521.8,1267.3 L516.2,1261.8 L512.8,1256.3 L505,1250.8 L502.8,1239.9 L506.1,1231.6 L505,1222 L501.7,1216.6 L493.9,1213.8 L488.3,1217.9 L489.4,1223.4 L484.9,1230.3 L486,1234.4 L483.8,1238.5 L482.7,1254.9 L479.3,1263.2 L473.8,1263.2 L473.8,1259.1 L465.9,1254.9 L460.4,1256.3 L458.1,1253.6 L450.3,1256.3 L449.2,1230.3 L448.1,1187.8 L445.9,1138.4 L442.5,1047.9 L445.9,1013.6 L453.7,930 L455.9,905.3 L469.3,773.7 L471.5,754.5 L479.3,679.1 L483.8,636.6 L477.1,632.5 L472.6,621.5 Z" fill="#E0D7C5" stroke="#9E937D" stroke-width="1.5" stroke-linejoin="round"/>
@@ -95,32 +95,35 @@
 <path d="M1097.7,152.7 L1105.5,154 L1118.9,149.9 L1128.9,148.6 L1131.2,143.1 L1132.3,130.7 L1136.7,128 L1143.4,129.4 L1145.7,125.3 L1144.6,112.9 L1140.1,100.6 L1149,95.1 L1149,86.9 L1154.6,77.3 L1159.1,73.2 L1161.3,69 L1166.9,74.5 L1171.3,74.5 L1175.8,82.8 L1172.5,88.2 L1176.9,91 L1180.3,88.2 L1181.4,82.8 L1185.9,80 L1189.2,84.1 L1190.3,70.4 L1187,66.3 L1185.9,62.2 L1193.7,59.5 L1191.4,48.5 L1194.8,43 L1199.2,41.6 L1200.4,36.1 L1212.6,36.1 L1213.8,26.5 L1223.8,18.3 L1230.5,19.7 L1232.7,26.5 L1237.2,25.2 L1246.1,19.7 L1252.8,19.7 L1257.3,12.8 L1261.7,11.5 L1265.1,6 L1271.8,-0.9 L1283,-10.5 L1289.7,-11.8 L1290.8,-21.4 L1295.2,-24.2 L1290.8,-31 L1295.2,-36.5 L1295.2,-43.4 L1299.7,-46.1 L1298.6,-53 L1303,-51.6 L1303,-57.1 L1305.3,-59.8 L1305.3,-74.9 L1308.6,-77.6 L1308.6,-84.5 L1313.1,-90 L1315.3,-98.2 L1318.7,-99.6 L1320.9,-107.8 L1319.8,-118.8 L1320.9,-127 L1317.6,-138 L1313.1,-142.1 L1316.4,-148.9 L1322,-148.9 L1329.8,-151.7 L1329.8,-25.5 L1378.9,-25.5 L1445.9,-25.5 L1444.8,44.4 L1449.3,44.4 L1462.7,32 L1467.1,32 L1471.6,23.8 L1483.9,17 L1488.3,8.7 L1492.8,8.7 L1503.9,12.8 L1508.4,6 L1524,-11.8 L1529.6,-10.5 L1524,-9.1 L1529.6,-7.7 L1529.6,-3.6 L1538.5,0.5 L1545.2,-0.9 L1547.5,1.9 L1558.6,1.9 L1564.2,-2.2 L1562,-7.7 L1566.5,-7.7 L1562,-11.8 L1567.6,-10.5 L1572,-14.6 L1579.8,-11.8 L1591,-22.8 L1599.9,-20.1 L1606.6,-14.6 L1610,-9.1 L1617.8,-11.8 L1624.5,-9.1 L1630.1,-9.1 L1630.1,-5 L1623.4,-3.6 L1627.8,4.6 L1635.7,10.1 L1634.5,12.8 L1639,15.6 L1640.1,19.7 L1637.9,27.9 L1642.3,29.3 L1639,34.8 L1630.1,55.3 L1598.8,30.7 L1572,8.7 L1570.9,17 L1573.1,19.7 L1570.9,23.8 L1573.1,25.2 L1564.2,37.5 L1566.5,40.3 L1562,45.7 L1566.5,49.9 L1559.8,58.1 L1556.4,58.1 L1547.5,69 L1549.7,70.4 L1544.1,78.6 L1540.8,75.9 L1535.2,82.8 L1530.7,85.5 L1530.7,81.4 L1521.8,91 L1514,106.1 L1499.5,93.7 L1496.1,102 L1489.4,111.5 L1489.4,119.8 L1486.1,119.8 L1481.6,126.6 L1476,143.1 L1464.9,154 L1445.9,147.2 L1439.2,134.9 L1426.9,129.4 L1421.4,143.1 L1422.5,151.3 L1418,158.2 L1409.1,167.8 L1411.3,173.2 L1406.8,176 L1396.8,185.6 L1393.5,192.4 L1396.8,195.2 L1393.5,199.3 L1390.1,206.1 L1386.8,211.6 L1378.9,218.5 L1367.8,230.8 L1358.9,243.2 L1360,247.3 L1355.5,252.8 L1356.6,256.9 L1363.3,261 L1358.9,266.5 L1351,270.6 L1351,273.3 L1356.6,274.7 L1354.4,277.4 L1335.4,289.8 L1330.9,281.5 L1326.5,282.9 L1318.7,288.4 L1301.9,296.6 L1300.8,293.9 L1291.9,288.4 L1289.7,295.3 L1293,299.4 L1285.2,304.9 L1278.5,306.2 L1264,309 L1251.7,314.5 L1240.5,306.2 L1236.1,300.7 L1232.7,303.5 L1229.4,310.3 L1220.5,311.7 L1219.3,315.8 L1214.9,318.6 L1200.4,319.9 L1193.7,314.5 L1193.7,311.7 L1188.1,309 L1181.4,307.6 L1178,302.1 L1172.5,298 L1172.5,287 L1165.8,285.7 L1165.8,281.5 L1172.5,277.4 L1168,273.3 L1162.4,274.7 L1151.3,270.6 L1150.1,266.5 L1146.8,266.5 L1144.6,261 L1141.2,261 L1137.9,256.9 L1132.3,255.5 L1126.7,239 L1122.2,237.7 L1117.8,230.8 L1117.8,226.7 L1112.2,224 L1108.8,219.9 L1113.3,213 L1106.6,210.3 L1103.3,200.7 L1099.9,195.2 L1093.2,191.1 L1093.2,187 L1096.6,187 L1097.7,180.1 L1096.6,177.4 L1101,174.6 L1101,167.8 L1097.7,163.6 L1097.7,152.7 Z" fill="#E0D7C5" stroke="#9E937D" stroke-width="1.5" stroke-linejoin="round"/>
       <text x="1510.6" y="566.7" text-anchor="middle" font-family="Liberation Serif" font-size="15" font-weight="700" letter-spacing="2" fill="#7C725E" opacity="0.58">NC</text>
 <text x="1298.6" y="799.8" text-anchor="middle" font-family="Liberation Serif" font-size="15" font-weight="700" letter-spacing="2" fill="#7C725E" opacity="0.58">SC</text>
-<text x="1566.5" y="265.1" text-anchor="middle" font-family="Liberation Serif" font-size="15" font-weight="700" letter-spacing="2" fill="#7C725E" opacity="0.58">VA</text>
-      <ellipse cx="1421.4" cy="505" rx="66" ry="48" fill="#8C4D2D" fill-opacity="0.20" stroke="#8C4D2D" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="5 4"/>
+      
+        <ellipse cx="1421.4" cy="505" rx="60" ry="42" fill="#8C4D2D" fill-opacity="0.20" stroke="#8C4D2D" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="1493.4" y="529" text-anchor="start" font-family="Liberation Serif" font-size="13" font-style="italic" font-weight="600" fill="#8C4D2D" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Regulator backcountry</text>
       
       
-        <circle cx="1411.3" cy="470.7" r="12.5" fill="none" stroke="#2C5B46" stroke-width="2" stroke-opacity="0.52"/>
-        <circle cx="1411.3" cy="470.7" r="6.5" fill="#2C5B46" stroke="#FAF6EE" stroke-width="2.2"/>
-        <text x="1397.3" y="458.7" text-anchor="end" font-family="Liberation Serif" font-size="16" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Buffalo Creek</text>
-        <text x="1397.3" y="475.7" text-anchor="end" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Brashear (Johnson · 1746)</text>
       
-
-        <circle cx="1441.4" cy="481.7" r="12.5" fill="none" stroke="#A33A2E" stroke-width="2" stroke-opacity="0.52"/>
-        <circle cx="1441.4" cy="481.7" r="6.5" fill="#A33A2E" stroke="#FAF6EE" stroke-width="2.2"/>
-        <text x="1453.4" y="475.7" text-anchor="start" font-family="Liberation Serif" font-size="16" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Alamance Creek</text>
-        <text x="1453.4" y="492.7" text-anchor="start" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">May 16, 1771</text>
+        <circle cx="1411.3" cy="470.7" r="6.5" fill="#2C5B46"/>
+        <text x="1397.3" y="458.7" text-anchor="end" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Buffalo Creek</text>
+        <text x="1397.3" y="475.7" text-anchor="end" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Brashear (Johnson)</text>
       
 
-        <circle cx="1409.1" cy="524.2" r="12.5" fill="none" stroke="#2B5B78" stroke-width="2" stroke-opacity="0.52"/>
-        <circle cx="1409.1" cy="524.2" r="6.5" fill="#2B5B78" stroke="#FAF6EE" stroke-width="2.2"/>
-        <text x="1395.1" y="538.2" text-anchor="end" font-family="Liberation Serif" font-size="16" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Randolph Co.</text>
+        <polygon points="1441.4,472.1 1451.0,481.7 1441.4,491.3 1431.8,481.7" fill="#A33A2E"/>
+        <text x="1455.4" y="475.7" text-anchor="start" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Alamance Creek</text>
+        <text x="1455.4" y="492.7" text-anchor="start" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">May 16, 1771</text>
+      
+
+        <circle cx="1409.1" cy="524.2" r="6.5" fill="#2B5B78"/>
+        <text x="1395.1" y="538.2" text-anchor="end" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Randolph Co.</text>
         <text x="1395.1" y="555.2" text-anchor="end" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Rains &amp; Hays (Evans)</text>
       
 
-        <circle cx="1622.3" cy="628.4" r="12.5" fill="none" stroke="#A6721B" stroke-width="2" stroke-opacity="0.52"/>
-        <circle cx="1622.3" cy="628.4" r="6.5" fill="#A6721B" stroke="#FAF6EE" stroke-width="2.2"/>
-        <text x="1610.3" y="644.4" text-anchor="end" font-family="Liberation Serif" font-size="16" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Duplin &amp; Onslow</text>
-        <text x="1610.3" y="661.4" text-anchor="end" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Sewell &amp; Jarman (Goodwin)</text>
+        <circle cx="1341" cy="624.3" r="6.5" fill="#9E3E31"/>
+        <text x="1353" y="642.3" text-anchor="start" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Union &amp; Anson Cos.</text>
+        <text x="1353" y="659.3" text-anchor="start" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Holley, Bennett &amp; Stewart (Young)</text>
+      
+
+        <circle cx="1622.3" cy="628.4" r="6.5" fill="#A6721B"/>
+        <text x="1634.3" y="620.4" text-anchor="start" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Duplin &amp; Onslow</text>
+        <text x="1634.3" y="637.4" text-anchor="start" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Sewell &amp; Jarman (Goodwin)</text>
       
       <g transform="translate(1790, 814)" opacity="0.62">
         <circle cx="0" cy="0" r="15" fill="#EFE7D6" fill-opacity="0.72" stroke="#7A705D" stroke-width="1"/>

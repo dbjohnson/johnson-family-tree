@@ -232,8 +232,8 @@ export const MIGRATION_HUB_SPECS: Record<string, MigrationHubSpec> = {
   },
   anson: {
     id: 'anson',
-    name: 'Anson County, North Carolina',
-    shortLabel: 'Anson Co., NC',
+    name: 'Anson & Union Counties, North Carolina',
+    shortLabel: 'Anson & Union, NC',
     lon: -80.1,
     lat: 34.97,
     region: 'nc-sc',
@@ -282,10 +282,10 @@ export const MIGRATION_HUB_SPECS: Record<string, MigrationHubSpec> = {
   },
   wilson: {
     id: 'wilson',
-    name: 'Wilson County (Middle Tennessee)',
-    shortLabel: 'Wilson Co., TN',
-    lon: -86.29,
-    lat: 36.18,
+    name: 'Middle Tennessee (Wilson, Williamson, Marshall & Giles Cos.)',
+    shortLabel: 'Middle TN',
+    lon: -86.65,
+    lat: 35.85,
     region: 'tn',
     labelOffset: [0, -10, 'middle'],
     stateCode: 'TN',
@@ -302,17 +302,17 @@ export const MIGRATION_HUB_SPECS: Record<string, MigrationHubSpec> = {
   },
   alabama: {
     id: 'alabama',
-    name: 'Alabama',
+    name: 'Northern Alabama (Lauderdale Co.)',
     shortLabel: 'Alabama',
-    lon: -86.8,
-    lat: 33.8,
+    lon: -87.3,
+    lat: 34.55,
     region: 'other',
     labelOffset: [0, 14, 'middle'],
     stateCode: 'AL',
   },
   westtn: {
     id: 'westtn',
-    name: 'West Tennessee (Decatur, Henderson, McNairy & Chester Cos.)',
+    name: 'West Tennessee (Decatur, Henderson, McNairy, Chester, Hardin & Fayette Cos.)',
     shortLabel: 'West TN',
     lon: -88.42,
     lat: 35.52,
@@ -322,13 +322,23 @@ export const MIGRATION_HUB_SPECS: Record<string, MigrationHubSpec> = {
   },
   corinth: {
     id: 'corinth',
-    name: 'Corinth & Northern Mississippi',
-    shortLabel: 'Corinth, MS',
+    name: 'Northern Mississippi (Tishomingo, Prentiss, Alcorn & Marshall Cos.)',
+    shortLabel: 'Northern MS',
     lon: -88.52,
     lat: 34.93,
     region: 'other',
     labelOffset: [-10, 11, 'end'],
     stateCode: 'MS',
+  },
+  georgia: {
+    id: 'georgia',
+    name: 'Georgia (Oglethorpe Co.)',
+    shortLabel: 'Georgia',
+    lon: -83.1,
+    lat: 33.85,
+    region: 'other',
+    labelOffset: [9, -4, 'start'],
+    stateCode: 'GA',
   },
   andersonville: {
     id: 'andersonville',
@@ -339,6 +349,16 @@ export const MIGRATION_HUB_SPECS: Record<string, MigrationHubSpec> = {
     region: 'other',
     labelOffset: [9, 4, 'start'],
     stateCode: 'GA',
+  },
+  texas: {
+    id: 'texas',
+    name: 'North & East Texas (Denton, Bowie, Hunt & Palo Pinto Cos.)',
+    shortLabel: 'Texas',
+    lon: -94.8,
+    lat: 33.3,
+    region: 'other',
+    labelOffset: [9, 4, 'start'],
+    stateCode: 'TX',
   },
   champaign: {
     id: 'champaign',
@@ -407,6 +427,7 @@ export function classifyPlaceRegion(place?: string): MigrationRegion | null {
     p.includes('michigan') ||
     p.includes('arkansas') ||
     p.includes('louisiana') ||
+    p.includes('texas') ||
     p.includes('arizona')
   ) {
     return 'other';
@@ -462,7 +483,9 @@ export function resolveRawPlace(
   if (p.includes('duplin') || p.includes('onslow') || p.includes('craven') || p.includes('jones county')) {
     return { hubId: 'duplin', isStateOnly: false, stateCode: 'NC' };
   }
-  if (p.includes('anson')) return { hubId: 'anson', isStateOnly: false, stateCode: 'NC' };
+  if (p.includes('anson') || p.includes('union county, north carolina')) {
+    return { hubId: 'anson', isStateOnly: false, stateCode: 'NC' };
+  }
 
   if (p.includes('south carolina') || p.includes('newberry')) return { hubId: 'sc96', isStateOnly: false, stateCode: 'SC' };
 
@@ -472,7 +495,13 @@ export function resolveRawPlace(
   if (p.includes('roane') || p.includes('sullivan') || p.includes('sugar grove') || p.includes('kingston')) {
     return { hubId: 'roane', isStateOnly: false, stateCode: 'TN' };
   }
-  if (p.includes('wilson') || p.includes('lebanon')) {
+  if (
+    p.includes('wilson') ||
+    p.includes('lebanon') ||
+    p.includes('williamson') ||
+    p.includes('giles') ||
+    p.includes('marshall county, tennessee')
+  ) {
     return { hubId: 'wilson', isStateOnly: false, stateCode: 'TN' };
   }
   if (
@@ -481,6 +510,10 @@ export function resolveRawPlace(
     p.includes('mcnairy') ||
     p.includes('chester') ||
     p.includes('perry') ||
+    p.includes('hardin') ||
+    p.includes('fayette') ||
+    p.includes('gibson') ||
+    p.includes('shelby') ||
     p.includes('madison') ||
     p.includes('benton') ||
     p.includes('wayne') ||
@@ -493,23 +526,38 @@ export function resolveRawPlace(
     p.includes('lexington') ||
     p.includes('darden') ||
     p.includes('enville') ||
+    p.includes('finger') ||
+    p.includes('sweet lips') ||
     p.includes('vandiver') ||
     p.includes('safford')
   ) {
     return { hubId: 'westtn', isStateOnly: false, stateCode: 'TN' };
   }
 
-  if (p.includes('andersonville') || p.includes('sumter county, georgia') || p.includes('georgia')) {
+  if (p.includes('andersonville') || p.includes('sumter county, georgia')) {
     return { hubId: 'andersonville', isStateOnly: false, stateCode: 'GA' };
   }
-  if (p.includes('corinth') || p.includes('alcorn') || p.includes('mississippi')) {
+  if (p.includes('oglethorpe') || p.includes('georgia')) {
+    return { hubId: 'georgia', isStateOnly: !p.includes('oglethorpe'), stateCode: 'GA' };
+  }
+  if (
+    p.includes('corinth') ||
+    p.includes('alcorn') ||
+    p.includes('tishomingo') ||
+    p.includes('prentiss') ||
+    p.includes('marshall county, mississippi') ||
+    p.includes('mississippi')
+  ) {
     return { hubId: 'corinth', isStateOnly: false, stateCode: 'MS' };
   }
   if (p.includes('champaign') || p.includes('illinois')) {
     return { hubId: 'champaign', isStateOnly: false, stateCode: 'IL' };
   }
   if (p.includes('kentucky')) return { hubId: 'ky', isStateOnly: false, stateCode: 'KY' };
-  if (p.includes('alabama')) return { hubId: 'alabama', isStateOnly: false, stateCode: 'AL' };
+  if (p.includes('lauderdale') || p.includes('alabama')) return { hubId: 'alabama', isStateOnly: false, stateCode: 'AL' };
+  if (p.includes('texas') || p.includes('denton') || p.includes('palo pinto') || p.includes('bowie') || p.includes('hunt county')) {
+    return { hubId: 'texas', isStateOnly: false, stateCode: 'TX' };
+  }
   if (p.includes('ohio') || p.includes('columbus')) return { hubId: 'ohio', isStateOnly: false, stateCode: 'OH' };
   if (p.includes('michigan') || p.includes('chelsea') || p.includes('ann arbor') || p.includes('rochester')) {
     return { hubId: 'michigan', isStateOnly: false, stateCode: 'MI' };

@@ -368,20 +368,44 @@ export function generateAncestorHistory(data: FamilyTreeData, rootId: string): s
       } (pointing to Welsh, English, and Scots-Irish roots across Evans, Rains, Hays, and Graham).`,
     );
   }
-  if (hasAny('I40', 'I463')) {
+  if (hasAny('I40', 'I473', 'I463')) {
     fadeLines.push(
       `**Maternal Goodwin line:** The Goodwin surname reaches ${
-        has('I40') ? personWithYears(nodeOf('I40')!.person) : 'Marcus L. Goodwin (b. 1850, TN)'
-      } in pre-Civil War West Tennessee, while connected Jarman and Meade ancestors reach ${
+        has('I473')
+          ? `${personWithYears(nodeOf('I473')!.person)} (born about 1812 in Virginia, married ${
+              has('I474') ? personLink(nodeOf('I474')!.person) : 'Sarah Bailey'
+            } in Marshall County, Mississippi in August 1836, settled in Henderson County, Tennessee by 1850)`
+          : has('I40')
+            ? `${personWithYears(nodeOf('I40')!.person)} in pre-Civil War West Tennessee`
+            : 'Marcus L. Goodwin (b. 1850, TN)'
+      }, joined by ${
+        has('I483') ? personWithYears(nodeOf('I483')!.person) : 'Elisha S. Morris'
+      } and ${
+        has('I484') ? personWithYears(nodeOf('I484')!.person) : 'Catherine Rodgers'
+      } (married June 29, 1848 in Fayette County, Tennessee) and ${
+        has('I65') ? personWithYears(nodeOf('I65')!.person) : 'Frederick Lafayette Smith'
+      } (born April 14, 1859 in Giles County, Tennessee), while connected Jarman and Meade ancestors reach ${
         has('I463') ? personWithYears(nodeOf('I463')!.person) : 'Robert Jarman (c. 1679, Calvert Co., MD)'
       } (pointing to English and Welsh origins across Goodwin, Sewell, Jarman, and Meade).`,
     );
   }
-  if (hasAny('I60', 'I459')) {
+  if (hasAny('I60', 'I466', 'I459', 'I485')) {
     fadeLines.push(
-      `**Maternal Young line:** The Young surname stops with ${
-        has('I60') ? personWithYears(nodeOf('I60')!.person) : 'Martin Van Buren Young (b. 1856)'
-      } in the antebellum South, while the maternal Echols branch reaches ${
+      `**Maternal Young line:** The Young surname reaches ${
+        has('I466')
+          ? `${personWithYears(nodeOf('I466')!.person)} (married ${
+              has('I467') ? personLink(nodeOf('I467')!.person) : 'Elizabeth Calvery'
+            } in Tishomingo County, Mississippi in December 1847, living two doors from ${
+              has('I518') ? personLink(nodeOf('I518')!.person) : 'Thomas Calvery'
+            } in 1850)`
+          : has('I60')
+            ? `${personWithYears(nodeOf('I60')!.person)} in the antebellum South`
+            : 'Martin Van Buren Young (b. 1856)'
+      }, the Holley and Bennett branch reaches ${
+        has('I503') ? personWithYears(nodeOf('I503')!.person) : 'Redden Bennett (c. 1780, NC)'
+      } and ${
+        has('I500') ? personWithYears(nodeOf('I500')!.person) : 'William Holley (c. 1800, NC)'
+      } in Union County, North Carolina, and the maternal Echols branch reaches ${
         has('I459') ? personWithYears(nodeOf('I459')!.person) : 'John Echols (c. 1650, VA)'
       } (remembered in an 1850 family history as an Englishman, alongside English and Scots-Irish kin like Hodges, Bailey, Moss, and Puckett).`,
     );
@@ -571,6 +595,27 @@ export function generateAncestorHistory(data: FamilyTreeData, rootId: string): s
       }.`,
     );
   }
+  if (hasAny('I485', 'I486', 'I500', 'I501', 'I503', 'I504')) {
+    const names = ['I500', 'I501', 'I503', 'I504', 'I485', 'I486']
+      .map((id) => nodeOf(id))
+      .filter((n): n is AncestorNode => Boolean(n))
+      .map((n) => personWithYears(n.person));
+    ncLines.push(
+      `**Union County (carved from Anson County in 1842):** ${names.join(', ')} farmed in Union County, North Carolina, documented in the ${mediaRefOrText(
+        data,
+        /sh_redden_bennett_1855_will_union_nc\.jpg/i,
+        '1855 will of Reading Bennett',
+      )} (naming wife Tilly and daughter Sophy Holly), the ${mediaRefOrText(
+        data,
+        /sh_william_holley_estate_settlement_union_nc\.jpg/i,
+        '1890 estate settlement of William Holley',
+      )} (naming T. R. Holley's 13 heirs including Lydia M. Bailey), and the ${mediaRefOrText(
+        data,
+        /sh_hester_holley_thomas_1917_nc_dc\.jpg/i,
+        '1917 North Carolina death certificate of Hester Holley Thomas',
+      )}.`,
+    );
+  }
   if (hasAny('I282', 'I283', 'I461', 'I280')) {
     const names = ['I282', 'I283', 'I461', 'I280']
       .map((id) => nodeOf(id))
@@ -594,7 +639,7 @@ export function generateAncestorHistory(data: FamilyTreeData, rootId: string): s
   const earlyOthers = directAncestors
     .filter((n) => {
       const y = extractYear(n.person.birth?.date);
-      return y !== undefined && y < 1800 && !['I436', 'I437', 'I435', 'I432', 'I433', 'I434', 'I453', 'I438', 'I439', 'I440', 'I441', 'I269', 'I270', 'I118', 'I119', 'I120', 'I121', 'I454', 'I455', 'I456', 'I267', 'I268', 'I117', 'I110', 'I442', 'I443', 'I444', 'I345', 'I54', 'I445', 'I446', 'I457', 'I458', 'I459', 'I460', 'I447', 'I245', 'I244', 'I315', 'I243', 'I316', 'I448', 'I449', 'I450', 'I451', 'I195', 'I196', 'I197', 'I198', 'I193', 'I194', 'I303', 'I259', 'I260', 'I228', 'I226', 'I282', 'I283', 'I461', 'I462', 'I463', 'I464', 'I465', 'I280', 'I153', 'I145'].includes(n.id);
+      return y !== undefined && y < 1800 && !['I436', 'I437', 'I435', 'I432', 'I433', 'I434', 'I453', 'I438', 'I439', 'I440', 'I441', 'I269', 'I270', 'I118', 'I119', 'I120', 'I121', 'I454', 'I455', 'I456', 'I267', 'I268', 'I117', 'I110', 'I442', 'I443', 'I444', 'I345', 'I54', 'I445', 'I446', 'I457', 'I458', 'I459', 'I460', 'I447', 'I245', 'I244', 'I315', 'I243', 'I316', 'I448', 'I449', 'I450', 'I451', 'I195', 'I196', 'I197', 'I198', 'I193', 'I194', 'I303', 'I259', 'I260', 'I228', 'I226', 'I282', 'I283', 'I461', 'I462', 'I463', 'I464', 'I465', 'I280', 'I153', 'I145', 'I503', 'I504'].includes(n.id);
     })
     .sort((a, b) => (extractYear(a.person.birth?.date) || 9999) - (extractYear(b.person.birth?.date) || 9999));
 
@@ -739,7 +784,7 @@ export function generateAncestorHistory(data: FamilyTreeData, rootId: string): s
     tennesseeCounties.has('McNairy') ||
     tennesseeCounties.has('Chester');
 
-  if (hasWestTnCivilWar && (has('I87') || hasKin('I311') || has('I110') || has('I43'))) {
+  if (hasWestTnCivilWar && (has('I87') || has('I485') || hasKin('I311') || has('I110') || has('I43'))) {
     const voteFacts: string[] = [];
     if (tennesseeCounties.has('Decatur')) voteFacts.push('Decatur County voted **64.0% against secession** (550 to 310)');
     if (tennesseeCounties.has('Henderson')) voteFacts.push('Henderson County voted **55.9% against secession** (1,013 to 801)');
@@ -758,12 +803,43 @@ export function generateAncestorHistory(data: FamilyTreeData, rootId: string): s
     warRows.push(
       `| ${personWithYears(p, true)} | ${describeNodeRelation(nodeOf('I87')!)} | Civil War (Union) | Private/Sergeant, Company C, 7th Tennessee Cavalry (USA); captured at Union City (Mar 24, 1864), died at Andersonville Prison (May 3, 1864) |`,
     );
+    if (hasKin('I511') && data.people.I511) {
+      const cjj = data.people.I511;
+      const cjjRel = collaterals.get('I511')?.relationLabel || 'collateral relative';
+      warRows.push(
+        `| ${personWithYears(cjj, true)} | ${cjjRel} | Civil War (Union) | Company C, 7th Tennessee Cavalry (USA), serving alongside his brother-in-law Wiley Evans |`,
+      );
+    }
     civilWarParts.push(
-      `**Union service and Andersonville:** ${personLink(p, true)} (${describeNodeRelation(nodeOf('I87')!)}) enlisted in **Company C, 7th Tennessee Volunteer Cavalry (USA)** under Col. Isaac R. Hawkins, a regiment raised from West Tennessee Unionists. On **March 24, 1864**, during Nathan Bedford Forrest's West Tennessee raid, Col. William L. Duckworth's Confederate cavalry besieged Hawkins's garrison at Union City and bluffed a surrender of nearly 500 men using a log mounted on wagon wheels ("Quaker gun") and bugle calls. Sent south as one of the earliest contingents to **Andersonville Prison (Camp Sumter), Georgia**, Wiley Evans died of pneumonia on **May 3, 1864**, 40 days after capture, and is buried in Grave 848 at Andersonville National Cemetery (${mediaRefOrText(
+      `**Union service and Andersonville:** ${personLink(p, true)} (${describeNodeRelation(nodeOf('I87')!)}) enlisted in **Company C, 7th Tennessee Volunteer Cavalry (USA)** under Col. Isaac R. Hawkins, a regiment raised from West Tennessee Unionists${
+        hasKin('I511') && data.people.I511
+          ? `, serving alongside his brother-in-law ${personLink(data.people.I511)}`
+          : ''
+      }. On **March 24, 1864**, during Nathan Bedford Forrest's West Tennessee raid, Col. William L. Duckworth's Confederate cavalry besieged Hawkins's garrison at Union City and bluffed a surrender of nearly 500 men using a log mounted on wagon wheels ("Quaker gun") and bugle calls. Sent south as one of the earliest contingents to **Andersonville Prison (Camp Sumter), Georgia**, Wiley Evans died of pneumonia on **May 3, 1864**, 40 days after capture, and is buried in Grave 848 at Andersonville National Cemetery (${mediaRefOrText(
         data,
         /IMG_6993\.JPG/i,
         'Andersonville POW record',
-      )}). His widow ${has('I81') ? personLink(nodeOf('I81')!.person) : 'Sarah Cole'} raised their nine children in Henderson County.`,
+      )}). His widow ${has('I81') ? personLink(nodeOf('I81')!.person) : 'Sarah Johnson'} (formerly Cole from her 1846 Marshall County first marriage) raised their nine children in Henderson County.`,
+    );
+  }
+
+  if (has('I485')) {
+    const p = nodeOf('I485')!.person;
+    warRows.push(
+      `| ${personWithYears(p, true)} | ${describeNodeRelation(nodeOf('I485')!)} | Civil War (Union) | Private, Company C, 6th Tennessee Cavalry (USA); enlisted Feb 1862, died in service 1864; widow Sophia Holley drew federal pension |`,
+    );
+    civilWarParts.push(
+      `**Union cavalry service on the maternal Holley line:** ${personLink(p, true)} (${describeNodeRelation(nodeOf('I485')!)}), who had migrated with his wife ${
+        has('I486') ? personLink(nodeOf('I486')!.person) : 'Sophia Bennett'
+      } from Union County, North Carolina to Henderson County in 1852 to 1854, enlisted in February 1862 as a Private in **Company C, 6th Tennessee Cavalry (USA)** and died in service in 1864. His widow Sophia filed federal pension application #134885 (Certificate #145088) on October 4, 1866 (${mediaRefOrText(
+        data,
+        /sh_thomas_r_holley_1866_cw_pension_index\.jpg/i,
+        '1866 Civil War pension index card',
+      )}) and was enumerated at Center Point, Chester County in the ${mediaRefOrText(
+        data,
+        /sh_sophia_holley_1890_union_vet_widow\.jpg/i,
+        '1890 Union Widows Schedule',
+      )}.`,
     );
   }
 
@@ -806,7 +882,7 @@ export function generateAncestorHistory(data: FamilyTreeData, rootId: string): s
   }
 
   // Generic custom Military events not already covered above
-  const coveredMilitary = new Set(['I244', 'I195', 'I197', 'I259', 'I249', 'I87', 'I310', 'I311', 'I313']);
+  const coveredMilitary = new Set(['I244', 'I195', 'I197', 'I259', 'I249', 'I87', 'I485', 'I511', 'I310', 'I311', 'I313']);
   for (const node of directAncestors) {
     if (coveredMilitary.has(node.id)) continue;
     for (const evt of node.person.events) {
@@ -911,6 +987,44 @@ export function generateAncestorHistory(data: FamilyTreeData, rootId: string): s
       )}).`,
     );
   }
+  if (hasAny('I506', 'I507', 'I81')) {
+    migrationBullets.push(
+      `**Middle Tennessee to Henderson County (c. 1850 to 1851):** ${
+        has('I506') ? personLink(nodeOf('I506')!.person, true) : 'Jeremiah Jordan Johnson'
+      } and ${
+        has('I507') ? personLink(nodeOf('I507')!.person, true) : 'Mary "Polly" Dowdy'
+      } married in Williamson County, Tennessee on October 22, 1822 (${mediaRefOrText(
+        data,
+        /jt_1822_marriage_jordan_johnston_polly_dowdy_williamson_tn\.jpg/i,
+        '1822 Williamson County marriage license',
+      )}). In September 1850, widowed Mary Johnson and her young widowed daughter ${
+        has('I81') ? personLink(nodeOf('I81')!.person, true) : 'Sarah Johnson'
+      } (then Sarah Cole) lived side by side in Marshall County, Tennessee (${mediaRefOrText(
+        data,
+        /jt_1850_census_mary_johnson_marshall_tn\.jpg/i,
+        '1850 Marshall County census',
+      )}) before moving west to Decatur and Henderson Counties.`,
+    );
+  }
+  if (hasAny('I485', 'I486')) {
+    migrationBullets.push(
+      `**Union County, North Carolina to Henderson County (1852 to 1854):** ${
+        has('I485') ? personLink(nodeOf('I485')!.person, true) : 'Thomas R. Holley'
+      } and ${
+        has('I486') ? personLink(nodeOf('I486')!.person, true) : 'Sophia Bennett'
+      } migrated with their young children from Union County, North Carolina (${mediaRefOrText(
+        data,
+        /sh_thomas_r_holley_1850_census_union_nc\.jpg/i,
+        '1850 Union County census',
+      )}) to Civil District 12, Henderson County, Tennessee (${mediaRefOrText(
+        data,
+        /sh_thomas_r_holley_1860_census_henderson_tn\.jpg/i,
+        '1860 Henderson County census',
+      )}), where daughter ${
+        has('I106') ? personLink(nodeOf('I106')!.person, true) : 'Lydia Margaret Holley'
+      } was born in May 1857.`,
+    );
+  }
   if (has('I154')) {
     migrationBullets.push(
       `**Wagon crossing from Anson County, North Carolina (1854):** Widowed ${personLink(
@@ -976,7 +1090,7 @@ export function generateAncestorHistory(data: FamilyTreeData, rootId: string): s
   }
   if (hasWestTnCivilWar) {
     slaveryParts.push(
-      `**Regional 1860 context:** Unlike Mississippi River cotton counties where enslaved people exceeded 60% of the population, West Tennessee's Tennessee River counties were dominated by smaller yeoman farms: Decatur County recorded 784 enslaved residents out of 6,276 total (12.5%), and McNairy County recorded roughly 1,900 out of 14,732 (12.9%).`,
+      `**Regional 1860 context:** Unlike Mississippi River cotton counties such as Fayette (63.6%) and Haywood (57.3%), West Tennessee's Tennessee River counties were dominated by smaller yeoman farms: Decatur County recorded 784 enslaved residents out of 6,276 total (12.5%), McNairy County recorded roughly 1,900 out of 14,732 (12.9%), and Henderson County recorded 3,283 out of 14,491 (22.7%).`,
     );
   }
   if (slaveryParts.length > 0) {
@@ -1037,6 +1151,20 @@ export function generateAncestorHistory(data: FamilyTreeData, rootId: string): s
   if (has('I110') && data.people.I114 && data.people.I115) {
     namingRows.push(
       `| ${personLink(data.people.I114, true)} and ${personLink(data.people.I115, true)} | 1840s | Thomas Jefferson and Benjamin Franklin | Early American civic naming in Judge Samuel Brasher's household |`,
+    );
+  }
+  if (has('I473') && data.people.I478) {
+    namingRows.push(
+      `| ${personLink(data.people.I478, true)} | 1845 | Thomas Jefferson | Older brother of Marcus L. Goodwin, born in Alabama to Jesse W. Goodwin and Sarah Bailey |`,
+    );
+  }
+  if (has('I40') || has('I65')) {
+    const lafPeople = ['I40', 'I65']
+      .map((id) => nodeOf(id)?.person)
+      .filter((p): p is Person => Boolean(p));
+    const years = lafPeople.map((p) => extractYear(p.birth?.date)).filter(Boolean).join(' and ');
+    namingRows.push(
+      `| ${lafPeople.map((p) => personLink(p, true)).join(' and ')} | ${years || '1850 and 1859'} | Marquis de Lafayette | West Tennessee Lafayette namesakes on the maternal Goodwin line (Marcus recorded as Marquis Loyfet Goodwin in 1924) |`,
     );
   }
   if (has('I101') || has('I60')) {

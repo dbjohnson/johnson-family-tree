@@ -15,5 +15,11 @@
     "name": "Maryland State Archives",
     "address": "https://msa.maryland.gov/",
     "note": "Archives of Maryland Online, Prerogative Court Wills, and Colonial Parish Registers."
+  },
+  "R4": {
+    "id": "R4",
+    "name": "FamilySearch",
+    "address": "https://www.familysearch.org/",
+    "note": "Digital archive of state vital records, county marriage and probate registers, U.S. Federal Census schedules, and military pension records."
   }
 }

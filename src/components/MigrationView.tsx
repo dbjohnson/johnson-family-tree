@@ -530,13 +530,13 @@ export const MigrationView: React.FC<MigrationViewProps> = ({
                     key={key}
                     id={`mig-arrow-${key}`}
                     viewBox="0 0 10 10"
-                    refX="7.5"
+                    refX="8.5"
                     refY="5"
-                    markerWidth="5"
-                    markerHeight="5"
+                    markerWidth="5.5"
+                    markerHeight="5.5"
                     orient="auto-start-reverse"
                   >
-                    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={LINE_COLOR_VAR[key]} />
+                    <path d="M 0 1.2 L 9.5 5 L 0 8.8 L 2.2 5 z" fill={LINE_COLOR_VAR[key]} />
                   </marker>
                 ))}
               </defs>
@@ -595,6 +595,17 @@ export const MigrationView: React.FC<MigrationViewProps> = ({
                       : Math.max(0.02, Math.min(1, (playYear - route.earliestYear) / drawWindow));
                   const progress = rawProgress >= 1 ? 1 : easeInOut(rawProgress);
 
+                  const pFrom = projectLonLat(fromHub.spec.lon, fromHub.spec.lat);
+                  const pTo = projectLonLat(toHub.spec.lon, toHub.spec.lat);
+                  const segDist = Math.hypot(pTo[0] - pFrom[0], pTo[1] - pFrom[1]) || 1;
+                  const toHubRadius =
+                    toHub.spec.id === 'westtn'
+                      ? 9
+                      : Math.min(7.5, 3.8 + Math.sqrt(toHub.people.length) * 0.7);
+                  // Stop the completed arrow tip cleanly outside the destination hub dot
+                  const maxT = Math.max(0.62, Math.min(0.96, 1 - (toHubRadius + 4.5) / segDist));
+                  const effectiveT = progress * maxT;
+
                   const fullPath = buildQuadPath(
                     fromHub.spec.lon,
                     fromHub.spec.lat,
@@ -602,18 +613,15 @@ export const MigrationView: React.FC<MigrationViewProps> = ({
                     toHub.spec.lat,
                     route.curve,
                   );
-                  const partial =
-                    progress < 1
-                      ? buildPartialQuadPath(
-                          fromHub.spec.lon,
-                          fromHub.spec.lat,
-                          toHub.spec.lon,
-                          toHub.spec.lat,
-                          route.curve,
-                          progress,
-                        )
-                      : null;
-                  const drawPath = partial ? partial.d : fullPath;
+                  const partial = buildPartialQuadPath(
+                    fromHub.spec.lon,
+                    fromHub.spec.lat,
+                    toHub.spec.lon,
+                    toHub.spec.lat,
+                    route.curve,
+                    effectiveT,
+                  );
+                  const drawPath = partial.d;
 
                   const isSelected = selection?.kind === 'route' && selection.id === route.id;
                   const isHovered = hoveredRouteId === route.id;
@@ -717,25 +725,7 @@ export const MigrationView: React.FC<MigrationViewProps> = ({
                           style={{ pointerEvents: 'none' }}
                         />
                       )}
-                      {(isSelected || hub.spec.id === 'westtn') && (
-                        <circle
-                          cx={x}
-                          cy={y}
-                          r={r + 4.5}
-                          fill="none"
-                          stroke={dotColor}
-                          strokeWidth={isSelected ? 2 : 1.3}
-                          opacity={isSelected ? 0.75 : 0.4}
-                        />
-                      )}
-                      <circle
-                        cx={x}
-                        cy={y}
-                        r={r}
-                        fill={dotColor}
-                        stroke="var(--mig-map-bg)"
-                        strokeWidth={1.6}
-                      />
+                      <circle cx={x} cy={y} r={r} fill={dotColor} />
                       <text
                         x={x + ox}
                         y={y + oy}

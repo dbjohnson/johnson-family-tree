@@ -104,34 +104,31 @@
 <text x="1661.2" y="519.7" text-anchor="middle" font-family="Liberation Serif" font-size="15" font-weight="700" letter-spacing="2" fill="#7C725E" opacity="0.58">VA</text>
       
       
-        <path d="M 1741.9,468.6 Q 1586.5,591.8 1389.7,616.3" fill="none" stroke="#2C5B46" stroke-width="7" stroke-opacity="0.14" stroke-linecap="round"/>
-        <path d="M 1741.9,468.6 Q 1586.5,591.8 1389.7,616.3" fill="none" stroke="#2C5B46" stroke-width="3.2" stroke-opacity="0.90" stroke-dasharray="8 6" stroke-linecap="round"/>
-        <polygon points="1389.7,616.3 1398.1,610.9 1399.2,619.5" fill="#2C5B46" opacity="0.92"/>
+        <path d="M 1741.9,468.6 Q 1595.8,584.3 1413.3,613.0" fill="none" stroke="#2C5B46" stroke-width="7" stroke-opacity="0.14" stroke-linecap="round"/>
+        <path d="M 1741.9,468.6 Q 1595.8,584.3 1413.3,613.0" fill="none" stroke="#2C5B46" stroke-width="3.0" stroke-opacity="0.90" stroke-dasharray="8 6" stroke-linecap="round"/>
+        <polygon points="1409.3,613.6 1419.2,606.9 1417.8,612.3 1420.8,617.0" fill="#2C5B46" stroke="#FAF6EE" stroke-width="1.8" stroke-linejoin="round" paint-order="stroke" opacity="0.96"/>
+        
       
 
-        <path d="M 1389.7,616.3 Q 1311.5,642.4 1230,630.2" fill="none" stroke="#2C5B46" stroke-width="7" stroke-opacity="0.14" stroke-linecap="round"/>
-        <path d="M 1389.7,616.3 Q 1311.5,642.4 1230,630.2" fill="none" stroke="#2C5B46" stroke-width="3.2" stroke-opacity="0.90" stroke-dasharray="8 6" stroke-linecap="round"/>
-        <polygon points="1230,630.2 1239.5,627.2 1238.3,635.8" fill="#2C5B46" opacity="0.92"/>
+        <path d="M 1389.7,616.3 Q 1319.7,639.7 1247.0,632.3" fill="none" stroke="#2C5B46" stroke-width="7" stroke-opacity="0.14" stroke-linecap="round"/>
+        <path d="M 1389.7,616.3 Q 1319.7,639.7 1247.0,632.3" fill="none" stroke="#2C5B46" stroke-width="3.0" stroke-opacity="0.90" stroke-dasharray="8 6" stroke-linecap="round"/>
+        <polygon points="1243.0,631.9 1254.4,628.0 1251.6,632.9 1253.2,638.2" fill="#2C5B46" stroke="#FAF6EE" stroke-width="1.8" stroke-linejoin="round" paint-order="stroke" opacity="0.96"/>
+        
       
       
-        <circle cx="1741.9" cy="468.6" r="12.5" fill="none" stroke="#2C5B46" stroke-width="2" stroke-opacity="0.52"/>
-        <circle cx="1741.9" cy="468.6" r="6.5" fill="#2C5B46" stroke="#FAF6EE" stroke-width="2.2"/>
-        <text x="1729.9" y="454.6" text-anchor="end" font-family="Liberation Serif" font-size="16" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Calvert Co., MD</text>
+        <circle cx="1741.9" cy="468.6" r="6.5" fill="#2C5B46"/>
+        <text x="1729.9" y="454.6" text-anchor="end" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Calvert Co., MD</text>
         <text x="1729.9" y="471.6" text-anchor="end" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Brasseuir (Johnson · 1661)</text>
       
 
-        <circle cx="1389.7" cy="616.3" r="12.5" fill="none" stroke="#2C5B46" stroke-width="2" stroke-opacity="0.52"/>
-        <circle cx="1389.7" cy="616.3" r="6.5" fill="#2C5B46" stroke="#FAF6EE" stroke-width="2.2"/>
-        <text x="1389.7" y="588.3" text-anchor="middle" font-family="Liberation Serif" font-size="16" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Roane Co., TN</text>
+        <circle cx="1389.7" cy="616.3" r="6.5" fill="#2C5B46"/>
+        <text x="1389.7" y="588.3" text-anchor="middle" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Roane Co., TN</text>
         <text x="1389.7" y="605.3" text-anchor="middle" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Brashears (Johnson · 1801)</text>
       
 
-        <path d="M 1230,617.7 A 12.5,12.5 0 0,0 1230,642.7" fill="none" stroke="#2C5B46" stroke-width="2.2" stroke-opacity="0.62"/>
-             <path d="M 1230,617.7 A 12.5,12.5 0 0,1 1230,642.7" fill="none" stroke="#9E3E31" stroke-width="2.2" stroke-opacity="0.62"/>
         <path d="M 1230,623.7 A 6.5,6.5 0 0,0 1230,636.7 Z" fill="#2C5B46"/>
-           <path d="M 1230,623.7 A 6.5,6.5 0 0,1 1230,636.7 Z" fill="#9E3E31"/>
-           <circle cx="1230" cy="630.2" r="6.5" fill="none" stroke="#FAF6EE" stroke-width="2.2"/>
-        <text x="1240" y="654.2" text-anchor="start" font-family="Liberation Serif" font-size="16" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Decatur &amp; Chester</text>
+               <path d="M 1230,623.7 A 6.5,6.5 0 0,1 1230,636.7 Z" fill="#9E3E31"/>
+        <text x="1240" y="654.2" text-anchor="start" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Decatur &amp; Chester</text>
         <text x="1240" y="671.2" text-anchor="start" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Brasher (Johnson) · Moss (Young)</text>
       
       <g transform="translate(1790, 814)" opacity="0.62">

@@ -1290,6 +1290,22 @@ test('ancestor history docs link people and media directly without visible recor
     data.people.I110.events.some((e) => e.type === 'Tax Assessment' && /555 acres/i.test(e.description || '')),
     'Samuel Brasher should record 1862 Direct Tax assessment',
   );
+  assert.ok(
+    data.people.I485.events.some((e) => e.type === 'Military' && /6th Tennessee Cavalry/i.test(e.description || '')),
+    'Thomas R. Holley should record Co. C, 6th Tennessee Cavalry Union service',
+  );
+  assert.equal(data.people.I131.death?.date, '2 JAN 1918');
+  assert.equal(data.people.I130.death?.date, '26 JUL 1928');
+  assert.equal(data.people.I65.birth?.place, 'Giles County, Tennessee, USA');
+  assert.equal(data.people.I106.fullName, 'Lydia Margaret Holley');
+  assert.equal(data.people.I81.fullName, 'Sarah Johnson');
+  assert.equal(data.people.I504.surname, '');
+  assert.equal(data.people.I519.surname, '');
+  assert.equal(data.people.I190.familyAsChildIds.length, 0);
+  assert.equal(data.people.I466.familyAsChildIds.length, 0);
+  assert.ok(saved.includes('(person:I485)'), 'Saved history should link Thomas R. Holley');
+  assert.ok(saved.includes('(media:M295)'), 'Saved history should link Thomas R. Holley pension card');
+  assert.ok(lindaDoc.includes('(person:I485)'), 'Linda history should include Thomas R. Holley');
 });
 
 test('grandparental line index labels all four lines dynamically for any root person', () => {
@@ -1360,9 +1376,9 @@ test('Wikipedia location and historical event links parse cleanly with balanced 
   const boldTok = tokens.find((t) => t.kind === 'bold');
   assert.ok(boldTok && boldTok.kind === 'bold' && boldTok.tokens?.some((x) => x.kind === 'link' && x.url === 'person:I436'));
 
-  // Auto-linker is idempotent, case-insensitive, per-section, and preserves headings and existing links
+  // Auto-linker links every occurrence consistently, skips broad states/countries, and stays idempotent
   const sample =
-    '## Battle of Shiloh\nFollowing the siege of La Rochelle under Louis XIII and Cardinal Richelieu, French Huguenot families fled. Also Battle of Shiloh and Battle of Shiloh again.\n## Next section\nAnother French Huguenot note.';
+    '## Battle of Shiloh\nFollowing the siege of La Rochelle in France under Louis XIII and Cardinal Richelieu, French Huguenot families fled to Maryland and Virginia. In Tennessee, Decatur County saw Battle of Shiloh and Decatur County saw Battle of Shiloh again.\n## Next section\nAnother French Huguenot note in England.';
   const linkedOnce = linkWikipediaTopicsInMarkdown(sample);
   assert.ok(linkedOnce.startsWith('## Battle of Shiloh\n'), 'Headings must remain plain');
   assert.ok(linkedOnce.includes('[siege of La Rochelle](https://en.wikipedia.org/wiki/Siege_of_La_Rochelle)'));
@@ -1370,17 +1386,40 @@ test('Wikipedia location and historical event links parse cleanly with balanced 
   assert.ok(linkedOnce.includes('[Cardinal Richelieu](https://en.wikipedia.org/wiki/Cardinal_Richelieu)'));
   assert.equal(
     (linkedOnce.match(/wikipedia\.org\/wiki\/Battle_of_Shiloh/g) || []).length,
-    1,
-    'Each topic should link only once within the same section',
+    2,
+    'Every occurrence of Battle of Shiloh should be linked consistently',
   );
   assert.equal(
-    (linkedOnce.match(/wikipedia\.org\/wiki\/Huguenots/g) || []).length,
+    (linkedOnce.match(/wikipedia\.org\/wiki\/Decatur_County,_Tennessee/g) || []).length,
     2,
-    'Topics should re-link on first appearance in a new major section',
+    'Every occurrence of Decatur County should be linked consistently',
   );
+  for (const broad of ['France', 'England', 'Maryland', 'Virginia', 'Tennessee']) {
+    assert.ok(
+      !linkedOnce.includes(`wikipedia.org/wiki/${broad})`),
+      `Broad state/country ${broad} should not be linked`,
+    );
+  }
   assert.equal(linkWikipediaTopicsInMarkdown(linkedOnce), linkedOnce, 'Auto-linker must be idempotent');
 
-  // Verify saved I1 history and generated histories all carry valid Wikipedia links with local fallbacks
+  // Verify saved I1 history and generated histories carry valid Wikipedia links (no broad states/countries)
+  const bannedBroadSlugs = new Set([
+    'France',
+    'England',
+    'British_Isles',
+    'Dutch_Republic',
+    'Province_of_Maryland',
+    'Maryland',
+    'Virginia',
+    'North_Carolina',
+    'South_Carolina',
+    'Tennessee',
+    'Kentucky',
+    'Alabama',
+    'Georgia_(U.S._state)',
+    'Mississippi',
+    'Illinois',
+  ]);
   for (const doc of [
     data.people.I1.ancestorHistory || '',
     generateAncestorHistory(data, 'I3'),
@@ -1394,6 +1433,7 @@ test('Wikipedia location and historical event links parse cleanly with balanced 
           const slug = parseWikipediaSlug(t.url);
           if (slug) {
             wikiCount++;
+            assert.ok(!bannedBroadSlugs.has(slug), `Broad state/country link should be removed: ${slug}`);
             assert.ok(getLocalWikiFallback(slug), `Expected local fallback summary for ${slug}`);
           }
         } else if ((t.kind === 'bold' || t.kind === 'italic') && t.tokens) {
@@ -1429,9 +1469,18 @@ test('buildMigrationData derives live settlements, chronological routes, and era
   assert.equal(resolveRawPlace('Columbus, Ohio, USA')?.hubId, 'ohio');
   assert.equal(resolveRawPlace('Chelsea, Michigan, USA')?.hubId, 'michigan');
 
+  assert.equal(resolveRawPlace('Union County, North Carolina, USA')?.hubId, 'anson');
+  assert.equal(resolveRawPlace('Marshall County, Tennessee, USA')?.hubId, 'wilson');
+  assert.equal(resolveRawPlace('Giles County, Tennessee, USA')?.hubId, 'wilson');
+  assert.equal(resolveRawPlace('Fayette County, Tennessee, USA')?.hubId, 'westtn');
+  assert.equal(resolveRawPlace('Marshall County, Mississippi, USA')?.hubId, 'corinth');
+  assert.equal(resolveRawPlace('Prentiss County, Mississippi, USA')?.hubId, 'corinth');
+  assert.equal(resolveRawPlace('Lauderdale County, Alabama, USA')?.hubId, 'alabama');
+  assert.equal(resolveRawPlace('Aubrey, Denton County, Texas, USA')?.hubId, 'texas');
+
   const anc = buildMigrationData(data, 'I1', 'ancestors');
   assert.equal(anc.rootPersonId, 'I1');
-  assert.equal(anc.totalScopePeople, 130);
+  assert.equal(anc.totalScopePeople, 147);
   assert.equal(anc.lines.length, 4);
   assert.ok(anc.hubById.france, 'Expected France hub');
   assert.ok(anc.hubById.nansemond, 'Expected Nansemond Co. VA hub');
@@ -1466,7 +1515,7 @@ test('buildMigrationData derives live settlements, chronological routes, and era
   // Era birthplace totals match sum of segments
   const eraSum = anc.eraBirthplaces.reduce((acc, row) => acc + row.total, 0);
   assert.equal(eraSum, anc.datedLocatedBirthCount);
-  assert.equal(anc.datedLocatedBirthCount, 101);
+  assert.equal(anc.datedLocatedBirthCount, 117);
 
   // Entire tree scope expands coverage to include collateral/modern locations like Corinth, MS
   const all = buildMigrationData(data, 'I1', 'all');

@@ -285,6 +285,14 @@ export const WIKI_TOPICS: Record<string, WikiTopicFallback> = {
     summary:
       'Residents of the Confederate states who opposed secession and remained loyal to the United States, with roughly 100,000 white Southerners enlisting in Union regiments.',
   },
+  '6th_Tennessee_Cavalry_Regiment_(Union)': {
+    slug: '6th_Tennessee_Cavalry_Regiment_(Union)',
+    title: '6th Tennessee Cavalry Regiment (Union)',
+    kind: 'event',
+    subtitle: '1862 to 1865 · U.S. Army',
+    summary:
+      'Union cavalry regiment recruited from West Tennessee Unionists (including Company C, in which Thomas R. Holley served from 1862 until his death in 1864).',
+  },
   '7th_Tennessee_Cavalry_Regiment_(Union)': {
     slug: '7th_Tennessee_Cavalry_Regiment_(Union)',
     title: '7th Tennessee Cavalry Regiment (Union)',
@@ -1241,6 +1249,102 @@ export const WIKI_TOPICS: Record<string, WikiTopicFallback> = {
     summary:
       'Borderland county along the Pee Dee River and South Carolina line, a major source of 1820s to 1850s settlers migrating to West Tennessee.',
   },
+  'Union_County,_North_Carolina': {
+    slug: 'Union_County,_North_Carolina',
+    title: 'Union County, North Carolina',
+    kind: 'location',
+    subtitle: 'Southern Piedmont North Carolina · Established 1842',
+    summary:
+      'Carved from Anson and Mecklenburg Counties in 1842; home to the Holley, Ross, and Bennett families documented in 1850 census, 1855 will, and 1890 estate records.',
+  },
+  'Williamson_County,_Tennessee': {
+    slug: 'Williamson_County,_Tennessee',
+    title: 'Williamson County, Tennessee',
+    kind: 'location',
+    subtitle: 'Middle Tennessee · Established 1799',
+    summary:
+      'Middle Tennessee county south of Nashville where Jordan Johnston and Polly Dowdy obtained their October 22, 1822 marriage license.',
+  },
+  'Marshall_County,_Tennessee': {
+    slug: 'Marshall_County,_Tennessee',
+    title: 'Marshall County, Tennessee',
+    kind: 'location',
+    subtitle: 'Middle Tennessee · Established 1836',
+    summary:
+      'Middle Tennessee county where Sarah Johnson married George W. Cole in 1846 and lived beside her widowed mother Mary Johnson in the 1850 census.',
+  },
+  'Giles_County,_Tennessee': {
+    slug: 'Giles_County,_Tennessee',
+    title: 'Giles County, Tennessee',
+    kind: 'location',
+    subtitle: 'Southern Middle Tennessee · Established 1809',
+    summary:
+      'County along the Alabama line in southern Middle Tennessee, confirmed birthplace of Frederick Lafayette Smith (April 14, 1859).',
+  },
+  'Fayette_County,_Tennessee': {
+    slug: 'Fayette_County,_Tennessee',
+    title: 'Fayette County, Tennessee',
+    kind: 'location',
+    subtitle: 'Southwestern Tennessee · Established 1824',
+    summary:
+      'West Tennessee county east of Memphis where Elisha S. Morris and Catherine Rodgers married on June 29, 1848.',
+  },
+  'Carroll_County,_Tennessee': {
+    slug: 'Carroll_County,_Tennessee',
+    title: 'Carroll County, Tennessee',
+    kind: 'location',
+    subtitle: 'West Tennessee · Established 1821',
+    summary:
+      'West Tennessee county north of Henderson County, recorded as the birthplace of Mary Emaline Morris (September 15, 1856).',
+  },
+  'Tishomingo_County,_Mississippi': {
+    slug: 'Tishomingo_County,_Mississippi',
+    title: 'Tishomingo County, Mississippi',
+    kind: 'location',
+    subtitle: 'Northeastern Mississippi · Established 1836',
+    summary:
+      'Northeastern Mississippi county bordering Tennessee and Alabama where Presley M. Young married Elizabeth Calvery in 1847 and farmed near Thomas and Nancy Calvery.',
+  },
+  'Prentiss_County,_Mississippi': {
+    slug: 'Prentiss_County,_Mississippi',
+    title: 'Prentiss County, Mississippi',
+    kind: 'location',
+    subtitle: 'Northeastern Mississippi · Established 1870',
+    summary:
+      'Carved from southern Tishomingo County in April 1870, where young brothers Martin and Robert Young were enumerated in June and July 1870.',
+  },
+  'Marshall_County,_Mississippi': {
+    slug: 'Marshall_County,_Mississippi',
+    title: 'Marshall County, Mississippi',
+    kind: 'location',
+    subtitle: 'Northern Mississippi · Established 1836',
+    summary:
+      'Northern Mississippi county directly south of Fayette County, Tennessee, where Jesse Goodwin and Sarah Bailey married in August 1836.',
+  },
+  'Lauderdale_County,_Alabama': {
+    slug: 'Lauderdale_County,_Alabama',
+    title: 'Lauderdale County, Alabama',
+    kind: 'location',
+    subtitle: 'Northwestern Alabama · Established 1818',
+    summary:
+      'Tennessee River county in northwestern Alabama where widowed Sarah Bailey Goodwin and son Thomas Jefferson Goodwin were enumerated in 1880.',
+  },
+  'Oglethorpe_County,_Georgia': {
+    slug: 'Oglethorpe_County,_Georgia',
+    title: 'Oglethorpe County, Georgia',
+    kind: 'location',
+    subtitle: 'Northeast Georgia · Established 1793',
+    summary:
+      'Piedmont Georgia county where Thomas Calvery appeared in the 1820 census before migrating to Tishomingo County, Mississippi.',
+  },
+  'Denton_County,_Texas': {
+    slug: 'Denton_County,_Texas',
+    title: 'Denton County, Texas',
+    kind: 'location',
+    subtitle: 'North Texas · Established 1846',
+    summary:
+      'North Texas county where Thomas Jefferson Goodwin lived from 1900 until his death at Aubrey in January 1930.',
+  },
   'Duplin_County,_North_Carolina': {
     slug: 'Duplin_County,_North_Carolina',
     title: 'Duplin County, North Carolina',
@@ -1526,6 +1630,8 @@ const AUTO_LINK_RULES: Array<[RegExp, string]> = [
   [/\bChickasaw Nation\b/i, 'Chickasaw'],
   [/\bChickasaws\b/i, 'Chickasaw'],
   [/\bCherokee\b/, 'Cherokee'],
+  [/\b6th Tennessee(?: Volunteer)? Cavalry(?: Regiment)? \(USA\)\b/i, '6th_Tennessee_Cavalry_Regiment_(Union)'],
+  [/\b6th Tennessee Cavalry \(Union\)\b/i, '6th_Tennessee_Cavalry_Regiment_(Union)'],
   [/\b7th Tennessee Volunteer Cavalry(?: Regiment)? \(USA\)\b/i, '7th_Tennessee_Cavalry_Regiment_(Union)'],
   [/\b7th Tennessee Cavalry \(USA\)\b/i, '7th_Tennessee_Cavalry_Regiment_(Union)'],
   [/\b7th Tennessee Cavalry \(CSA\)\b/i, '7th_Tennessee_Cavalry_Regiment_(Confederate)'],
@@ -1597,10 +1703,8 @@ const AUTO_LINK_RULES: Array<[RegExp, string]> = [
   [/\b(?:President )?Martin Van Buren\b/, 'Martin_Van_Buren'],
   [/\b(?:President )?Warren G\. Harding\b/, 'Warren_G._Harding'],
 
-  // Locations, rivers, regions, towns, and counties (most specific first)
-  [/\bProvince of Maryland\b/, 'Province_of_Maryland'],
-  [/\bDutch Republic\b/, 'Dutch_Republic'],
-  [/\bBritish Isles\b/, 'British_Isles'],
+  // Locations, rivers, regions, towns, and counties (most specific first;
+  // intentionally excludes broad countries and US states)
   [/\bTidewater Virginia\b/, 'Tidewater_region_of_Virginia'],
   [/\bTidewater\b/, 'Tidewater_region_of_Virginia'],
   [/\bChesapeake Bay\b/, 'Chesapeake_Bay'],
@@ -1627,8 +1731,9 @@ const AUTO_LINK_RULES: Array<[RegExp, string]> = [
   [/\bEnville\b/, 'Enville,_Tennessee'],
   [/\bJackson, Tennessee\b/, 'Jackson,_Tennessee'],
   [/\bKingston\b/, 'Kingston,_Tennessee'],
-  [/\bLexington\b/, 'Lexington,_Tennessee'],
+  [/\bLexington(?!\s+Progress)\b/, 'Lexington,_Tennessee'],
   [/\bNansemond County, Virginia\b/, 'Nansemond_County,_Virginia'],
+  [/\bNansemond County\b/, 'Nansemond_County,_Virginia'],
   [/\bCalvert County, Maryland\b/, 'Calvert_County,_Maryland'],
   [/\bCalvert County\b/, 'Calvert_County,_Maryland'],
   [/\bAnne Arundel County, Maryland\b/, 'Anne_Arundel_County,_Maryland'],
@@ -1636,6 +1741,7 @@ const AUTO_LINK_RULES: Array<[RegExp, string]> = [
   [/\bPrince George's County, Maryland\b/, "Prince_George's_County,_Maryland"],
   [/\bPrince George's County\b/, "Prince_George's_County,_Maryland"],
   [/\bFairfax County, Virginia\b/, 'Fairfax_County,_Virginia'],
+  [/\bFairfax County\b/, 'Fairfax_County,_Virginia'],
   [/\bBedford County, Virginia\b/, 'Bedford_County,_Virginia'],
   [/\bBedford County\b/, 'Bedford_County,_Virginia'],
   [/\bHalifax County, Virginia\b/, 'Halifax_County,_Virginia'],
@@ -1652,15 +1758,41 @@ const AUTO_LINK_RULES: Array<[RegExp, string]> = [
   [/\bRandolph County, North Carolina\b/, 'Randolph_County,_North_Carolina'],
   [/\bRandolph County\b/, 'Randolph_County,_North_Carolina'],
   [/\bRowan County, North Carolina\b/, 'Rowan_County,_North_Carolina'],
+  [/\bRowan County\b/, 'Rowan_County,_North_Carolina'],
   [/\bAnson County, North Carolina\b/, 'Anson_County,_North_Carolina'],
   [/\bAnson County\b/, 'Anson_County,_North_Carolina'],
+  [/\bUnion County, North Carolina\b/, 'Union_County,_North_Carolina'],
+  [/\bUnion County\b/, 'Union_County,_North_Carolina'],
+  [/\bWilliamson County, Tennessee\b/, 'Williamson_County,_Tennessee'],
+  [/\bWilliamson County\b/, 'Williamson_County,_Tennessee'],
+  [/\bMarshall County, Tennessee\b/, 'Marshall_County,_Tennessee'],
+  [/\bMarshall County, Mississippi\b/, 'Marshall_County,_Mississippi'],
+  [/\bGiles County, Tennessee\b/, 'Giles_County,_Tennessee'],
+  [/\bGiles County\b/, 'Giles_County,_Tennessee'],
+  [/\bFayette County, Tennessee\b/, 'Fayette_County,_Tennessee'],
+  [/\bFayette County\b/, 'Fayette_County,_Tennessee'],
+  [/\bCarroll County, Tennessee\b/, 'Carroll_County,_Tennessee'],
+  [/\bCarroll County\b/, 'Carroll_County,_Tennessee'],
+  [/\bTishomingo County, Mississippi\b/, 'Tishomingo_County,_Mississippi'],
+  [/\bTishomingo County\b/, 'Tishomingo_County,_Mississippi'],
+  [/\bPrentiss County, Mississippi\b/, 'Prentiss_County,_Mississippi'],
+  [/\bPrentiss County\b/, 'Prentiss_County,_Mississippi'],
+  [/\bLauderdale County, Alabama\b/, 'Lauderdale_County,_Alabama'],
+  [/\bLauderdale County\b/, 'Lauderdale_County,_Alabama'],
+  [/\bOglethorpe County, Georgia\b/, 'Oglethorpe_County,_Georgia'],
+  [/\bOglethorpe County\b/, 'Oglethorpe_County,_Georgia'],
+  [/\bDenton County, Texas\b/, 'Denton_County,_Texas'],
+  [/\bDenton County\b/, 'Denton_County,_Texas'],
   [/\bDuplin County, North Carolina\b/, 'Duplin_County,_North_Carolina'],
+  [/\bDuplin County\b/, 'Duplin_County,_North_Carolina'],
   [/\bOnslow County, North Carolina\b/, 'Onslow_County,_North_Carolina'],
+  [/\bOnslow County\b/, 'Onslow_County,_North_Carolina'],
   [/\bCraven County, North Carolina\b/, 'Craven_County,_North_Carolina'],
   [/\bCraven County\b/, 'Craven_County,_North_Carolina'],
   [/\bTalbot County, Maryland\b/, 'Talbot_County,_Maryland'],
   [/\bTalbot County\b/, 'Talbot_County,_Maryland'],
   [/\bQueen Anne's County, Maryland\b/, "Queen_Anne's_County,_Maryland"],
+  [/\bQueen Anne's County\b/, "Queen_Anne's_County,_Maryland"],
   [/\bSt\. Mary's County, Maryland\b/, "St._Mary's_County,_Maryland"],
   [/\bSt\. Mary's County\b/, "St._Mary's_County,_Maryland"],
   [/\bLunenburg County, Virginia\b/, 'Lunenburg_County,_Virginia'],
@@ -1673,6 +1805,7 @@ const AUTO_LINK_RULES: Array<[RegExp, string]> = [
   [/\bindentured service\b|\bindentured servitude\b|\bindentured immigrant\b/i, 'Indentured_servitude'],
   [/\bheadright\b/i, 'Headright'],
   [/\bSullivan County, Tennessee\b/, 'Sullivan_County,_Tennessee'],
+  [/\bSullivan County\b/, 'Sullivan_County,_Tennessee'],
   [/\bRoane County, Tennessee\b/, 'Roane_County,_Tennessee'],
   [/\bRoane County\b/, 'Roane_County,_Tennessee'],
   [/\bWilson County, Tennessee\b/, 'Wilson_County,_Tennessee'],
@@ -1696,46 +1829,31 @@ const AUTO_LINK_RULES: Array<[RegExp, string]> = [
   [/\bUnion City, Tennessee\b/, 'Union_City,_Tennessee'],
   [/\bUnion City\b/, 'Union_City,_Tennessee'],
   [/\bCorinth, Mississippi\b/, 'Corinth,_Mississippi'],
-  [/\bCorinth\b/, 'Corinth,_Mississippi'],
+  [/\bCorinth(?!\s+(?:Methodist|Church))\b/, 'Corinth,_Mississippi'],
   [/\bChampaign County, Illinois\b/, 'Champaign_County,_Illinois'],
+  [/\bChampaign County\b/, 'Champaign_County,_Illinois'],
   [/\bKnoxville, Tennessee\b/, 'Knoxville,_Tennessee'],
   [/\bColumbus, Ohio\b/, 'Columbus,_Ohio'],
   [/\bChelsea, Michigan\b/, 'Chelsea,_Michigan'],
   [/\bSmoky Mountains\b/, 'Great_Smoky_Mountains'],
   [/\bWest Tennessee\b/, 'West_Tennessee'],
-
-  // Standalone states and countries (matched after county/city rules above)
-  [/\bFrance\b/, 'France'],
-  [/\bEngland\b/, 'England'],
-  [/\bMaryland\b/, 'Maryland'],
-  [/\bVirginia\b/, 'Virginia'],
-  [/\bNorth Carolina\b/, 'North_Carolina'],
-  [/\bSouth Carolina\b/, 'South_Carolina'],
-  [/\bTennessee\b/, 'Tennessee'],
-  [/\bKentucky\b/, 'Kentucky'],
-  [/\bAlabama\b/, 'Alabama'],
-  [/\bGeorgia\b/, 'Georgia_(U.S._state)'],
-  [/\bMississippi\b/, 'Mississippi'],
-  [/\bIllinois\b/, 'Illinois'],
 ];
 
-function applyWikiRulesToPlainText(segment: string, usedSlugs: Set<string>): string {
+function applyWikiRulesToPlainText(segment: string): string {
   for (const [re, slug] of AUTO_LINK_RULES) {
-    if (usedSlugs.has(slug)) continue;
     const match = re.exec(segment);
     if (!match) continue;
-    usedSlugs.add(slug);
     const matchedText = match[0];
     const before = segment.slice(0, match.index);
     const after = segment.slice(match.index + matchedText.length);
-    const leftOut = before ? applyWikiRulesToPlainText(before, usedSlugs) : '';
-    const rightOut = after ? applyWikiRulesToPlainText(after, usedSlugs) : '';
+    const leftOut = before ? applyWikiRulesToPlainText(before) : '';
+    const rightOut = after ? applyWikiRulesToPlainText(after) : '';
     return `${leftOut}${wikiLink(matchedText, slug)}${rightOut}`;
   }
   return segment;
 }
 
-function linkLine(line: string, usedSlugs: Set<string>): string {
+function linkLine(line: string): string {
   const trimmed = line.trim();
   if (!trimmed || /^#{1,3}\s+/.test(trimmed) || /^-{3,}$/.test(trimmed)) {
     return line;
@@ -1762,13 +1880,13 @@ function linkLine(line: string, usedSlugs: Set<string>): string {
           const nestedRe = /(\[[^\]]+\]\([^()\s]+(?:\([^()\s]*\)[^()\s]*)*\))/g;
           const innerParts = inner.split(nestedRe);
           const rebuilt = innerParts
-            .map((ip, j) => (j % 2 === 1 ? ip : applyWikiRulesToPlainText(ip, usedSlugs)))
+            .map((ip, j) => (j % 2 === 1 ? ip : applyWikiRulesToPlainText(ip)))
             .join('');
           return `**${rebuilt}**`;
         }
         return part;
       }
-      return applyWikiRulesToPlainText(part, usedSlugs);
+      return applyWikiRulesToPlainText(part);
     })
     .join('');
 }
@@ -1787,36 +1905,13 @@ export function stripWikipediaLinks(markdown: string): string {
 }
 
 /**
- * Enrich a Markdown history narrative with verified Wikipedia links for locations,
- * historical events, and historical figures on their first appearance in each major
- * section (`## `), preserving all person and media links, headings, bold spans, and tables.
+ * Enrich a Markdown history narrative with verified Wikipedia links for every occurrence
+ * of specific counties, towns, historical events, and historical figures (excluding broad
+ * US states and countries), preserving person/media links, headings, bold spans, and tables.
  */
 export function linkWikipediaTopicsInMarkdown(markdown: string): string {
-  let usedSlugs = new Set<string>();
-  const existingWikiRe =
-    /https?:\/\/(?:[a-z]{2,3}\.)?wikipedia\.org\/wiki\/([^()\s]+(?:\([^()\s]*\)[^()\s]*)*)/g;
-
-  const lines = markdown.split('\n');
-  return lines
-    .map((line) => {
-      // Reset per-section slug tracking on each `## ` or `### ` heading so readers jumping
-      // to a subsection see relevant links there without duplicate clutter inside one paragraph
-      if (/^#{2,3}\s+/.test(line.trim())) {
-        usedSlugs = new Set<string>();
-        return line;
-      }
-      // Pre-record any Wikipedia slugs already manually linked on this line
-      existingWikiRe.lastIndex = 0;
-      let m: RegExpExecArray | null;
-      while ((m = existingWikiRe.exec(line)) !== null) {
-        usedSlugs.add(m[1]);
-        try {
-          usedSlugs.add(decodeURIComponent(m[1]));
-        } catch {
-          // ignore
-        }
-      }
-      return linkLine(line, usedSlugs);
-    })
+  return markdown
+    .split('\n')
+    .map((line) => linkLine(line))
     .join('\n');
 }
