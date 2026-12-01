@@ -350,6 +350,8 @@
   color: #1a1f1c !important;
 }
 .history-print-document .text-\[\#4E5650\],
+.history-print-document .text-\[\#4E5751\],
+.history-print-document .text-\[\#5C655F\],
 .history-print-document .text-\[\#6B736D\],
 .history-print-document .text-\[\#4A4338\] {
   color: #4a4338 !important;
@@ -379,10 +381,42 @@
 .history-print-document .divide-\[\#ECE5D8\] > :not(:last-child) {
   border-color: #e7e1d5 !important;
 }
-.history-print-document .history-print-map {
+.history-print-document .history-print-map,
+.history-print-document .history-print-doc {
   border-color: #cfc6b6 !important;
   background-color: #faf6ee !important;
   box-shadow: none !important;
+}
+.history-print-document .history-print-doc-mat {
+  background-color: #f4efe4 !important;
+}
+.history-print-document .history-print-doc figcaption {
+  background-color: #faf8f4 !important;
+  border-color: #d8d0c2 !important;
+}
+.history-print-document .grandparent-line-chip {
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+.history-print-document .grandparent-line-chip[data-line-slot="paternal-grandfather"] {
+  border-color: #c4dacd !important;
+  background-color: #e8f1ec !important;
+  color: #23523d !important;
+}
+.history-print-document .grandparent-line-chip[data-line-slot="paternal-grandmother"] {
+  border-color: #c4d7e4 !important;
+  background-color: #e8f0f5 !important;
+  color: #2c5269 !important;
+}
+.history-print-document .grandparent-line-chip[data-line-slot="maternal-grandfather"] {
+  border-color: #e3cfaf !important;
+  background-color: #f6eee0 !important;
+  color: #7a5120 !important;
+}
+.history-print-document .grandparent-line-chip[data-line-slot="maternal-grandmother"] {
+  border-color: #e4c7c3 !important;
+  background-color: #f6e9e7 !important;
+  color: #844139 !important;
 }
 
 /* Off-screen print portal stays hidden on screen unless previewing Print View */
@@ -440,9 +474,16 @@
   }
 
   .history-print-map,
+  .history-print-doc,
+  .history-print-legend,
   .history-print-toc {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  .history-print-doc img {
+    max-height: 7.2in;
+    object-fit: contain;
   }
 
   .history-print-table {

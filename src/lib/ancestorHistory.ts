@@ -350,11 +350,16 @@ export function generateAncestorHistory(data: FamilyTreeData, rootId: string): s
 
   // Four-line fade-point and European origins summary when multiple ancestral lines appear
   const fadeLines: string[] = [];
-  if (hasAny('I190', 'I436')) {
+  if (hasAny('I527', 'I522', 'I190', 'I436')) {
+    const earliestJohnson = has('I527')
+      ? `antebellum Decatur County with ${personWithYears(nodeOf('I527')!.person)} and his son ${
+          has('I522') ? personWithYears(nodeOf('I522')!.person) : 'James "Jim" Johnson (1852 to 1925)'
+        }`
+      : `late-1800s Decatur County with ${
+          has('I190') ? personWithYears(nodeOf('I190')!.person) : 'William Johnson (1878 to c. 1905)'
+        }`;
     fadeLines.push(
-      `**Paternal Johnson line:** The Johnson surname stops in late-1800s Decatur County with ${
-        has('I190') ? personWithYears(nodeOf('I190')!.person) : 'William Johnson (1878 to c. 1905)'
-      }, while the connected Brashear branch reaches back to ${
+      `**Paternal Johnson line:** The Johnson surname extends back to ${earliestJohnson}, while the connected Brashear branch reaches back to ${
         has('I436') ? personWithYears(nodeOf('I436')!.person) : 'Benois Brasseuir (c. 1620, France)'
       } alongside English and Scottish colonial kin (Creasy, Tydings, Dowell).`,
     );
@@ -817,7 +822,7 @@ export function generateAncestorHistory(data: FamilyTreeData, rootId: string): s
           : ''
       }. On **March 24, 1864**, during Nathan Bedford Forrest's West Tennessee raid, Col. William L. Duckworth's Confederate cavalry besieged Hawkins's garrison at Union City and bluffed a surrender of nearly 500 men using a log mounted on wagon wheels ("Quaker gun") and bugle calls. Sent south as one of the earliest contingents to **Andersonville Prison (Camp Sumter), Georgia**, Wiley Evans died of pneumonia on **May 3, 1864**, 40 days after capture, and is buried in Grave 848 at Andersonville National Cemetery (${mediaRefOrText(
         data,
-        /IMG_6993\.JPG/i,
+        /wiley_evans_nara_m395|IMG_6993\.JPG/i,
         'Andersonville POW record',
       )}). His widow ${has('I81') ? personLink(nodeOf('I81')!.person) : 'Sarah Johnson'} (formerly Cole from her 1846 Marshall County first marriage) raised their nine children in Henderson County.`,
     );
@@ -936,7 +941,7 @@ export function generateAncestorHistory(data: FamilyTreeData, rootId: string): s
       `**Living with the Chickasaws before the 1818 Cession:** In spring 1817, fifteen-year-old ${personWithYears(
         nodeOf('I144')!.person,
         true,
-      )} left South Carolina on foot with a rifle, powder horn, and hunting knife, living for a year with Chickasaws near present-day Reagan Community in Henderson County before the Treaty of Tuscaloosa (October 19, 1818) opened West Tennessee to American settlement (${mediaRefOrText(
+      )} left South Carolina on foot with a rifle, powder horn, and hunting knife, living for a year with Chickasaws near present-day Reagan Community in Henderson County before the Treaty of Tuscaloosa (October 19, 1818) opened West Tennessee to American settlement. An older family tradition on the same page recalls that he floated down the Tennessee River on a raft and poled up the Beech River into Henderson County (${mediaRefOrText(
         data,
         /THE BAILEY FAMILY/i,
         'The Bailey Family of Henderson County',

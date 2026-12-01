@@ -42,7 +42,7 @@ CHAPTER_PARTS = {
     'ch02_prologue': [
         ('ch02_prologue_p0.mp3', [
             'Twenty-four years after that afternoon in Henderson, Tennessee, seventy primary source collections, federal censuses, land patents, pension ledgers, and family Bibles have answered that question.',
-            "They trace the shared ancestry of Jay and Linda Johnson's family, passed down to their sons Brent and Bryan and their children, across twelve generations and more than three hundred and fifty years, documenting one hundred and forty-six direct ancestors and nearly five hundred relatives.",
+            "They trace the shared ancestry of Jay and Linda Johnson's family, passed down to their sons Brent and Bryan and their children, across twelve generations and more than three hundred and fifty years, documenting one hundred and fifty direct ancestors and nearly five hundred relatives.",
         ]),
         ('ch02_prologue_p1.mp3', [
             'Nearly every branch of the tree eventually converges on four neighboring counties in West Tennessee: Decatur, Henderson, McNairy, and Chester.',
@@ -50,7 +50,7 @@ CHAPTER_PARTS = {
         ]),
         ('ch03_colonial_md_porigins.mp3', [
             'While the Huguenot Brasseuir trail on the paternal Johnson line reaches all the way back to 1620s France, the other three main lines, and the Johnson surname itself, fade much closer to home in Southern frontier records.',
-            'The Johnson name stops in late-nineteenth-century Decatur County with William Johnson, born in 1878, who died young around 1905 and left his son Floyd orphaned, leaving the earlier English or Scottish Johnson branch unproven.',
+            'The Johnson name reaches back to antebellum Decatur County with William Johnson, born in Tennessee about 1817, through his son James "Jim" Johnson, born in 1852, and grandson William "Bill" Johnson, born in 1878, who died young around 1905 and left his son Floyd orphaned.',
             'On the paternal Evans line, the earliest proven Evans is Thomas Evans, born in North Carolina in 1797, before the paper trail disappears into sparse pre-1850 Carolina records.',
             'Deeper branches inside the Evans line reach Henry Rains in 1730s Caroline County, Virginia, and the Evans surname points to Welsh origins alongside English and Scots-Irish kin like Rains, Hays, and Graham.',
             'On the maternal Goodwin line, the Goodwin surname reaches back to Jesse W. Goodwin, born in Virginia about 1812, who married Sarah Bailey in Mississippi in 1836 and settled in Henderson County, Tennessee by 1850.',
@@ -67,7 +67,8 @@ CHAPTER_PARTS = {
             'For generations, French Protestants had lived uneasily inside a Catholic kingdom, protected only by the 1598 Edict of Nantes and a handful of fortified refuge towns.',
             'In the 1620s, King Louis XIII and Cardinal Richelieu moved to crush those Protestant strongholds, starving out the coastal port of La Rochelle in a brutal fourteen-month siege that stripped Huguenots of their political protections.',
             'As royal pressure, restrictions on worship, and fears of forced conversion closed in across France, tens of thousands of Huguenot families fled abroad to England, the Dutch Republic, and the English colonies in North America.',
-            'By the 1640s, Benois and his wife Mary Richford had crossed the Atlantic to Nansemond County, Virginia, where their son Robert was born about 1646.',
+            'Huguenot genealogies place Benois and his wife Mary Richford in Kent, England, on the Isle of Thanet, before their Atlantic crossing.',
+            'By the 1640s, they had settled in Nansemond County, Virginia, where their son Robert was born about 1646.',
             "Around 1658, they moved north across the Potomac to Calvert County, Maryland, joining religious dissenters seeking shelter under Maryland's 1649 Act of Toleration.",
             'In December 1662, Governor Charles Calvert issued a proclamation of denization making the French-born family free citizens of Maryland, where Benois served as a county commissioner and justice of the peace.',
         ]),
@@ -115,6 +116,7 @@ CHAPTER_PARTS = {
             'Two decades later, during the War of 1812, Sergeant Joseph Adkisson rode out of Roane County with the Second East Tennessee Volunteer Mounted Gunmen under Andrew Jackson, marching into Alabama for the Creek War campaign that culminated at Horseshoe Bend in March 1814.',
             'Then, on October 19, 1818, the Chickasaw Cession opened West Tennessee to settlement, and nearly every line in this archive converged on the same stretch of timber and bottomland.',
             'Fifteen-year-old John Bailey had already walked alone from South Carolina in 1817 with a rifle and hunting knife, living a full year with the Chickasaw near Reagan before the treaty was signed.',
+            'An older family tradition tells it by water, recalling that he floated down the Tennessee River on a raft and poled up the Beech River into Henderson County.',
             'Isaac and Samuel Brasher crossed the Tennessee River from Roane County, Jesse Hodges arrived via Wilson County, and around 1830 widowed Mary Polly Dowdy Creasy led her six children by covered wagon from Bedford County, Virginia, to help found Corinth Methodist Church in Decatur County.',
         ]),
     ],

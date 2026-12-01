@@ -11,6 +11,8 @@ import { computeTreeLayout } from '../src/lib/treeLayout.ts';
 import {
   buildGrandparentalLineIndex,
   computeTreeStats,
+  consumeInlineLineChips,
+  createInlineLineChipTracker,
   describeRelationship,
   getGrandparentalLinesForPerson,
 } from '../src/lib/relationships.ts';
@@ -21,6 +23,7 @@ import {
   createPerson,
   deletePerson,
   getMediaBacklinks,
+  getPersonResearchLinks,
   getPrimaryPortrait,
   removeMediaPersonTag,
   unlinkChildFromFamily,
@@ -41,6 +44,11 @@ import { buildMigrationData, resolveRawPlace } from '../src/lib/migration.ts';
 import { deriveFolderSecret, deriveFolderSecretSync } from '../src/lib/staticSite.ts';
 import { mergeTrees } from '../src/lib/treeSync.ts';
 import { buildUiStateUrl, parseUiStateFromSearch } from '../src/lib/urlState.ts';
+import {
+  extractReferencedEntityIds,
+  HISTORY_DOCUMENT_PLATES,
+  matchHistoryDocumentPlateIds,
+} from '../src/lib/historyDocuments.ts';
 import {
   exportHistoryAsMarkdown,
   findVisibleRawRecordIds,
@@ -1323,9 +1331,15 @@ test('ancestor history docs link people and media directly without visible recor
   assert.equal(data.people.I81.fullName, 'Sarah Johnson');
   assert.equal(data.people.I504.surname, '');
   assert.equal(data.people.I519.surname, '');
-  assert.equal(data.people.I190.familyAsChildIds.length, 0);
+  assert.equal(data.people.I190.familyAsChildIds.length, 1);
+  assert.equal(data.people.I522.death?.date, '25 FEB 1925');
+  assert.equal(data.people.I527.birth?.date, 'ABT 1817');
   assert.equal(data.people.I466.familyAsChildIds.length, 0);
   assert.ok(saved.includes('(person:I485)'), 'Saved history should link Thomas R. Holley');
+  assert.ok(saved.includes('(person:I522)'), 'Saved history should link James "Jim" Johnson');
+  assert.ok(saved.includes('(person:I527)'), 'Saved history should link William "Bill" Johnson Sr.');
+  assert.ok(saved.includes('(media:M304)'), 'Saved history should link Jim Johnson 1925 death certificate');
+  assert.ok(saved.includes('(media:M305)'), 'Saved history should link Charlie Johnson 1955 death certificate');
   assert.ok(saved.includes('(media:M295)'), 'Saved history should link Thomas R. Holley pension card');
   assert.ok(lindaDoc.includes('(person:I485)'), 'Linda history should include Thomas R. Holley');
 });
@@ -1380,6 +1394,36 @@ test('grandparental line index labels all four lines dynamically for any root pe
   assert.deepEqual(
     getGrandparentalLinesForPerson(data, 'I3', 'I130').map((l) => l.label),
     ['Maternal Bailey'],
+  );
+
+  // Consecutive people on the same line skip redundant inline chips until the line changes
+  const tracker = createInlineLineChipTracker(null);
+  const seq = ['I303', 'I259', 'I235', 'I188', 'I278', 'I101'];
+  const emitted = seq.map((id) =>
+    consumeInlineLineChips(id, getGrandparentalLinesForPerson(data, 'I1', id), 'all', tracker).map(
+      (l) => l.label,
+    ),
+  );
+  assert.deepEqual(emitted, [
+    ['Paternal Johnson'], // David Adkisson
+    [],                   // Joseph Adkisson (same line as father just labeled)
+    ['Maternal Young'],   // Thomas Moss (line switched)
+    [],                   // Tabitha Puckett (same line as Thomas Moss)
+    ['Maternal Goodwin'], // Edmund Bishop (line switched)
+    ['Paternal Johnson'], // Martin V. Brasher (switched back to Paternal Johnson)
+  ]);
+
+  // Inside a single-line section, matching mentions do not repeat the section's line chip
+  const singleTracker = createInlineLineChipTracker('paternal-grandfather');
+  assert.deepEqual(
+    consumeInlineLineChips('I303', getGrandparentalLinesForPerson(data, 'I1', 'I303'), 'all', singleTracker),
+    [],
+  );
+  assert.deepEqual(
+    consumeInlineLineChips('I235', getGrandparentalLinesForPerson(data, 'I1', 'I235'), 'all', singleTracker).map(
+      (l) => l.label,
+    ),
+    ['Maternal Young'],
   );
 });
 
@@ -1502,7 +1546,7 @@ test('buildMigrationData derives live settlements, chronological routes, and era
 
   const anc = buildMigrationData(data, 'I1', 'ancestors');
   assert.equal(anc.rootPersonId, 'I1');
-  assert.equal(anc.totalScopePeople, 147);
+  assert.equal(anc.totalScopePeople, 151);
   assert.equal(anc.lines.length, 4);
   assert.ok(anc.hubById.france, 'Expected France hub');
   assert.ok(anc.hubById.nansemond, 'Expected Nansemond Co. VA hub');
@@ -1537,7 +1581,7 @@ test('buildMigrationData derives live settlements, chronological routes, and era
   // Era birthplace totals match sum of segments
   const eraSum = anc.eraBirthplaces.reduce((acc, row) => acc + row.total, 0);
   assert.equal(eraSum, anc.datedLocatedBirthCount);
-  assert.equal(anc.datedLocatedBirthCount, 117);
+  assert.equal(anc.datedLocatedBirthCount, 121);
 
   // Entire tree scope expands coverage to include collateral/modern locations like Corinth, MS
   const all = buildMigrationData(data, 'I1', 'all');
@@ -1717,4 +1761,80 @@ test('photo person tags support click placement, auto-linking, repositioning, de
   const mergedTags = merged.merged.media[mediaId].tags || [];
   assert.ok(mergedTags.some((t) => t.personId === 'I1' && t.xPct === 25));
   assert.ok(mergedTags.some((t) => t.personId === 'I2' && t.xPct === 70));
+});
+
+test('getPersonResearchLinks aggregates and deduplicates research URLs across citations and media', () => {
+  const data = loadTreeFromDisk(rootDir);
+
+  // William Johnson (I190) has FamilySearch + Ancestry links across residences, marriage, person citations, and media
+  const billLinks = getPersonResearchLinks(data, 'I190');
+  assert.ok(billLinks.length >= 4, `Expected >=4 research links for I190, got ${billLinks.length}`);
+  assert.ok(billLinks.some((l) => l.provider === 'FamilySearch' && l.url.includes('NSVW-P2T')));
+  assert.ok(billLinks.some((l) => l.provider === 'Ancestry' && l.url.includes('1423345:2376')));
+
+  // No duplicate URLs after trailing-slash normalization
+  const normUrls = billLinks.map((l) => l.url.replace(/\/+$/, ''));
+  assert.equal(new Set(normUrls).size, normUrls.length);
+
+  // Frederick Lafayette Smith (I65) exposes FamilySearch Tree + death cert + ruled-out 1870 leads
+  const fredLinks = getPersonResearchLinks(data, 'I65');
+  assert.ok(fredLinks.some((l) => l.url.includes('LWJR-SYZ')));
+  assert.ok(fredLinks.some((l) => l.url.includes('NSRB-FZV')));
+  assert.ok(fredLinks.some((l) => l.url.includes('MDD8-FMD')));
+  assert.ok(fredLinks.some((l) => l.url.includes('MD7R-CDY')));
+
+  // Bryan (I1) and Brent (I334) both resolve updated ancestorHistory with James & William Johnson Sr. and zero raw IDs
+  const bryanHist = resolvePersonAncestorHistory(data, 'I1');
+  const brentHist = resolvePersonAncestorHistory(data, 'I334');
+  assert.equal(bryanHist.source, 'own');
+  assert.equal(brentHist.source, 'sibling');
+  assert.ok(bryanHist.markdown.includes('James "Jim" Johnson'));
+  assert.ok(brentHist.markdown.includes('Brent Paul Johnson'));
+  assert.ok(brentHist.markdown.includes('James "Jim" Johnson'));
+  assert.deepEqual(findVisibleRawRecordIds(bryanHist.markdown), []);
+  assert.deepEqual(findVisibleRawRecordIds(brentHist.markdown), []);
+});
+
+test('history document plates map cleanly to existing media files, grandparental lines, and I1 history headings', () => {
+  const data = loadTreeFromDisk(rootDir);
+  const bryanHist = resolvePersonAncestorHistory(data, 'I1').markdown;
+  const blocks = parseNoteBlocks(bryanHist);
+  const referencedIds = extractReferencedEntityIds(bryanHist);
+  const lineIndex = buildGrandparentalLineIndex(data, 'I1');
+
+  // Every plate's image files must exist on disk and reference valid media items and family lines
+  const allPlateIds = Object.keys(HISTORY_DOCUMENT_PLATES);
+  assert.ok(allPlateIds.length >= 12, `Expected at least 12 documentary historical document plates, got ${allPlateIds.length}`);
+
+  for (const spec of Object.values(HISTORY_DOCUMENT_PLATES)) {
+    for (const item of spec.items) {
+      const diskPath = path.join(rootDir, item.file.replace(/^\.\//, ''));
+      assert.ok(fs.existsSync(diskPath), `Missing history document image on disk: ${item.file}`);
+      assert.ok(data.media[item.mediaId], `Unknown mediaId ${item.mediaId} on plate ${spec.id}`);
+    }
+    assert.ok(
+      spec.requiredAnyIds.some((id) => referencedIds.has(id)),
+      `Plate ${spec.id} did not match any referenced ID in I1 ancestorHistory`,
+    );
+    const resolvedLines = spec.subjectPersonIds.flatMap((pid) => lineIndex.personLines.get(pid) || []);
+    assert.ok(
+      resolvedLines.length > 0,
+      `Plate ${spec.id} resolved no grandparental line chips for subjectPersonIds=${spec.subjectPersonIds.join(',')}`,
+    );
+  }
+
+  // Every plate should match a heading in I1's ancestorHistory via two-pass (h3 then h2) placement
+  const matched = new Set<string>();
+  for (const targetLevel of [3, 2] as const) {
+    for (const b of blocks) {
+      if (b.kind !== 'heading' || b.level !== targetLevel) continue;
+      const text = b.tokens.map((t) => (t.kind === 'link' ? t.label : t.text)).join('');
+      for (const id of matchHistoryDocumentPlateIds(text)) {
+        matched.add(id);
+      }
+    }
+  }
+  for (const plateId of allPlateIds) {
+    assert.ok(matched.has(plateId), `Plate ${plateId} did not match any heading in I1 ancestorHistory`);
+  }
 });

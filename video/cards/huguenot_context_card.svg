@@ -26,8 +26,8 @@
         <rect x="0" y="402" width="6" height="218" rx="3" fill="#68C49C"/>
         <text x="34" y="434" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.5" fill="#BCF2DA">ATLANTIC SANCTUARY</text>
         <text x="34" y="476" font-family="Liberation Serif" font-size="28" font-weight="700" fill="#FAF6EE">Benois Brasseuir (c. 1620 to 1663)</text>
-        <text x="34" y="524" font-family="Noto Sans" font-size="20" fill="#E2DCD0">•  Born in France c. 1620; crossed to Nansemond County, VA by the 1640s.</text>
-        <text x="34" y="562" font-family="Noto Sans" font-size="20" fill="#E2DCD0">•  Moved north to Calvert County, MD (1658) under the 1649 Act of Toleration.</text>
+        <text x="34" y="524" font-family="Noto Sans" font-size="19.5" fill="#E2DCD0">•  Born in France c. 1620; Huguenot lore places him &amp; Mary Richford in Kent, England.</text>
+        <text x="34" y="562" font-family="Noto Sans" font-size="19.5" fill="#E2DCD0">•  Crossed to Nansemond Co., VA by the 1640s; moved to Calvert Co., MD (1658).</text>
         <text x="34" y="600" font-family="Liberation Serif" font-size="20" font-style="italic" fill="#F2E4C6">Naturalized by Governor Charles Calvert in 1662; served as county magistrate.</text>
       </g>
   
@@ -69,21 +69,21 @@
 <text x="1263.9" y="639.6" text-anchor="middle" font-family="Liberation Serif" font-size="13" font-style="italic" letter-spacing="2" fill="#4D6660" opacity="0.78">OCEAN</text>
       
       
-        <path d="M 1419.7,652.3 Q 1402.5,522.1 1486.3,424.9" fill="none" stroke="#35607A" stroke-width="7" stroke-opacity="0.14" stroke-linecap="round"/>
-        <path d="M 1419.7,652.3 Q 1402.5,522.1 1486.3,424.9" fill="none" stroke="#35607A" stroke-width="3.0" stroke-opacity="0.90" stroke-dasharray="8 6" stroke-linecap="round"/>
-        <polygon points="1489.0,421.7 1485.6,433.3 1483.3,428.2 1478.0,426.5" fill="#35607A" stroke="#FAF6EE" stroke-width="1.8" stroke-linejoin="round" paint-order="stroke" opacity="0.96"/>
+        <path d="M 1419.7,652.3 Q 1407.0,523.5 1486.8,425.1" fill="none" stroke="#2C5B46" stroke-width="7" stroke-opacity="0.14" stroke-linecap="round"/>
+        <path d="M 1419.7,652.3 Q 1407.0,523.5 1486.8,425.1" fill="none" stroke="#2C5B46" stroke-width="3.0" stroke-opacity="0.90" stroke-dasharray="8 6" stroke-linecap="round"/>
+        <polygon points="1489.4,421.9 1486.4,433.5 1483.9,428.5 1478.6,427.0" fill="#2C5B46" stroke="#FAF6EE" stroke-width="1.8" stroke-linejoin="round" paint-order="stroke" opacity="0.96"/>
         
       
 
-        <path d="M 1419.7,652.3 Q 1528.9,531.1 1597.6,383.7" fill="none" stroke="#2C5B46" stroke-width="7" stroke-opacity="0.14" stroke-linecap="round"/>
-        <path d="M 1419.7,652.3 Q 1528.9,531.1 1597.6,383.7" fill="none" stroke="#2C5B46" stroke-width="3.0" stroke-opacity="0.90" stroke-dasharray="8 6" stroke-linecap="round"/>
-        <polygon points="1599.3,380.0 1599.4,392.0 1595.6,387.9 1590.1,387.7" fill="#2C5B46" stroke="#FAF6EE" stroke-width="1.8" stroke-linejoin="round" paint-order="stroke" opacity="0.96"/>
+        <path d="M 1498.4,411.5 Q 1383.7,491.6 1245.7,505.1" fill="none" stroke="#2C5B46" stroke-width="7" stroke-opacity="0.14" stroke-linecap="round"/>
+        <path d="M 1498.4,411.5 Q 1383.7,491.6 1245.7,505.1" fill="none" stroke="#2C5B46" stroke-width="3.0" stroke-opacity="0.90" stroke-dasharray="8 6" stroke-linecap="round"/>
+        <polygon points="1241.6,505.5 1252.0,499.4 1250.2,504.7 1252.9,509.6" fill="#2C5B46" stroke="#FAF6EE" stroke-width="1.8" stroke-linejoin="round" paint-order="stroke" opacity="0.96"/>
         
       
 
-        <path d="M 1419.7,652.3 Q 1323.8,642.9 1236.3,680.4" fill="none" stroke="#2C5B46" stroke-width="7" stroke-opacity="0.14" stroke-linecap="round"/>
-        <path d="M 1419.7,652.3 Q 1323.8,642.9 1236.3,680.4" fill="none" stroke="#2C5B46" stroke-width="3.0" stroke-opacity="0.90" stroke-dasharray="8 6" stroke-linecap="round"/>
-        <polygon points="1232.6,682.0 1240.5,672.9 1240.5,678.5 1244.6,682.3" fill="#2C5B46" stroke="#FAF6EE" stroke-width="1.8" stroke-linejoin="round" paint-order="stroke" opacity="0.96"/>
+        <path d="M 1419.7,652.3 Q 1528.9,531.1 1597.6,383.7" fill="none" stroke="#6E6656" stroke-width="7" stroke-opacity="0.14" stroke-linecap="round"/>
+        <path d="M 1419.7,652.3 Q 1528.9,531.1 1597.6,383.7" fill="none" stroke="#6E6656" stroke-width="3.0" stroke-opacity="0.90" stroke-dasharray="8 6" stroke-linecap="round"/>
+        <polygon points="1599.3,380.0 1599.4,392.0 1595.6,387.9 1590.1,387.7" fill="#6E6656" stroke="#FAF6EE" stroke-width="1.8" stroke-linejoin="round" paint-order="stroke" opacity="0.96"/>
         
       
       
@@ -102,9 +102,9 @@
         
       
 
-        <circle cx="1498.4" cy="411.5" r="6.5" fill="#35607A"/>
+        <circle cx="1498.4" cy="411.5" r="6.5" fill="#2C5B46"/>
         <text x="1510.4" y="417.5" text-anchor="start" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Kent, England</text>
-        <text x="1510.4" y="434.5" text-anchor="start" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Huguenot refuge</text>
+        <text x="1510.4" y="434.5" text-anchor="start" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Isle of Thanet · Brasseuir</text>
       
 
         <circle cx="1606.4" cy="364.2" r="4.5" fill="#6E6656"/>
@@ -112,9 +112,9 @@
         
       
 
-        <circle cx="1220.6" cy="687.5" r="6.5" fill="#2C5B46"/>
-        <text x="1226.6" y="711.5" text-anchor="start" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">To Virginia &amp; MD</text>
-        <text x="1226.6" y="728.5" text-anchor="start" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Brasseuir (Johnson)</text>
+        <circle cx="1226.8" cy="506.6" r="6.5" fill="#2C5B46"/>
+        <text x="1232.8" y="530.6" text-anchor="start" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">To Virginia &amp; MD</text>
+        <text x="1232.8" y="547.6" text-anchor="start" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Brasseuir (Johnson)</text>
       
       <g transform="translate(1790, 814)" opacity="0.62">
         <circle cx="0" cy="0" r="15" fill="#EFE7D6" fill-opacity="0.72" stroke="#7A705D" stroke-width="1"/>

@@ -597,8 +597,8 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
         ${accentBar(0, 402, 218, 'johnson')}
         <text x="34" y="434" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.5" fill="${LINES.johnson.pillText}">ATLANTIC SANCTUARY</text>
         <text x="34" y="476" font-family="Liberation Serif" font-size="28" font-weight="700" fill="#FAF6EE">Benois Brasseuir (c. 1620 to 1663)</text>
-        <text x="34" y="524" font-family="Noto Sans" font-size="20" fill="#E2DCD0">•  Born in France c. 1620; crossed to Nansemond County, VA by the 1640s.</text>
-        <text x="34" y="562" font-family="Noto Sans" font-size="20" fill="#E2DCD0">•  Moved north to Calvert County, MD (1658) under the 1649 Act of Toleration.</text>
+        <text x="34" y="524" font-family="Noto Sans" font-size="19.5" fill="#E2DCD0">•  Born in France c. 1620; Huguenot lore places him &amp; Mary Richford in Kent, England.</text>
+        <text x="34" y="562" font-family="Noto Sans" font-size="19.5" fill="#E2DCD0">•  Crossed to Nansemond Co., VA by the 1640s; moved to Calvert Co., MD (1658).</text>
         <text x="34" y="600" font-family="Liberation Serif" font-size="20" font-style="italic" fill="#F2E4C6">Naturalized by Governor Charles Calvert in 1662; served as county magistrate.</text>
       </g>`,
       map: {
@@ -609,17 +609,17 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
         lonMin: -8.5, lonMax: 9.2, latMin: 42.2, latMax: 54.4,
         borderColor: LINES.johnson.pillBorder,
         arcs: [
-          { from: [-1.15, 46.16], to: [1.4, 51.35], color: '#35607A', curve: -0.24, dashed: true, arrow: true },
-          { from: [-1.15, 46.16], to: [4.9, 52.37], color: LINES.johnson.mapColor, curve: 0.08, dashed: true, arrow: true },
-          { from: [-1.15, 46.16], to: [-7.6, 45.4], color: LINES.johnson.mapColor, curve: 0.14, dashed: true, arrow: true },
+          { from: [-1.15, 46.16], to: [1.4, 51.35], color: LINES.johnson.mapColor, curve: -0.22, dashed: true, arrow: true },
+          { from: [1.4, 51.35], to: [-7.4, 49.3], color: LINES.johnson.mapColor, curve: -0.14, dashed: true, arrow: true },
+          { from: [-1.15, 46.16], to: [4.9, 52.37], color: '#6E6656', curve: 0.08, dashed: true, arrow: true },
         ],
         pins: [
           { lon: -1.15, lat: 46.16, label: 'La Rochelle', sub: 'Siege 1627 to 1628', dx: 12, dy: 6, anchor: 'start', color: EVENT_MARKER_COLOR, r: 7.5, shape: 'diamond' },
           { lon: -1.55, lat: 47.22, label: 'Nantes', sub: '1598 Edict', dx: -12, dy: -8, anchor: 'end', color: EVENT_MARKER_COLOR, shape: 'diamond' },
           { lon: 2.35, lat: 48.86, label: 'Paris', dx: 10, dy: 4, anchor: 'start', color: '#6E6656', muted: true },
-          { lon: 1.4, lat: 51.35, label: 'Kent, England', sub: 'Huguenot refuge', dx: 12, dy: 6, anchor: 'start', color: '#35607A' },
+          { lon: 1.4, lat: 51.35, label: 'Kent, England', sub: 'Isle of Thanet · Brasseuir', dx: 12, dy: 6, anchor: 'start', color: LINES.johnson.mapColor, ring: true },
           { lon: 4.9, lat: 52.37, label: 'Dutch Republic', dx: 10, dy: -4, anchor: 'start', color: '#6E6656', muted: true },
-          { lon: -7.6, lat: 45.4, label: 'To Virginia & MD', sub: 'Brasseuir (Johnson)', dx: 6, dy: 24, anchor: 'start', color: LINES.johnson.mapColor },
+          { lon: -7.4, lat: 49.3, label: 'To Virginia & MD', sub: 'Brasseuir (Johnson)', dx: 6, dy: 24, anchor: 'start', color: LINES.johnson.mapColor, ring: true },
         ],
       },
     }),
@@ -639,9 +639,9 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
         <rect x="0" y="0" width="980" height="148" rx="12" fill="${LINES.johnson.cardTint}" stroke="${LINES.johnson.pillBorder}" stroke-opacity="0.55" stroke-width="1.3"/>
         ${accentBar(0, 10, 128, 'johnson')}
         ${linePill('johnson', 26, 16, 'PATERNAL · JOHNSON', true)}
-        <text x="248" y="34" font-family="Liberation Serif" font-size="21" font-weight="700" fill="#FAF6EE">William Johnson (b. 1878, TN) &amp; Benois Brasseuir (1620)</text>
-        <text x="26" y="74" font-family="Noto Sans" font-size="18" fill="#E2DCD0"><tspan font-weight="700" fill="${LINES.johnson.pillText}">Fades:</tspan> Johnson name stops in late-1800s Decatur Co. (William d. c. 1905); Brasseuir reaches 1620s France.</text>
-        <text x="26" y="106" font-family="Noto Sans" font-size="18" fill="#C9C3B6"><tspan font-weight="700" fill="#F2E4C6">Likely European Roots:</tspan> French Huguenot (Brasseuir) plus English &amp; Scottish (Johnson, Creasy, Tydings).</text>
+        <text x="248" y="34" font-family="Liberation Serif" font-size="21" font-weight="700" fill="#FAF6EE">William Johnson (b. c. 1817, TN) &amp; Benois Brasseuir (1620)</text>
+        <text x="26" y="74" font-family="Noto Sans" font-size="18" fill="#E2DCD0"><tspan font-weight="700" fill="${LINES.johnson.pillText}">Fades:</tspan> Johnson reaches c. 1817 Decatur Co. (William, James 1852, William 1878); Brasseuir 1620s France.</text>
+        <text x="26" y="106" font-family="Noto Sans" font-size="18" fill="#C9C3B6"><tspan font-weight="700" fill="#F2E4C6">Likely European Roots:</tspan> French Huguenot (Brasseuir, via Kent) &amp; English/Scottish (Johnson, Creasy, Tydings).</text>
 
         <!-- Paternal Evans -->
         <rect x="0" y="162" width="980" height="148" rx="12" fill="${LINES.evans.cardTint}" stroke="${LINES.evans.pillBorder}" stroke-opacity="0.55" stroke-width="1.3"/>
@@ -674,15 +674,17 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
         mode: 'europe_uk',
         lonMin: -11.2, lonMax: 6.5, latMin: 43.2, latMax: 59.2,
         arcs: [
-          { from: [-1.15, 46.16], to: [-10.0, 46.2], color: LINES.johnson.mapColor, curve: 0.12, dashed: true, arrow: true },
-          { from: [-3.8, 52.3], to: [-10.2, 51.0], color: LINES.evans.mapColor, curve: -0.14, dashed: true, arrow: true },
-          { from: [-1.2, 51.8], to: [-10.0, 49.4], color: LINES.goodwin.mapColor, curve: 0.12, dashed: true, arrow: true },
+          { from: [-1.15, 46.16], to: [1.4, 51.2], color: LINES.johnson.mapColor, curve: -0.18, dashed: true, arrow: true },
+          { from: [1.4, 51.2], to: [-10.0, 47.4], color: LINES.johnson.mapColor, curve: -0.09, dashed: true, arrow: true },
+          { from: [-3.8, 52.3], to: [-10.2, 51.6], color: LINES.evans.mapColor, curve: -0.10, dashed: true, arrow: true },
+          { from: [-1.5, 52.6], to: [-10.0, 49.8], color: LINES.goodwin.mapColor, curve: 0.08, dashed: true, arrow: true },
           { from: [-5.4, 55.3], to: [-10.4, 54.4], color: LINES.young.mapColor, curve: -0.10, dashed: true, arrow: true },
         ],
         pins: [
           { lon: -4.2, lat: 56.2, label: 'Scotland & Ulster', sub: 'Young & Bailey (Young) · Hays (Evans)', dx: 12, dy: -6, anchor: 'start', color: LINES.young.mapColor, color2: LINES.evans.mapColor, ring: true },
           { lon: -3.7, lat: 52.3, label: 'Wales', sub: 'Evans (Evans) · Jarman (Goodwin)', dx: -14, dy: -12, anchor: 'end', color: LINES.evans.mapColor, color2: LINES.goodwin.mapColor, ring: true },
-          { lon: -1.1, lat: 51.6, label: 'England', sub: 'Goodwin (Goodwin) · Hodges (Young)', dx: 12, dy: 4, anchor: 'start', color: LINES.goodwin.mapColor, color2: LINES.young.mapColor, ring: true },
+          { lon: -1.5, lat: 52.6, label: 'England', sub: 'Goodwin (Goodwin) · Hodges (Young)', dx: 12, dy: -8, anchor: 'start', color: LINES.goodwin.mapColor, color2: LINES.young.mapColor, ring: true },
+          { lon: 1.4, lat: 51.2, label: 'Kent, England', sub: 'Brasseuir stop (Johnson)', dx: 12, dy: 8, anchor: 'start', color: LINES.johnson.mapColor, ring: true },
           { lon: -1.15, lat: 46.16, label: 'France (La Rochelle)', sub: 'Brasseuir (Johnson)', dx: 12, dy: 4, anchor: 'start', color: LINES.johnson.mapColor, ring: true },
         ],
       },

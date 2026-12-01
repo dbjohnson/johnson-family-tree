@@ -1497,18 +1497,6 @@
     "sourceUrl": "https://archive.org/details/populationschedu1256unix",
     "sourceLabel": "Internet Archive: 1860 U.S. Census roll (M653 Roll 1256)"
   },
-  "M84": {
-    "id": "M84",
-    "file": "./media/Baily info.htm",
-    "filename": "Baily info.htm",
-    "format": "htm",
-    "type": "DOCUMENT",
-    "title": "Baily info",
-    "sizeBytes": 734,
-    "originalPaths": [
-      "/Users/bryan/Documents/Johnson_media/Baily info.htm"
-    ]
-  },
   "M85": {
     "id": "M85",
     "file": "./media/4205422_00007.jpg",
@@ -1597,10 +1585,10 @@
     "filename": "samuel brashers 1850 slave schedule.jpg",
     "format": "jpg",
     "type": "PHOTO",
-    "title": "samuel brashers 1850 slave schedule",
-    "date": "1850",
-    "note": "1850 Slave Schedule",
-    "sizeBytes": 88053,
+    "title": "1850 U.S. Federal Slave Schedule: Samuel Brashears (2nd District, Decatur County, Tennessee, Page 2)",
+    "date": "30 SEP 1850",
+    "note": "Original NARA Microfilm M432, Roll 902, Decatur County, Tennessee, 2nd District, Page 2 (stamped 809), lines 16 to 20: Samuel Brashears (5 enslaved people: 23M, 20F, 5F, 3M, 1F). Digitized via Internet Archive (populationschedu0902unix, leaf 404).",
+    "sizeBytes": 913994,
     "originalPaths": [
       "/Users/bryan/Documents/Johnson_media/samuel brashers 1850 slave schedule.jpg"
     ]
@@ -1611,10 +1599,10 @@
     "filename": "saml brashears slave schedule 1860.jpg",
     "format": "jpg",
     "type": "PHOTO",
-    "title": "saml brashears slave schedule 1860",
+    "title": "1860 U.S. Federal Slave Schedule: Saml Brashears (Decatur County, Tennessee, Pages 141 to 142)",
     "date": "1860",
-    "note": "1860 Slave Schedule list",
-    "sizeBytes": 107681,
+    "note": "Original NARA Microfilm M653, Roll 1281, Decatur County, Tennessee, Page 141 (stamped 253, right col. lines 39 to 40) and Page 142 (left col. lines 1 to 6): Saml Brashears (8 enslaved people: 32M, 28F, 14F, 13M, 11F, 7M, 5M, 17F; 1 slave house). Digitized via Internet Archive (populationschedu1281unix, leaves 534 to 535).",
+    "sizeBytes": 1415711,
     "originalPaths": [
       "/Users/bryan/Documents/Johnson_media/saml brashears slave schedule 1860.jpg"
     ]
@@ -1902,12 +1890,15 @@
     "filename": "from Yesterday's Tennessee THE BAILEY FAMILY OF HENDERSON C.htm",
     "format": "htm",
     "type": "DOCUMENT",
-    "title": "from Yesterday's Tennessee THE BAILEY FAMILY OF HENDERSON COUNTY",
-    "note": "from Yesterday's Tennessee THE BAILEY FAMILY OF HENDERSON COUNTY",
-    "sizeBytes": 3573,
+    "title": "Yesterday's Tennessee: The Bailey Family of Henderson County",
+    "note": "Complete archived article from Yesterday's Tennessee (Bailey - Smith Album, https://www.tnyesterday.com/families/bailey_smith/bailey03.html), including all sections on Ernest Wesley Bailey, John Bailey, Robert Tillman and Parthenia Stewart Bailey, Alfred Merrill and Catherine Richardson Stewart, William Merrill Bailey, the Byrd family, and the Smith family, plus both original photographs.",
+    "sizeBytes": 44001,
     "originalPaths": [
       "/Users/bryan/Documents/Johnson_media/from Yesterday's Tennessee THE BAILEY FAMILY OF HENDERSON C.htm"
-    ]
+    ],
+    "sourceUrl": "https://www.tnyesterday.com/families/bailey_smith/bailey03.html",
+    "sourceLabel": "Yesterday's Tennessee: The Bailey Family of Henderson County (bailey03.html)",
+    "missing": false
   },
   "M113": {
     "id": "M113",
@@ -3256,12 +3247,14 @@
   },
   "M208": {
     "id": "M208",
-    "file": "./media/Screenshot 2026-11-28 at 5.27.30 PM.png",
-    "filename": "Screenshot 2026-11-28 at 5.27.30 PM.png",
-    "format": "png",
+    "file": "./media/andersonville_register_1866_p62.jpg",
+    "filename": "andersonville_register_1866_p62.jpg",
+    "format": "jpg",
     "type": "PHOTO",
-    "title": "Screenshot 2026-11-28 at 5.27.30 PM",
-    "sizeBytes": 4246845
+    "title": "1866 Andersonville Burial Register: Tennessee Roll, Page 62 (Grave 848, W. Evans, 7th Cav. Co. C)",
+    "sizeBytes": 1319662,
+    "date": "1866",
+    "note": "Full-page scan of Dorence Atwater & Clara Barton, A List of the Union Soldiers Buried at Andersonville (New York: The Tribune Association, 1866), Tennessee, page 62, recording Grave 848: W. Evans, 7th Tennessee Cavalry, Co. C, died May 3, 1864 of pneumonia. Digitized via Internet Archive (listofunionsoldi00atwa, leaf 72)."
   },
   "M209": {
     "id": "M209",
@@ -3364,12 +3357,14 @@
   },
   "M218": {
     "id": "M218",
-    "file": "./media/IMG_6993.JPG",
-    "filename": "IMG_6993.JPG",
+    "file": "./media/wiley_evans_nara_m395_pow_record.jpg",
+    "filename": "wiley_evans_nara_m395_pow_record.jpg",
     "format": "jpg",
     "type": "PHOTO",
-    "title": "IMG_6993",
-    "sizeBytes": 4438270
+    "title": "NARA M395 War Department & Andersonville POW Cards: Wiley Evans (Co. C, 7th Tennessee Cavalry)",
+    "date": "1864-1875",
+    "note": "Composite of three original handwritten War Department cards from NARA Microfilm M395, Roll 65 (7th Tennessee Cavalry, E–Hi, FamilySearch DGS 9043678): Image 290 (July 15, 1875 notation: horse & equipments captured by surrender at Union City, Tenn., March 24, 1864; ark:/61903/3:1:3QHN-T3YX-BB4P), Image 291 (Jan. 24, 1870 notation: died while a prisoner of war at Andersonville, Ga., May 3, 1864; ark:/61903/3:1:3QHN-G3YX-BBX7), and Image 294 (Prisoner of War Memorandum: W./Wiley Evans, Co. C, 7th Tenn. Cav., admitted to hospital and died May 3, 1864 of pneumonia, Grave 848; ark:/61903/3:1:3QHN-R3YX-BYHW).",
+    "sizeBytes": 1687475
   },
   "M219": {
     "id": "M219",
@@ -4459,5 +4454,64 @@
     "missing": false,
     "sourceUrl": "https://www.familysearch.org/ark:/61903/1:1:M4B2-J7F",
     "sourceLabel": "FamilySearch: 1850 U.S. Census (Union Co., NC, Dwelling 1138)"
+  },
+  "M303": {
+    "id": "M303",
+    "file": "./media/sh_frederick_nancy_smith_headstone_sweet_lips_tn.jpg",
+    "filename": "sh_frederick_nancy_smith_headstone_sweet_lips_tn.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Headstone of Frederick Lafayette Smith (1859 to 1940) and Nancy C. Bishop Smith (1866 to 1951), Sweet Lips Cemetery, Chester County, Tennessee",
+    "sizeBytes": 1122416,
+    "missing": false,
+    "sourceLabel": "Sweet Lips Cemetery, Chester County, Tennessee (Find a Grave headstone photo)"
+  },
+  "M304": {
+    "id": "M304",
+    "file": "./media/jt_1925_dc_jim_johnson_decatur_tn.jpg",
+    "filename": "jt_1925_dc_jim_johnson_decatur_tn.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "1925 Tennessee Certificate of Death: Jim Johnson (Civil District 11, Bath Springs, Decatur County, naming father Bill Johnson)",
+    "date": "25 FEB 1925",
+    "sizeBytes": 181975,
+    "missing": false,
+    "sourceUrl": "https://www.familysearch.org/ark:/61903/1:1:NSVW-P2T",
+    "sourceLabel": "FamilySearch: Tennessee, Deaths, 1914 to 1966 (Decatur Co., 25 Feb 1925)"
+  },
+  "M305": {
+    "id": "M305",
+    "file": "./media/jt_1955_dc_charlie_johnson_decatur_tn.jpg",
+    "filename": "jt_1955_dc_charlie_johnson_decatur_tn.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "1955 Tennessee Certificate of Death: Charlie Johnson (Civil District 11, Bath Springs, Decatur County, Cert. No. 55-22192, naming Jim Johnson and Kathleen Johnson)",
+    "date": "19 OCT 1955",
+    "sizeBytes": 382682,
+    "missing": false,
+    "sourceUrl": "https://www.ancestry.com/discoveryui-content/view/1423345:2376",
+    "sourceLabel": "Ancestry: Tennessee, U.S., Death Records, 1908 to 1965 (Cert. 55-22192)"
+  },
+  "M306": {
+    "id": "M306",
+    "file": "./media/wiley_evans_1862_muster_in.jpg",
+    "filename": "wiley_evans_1862_muster_in.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "1862 Union Cavalry Muster-in Roll: Corporal Wiley Evans (Age 32, Jackson, Tennessee)",
+    "date": "1 SEP 1862",
+    "note": "Original handwritten NARA Microfilm M395, Roll 65 (7th Tennessee Cavalry, FamilySearch DGS 9043678, Image 284, ark:/61903/3:1:3QHN-T3YX-BYPF): Wiley Evans, Corporal, age 32, Capt. Hays Co., West Tennessee Cavalry (subsequently Co. C, 7th Regt. Tenn. Cav.), enrolled and mustered in Sept. 1, 1862 at Jackson, Tenn. for 3 years.",
+    "sizeBytes": 2224805
+  },
+  "M307": {
+    "id": "M307",
+    "file": "./media/wiley_evans_1864_casualty_sheet.jpg",
+    "filename": "wiley_evans_1864_casualty_sheet.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "1864 Civil War Casualty Sheet: Sergeant W. Evans (Co. C, 7th Tennessee Cavalry, Andersonville, Ga.)",
+    "date": "3 MAY 1864",
+    "note": "Original handwritten Civil War Casualty Sheet from NARA Microfilm M395, Roll 65 (7th Tennessee Cavalry, FamilySearch DGS 9043678, Image 295, ark:/61903/3:1:3QHN-G3YX-BBHC): W. Evans, Sergt. of Company C, 7th Regiment of Tennessee State Volunteers; Nature of Casualty: Death, Died at Andersonville, Ga., May 3, 1864 (Page 84, E, Richmond Records).",
+    "sizeBytes": 6429601
   }
 }

@@ -6,14 +6,16 @@
   "charset": "UTF-8",
   "sourceSoftware": "RootsMagic",
   "unpackedAt": "2026-11-28T18:58:52.537Z",
-  "updatedAt": "2026-11-30T17:58:49.537Z",
+  "updatedAt": "2026-12-01T01:37:22.468Z",
   "mediaDir": "./media",
   "stats": {
-    "peopleCount": 488,
-    "familiesCount": 119,
+    "peopleCount": 495,
+    "familiesCount": 121,
     "sourcesCount": 70,
     "repositoriesCount": 4,
-    "mediaCount": 302,
-    "unresolvedMediaRefs": 0
+    "mediaCount": 306,
+    "unresolvedMediaRefs": 0,
+    "media": 306,
+    "sources": 71
   }
 }

@@ -57,7 +57,13 @@ import {
 import { generateAncestorHistory, resolvePersonAncestorHistory } from '../lib/ancestorHistory.ts';
 import { buildRootPersonUrl } from '../lib/personLinks.ts';
 import type { DrawerTab } from '../lib/urlState.ts';
-import { getAllMediaForPerson, getPrimaryPortrait, type PersonMediaEntry } from '../lib/treeOps.ts';
+import {
+  getAllMediaForPerson,
+  getPersonResearchLinks,
+  getPrimaryPortrait,
+  type PersonMediaEntry,
+  type PersonResearchLink,
+} from '../lib/treeOps.ts';
 import { extractYear } from '../lib/dates.ts';
 import type { RelativeKind } from './AddRelativeModal.tsx';
 import { DateInput, isDateFieldValid } from './DateInput.tsx';
@@ -146,8 +152,10 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
   const [historyReaderOpen, setHistoryReaderOpen] = useState(false);
   const [historyPrintView, setHistoryPrintView] = useState(false);
   const [printIncludeMaps, setPrintIncludeMaps] = useState(true);
+  const [printIncludeDocs, setPrintIncludeDocs] = useState(true);
   const [printIncludeToc, setPrintIncludeToc] = useState(true);
   const [linkCopied, setLinkCopied] = useState(false);
+  const [showAllResearchLinks, setShowAllResearchLinks] = useState(false);
   const [croppingPhoto, setCroppingPhoto] = useState<MediaItem | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -203,6 +211,7 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
     setHistoryReaderOpen(false);
     setHistoryPrintView(false);
     setLinkCopied(false);
+    setShowAllResearchLinks(false);
     setCroppingPhoto(null);
   }, [person]);
 
@@ -279,6 +288,11 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
 
   const allMedia: PersonMediaEntry[] = useMemo(
     () => (person ? getAllMediaForPerson(data, person.id) : []),
+    [data, person],
+  );
+
+  const researchLinks: PersonResearchLink[] = useMemo(
+    () => (person ? getPersonResearchLinks(data, person.id) : []),
     [data, person],
   );
 
@@ -877,6 +891,53 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
               )}
             </section>
 
+            {/* Research Links */}
+            {researchLinks.length > 0 && (
+              <section className="rounded-xl border border-[#DCE5DF] bg-[#F6FAF7] p-3.5">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#2C5B46] uppercase">
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    Research Links ({researchLinks.length})
+                  </span>
+                </div>
+                <div className="space-y-1.5">
+                  {(showAllResearchLinks ? researchLinks : researchLinks.slice(0, 6)).map((link) => (
+                    <a
+                      key={link.url}
+                      href={link.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group flex items-start justify-between gap-2 rounded-lg border border-[#DFE7E2] bg-white/90 px-2.5 py-2 text-xs transition hover:border-[#2C5B46] hover:bg-white"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="font-medium text-[#1E2420] group-hover:text-[#2C5B46] group-hover:underline">
+                          {link.label}
+                        </div>
+                        <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10px] text-[#6B736D]">
+                          <span className="rounded bg-[#EAF2ED] px-1.5 py-0.2 font-semibold text-[#2C5B46]">
+                            {link.provider}
+                          </span>
+                          <span className="truncate">{link.contexts.join(' · ')}</span>
+                        </div>
+                      </div>
+                      <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#7A847D] transition group-hover:text-[#2C5B46]" />
+                    </a>
+                  ))}
+                </div>
+                {researchLinks.length > 6 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllResearchLinks((v) => !v)}
+                    className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-[#2C5B46] hover:underline"
+                  >
+                    {showAllResearchLinks
+                      ? 'Show fewer links'
+                      : `Show all ${researchLinks.length} research links`}
+                  </button>
+                )}
+              </section>
+            )}
+
             {/* Parents */}
             <section>
               <div className="mb-2 flex items-center justify-between">
@@ -1239,6 +1300,84 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
               </div>
             )}
 
+            {/* Person-level Research Citations if present */}
+            {person.citations.length > 0 && (
+              <div className="rounded-xl border border-[#E7E0D3] bg-[#FCF9F3] p-3">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setExpandedCitations((prev) => ({ ...prev, _person: !(prev._person ?? true) }))
+                  }
+                  className="flex w-full items-center justify-between text-xs font-semibold text-[#3B443E]"
+                >
+                  <span className="flex items-center gap-1.5">
+                    <BookOpen className="h-3.5 w-3.5 text-[#2C5B46]" />
+                    Research citations ({person.citations.length})
+                  </span>
+                  {(expandedCitations._person ?? true) ? (
+                    <ChevronDown className="h-4 w-4" />
+                  ) : (
+                    <ChevronRight className="h-4 w-4" />
+                  )}
+                </button>
+                {(expandedCitations._person ?? true) && (
+                  <div className="mt-2 space-y-2">
+                    {person.citations.map((cit, i) => {
+                      const src = data.sources[cit.sourceId];
+                      return (
+                        <div key={i} className="rounded-lg border border-[#E5DEC9] bg-white p-2.5 text-[11px]">
+                          <div className="font-semibold text-[#1E2420]">
+                            {src?.abbr || src?.title || cit.sourceId}
+                          </div>
+                          {cit.page && <div className="mt-0.5 text-[#5D6660]">{cit.page}</div>}
+                          {cit.text && (
+                            <div className="mt-1 whitespace-pre-wrap rounded bg-[#FAF6EE] p-1.5 text-[11px] text-[#454E48]">
+                              {cit.text}
+                            </div>
+                          )}
+                          {cit.webTags && cit.webTags.length > 0 && (
+                            <div className="mt-1.5 flex flex-wrap gap-2">
+                              {cit.webTags.map((wt, wi) => (
+                                <a
+                                  key={wi}
+                                  href={wt.url}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="inline-flex items-center gap-1 text-[#2C5B46] hover:underline"
+                                >
+                                  <ExternalLink className="h-3 w-3" />
+                                  {wt.name || 'Source link'}
+                                </a>
+                              ))}
+                            </div>
+                          )}
+                          {cit.mediaRefs && cit.mediaRefs.length > 0 && (
+                            <div className="mt-2 flex flex-wrap gap-1.5">
+                              {cit.mediaRefs.map((mr, mi) => {
+                                const mItem = data.media[mr.mediaId];
+                                if (!mItem) return null;
+                                return (
+                                  <button
+                                    key={mi}
+                                    type="button"
+                                    onClick={() => onOpenMedia(mItem, src?.abbr)}
+                                    className="inline-flex items-center gap-1 rounded border border-[#DDD5C7] bg-[#FAF6EE] px-2 py-0.5 text-[10px] font-medium text-[#2E3631] hover:border-[#2C5B46]"
+                                  >
+                                    <ImageIcon className="h-3 w-3 text-[#2C5B46]" />
+                                    {mItem.filename}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* Name Citations if present */}
             {person.nameCitations.length > 0 && (
               <div className="rounded-xl border border-[#E7E0D3] bg-[#FCF9F3] p-3">
@@ -1267,6 +1406,22 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
                           {data.sources[cit.sourceId]?.abbr || cit.sourceId}
                         </div>
                         {cit.page && <div className="text-[#666E68]">{cit.page}</div>}
+                        {cit.webTags && cit.webTags.length > 0 && (
+                          <div className="mt-1 flex flex-wrap gap-2">
+                            {cit.webTags.map((wt, wi) => (
+                              <a
+                                key={wi}
+                                href={wt.url}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1 text-[#2C5B46] hover:underline"
+                              >
+                                <ExternalLink className="h-3 w-3" />
+                                {wt.name || 'Source link'}
+                              </a>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -1374,6 +1529,17 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
                         </div>
                         <div className="truncate text-[10px] text-[#7D847E]">{entry.context}</div>
                         <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+                          {entry.media.sourceUrl && (
+                            <a
+                              href={entry.media.sourceUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              title={entry.media.sourceLabel || entry.media.sourceUrl}
+                              className="inline-flex items-center gap-0.5 text-[10px] font-medium text-[#2C5B46] hover:underline"
+                            >
+                              <ExternalLink className="h-2.5 w-2.5" /> Source
+                            </a>
+                          )}
                           {!readOnly && !isDoc && !isVideo && !isActivePortrait && (
                             <button
                               type="button"
@@ -1956,6 +2122,9 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
                   treeData={data}
                   showToc
                   showInsetMaps
+                  showLineChips
+                  showDocuments
+                  lineRootPersonId={person.id}
                   bottomLabel="Interactive migration map"
                   bottomSlot={
                     <MigrationView
@@ -2028,6 +2197,15 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
                 <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-[#383F3A] select-none">
                   <input
                     type="checkbox"
+                    checked={printIncludeDocs}
+                    onChange={(e) => setPrintIncludeDocs(e.target.checked)}
+                    className="h-3.5 w-3.5 rounded border-[#C7BEB0] accent-[#2C5B46]"
+                  />
+                  Include documents
+                </label>
+                <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-[#383F3A] select-none">
+                  <input
+                    type="checkbox"
                     checked={printIncludeToc}
                     onChange={(e) => setPrintIncludeToc(e.target.checked)}
                     className="h-3.5 w-3.5 rounded border-[#C7BEB0] accent-[#2C5B46]"
@@ -2060,9 +2238,12 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
                       })}
                     </span>
                   </div>
-                  <div className="mt-1 text-xs text-[#4A4338]">
-                    {person.fullName}
-                    {lifespan ? ` (${lifespan})` : ''}
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-[#4A4338]">
+                    <span>
+                      {person.fullName}
+                      {lifespan ? ` (${lifespan})` : ''}
+                    </span>
+                    <GrandparentLineChips lines={grandparentalLines} compact forceLight />
                   </div>
                 </header>
 
@@ -2072,6 +2253,9 @@ export const PersonDrawer: React.FC<PersonDrawerProps> = ({
                   treeData={data}
                   showToc={printIncludeToc}
                   showInsetMaps={printIncludeMaps}
+                  showLineChips
+                  showDocuments={printIncludeDocs}
+                  lineRootPersonId={person.id}
                   bottomLabel={printIncludeMaps ? 'Ancestral migration map' : undefined}
                   bottomSlot={
                     printIncludeMaps ? (

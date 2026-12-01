@@ -4,7 +4,18 @@ import { BookOpen, Calendar, ExternalLink, FileText, Globe, List, MapPin } from 
 import type { FamilyTreeData, MediaItem, Person } from '../types/familyTree.ts';
 import { formatLifespan, formatShortPlace } from '../lib/dates.ts';
 import { getNoteBody, parseNoteBlocks, type InlineToken } from '../lib/noteFormat.ts';
-import { describeRelationship, getGrandparentalLinesForPerson } from '../lib/relationships.ts';
+import {
+  buildGrandparentalLineIndex,
+  consumeInlineLineChips,
+  createInlineLineChipTracker,
+  describeRelationship,
+  getGrandparentalLinesForPerson,
+  type GrandparentalLine,
+  type GrandparentalLineIndex,
+  type GrandparentSlot,
+  type InlineLineChipMode,
+  type InlineLineChipTracker,
+} from '../lib/relationships.ts';
 import { getPrimaryPortrait } from '../lib/treeOps.ts';
 import {
   fetchWikipediaSummary,
@@ -13,10 +24,17 @@ import {
   parseWikipediaSlug,
   type WikiSummaryData,
 } from '../lib/wikiLinks.ts';
-import { GrandparentLineChips } from './GrandparentLineChip.tsx';
+import { GrandparentLineChip, GrandparentLineChips } from './GrandparentLineChip.tsx';
 import { PersonAvatar } from './PersonAvatar.tsx';
 import { HistoryInsetMap } from './HistoryInsetMap.tsx';
 import { HISTORY_INSET_MAPS, matchHistoryInsetMapId } from '../lib/historyInsetMaps.ts';
+import { HistoryDocumentPlate } from './HistoryDocumentPlate.tsx';
+import {
+  extractReferencedEntityIds,
+  HISTORY_DOCUMENT_PLATES,
+  matchHistoryDocumentPlateIds,
+  type HistoryDocumentPlateSpec,
+} from '../lib/historyDocuments.ts';
 
 interface NoteContentProps {
   text: string;
@@ -24,6 +42,9 @@ interface NoteContentProps {
   treeData?: FamilyTreeData;
   showToc?: boolean;
   showInsetMaps?: boolean;
+  showLineChips?: boolean;
+  showDocuments?: boolean;
+  lineRootPersonId?: string;
   printable?: boolean;
   bottomSlot?: React.ReactNode;
   bottomLabel?: string;
@@ -285,21 +306,47 @@ function renderTokens(
     onHoverWiki: (slug: string, label: string, el: HTMLElement) => void;
     onLeaveHover: () => void;
     printable?: boolean;
+    getPersonLines?: (personId: string) => GrandparentalLine[];
+    inlineChipMode?: InlineLineChipMode;
+    chipTracker?: InlineLineChipTracker;
   },
 ): React.ReactNode {
+  const maybeInlineChips = (personId: string): React.ReactNode => {
+    const mode = opts.inlineChipMode || 'none';
+    if (mode === 'none' || !opts.getPersonLines) return null;
+    const lines = consumeInlineLineChips(
+      personId,
+      opts.getPersonLines(personId),
+      mode,
+      opts.chipTracker,
+    );
+    if (lines.length === 0) return null;
+    return (
+      <span className="ml-1 inline-flex items-center gap-0.5 align-[1px]">
+        <GrandparentLineChips lines={lines} compact forceLight={opts.printable} />
+      </span>
+    );
+  };
+
   return tokens.map((tok, idx) => {
     switch (tok.kind) {
       case 'link': {
         if (opts.printable) {
           if (tok.url.startsWith('person:')) {
-            return tok.bold ? (
-              <strong key={idx} className="font-semibold text-[#1A1F1C]">
-                {tok.label}
-              </strong>
+            const targetId = tok.url.slice('person:'.length);
+            const chips = maybeInlineChips(targetId);
+            const nameNode = tok.bold ? (
+              <strong className="font-semibold text-[#1A1F1C]">{tok.label}</strong>
             ) : (
-              <span key={idx} className="font-medium text-[#1A1F1C]">
-                {tok.label}
+              <span className="font-medium text-[#1A1F1C]">{tok.label}</span>
+            );
+            return chips ? (
+              <span key={idx} className="inline">
+                {nameNode}
+                {chips}
               </span>
+            ) : (
+              <React.Fragment key={idx}>{nameNode}</React.Fragment>
             );
           }
           if (tok.url.startsWith('media:')) {
@@ -322,40 +369,42 @@ function renderTokens(
         if (tok.url.startsWith('person:')) {
           const targetId = tok.url.slice('person:'.length);
           const targetPerson = opts.peopleById?.[targetId];
-          if (opts.onSelectPerson) {
-            return (
-              <button
-                key={idx}
-                type="button"
-                onMouseEnter={(e) => {
-                  if (targetPerson) opts.onHoverPerson(targetId, e.currentTarget);
-                }}
-                onMouseLeave={opts.onLeaveHover}
-                onFocus={(e) => {
-                  if (targetPerson) opts.onHoverPerson(targetId, e.currentTarget);
-                }}
-                onBlur={opts.onLeaveHover}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  opts.onLeaveHover();
-                  opts.onSelectPerson?.(targetId);
-                }}
-                className={`inline cursor-pointer text-left text-[#2C5B46] underline decoration-[#2C5B46]/40 underline-offset-2 transition hover:text-[#1D4030] hover:decoration-[#2C5B46] ${
-                  tok.bold ? 'font-semibold' : 'font-medium'
-                }`}
-              >
-                {tok.label}
-              </button>
-            );
-          }
-          return tok.bold ? (
-            <strong key={idx} className="font-semibold text-[#1E2420]">
+          const chips = maybeInlineChips(targetId);
+          const linkNode = opts.onSelectPerson ? (
+            <button
+              type="button"
+              onMouseEnter={(e) => {
+                if (targetPerson) opts.onHoverPerson(targetId, e.currentTarget);
+              }}
+              onMouseLeave={opts.onLeaveHover}
+              onFocus={(e) => {
+                if (targetPerson) opts.onHoverPerson(targetId, e.currentTarget);
+              }}
+              onBlur={opts.onLeaveHover}
+              onClick={(e) => {
+                e.stopPropagation();
+                opts.onLeaveHover();
+                opts.onSelectPerson?.(targetId);
+              }}
+              className={`inline cursor-pointer text-left text-[#2C5B46] underline decoration-[#2C5B46]/40 underline-offset-2 transition hover:text-[#1D4030] hover:decoration-[#2C5B46] ${
+                tok.bold ? 'font-semibold' : 'font-medium'
+              }`}
+            >
               {tok.label}
-            </strong>
+            </button>
+          ) : tok.bold ? (
+            <strong className="font-semibold text-[#1E2420]">{tok.label}</strong>
           ) : (
-            <span key={idx} className="font-medium text-[#2C5B46]">
-              {tok.label}
+            <span className="font-medium text-[#2C5B46]">{tok.label}</span>
+          );
+
+          return chips ? (
+            <span key={idx} className="inline">
+              {linkNode}
+              {chips}
             </span>
+          ) : (
+            <React.Fragment key={idx}>{linkNode}</React.Fragment>
           );
         }
 
@@ -470,12 +519,48 @@ function tokensToPlainText(tokens: InlineToken[]): string {
     .join('');
 }
 
+function collectPersonIdsFromTokens(tokens: InlineToken[], out: string[] = []): string[] {
+  for (const t of tokens) {
+    if (t.kind === 'link' && t.url.startsWith('person:')) {
+      out.push(t.url.slice('person:'.length));
+    } else if ((t.kind === 'bold' || t.kind === 'italic') && t.tokens) {
+      collectPersonIdsFromTokens(t.tokens, out);
+    }
+  }
+  return out;
+}
+
+function collectLinesForPersonIds(
+  personIds: string[],
+  lineIndex: GrandparentalLineIndex | null,
+): { lines: GrandparentalLine[]; unchippedCount: number } {
+  if (!lineIndex || lineIndex.lines.length === 0 || personIds.length === 0) {
+    return { lines: [], unchippedCount: 0 };
+  }
+  const uniqueIds = new Set(personIds);
+  const foundSlots = new Set<GrandparentSlot>();
+  let unchippedCount = 0;
+  for (const pid of uniqueIds) {
+    const pLines = lineIndex.personLines.get(pid);
+    if (!pLines || pLines.length === 0) {
+      unchippedCount++;
+    } else {
+      for (const l of pLines) foundSlots.add(l.slot);
+    }
+  }
+  const lines = lineIndex.lines.filter((l) => foundSlots.has(l.slot));
+  return { lines, unchippedCount };
+}
+
 export const NoteContent: React.FC<NoteContentProps> = ({
   text,
   className = '',
   treeData,
   showToc = false,
   showInsetMaps = false,
+  showLineChips = false,
+  showDocuments = false,
+  lineRootPersonId,
   printable = false,
   bottomSlot,
   bottomLabel,
@@ -547,6 +632,19 @@ export const NoteContent: React.FC<NoteContentProps> = ({
       .filter((x): x is { blockIdx: number; label: string } => x !== null);
   }, [blocks, showToc]);
 
+  const lineIndex = useMemo<GrandparentalLineIndex | null>(() => {
+    if (!treeData || (!showLineChips && !showDocuments)) return null;
+    if (lineRootPersonId) {
+      const preferred = buildGrandparentalLineIndex(treeData, lineRootPersonId);
+      if (preferred.lines.length > 0) return preferred;
+    }
+    if (treeData.meta.rootPersonId) {
+      const fallback = buildGrandparentalLineIndex(treeData, treeData.meta.rootPersonId);
+      if (fallback.lines.length > 0) return fallback;
+    }
+    return null;
+  }, [treeData, showLineChips, showDocuments, lineRootPersonId]);
+
   const insetMapByBlockIdx = useMemo(() => {
     if (!showInsetMaps) return new Map<number, string>();
     const map = new Map<number, string>();
@@ -562,9 +660,119 @@ export const NoteContent: React.FC<NoteContentProps> = ({
     return map;
   }, [blocks, showInsetMaps]);
 
+  const { sectionLinesByHeadingIdx, enclosingSingleSlotByBlockIdx } = useMemo(() => {
+    const headingMap = new Map<number, GrandparentalLine[]>();
+    const enclosingMap = new Map<number, GrandparentSlot | null>();
+    if (!showLineChips || !lineIndex || lineIndex.lines.length === 0) {
+      return { sectionLinesByHeadingIdx: headingMap, enclosingSingleSlotByBlockIdx: enclosingMap };
+    }
+
+    const extractBlockPersonIds = (block: (typeof blocks)[number]): string[] => {
+      const ids: string[] = [];
+      if (block.kind === 'paragraph' || block.kind === 'quote') {
+        for (const line of block.lines) collectPersonIdsFromTokens(line, ids);
+      } else if (block.kind === 'ul' || block.kind === 'ol') {
+        for (const item of block.items) collectPersonIdsFromTokens(item, ids);
+      } else if (block.kind === 'table') {
+        for (const row of block.rows) {
+          for (const cell of row) collectPersonIdsFromTokens(cell, ids);
+        }
+      }
+      return ids;
+    };
+
+    for (let i = 0; i < blocks.length; i++) {
+      const b = blocks[i];
+      if (b.kind !== 'heading' || b.level === 1) continue;
+      // Collect people in this heading's direct body (stopping at the next heading of any level >= 2)
+      const ids: string[] = [];
+      for (let j = i + 1; j < blocks.length; j++) {
+        const next = blocks[j];
+        if (next.kind === 'heading' && next.level >= 1) break;
+        ids.push(...extractBlockPersonIds(next));
+      }
+      const { lines } = collectLinesForPersonIds(ids, lineIndex);
+      if (lines.length > 0) {
+        headingMap.set(i, lines);
+      }
+    }
+
+    let currentSingleSlot: GrandparentSlot | null = null;
+    for (let i = 0; i < blocks.length; i++) {
+      const b = blocks[i];
+      if (b.kind === 'heading') {
+        const hLines = headingMap.get(i);
+        currentSingleSlot = hLines && hLines.length === 1 ? hLines[0].slot : null;
+      } else {
+        enclosingMap.set(i, currentSingleSlot);
+      }
+    }
+
+    return { sectionLinesByHeadingIdx: headingMap, enclosingSingleSlotByBlockIdx: enclosingMap };
+  }, [blocks, showLineChips, lineIndex]);
+
+  const documentPlatesAfterBlockIdx = useMemo(() => {
+    const platesMap = new Map<number, HistoryDocumentPlateSpec[]>();
+    if (!showDocuments || !treeData) return platesMap;
+
+    const referencedIds = extractReferencedEntityIds(text);
+    const placed = new Set<string>();
+
+    const placeForLevel = (targetLevel: 2 | 3) => {
+      blocks.forEach((block, idx) => {
+        if (block.kind !== 'heading' || block.level !== targetLevel) return;
+        const candidateIds = matchHistoryDocumentPlateIds(tokensToPlainText(block.tokens));
+        const eligible: HistoryDocumentPlateSpec[] = [];
+        for (const plateId of candidateIds) {
+          if (placed.has(plateId)) continue;
+          const spec = HISTORY_DOCUMENT_PLATES[plateId];
+          if (!spec) continue;
+          if (!spec.requiredAnyIds.some((id) => referencedIds.has(id))) continue;
+          placed.add(plateId);
+          eligible.push(spec);
+        }
+        if (eligible.length === 0) return;
+
+        // Place right after the last non-hr block of this heading's section
+        let endIdx = idx;
+        for (let j = idx + 1; j < blocks.length; j++) {
+          const next = blocks[j];
+          if (next.kind === 'heading' && next.level <= targetLevel) break;
+          if (next.kind === 'heading' && targetLevel === 2) break;
+          if (next.kind !== 'hr') endIdx = j;
+        }
+        const existing = platesMap.get(endIdx) || [];
+        platesMap.set(endIdx, [...existing, ...eligible]);
+      });
+    };
+
+    // Match specific ### subsections first, then ## sections for any remaining plates
+    placeForLevel(3);
+    placeForLevel(2);
+
+    return platesMap;
+  }, [blocks, showDocuments, treeData, text]);
+
   if (blocks.length === 0) return null;
 
   const firstH1Index = blocks.findIndex((b) => b.kind === 'heading' && b.level === 1);
+  const lineLegendNode =
+    showLineChips && lineIndex && lineIndex.lines.length > 0 ? (
+      <div
+        aria-label="Family line color key"
+        className={
+          printable
+            ? 'history-print-legend my-3 flex flex-wrap items-center gap-1.5 rounded-lg border border-[#D9D2C5] bg-[#FAF8F4] px-3.5 py-2'
+            : 'my-2.5 flex flex-wrap items-center gap-1.5 rounded-xl border border-[#E5DDD0] bg-[#FAF6EE] px-3.5 py-2.5'
+        }
+      >
+        <span className="mr-1 text-[10px] font-bold tracking-[0.14em] text-[#4E5650] uppercase">
+          Family lines
+        </span>
+        <GrandparentLineChips lines={lineIndex.lines} compact={printable} forceLight={printable} />
+      </div>
+    ) : null;
+
   const tocNode =
     showToc && tocItems.length >= 2 ? (
       printable ? (
@@ -649,7 +857,11 @@ export const NoteContent: React.FC<NoteContentProps> = ({
 
   const resolvedPeople = treeData?.people || peopleById;
   const resolvedMedia = treeData?.media || mediaById;
-  const tokenOpts = {
+  const getPersonLines = lineIndex
+    ? (personId: string) => lineIndex.personLines.get(personId) || []
+    : undefined;
+
+  const baseTokenOpts = {
     onSelectPerson,
     onOpenMediaById,
     peopleById: resolvedPeople,
@@ -658,12 +870,69 @@ export const NoteContent: React.FC<NoteContentProps> = ({
     onHoverWiki: handleHoverWiki,
     onLeaveHover: handleLeaveHover,
     printable,
+    getPersonLines,
   };
+
+  const renderPlatesAfter = (blockIdx: number): React.ReactNode => {
+    const plates = documentPlatesAfterBlockIdx.get(blockIdx);
+    if (!plates || plates.length === 0) return null;
+    return plates.map((spec) => {
+      const { lines } = collectLinesForPersonIds(spec.subjectPersonIds, lineIndex);
+      return (
+        <HistoryDocumentPlate
+          key={spec.id}
+          spec={spec}
+          lines={lines}
+          printable={printable}
+          onOpenMediaById={onOpenMediaById}
+        />
+      );
+    });
+  };
+
+  const renderListItems = (items: InlineToken[][], enclosingSingle: GrandparentSlot | null) =>
+    items.map((item, j) => {
+      if (!showLineChips || !lineIndex) {
+        return <li key={j}>{renderTokens(item, baseTokenOpts)}</li>;
+      }
+      const ids = collectPersonIdsFromTokens(item);
+      const { lines, unchippedCount } = collectLinesForPersonIds(ids, lineIndex);
+      if (lines.length === 1 && unchippedCount === 0) {
+        if (enclosingSingle === lines[0].slot) {
+          return <li key={j}>{renderTokens(item, baseTokenOpts)}</li>;
+        }
+        return (
+          <li key={j}>
+            <span className="mr-1.5 inline-flex align-[1px]">
+              <GrandparentLineChip line={lines[0]} compact forceLight={printable} />
+            </span>
+            {renderTokens(item, baseTokenOpts)}
+          </li>
+        );
+      }
+      if (lines.length >= 1) {
+        return (
+          <li key={j}>
+            {renderTokens(item, {
+              ...baseTokenOpts,
+              inlineChipMode: 'all',
+              chipTracker: createInlineLineChipTracker(enclosingSingle),
+            })}
+          </li>
+        );
+      }
+      return <li key={j}>{renderTokens(item, baseTokenOpts)}</li>;
+    });
 
   return (
     <>
       <div className={`space-y-2 text-xs leading-relaxed text-[#383F3A] ${className}`}>
-        {firstH1Index === -1 && tocNode}
+        {firstH1Index === -1 && (
+          <>
+            {lineLegendNode}
+            {tocNode}
+          </>
+        )}
         {blocks.map((block, idx) => {
           switch (block.kind) {
             case 'hr':
@@ -675,98 +944,170 @@ export const NoteContent: React.FC<NoteContentProps> = ({
                   : block.level === 2
                     ? 'history-print-heading font-display text-xl sm:text-[22px] font-bold leading-snug tracking-tight text-[#1E2420] pt-3 scroll-mt-3'
                     : 'history-print-heading font-display text-base sm:text-[17px] font-semibold leading-snug text-[#2C5B46] pt-2 scroll-mt-3';
+              const headingLines = sectionLinesByHeadingIdx.get(idx) || [];
               return (
                 <React.Fragment key={idx}>
                   <div
                     ref={(el) => {
                       if (block.level === 2) headingRefs.current[idx] = el;
                     }}
-                    className={sizeClass}
+                    className={`${sizeClass} ${headingLines.length > 0 ? 'flex flex-wrap items-center gap-x-2 gap-y-1' : ''}`}
                   >
-                    {renderTokens(block.tokens, tokenOpts)}
+                    <span>{renderTokens(block.tokens, baseTokenOpts)}</span>
+                    {headingLines.length > 0 && (
+                      <span className="inline-flex flex-wrap items-center gap-1 font-sans font-normal tracking-normal">
+                        <GrandparentLineChips lines={headingLines} compact forceLight={printable} />
+                      </span>
+                    )}
                   </div>
-                  {idx === firstH1Index && tocNode}
+                  {idx === firstH1Index && (
+                    <>
+                      {lineLegendNode}
+                      {tocNode}
+                    </>
+                  )}
                   {insetMapByBlockIdx.has(idx) && (
                     <HistoryInsetMap spec={HISTORY_INSET_MAPS[insetMapByBlockIdx.get(idx)!]} />
                   )}
+                  {renderPlatesAfter(idx)}
                 </React.Fragment>
               );
             }
-            case 'table':
+            case 'table': {
+              const enclosingSingle = enclosingSingleSlotByBlockIdx.get(idx) ?? null;
               return (
-                <div
-                  key={idx}
-                  className={
-                    printable
-                      ? 'history-print-table my-3 rounded-lg border border-[#D9D2C5] bg-white'
-                      : 'my-2 overflow-x-auto rounded-lg border border-[#E5DDD0] bg-[#FCF9F3]'
-                  }
-                >
-                  <table className="w-full border-collapse text-left text-[11px]">
-                    <thead>
-                      <tr className="border-b border-[#E5DDD0] bg-[#F3EEE4]">
-                        {block.headers.map((header, hIdx) => (
-                          <th
-                            key={hIdx}
-                            className="px-2.5 py-1.5 font-semibold text-[#2E3631]"
-                          >
-                            {renderTokens(header, tokenOpts)}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[#ECE5D8]">
-                      {block.rows.map((row, rIdx) => (
-                        <tr key={rIdx} className="align-top">
-                          {row.map((cell, cIdx) => (
-                            <td key={cIdx} className="px-2.5 py-1.5 text-[#383F3A]">
-                              {renderTokens(cell, tokenOpts)}
-                            </td>
+                <React.Fragment key={idx}>
+                  <div
+                    className={
+                      printable
+                        ? 'history-print-table my-3 rounded-lg border border-[#D9D2C5] bg-white'
+                        : 'my-2 overflow-x-auto rounded-lg border border-[#E5DDD0] bg-[#FCF9F3]'
+                    }
+                  >
+                    <table className="w-full border-collapse text-left text-[11px]">
+                      <thead>
+                        <tr className="border-b border-[#E5DDD0] bg-[#F3EEE4]">
+                          {block.headers.map((header, hIdx) => (
+                            <th
+                              key={hIdx}
+                              className="px-2.5 py-1.5 font-semibold text-[#2E3631]"
+                            >
+                              {renderTokens(header, baseTokenOpts)}
+                            </th>
                           ))}
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                      </thead>
+                      <tbody className="divide-y divide-[#ECE5D8]">
+                        {block.rows.map((row, rIdx) => {
+                          const rowTracker =
+                            showLineChips && lineIndex
+                              ? createInlineLineChipTracker(enclosingSingle)
+                              : undefined;
+                          return (
+                            <tr key={rIdx} className="align-top">
+                              {row.map((cell, cIdx) => (
+                                <td key={cIdx} className="px-2.5 py-1.5 text-[#383F3A]">
+                                  {renderTokens(
+                                    cell,
+                                    rowTracker
+                                      ? {
+                                          ...baseTokenOpts,
+                                          inlineChipMode: 'all',
+                                          chipTracker: rowTracker,
+                                        }
+                                      : baseTokenOpts,
+                                  )}
+                                </td>
+                              ))}
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                  {renderPlatesAfter(idx)}
+                </React.Fragment>
               );
-            case 'ul':
+            }
+            case 'ul': {
+              const enclosingSingle = enclosingSingleSlotByBlockIdx.get(idx) ?? null;
               return (
-                <ul key={idx} className="list-disc space-y-1 pl-4">
-                  {block.items.map((item, j) => (
-                    <li key={j}>{renderTokens(item, tokenOpts)}</li>
-                  ))}
-                </ul>
+                <React.Fragment key={idx}>
+                  <ul className="list-disc space-y-1 pl-4">
+                    {renderListItems(block.items, enclosingSingle)}
+                  </ul>
+                  {renderPlatesAfter(idx)}
+                </React.Fragment>
               );
-            case 'ol':
+            }
+            case 'ol': {
+              const enclosingSingle = enclosingSingleSlotByBlockIdx.get(idx) ?? null;
               return (
-                <ol key={idx} className="list-decimal space-y-1 pl-4">
-                  {block.items.map((item, j) => (
-                    <li key={j}>{renderTokens(item, tokenOpts)}</li>
-                  ))}
-                </ol>
+                <React.Fragment key={idx}>
+                  <ol className="list-decimal space-y-1 pl-4">
+                    {renderListItems(block.items, enclosingSingle)}
+                  </ol>
+                  {renderPlatesAfter(idx)}
+                </React.Fragment>
               );
-            case 'quote':
+            }
+            case 'quote': {
+              const ids = block.lines.flatMap((line) => collectPersonIdsFromTokens(line));
+              const { lines } = collectLinesForPersonIds(ids, lineIndex);
+              const enclosingSingle = enclosingSingleSlotByBlockIdx.get(idx) ?? null;
+              const quoteOpts =
+                showLineChips && lines.length > 0
+                  ? {
+                      ...baseTokenOpts,
+                      inlineChipMode: 'all' as const,
+                      chipTracker: createInlineLineChipTracker(enclosingSingle),
+                    }
+                  : baseTokenOpts;
               return (
-                <blockquote
-                  key={idx}
-                  className="border-l-2 border-[#C7BEB0] pl-2.5 italic text-[#59625C]"
-                >
-                  {block.lines.map((line, j) => (
-                    <div key={j}>{renderTokens(line, tokenOpts)}</div>
-                  ))}
-                </blockquote>
+                <React.Fragment key={idx}>
+                  <blockquote className="border-l-2 border-[#C7BEB0] pl-2.5 italic text-[#59625C]">
+                    {block.lines.map((line, j) => (
+                      <div key={j}>{renderTokens(line, quoteOpts)}</div>
+                    ))}
+                  </blockquote>
+                  {renderPlatesAfter(idx)}
+                </React.Fragment>
               );
-            case 'paragraph':
+            }
+            case 'paragraph': {
+              const ids = block.lines.flatMap((line) => collectPersonIdsFromTokens(line));
+              const { lines, unchippedCount } = collectLinesForPersonIds(ids, lineIndex);
+              const enclosingSingle = enclosingSingleSlotByBlockIdx.get(idx) ?? null;
+              let paraInlineMode: InlineLineChipMode = 'none';
+              if (showLineChips && lines.length > 0) {
+                if (lines.length > 1 || unchippedCount > 0) {
+                  paraInlineMode = 'all';
+                } else if (enclosingSingle !== lines[0].slot) {
+                  paraInlineMode = 'first-only';
+                }
+              }
+              const paraOpts =
+                paraInlineMode !== 'none'
+                  ? {
+                      ...baseTokenOpts,
+                      inlineChipMode: paraInlineMode,
+                      chipTracker: createInlineLineChipTracker(enclosingSingle),
+                    }
+                  : baseTokenOpts;
               return (
-                <p key={idx} className="break-words">
-                  {block.lines.map((line, j) => (
-                    <React.Fragment key={j}>
-                      {j > 0 && <br />}
-                      {renderTokens(line, tokenOpts)}
-                    </React.Fragment>
-                  ))}
-                </p>
+                <React.Fragment key={idx}>
+                  <p className="break-words">
+                    {block.lines.map((line, j) => (
+                      <React.Fragment key={j}>
+                        {j > 0 && <br />}
+                        {renderTokens(line, paraOpts)}
+                      </React.Fragment>
+                    ))}
+                  </p>
+                  {renderPlatesAfter(idx)}
+                </React.Fragment>
               );
+            }
           }
         })}
         {bottomNode}

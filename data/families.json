@@ -2182,5 +2182,50 @@
       "I49",
       "I50"
     ]
+  },
+  "F162": {
+    "id": "F162",
+    "husbandId": "I522",
+    "wifeId": "I523",
+    "childIds": [
+      "I524",
+      "I190",
+      "I525",
+      "I526"
+    ],
+    "marriage": {
+      "date": "29 MAY 1870",
+      "place": "Decatur County, Tennessee, USA",
+      "citations": [
+        {
+          "sourceId": "S9",
+          "page": "Year: 1900; Census Place: District 11, ED 25, Decatur County, Tennessee; Sheet 3A.",
+          "text": "James and Catherine Johnson reported 30 years married in June 1900 (about 1870); FamilySearch Tree (GFYZ-CPD) records their Decatur County marriage as 29 May 1870.",
+          "webTags": [
+            {
+              "name": "FamilySearch Tree: James Johnson (GFYZ-CPD)",
+              "url": "https://www.familysearch.org/en/tree/person/details/GFYZ-CPD"
+            },
+            {
+              "name": "FamilySearch: 1900 U.S. Census (James & Catherine Johnson)",
+              "url": "https://www.familysearch.org/ark:/61903/1:1:MS8C-YZC"
+            }
+          ],
+          "mediaRefs": [
+            {
+              "mediaId": "M254"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "F163": {
+    "id": "F163",
+    "husbandId": "I527",
+    "wifeId": "I528",
+    "childIds": [
+      "I522"
+    ]
   }
 }

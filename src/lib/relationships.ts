@@ -555,3 +555,45 @@ export function getGrandparentalLinesForPerson(
 ): GrandparentalLine[] {
   return buildGrandparentalLineIndex(data, rootId).personLines.get(personId) || [];
 }
+
+export type InlineLineChipMode = 'none' | 'all' | 'first-only';
+
+export interface InlineLineChipTracker {
+  seenPeople: Set<string>;
+  emittedAny: boolean;
+  lastLineKey: string | null;
+}
+
+export function createInlineLineChipTracker(
+  initialSingleSlot: GrandparentSlot | null = null,
+): InlineLineChipTracker {
+  return {
+    seenPeople: new Set<string>(),
+    emittedAny: false,
+    lastLineKey: initialSingleSlot,
+  };
+}
+
+/**
+ * Return the grandparental line chips to render inline for a person mention
+ * inside a prose block or table row, omitting redundant repeats when the same
+ * person or the same line signature was just labeled.
+ */
+export function consumeInlineLineChips(
+  personId: string,
+  lines: GrandparentalLine[],
+  mode: InlineLineChipMode,
+  tracker?: InlineLineChipTracker,
+): GrandparentalLine[] {
+  if (mode === 'none' || lines.length === 0) return [];
+  const lineKey = lines.map((l) => l.slot).join('|');
+  if (tracker) {
+    if (mode === 'first-only' && tracker.emittedAny) return [];
+    if (tracker.seenPeople.has(personId)) return [];
+    if (tracker.lastLineKey === lineKey) return [];
+    tracker.seenPeople.add(personId);
+    tracker.emittedAny = true;
+    tracker.lastLineKey = lineKey;
+  }
+  return lines;
+}

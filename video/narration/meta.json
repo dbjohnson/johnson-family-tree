@@ -33,7 +33,7 @@
     ]
   },
   "ch02_prologue": {
-    "duration": 198.66,
+    "duration": 204.74,
     "parts": [
       "ch02_prologue_p0.mp3",
       "ch02_prologue_p1.mp3",
@@ -42,73 +42,73 @@
     "captions": [
       {
         "start": 0.0,
-        "end": 13.599,
+        "end": 13.917,
         "text": "Twenty-four years after that afternoon in Henderson, Tennessee, seventy primary source collections, federal censuses, land patents, pension ledgers, and family Bibles have answered that question."
       },
       {
-        "start": 13.599,
-        "end": 32.88,
-        "text": "They trace the shared ancestry of Jay and Linda Johnson's family, passed down to their sons Brent and Bryan and their children, across twelve generations and more than three hundred and fifty years, documenting one hundred and forty-six direct ancestors and nearly five hundred relatives."
+        "start": 13.917,
+        "end": 32.8,
+        "text": "They trace the shared ancestry of Jay and Linda Johnson's family, passed down to their sons Brent and Bryan and their children, across twelve generations and more than three hundred and fifty years, documenting one hundred and fifty direct ancestors and nearly five hundred relatives."
       },
       {
-        "start": 33.73,
-        "end": 43.928,
+        "start": 33.65,
+        "end": 43.848,
         "text": "Nearly every branch of the tree eventually converges on four neighboring counties in West Tennessee: Decatur, Henderson, McNairy, and Chester."
       },
       {
-        "start": 43.928,
-        "end": 61.49,
+        "start": 43.848,
+        "end": 61.41,
         "text": "Those frontier communities grew so closely knit that the tree records two cases of pedigree collapse, linking the family twice to seventeenth-century Huguenot immigrant Benois Brasseuir, and twice to Revolutionary War veterans Anthony Rains and Edmond Hays."
       },
       {
-        "start": 62.34,
-        "end": 77.18,
+        "start": 62.26,
+        "end": 77.343,
         "text": "While the Huguenot Brasseuir trail on the paternal Johnson line reaches all the way back to 1620s France, the other three main lines, and the Johnson surname itself, fade much closer to home in Southern frontier records."
       },
       {
-        "start": 77.18,
-        "end": 96.394,
-        "text": "The Johnson name stops in late-nineteenth-century Decatur County with William Johnson, born in 1878, who died young around 1905 and left his son Floyd orphaned, leaving the earlier English or Scottish Johnson branch unproven."
+        "start": 77.343,
+        "end": 100.592,
+        "text": "The Johnson name reaches back to antebellum Decatur County with William Johnson, born in Tennessee about 1817, through his son James \"Jim\" Johnson, born in 1852, and grandson William \"Bill\" Johnson, born in 1878, who died young around 1905 and left his son Floyd orphaned."
       },
       {
-        "start": 96.394,
-        "end": 108.497,
+        "start": 100.592,
+        "end": 113.108,
         "text": "On the paternal Evans line, the earliest proven Evans is Thomas Evans, born in North Carolina in 1797, before the paper trail disappears into sparse pre-1850 Carolina records."
       },
       {
-        "start": 108.497,
-        "end": 124.224,
+        "start": 113.108,
+        "end": 129.005,
         "text": "Deeper branches inside the Evans line reach Henry Rains in 1730s Caroline County, Virginia, and the Evans surname points to Welsh origins alongside English and Scots-Irish kin like Rains, Hays, and Graham."
       },
       {
-        "start": 124.224,
-        "end": 140.841,
+        "start": 129.005,
+        "end": 143.483,
         "text": "On the maternal Goodwin line, the Goodwin surname reaches back to Jesse W. Goodwin, born in Virginia about 1812, who married Sarah Bailey in Mississippi in 1836 and settled in Henderson County, Tennessee by 1850."
       },
       {
-        "start": 140.841,
-        "end": 153.783,
+        "start": 143.483,
+        "end": 159.559,
         "text": "Connected ancestors Robert Jarman and Mary Meade push that same line back to 1679 in Calvert County, Maryland, pointing to English and Welsh origins across Goodwin, Sewell, Jarman, and Meade."
       },
       {
-        "start": 153.783,
-        "end": 168.209,
+        "start": 159.559,
+        "end": 173.713,
         "text": "On the maternal Young line, the Young surname reaches back to Presley M. Young, born in South Carolina about 1821, who married Elizabeth Calvery in Tishomingo County, Mississippi in 1847."
       },
       {
-        "start": 168.209,
-        "end": 184.459,
+        "start": 173.713,
+        "end": 190.753,
         "text": "Alongside him, the Holley and Bennett branch reaches back to 1780 in Union County, North Carolina, while the maternal Echols branch reaches all the way back to John Echols in seventeenth-century Virginia."
       },
       {
-        "start": 184.459,
-        "end": 198.66,
+        "start": 190.753,
+        "end": 204.74,
         "text": "Remembered in an 1850 family history as an Englishman, Echols reflects the broader English and Scots-Irish migration from Britain that populated Virginia and the Carolinas alongside the French Huguenots."
       }
     ]
   },
   "ch03_colonial_md": {
-    "duration": 160.93,
+    "duration": 165.65,
     "parts": [
       "ch03_colonial_md_p0.mp3",
       "ch03_colonial_md_p1.mp3"
@@ -116,67 +116,72 @@
     "captions": [
       {
         "start": 0.0,
-        "end": 4.121,
+        "end": 4.064,
         "text": "The documented journey begins in seventeenth-century France."
       },
       {
-        "start": 4.121,
-        "end": 11.146,
+        "start": 4.064,
+        "end": 10.833,
         "text": "Around 1620, Benois Brasseuir was born into the French Huguenot Protestant minority."
       },
       {
-        "start": 11.146,
-        "end": 23.594,
+        "start": 10.833,
+        "end": 23.237,
         "text": "For generations, French Protestants had lived uneasily inside a Catholic kingdom, protected only by the 1598 Edict of Nantes and a handful of fortified refuge towns."
       },
       {
-        "start": 23.594,
-        "end": 39.945,
+        "start": 23.237,
+        "end": 39.295,
         "text": "In the 1620s, King Louis XIII and Cardinal Richelieu moved to crush those Protestant strongholds, starving out the coastal port of La Rochelle in a brutal fourteen-month siege that stripped Huguenots of their political protections."
       },
       {
-        "start": 39.945,
-        "end": 55.247,
+        "start": 39.295,
+        "end": 54.489,
         "text": "As royal pressure, restrictions on worship, and fears of forced conversion closed in across France, tens of thousands of Huguenot families fled abroad to England, the Dutch Republic, and the English colonies in North America."
       },
       {
-        "start": 55.247,
-        "end": 66.587,
-        "text": "By the 1640s, Benois and his wife Mary Richford had crossed the Atlantic to Nansemond County, Virginia, where their son Robert was born about 1646."
+        "start": 54.489,
+        "end": 63.596,
+        "text": "Huguenot genealogies place Benois and his wife Mary Richford in Kent, England, on the Isle of Thanet, before their Atlantic crossing."
       },
       {
-        "start": 66.587,
-        "end": 79.062,
+        "start": 63.596,
+        "end": 71.556,
+        "text": "By the 1640s, they had settled in Nansemond County, Virginia, where their son Robert was born about 1646."
+      },
+      {
+        "start": 71.556,
+        "end": 83.919,
         "text": "Around 1658, they moved north across the Potomac to Calvert County, Maryland, joining religious dissenters seeking shelter under Maryland's 1649 Act of Toleration."
       },
       {
-        "start": 79.062,
-        "end": 93.44,
+        "start": 83.919,
+        "end": 98.16,
         "text": "In December 1662, Governor Charles Calvert issued a proclamation of denization making the French-born family free citizens of Maryland, where Benois served as a county commissioner and justice of the peace."
       },
       {
-        "start": 94.29,
-        "end": 106.549,
+        "start": 99.01,
+        "end": 111.269,
         "text": "Beside the Brashears along the Chesapeake Bay lived four more ancestral families, rooted in Maryland for nearly ninety years, from the late 1650s into the 1740s."
       },
       {
-        "start": 106.549,
-        "end": 116.976,
+        "start": 111.269,
+        "end": 121.696,
         "text": "For three generations, these tidewater planters raised tobacco for export to England, farming Calvert, Anne Arundel, and Prince George's Counties."
       },
       {
-        "start": 116.976,
-        "end": 130.527,
+        "start": 121.696,
+        "end": 135.247,
         "text": "In 1659, Richard Tydings claimed fifty acres in Anne Arundel County after completing his term of indentured servitude, eventually building a five-hundred-acre estate on the Gunpowder River."
       },
       {
-        "start": 130.527,
-        "end": 143.431,
+        "start": 135.247,
+        "end": 148.151,
         "text": "His daughter Mary married Philip Dowell at Old Herring Creek Church in 1702, while Samuel Brashear married Ann Jones, daughter of Calvert County carpenter William Jones."
       },
       {
-        "start": 143.431,
-        "end": 160.93,
+        "start": 148.151,
+        "end": 165.65,
         "text": "Across the bay on Maryland's Eastern Shore lived the Nicks and Price families of Talbot County, along with Robert Jarman and Mary Meade, until depleted coastal tobacco soils finally pushed younger planter families southwest toward Virginia and Carolina."
       }
     ]
@@ -265,7 +270,7 @@
     ]
   },
   "ch06_frontier_1818": {
-    "duration": 117.01,
+    "duration": 126.45,
     "parts": [
       "ch06_frontier_1818_p0.mp3",
       "ch06_frontier_1818_p1.mp3"
@@ -293,22 +298,27 @@
       },
       {
         "start": 50.77,
-        "end": 70.092,
+        "end": 69.906,
         "text": "Two decades later, during the War of 1812, Sergeant Joseph Adkisson rode out of Roane County with the Second East Tennessee Volunteer Mounted Gunmen under Andrew Jackson, marching into Alabama for the Creek War campaign that culminated at Horseshoe Bend in March 1814."
       },
       {
-        "start": 70.092,
-        "end": 83.559,
+        "start": 69.906,
+        "end": 83.414,
         "text": "Then, on October 19, 1818, the Chickasaw Cession opened West Tennessee to settlement, and nearly every line in this archive converged on the same stretch of timber and bottomland."
       },
       {
-        "start": 83.559,
-        "end": 96.896,
+        "start": 83.414,
+        "end": 96.738,
         "text": "Fifteen-year-old John Bailey had already walked alone from South Carolina in 1817 with a rifle and hunting knife, living a full year with the Chickasaw near Reagan before the treaty was signed."
       },
       {
-        "start": 96.896,
-        "end": 117.01,
+        "start": 96.738,
+        "end": 106.712,
+        "text": "An older family tradition tells it by water, recalling that he floated down the Tennessee River on a raft and poled up the Beech River into Henderson County."
+      },
+      {
+        "start": 106.712,
+        "end": 126.45,
         "text": "Isaac and Samuel Brasher crossed the Tennessee River from Roane County, Jesse Hodges arrived via Wilson County, and around 1830 widowed Mary Polly Dowdy Creasy led her six children by covered wagon from Bedford County, Virginia, to help found Corinth Methodist Church in Decatur County."
       }
     ]

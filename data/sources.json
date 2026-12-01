@@ -1401,5 +1401,12 @@
     "abbr": "1890 Union Veterans Schedule and Civil War Pension Index",
     "title": "National Archives and Records Administration (NARA). 1890 U.S. Census Special Schedule of Surviving Union Veterans and Widows (M123) and General Index to Pension Files, 1861 to 1934 (T288). Digital images, FamilySearch.",
     "repositoryId": "R2"
+  },
+  "S71": {
+    "id": "S71",
+    "title": "National Archives and Records Administration (NARA). Compiled Service Records of Volunteer Union Soldiers Who Served in Organizations from the State of Tennessee (M395), Roll 65: 7th Cavalry, E–Hi. Digital images, FamilySearch (DGS 9043678).",
+    "author": "United States. War Department. Record and Pension Office",
+    "publisher": "National Archives and Records Administration / FamilySearch",
+    "abbr": "NARA M395, Roll 65 (7th Tennessee Cavalry)"
   }
 }

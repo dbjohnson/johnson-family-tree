@@ -884,6 +884,112 @@ export function removeMediaPersonTag(
   };
 }
 
+export interface PersonResearchLink {
+  url: string;
+  label: string;
+  provider: string;
+  contexts: string[];
+}
+
+function getLinkProvider(url: string): string {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./i, '').toLowerCase();
+    if (host.includes('familysearch.org')) return 'FamilySearch';
+    if (host.includes('ancestry.com')) return 'Ancestry';
+    if (host.includes('archives.gov')) return 'NARA';
+    if (host.includes('archive.org')) return 'Internet Archive';
+    if (host.includes('findagrave.com')) return 'Find a Grave';
+    if (host.includes('usgwarchives.net') || host.includes('tngenweb.org')) return 'USGenWeb';
+    if (host.includes('wikipedia.org')) return 'Wikipedia';
+    return host;
+  } catch {
+    return 'Web';
+  }
+}
+
+function isSafeHttpUrl(url?: string): url is string {
+  if (!url) return false;
+  try {
+    const parsed = new URL(url.trim());
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+export function getPersonResearchLinks(
+  data: FamilyTreeData,
+  personId: string,
+): PersonResearchLink[] {
+  const person = data.people[personId];
+  if (!person) return [];
+
+  const byUrl = new Map<string, PersonResearchLink>();
+
+  const addLink = (rawUrl: string | undefined, rawLabel: string | undefined, context: string) => {
+    if (!isSafeHttpUrl(rawUrl)) return;
+    const url = rawUrl.trim();
+    const key = url.replace(/\/+$/, '');
+    const provider = getLinkProvider(url);
+    const label = rawLabel?.trim() || `${provider} record`;
+    const existing = byUrl.get(key);
+    if (existing) {
+      if (!existing.contexts.includes(context)) {
+        existing.contexts.push(context);
+      }
+      if (label.length > existing.label.length && existing.label === `${provider} record`) {
+        existing.label = label;
+      }
+      return;
+    }
+    byUrl.set(key, {
+      url,
+      label,
+      provider,
+      contexts: [context],
+    });
+  };
+
+  const addFromCitations = (citations: Citation[] | undefined, context: string) => {
+    if (!citations) return;
+    for (const cit of citations) {
+      const srcLabel = data.sources[cit.sourceId]?.abbr || data.sources[cit.sourceId]?.title;
+      for (const wt of cit.webTags || []) {
+        addLink(wt.url, wt.name || srcLabel, context);
+      }
+    }
+  };
+
+  addFromCitations(person.citations, 'Research');
+  addFromCitations(person.nameCitations, 'Name');
+  addFromCitations(person.birth?.citations, 'Birth');
+  addFromCitations(person.death?.citations, 'Death');
+  addFromCitations(person.burial?.citations, 'Burial');
+  for (const r of person.residences) {
+    addFromCitations(r.citations, r.date ? `Residence (${r.date})` : 'Residence');
+  }
+  for (const ev of person.events) {
+    addFromCitations(ev.citations, ev.type || 'Event');
+  }
+  for (const fid of person.familyAsSpouseIds) {
+    const fam = data.families[fid];
+    if (fam?.marriage?.citations) {
+      addFromCitations(fam.marriage.citations, 'Marriage');
+    }
+  }
+  for (const entry of getAllMediaForPerson(data, personId)) {
+    if (entry.media.sourceUrl) {
+      addLink(
+        entry.media.sourceUrl,
+        entry.media.sourceLabel || entry.media.title,
+        entry.context || 'Media',
+      );
+    }
+  }
+
+  return [...byUrl.values()];
+}
+
 export function getMediaBacklinks(data: FamilyTreeData): Map<string, Person[]> {
   const map = new Map<string, Map<string, Person>>();
   const addLink = (mediaId: string, person: Person) => {
