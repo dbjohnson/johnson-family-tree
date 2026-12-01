@@ -38,8 +38,29 @@ test('seed GEDCOM is preserved in seeds/ and unpacked data/ matches media/', () 
   assert.ok(fs.existsSync(path.join(ROOT, 'seeds', 'Johnson.ged')));
   assert.equal(content.config.title, 'Johnson Family Tree');
   assert.equal(content.config.r2Bucket, 'johnson-family-tree');
-  assert.ok(Object.keys(data.people).length >= 490);
+  assert.ok(Object.keys(data.people).length >= 485);
   assert.ok(Object.keys(data.families).length >= 120);
+
+  // Every person in the archive should be connected to root person I1
+  const visited = new Set<string>(['I1']);
+  const queue = ['I1'];
+  while (queue.length > 0) {
+    const id = queue.shift()!;
+    const p = data.people[id];
+    if (!p) continue;
+    for (const fid of [...p.familyAsChildIds, ...p.familyAsSpouseIds]) {
+      const f = data.families[fid];
+      if (!f) continue;
+      for (const next of [f.husbandId, f.wifeId, ...f.childIds]) {
+        if (next && data.people[next] && !visited.has(next)) {
+          visited.add(next);
+          queue.push(next);
+        }
+      }
+    }
+  }
+  const disconnected = Object.keys(data.people).filter((id) => !visited.has(id));
+  assert.deepEqual(disconnected, [], `Expected 0 disconnected people, found: ${disconnected.join(', ')}`);
 
   for (const item of Object.values(data.media)) {
     if (!item.remoteUrl && item.file.startsWith('./media/')) {

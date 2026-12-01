@@ -1608,23 +1608,6 @@
       "place": "Columbus, Ohio, USA"
     }
   },
-  "F129": {
-    "id": "F129",
-    "husbandId": "I430",
-    "wifeId": "I431",
-    "childIds": [
-      "I34",
-      "I35",
-      "I36",
-      "I37",
-      "I38",
-      "I39"
-    ],
-    "marriage": {
-      "date": "ABT 1870",
-      "place": "Tennessee, USA"
-    }
-  },
   "F130": {
     "id": "F130",
     "husbandId": "I432",

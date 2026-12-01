@@ -774,44 +774,6 @@
     "sourceLabel": "Internet Archive: 1900 U.S. Census (T623 Roll 1566, Page n788)",
     "missing": false
   },
-  "M37": {
-    "id": "M37",
-    "file": "./media/4118965_00259.jpg",
-    "filename": "4118965_00259.jpg",
-    "format": "jpg",
-    "type": "PHOTO",
-    "title": "4118965_00259",
-    "sizeBytes": 1089652,
-    "originalPaths": [
-      "/Users/bryan/Documents/Johnson_media/4118965_00259.jpg"
-    ],
-    "remoteUrl": "https://iiif.archive.org/iiif/12thcensusofpopu1578unit$257/full/2400,/0/default.jpg",
-    "sourceUrl": "https://archive.org/details/12thcensusofpopu1578unit/page/n257/mode/1up",
-    "sourceLabel": "Internet Archive: 1900 U.S. Census (T623 Roll 1578, Page n257)",
-    "missing": false,
-    "highlights": [
-      {
-        "personIds": [
-          "I430",
-          "I431",
-          "I34",
-          "I35",
-          "I36",
-          "I37",
-          "I38",
-          "I39",
-          "I7"
-        ],
-        "label": "Ephraim H. & Missouri E. Creasy household",
-        "lineStart": 69,
-        "lineEnd": 78,
-        "yStartPct": 52.1,
-        "yEndPct": 65.8,
-        "xStartPct": 7.23,
-        "xEndPct": 92.77
-      }
-    ]
-  },
   "M38": {
     "id": "M38",
     "file": "./media/4118948_00259.jpg",
