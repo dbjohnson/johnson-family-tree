@@ -756,6 +756,83 @@
       "subtitle": "Great Britain and Ireland",
       "summary": "Origin of the English, Scottish, Welsh, and Ulster Scots colonists who settled colonial Maryland, Virginia, and the Carolinas."
     },
+    "Wales": {
+      "slug": "Wales",
+      "title": "Wales",
+      "kind": "location",
+      "subtitle": "Western Great Britain",
+      "summary": "Homeland of Welsh colonists who migrated to Maryland, Virginia, Pennsylvania, and the Carolinas in the 17th and 18th centuries, bringing patronymic surnames such as Evans, Jones, Price, Edwards, and Morgan."
+    },
+    "Scotland": {
+      "slug": "Scotland",
+      "title": "Scotland",
+      "kind": "location",
+      "subtitle": "Northern Great Britain",
+      "summary": "Origin of Lowland and Highland Scottish emigrants who moved to Ulster and directly to the North American colonies, settling heavily in the Carolina Piedmont and Cape Fear valley."
+    },
+    "Ulster": {
+      "slug": "Ulster",
+      "title": "Ulster",
+      "kind": "location",
+      "subtitle": "Northern province of Ireland",
+      "summary": "Northern Irish province settled heavily by Scottish and northern English Protestants in the 17th century, later the main departure region for 18th-century Scots-Irish migration to America."
+    },
+    "Plantation_of_Ulster": {
+      "slug": "Plantation_of_Ulster",
+      "title": "Plantation of Ulster",
+      "kind": "event",
+      "subtitle": "Early 17th-century colonization of northern Ireland",
+      "summary": "Crown-sponsored settlement of Scottish and English Protestants in Ulster during the early 1600s; later rent hikes, trade limits, and religious restrictions pushed hundreds of thousands of their descendants to North America."
+    },
+    "Scotch-Irish_Americans": {
+      "slug": "Scotch-Irish_Americans",
+      "title": "Ulster Scots (Scots-Irish)",
+      "kind": "event",
+      "subtitle": "18th-century backcountry migration wave",
+      "summary": "Presbyterian emigrants from Ulster and the Scottish-English borderlands who arrived in North America between 1717 and 1775, moving southwest down the Great Wagon Road into the Virginia and Carolina backcountry."
+    },
+    "Chesapeake_Colonies": {
+      "slug": "Chesapeake_Colonies",
+      "title": "Chesapeake Colonies",
+      "kind": "location",
+      "subtitle": "Colonial Virginia and Maryland",
+      "summary": "English tobacco colonies surrounding Chesapeake Bay, settled heavily in the 17th century by English planters, indentured servants, and smaller pockets of Welsh and French Huguenot colonists."
+    },
+    "Welsh_Tract": {
+      "slug": "Welsh_Tract",
+      "title": "Welsh Tract",
+      "kind": "location",
+      "subtitle": "Colonial Pennsylvania and Delaware",
+      "summary": "Area west of Philadelphia granted to Welsh Quaker and Baptist settlers in the 1680s; later generations moved south into Maryland, Virginia, and the Carolinas."
+    },
+    "Cape_Fear_River": {
+      "slug": "Cape_Fear_River",
+      "title": "Cape Fear River",
+      "kind": "location",
+      "subtitle": "Southeastern North Carolina",
+      "summary": "Major North Carolina coastal plain river valley that carried English, Welsh, and Highland Scottish settlers inland during the 18th century."
+    },
+    "Shenandoah_Valley": {
+      "slug": "Shenandoah_Valley",
+      "title": "Shenandoah Valley",
+      "kind": "location",
+      "subtitle": "Great Valley of Virginia",
+      "summary": "Fertile valley between the Blue Ridge and Allegheny Mountains that carried Great Wagon Road traffic south from Pennsylvania and Maryland toward the Carolina Piedmont."
+    },
+    "Piedmont_(United_States)": {
+      "slug": "Piedmont_(United_States)",
+      "title": "Piedmont",
+      "kind": "location",
+      "subtitle": "Upland plateau between the Coastal Plain and Blue Ridge",
+      "summary": "Rolling upland region of Virginia and the Carolinas where Tidewater English and Huguenot migrants met incoming Scots-Irish and Welsh backcountry settlers in the mid-18th century."
+    },
+    "Baptists": {
+      "slug": "Baptists",
+      "title": "Baptists",
+      "kind": "event",
+      "subtitle": "Protestant Christian tradition",
+      "summary": "Dissenting Protestant movement emphasizing believer's baptism and local congregational autonomy; Welsh and English Baptist churches expanded rapidly across the Virginia and Carolina backcountry in the 18th century."
+    },
     "Isle_of_Thanet": {
       "slug": "Isle_of_Thanet",
       "title": "Isle of Thanet",

@@ -26,9 +26,9 @@
     },
     "rev_pension_1831": {
       "id": "rev_pension_1831",
-      "tag": "PRIMARY SOURCE · 1831 NORTH CAROLINA PENSION ROLL",
+      "tag": "PRIMARY SOURCE · 1835 NORTH CAROLINA PENSION ROLL",
       "title": "Edmond Hays and Anthony Rains (Randolph County, Page 453)",
-      "caption": "Listed six lines apart on the 1831 North Carolina Revolutionary Pension Roll: Edmond Hays (South Carolina Militia, $75.00) and Anthony Rains (North Carolina Continental Line, $79.98).",
+      "caption": "Separated by six names on the 1835 North Carolina Revolutionary Pension Roll (pensions commencing March 4, 1831): Edmond Hays (South Carolina Militia, $75.00) appears seven lines above Anthony Rains (North Carolina Continental Line, $79.98).",
       "subjectPersonIds": [
         "I195",
         "I197"
@@ -42,8 +42,8 @@
         {
           "file": "./media/history-docs/rev_pension_1831.jpg",
           "mediaId": "M129",
-          "label": "1831 North Carolina Revolutionary Pension Roll",
-          "alt": "1831 North Carolina Revolutionary Pension Roll highlighting Edmond Hays and Anthony Rains under Randolph County",
+          "label": "1835 North Carolina Revolutionary Pension Roll",
+          "alt": "1835 North Carolina Revolutionary Pension Roll highlighting Edmond Hays and Anthony Rains under Randolph County",
           "layout": "wide"
         }
       ]
@@ -75,7 +75,7 @@
       "id": "roane_brashear_graves",
       "tag": "EAST TENNESSEE · AUGUST 11, 1794",
       "title": "Brashear Cemetery and Robert Samuel Brashear Headstone (Roane County)",
-      "caption": "Sugar Grove Valley cemetery along Poplar Creek and the Clinch River, where Robert Samuel Brashear (born May 20, 1731) and his family became the first documented white settlers of Roane County.",
+      "caption": "Sugar Grove Valley cemetery along Poplar Creek and the Clinch River, where Robert Samuel Brashear (born August 20, 1731) and his family became the first documented white settlers of Roane County.",
       "subjectPersonIds": [
         "I118"
       ],
@@ -95,8 +95,8 @@
         {
           "file": "./media/history-docs/roane_headstone.jpg",
           "mediaId": "M221",
-          "label": "Robert S. Brashears Headstone (Born May 20, 1731)",
-          "alt": "Hand-carved headstone of Robert S. Brashears in Roane County, Tennessee reading Born May 20, 1731"
+          "label": "Robert Samuel Brashear Headstone (Born August 20, 1731)",
+          "alt": "Hand-carved headstone of Robert S. Brashears in Roane County, Tennessee reading Born Aug 20, 1731"
         }
       ]
     },
@@ -178,8 +178,8 @@
     "wiley_portrait_headstone": {
       "id": "wiley_portrait_headstone",
       "tag": "PORTRAIT & ANDERSONVILLE NATIONAL CEMETERY · GRAVE 848",
-      "title": "Sergeant Wiley Evans (c. 1830 to May 3, 1864)",
-      "caption": "Antique c. 1860s cased portrait of Sergeant Wiley Evans (Company C, 7th Tennessee Volunteer Cavalry, USA) beside his marble headstone at Andersonville National Cemetery, Sumter County, Georgia.",
+      "title": "Sergeant Wiley Evans (about 1830 to May 3, 1864)",
+      "caption": "Antique about 1860s cased portrait of Sergeant Wiley Evans (Company C, 7th Tennessee Volunteer Cavalry, USA) beside his marble headstone at Andersonville National Cemetery, Sumter County, Georgia.",
       "subjectPersonIds": [
         "I87"
       ],
@@ -193,7 +193,7 @@
         {
           "file": "./media/history-docs/wiley_portrait.jpg",
           "mediaId": "M312",
-          "label": "Wiley Evans (Antique Portrait, c. 1860-1864)",
+          "label": "Wiley Evans (Antique Portrait, about 1860 to 1864)",
           "alt": "Antique cased portrait photograph of Sergeant Wiley Evans, Company C, 7th Tennessee Cavalry"
         },
         {
@@ -220,7 +220,7 @@
         {
           "file": "./media/history-docs/wiley_pow_record.jpg",
           "mediaId": "M218",
-          "label": "NARA M395 War Department Notations & Andersonville POW Memorandum",
+          "label": "NARA M395 War Department Notations and Andersonville POW Memorandum",
           "alt": "Original handwritten War Department notations and Andersonville Prisoner of War Memorandum for Wiley Evans, Company C, 7th Tennessee Cavalry, Grave 848",
           "layout": "medium"
         }
@@ -253,9 +253,10 @@
       "id": "direct_tax_1862",
       "tag": "PRIMARY SOURCE · 1862 U.S. DIRECT TAX COMMISSION",
       "title": "District 1, Decatur County, Tennessee Wartime Assessment",
-      "caption": "Federal wartime assessment highlighting Absalom Adkisson (200 acres, $500 valuation) and Samuel Brasher Sr. (555 acres, $1,200 valuation, $4.20 tax plus $2.10 penalty).",
+      "caption": "Federal wartime assessment highlighting Absalom Adkisson (200 acres, $800 valuation) and Samuel Brasher Sr. (555 acres, $1,200 valuation, $4.20 tax plus $2.10 penalty).",
       "subjectPersonIds": [
-        "I110"
+        "I110",
+        "I273"
       ],
       "requiredAnyIds": [
         "I110",
@@ -275,7 +276,7 @@
       "id": "bailey_obits",
       "tag": "HENDERSON COUNTY, TENNESSEE · 1918 & 1928",
       "title": "Parthenia Dorothea Stewart and Robert Tillman Bailey Obituaries",
-      "caption": "The Lexington Progress obituaries recording their 62-year marriage near Reagan, their 70 years in the same home, and their non-sectarian \"universal faith.\"",
+      "caption": "The Lexington Progress obituaries recording their 61-year marriage near Reagan (recalled as 62 in his obituary), Robert's 70 years in the same home, and their non-sectarian \"universal faith.\"",
       "subjectPersonIds": [
         "I130",
         "I131"
@@ -322,8 +323,8 @@
     "decatur_album": {
       "id": "decatur_album",
       "tag": "DECATUR COUNTY, TENNESSEE · FAMILY ARCHIVE",
-      "title": "Creasy, Johnson, and Evans Album and Postcard Birth Record",
-      "caption": "Preserved West Tennessee photographs of O.C. Johnson and Lucille Evans (1939 to 1940) alongside the handwritten birth and marriage record of Floyd Johnson and Maynard Creasy.",
+      "title": "O.C. Johnson and Lucille Evans · 1939 to 1940 Courtship Album",
+      "caption": "Courtship and newlywed photographs of O.C. Johnson and Lucille Evans (1939 to 1940, married January 3, 1940) alongside the handwritten birth and marriage record of Floyd Johnson and Maynard Creasy.",
       "subjectPersonIds": [
         "I4",
         "I5",
@@ -342,6 +343,37 @@
           "label": "Decatur County Family Album and Postcard Record",
           "alt": "Decatur County family album page with photographs of O.C. Johnson and Lucille Evans and handwritten family birth dates on the back of a postcard",
           "layout": "medium"
+        }
+      ]
+    },
+    "wwi_draft_cards": {
+      "id": "wwi_draft_cards",
+      "tag": "WORLD WAR I · 1917 TO 1918 SELECTIVE SERVICE",
+      "title": "All Four Great-Grandfathers' WWI Draft Registration Cards",
+      "caption": "Hand-signed 1917 and 1918 Selective Service registration cards for Floyd Johnson (Decatur County), Clint Columbus Evans (Decatur County), Robert Taylor Goodwin (Chester County), and Hugh Calvin Young (McNairy County).",
+      "subjectPersonIds": [
+        "I6",
+        "I8",
+        "I11",
+        "I13"
+      ],
+      "requiredAnyIds": [
+        "I6",
+        "I8",
+        "I11",
+        "I13",
+        "M8",
+        "M14",
+        "M27",
+        "M354"
+      ],
+      "items": [
+        {
+          "file": "./media/history-docs/wwi_draft_cards.jpg",
+          "mediaId": "M354",
+          "label": "1917 to 1918 WWI Draft Registration Cards (All Four Grandparent Lines)",
+          "alt": "Four World War I Selective Service draft registration cards for Floyd Johnson, Clint Columbus Evans, Robert Taylor Goodwin, and Hugh Calvin Young",
+          "layout": "wide"
         }
       ]
     }
@@ -440,10 +472,23 @@
       ]
     },
     {
-      "pattern": "reconstruction to the modern era|recent generations",
+      "pattern": "late-nineteenth-century west tennessee",
       "flags": "i",
       "plateIds": [
-        "goodwin_census_1920",
+        "goodwin_census_1920"
+      ]
+    },
+    {
+      "pattern": "world war i draft registrations",
+      "flags": "i",
+      "plateIds": [
+        "wwi_draft_cards"
+      ]
+    },
+    {
+      "pattern": "mid-century west tennessee",
+      "flags": "i",
+      "plateIds": [
         "decatur_album"
       ]
     }

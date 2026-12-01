@@ -13,7 +13,7 @@
     <text x="1004" y="46" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">NAMED AFTER &amp; CONTEXT</text>
     <line x1="30" y1="64" x2="1690" y2="64" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.2"/>
 
-    <text x="30" y="104" font-family="Noto Sans" font-size="18" font-weight="700" fill="#D5BA82">c. 1793</text>
+    <text x="30" y="104" font-family="Noto Sans" font-size="18" font-weight="700" fill="#D5BA82">~1793</text>
     <g transform="translate(134, 85)">
     <rect x="0" y="0" width="196" height="24" rx="12" fill="#3A2C16" stroke="#E5B75B" stroke-width="1.2"/>
     <circle cx="12" cy="12" r="3.5" fill="#E5B75B"/>
@@ -33,7 +33,7 @@
     <circle cx="12" cy="12" r="3.5" fill="#E38472"/>
     <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#FCD5CD">MATERNAL · YOUNG</text>
   </g>
-    <text x="352" y="170" font-family="Liberation Serif" font-size="21" font-weight="700" fill="#FAF6EE">Marquis D. L. Hodges</text>
+    <text x="352" y="170" font-family="Liberation Serif" font-size="21" font-weight="700" fill="#FAF6EE">Marguis D. L. Hodges</text>
     <g transform="translate(804, 149)">
       <rect x="0" y="0" width="170" height="28" rx="6" fill="#2B271E" stroke="#C9B382" stroke-opacity="0.85" stroke-width="1.2"/>
       <text x="85" y="19" text-anchor="middle" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="0.8" fill="#E8D8B0">Revolutionary</text>
@@ -108,7 +108,7 @@
     <circle cx="12" cy="12" r="3.5" fill="#E5B75B"/>
     <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#FCE5B2">MATERNAL · GOODWIN</text>
   </g>
-    <text x="352" y="500" font-family="Liberation Serif" font-size="21" font-weight="700" fill="#FAF6EE">Marquis L. Goodwin &amp; Frederick L. Smith</text>
+    <text x="352" y="500" font-family="Liberation Serif" font-size="21" font-weight="700" fill="#FAF6EE">Marcus L. Goodwin &amp; Frederick L. Smith</text>
     <g transform="translate(804, 479)">
       <rect x="0" y="0" width="170" height="28" rx="6" fill="#2B271E" stroke="#C9B382" stroke-opacity="0.85" stroke-width="1.2"/>
       <text x="85" y="19" text-anchor="middle" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="0.8" fill="#E8D8B0">Revolutionary</text>
@@ -130,7 +130,7 @@
     <text x="1004" y="566" font-family="Noto Sans" font-size="17.5" fill="#E2DCD0">Ulysses S. Grant &amp; William T. Sherman · Civil War Unionists</text>
     <line x1="30" y1="592" x2="1690" y2="592" stroke="#C9B382" stroke-opacity="0.16" stroke-width="1"/>
 
-    <text x="30" y="632" font-family="Noto Sans" font-size="18" font-weight="700" fill="#D5BA82">c. 1921</text>
+    <text x="30" y="632" font-family="Noto Sans" font-size="18" font-weight="700" fill="#D5BA82">~1921</text>
     <g transform="translate(134, 613)">
     <rect x="0" y="0" width="196" height="24" rx="12" fill="#3A2C16" stroke="#E5B75B" stroke-width="1.2"/>
     <circle cx="12" cy="12" r="3.5" fill="#E5B75B"/>

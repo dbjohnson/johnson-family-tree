@@ -220,7 +220,6 @@ async function main() {
       sizeBytes: portraitBytes,
       missing: false,
       iconFile: iconRel,
-      sourceUrl: `${BASE}/people/${encodeURIComponent(match.exifName)}`,
       sourceLabel: `Family Photo Library: ${match.exifName}`,
     };
 

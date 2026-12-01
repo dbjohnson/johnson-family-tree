@@ -2976,7 +2976,6 @@
     "sizeBytes": 609158,
     "missing": false,
     "iconFile": "./media/icons/I1-face.jpg",
-    "sourceUrl": "https://nas.tail54747.ts.net:8670/people/Bryan",
     "sourceLabel": "Family Photo Library: Bryan"
   },
   "M191": {
@@ -2990,7 +2989,6 @@
     "sizeBytes": 847706,
     "missing": false,
     "iconFile": "./media/icons/I333-face.jpg",
-    "sourceUrl": "https://nas.tail54747.ts.net:8670/people/Susan",
     "sourceLabel": "Family Photo Library: Susan"
   },
   "M192": {
@@ -3004,7 +3002,6 @@
     "sizeBytes": 799714,
     "missing": false,
     "iconFile": "./media/icons/I335-face.jpg",
-    "sourceUrl": "https://nas.tail54747.ts.net:8670/people/Clara",
     "sourceLabel": "Family Photo Library: Clara"
   },
   "M193": {
@@ -3018,7 +3015,6 @@
     "sizeBytes": 702880,
     "missing": false,
     "iconFile": "./media/icons/I336-face.jpg",
-    "sourceUrl": "https://nas.tail54747.ts.net:8670/people/Lucy",
     "sourceLabel": "Family Photo Library: Lucy"
   },
   "M194": {
@@ -3032,7 +3028,6 @@
     "sizeBytes": 920601,
     "missing": false,
     "iconFile": "./media/icons/I424-face.jpg",
-    "sourceUrl": "https://nas.tail54747.ts.net:8670/people/Jane",
     "sourceLabel": "Family Photo Library: Jane"
   },
   "M195": {
@@ -3046,7 +3041,6 @@
     "sizeBytes": 489684,
     "missing": false,
     "iconFile": "./media/icons/I2-face.jpg",
-    "sourceUrl": "https://nas.tail54747.ts.net:8670/people/Jay",
     "sourceLabel": "Family Photo Library: Jay"
   },
   "M196": {
@@ -3060,7 +3054,6 @@
     "sizeBytes": 519136,
     "missing": false,
     "iconFile": "./media/icons/I3-face.jpg",
-    "sourceUrl": "https://nas.tail54747.ts.net:8670/people/Linda",
     "sourceLabel": "Family Photo Library: Linda"
   },
   "M197": {
@@ -3074,7 +3067,6 @@
     "sizeBytes": 427924,
     "missing": false,
     "iconFile": "./media/icons/I10-face.jpg",
-    "sourceUrl": "https://nas.tail54747.ts.net:8670/people/Maye",
     "sourceLabel": "Family Photo Library: Maye"
   },
   "M198": {
@@ -3088,7 +3080,6 @@
     "sizeBytes": 506815,
     "missing": false,
     "iconFile": "./media/icons/I337-face.jpg",
-    "sourceUrl": "https://nas.tail54747.ts.net:8670/people/Aunt%20Paulette",
     "sourceLabel": "Family Photo Library: Aunt Paulette"
   },
   "M199": {
@@ -3102,7 +3093,6 @@
     "sizeBytes": 557229,
     "missing": false,
     "iconFile": "./media/icons/I334-face.jpg",
-    "sourceUrl": "https://nas.tail54747.ts.net:8670/people/Brent",
     "sourceLabel": "Family Photo Library: Brent"
   },
   "M200": {
@@ -3116,7 +3106,6 @@
     "sizeBytes": 415839,
     "missing": false,
     "iconFile": "./media/icons/I393-face.jpg",
-    "sourceUrl": "https://nas.tail54747.ts.net:8670/people/Tori",
     "sourceLabel": "Family Photo Library: Tori"
   },
   "M201": {
@@ -3130,7 +3119,6 @@
     "sizeBytes": 1156939,
     "missing": false,
     "iconFile": "./media/icons/I394-face.jpg",
-    "sourceUrl": "https://nas.tail54747.ts.net:8670/people/Casey",
     "sourceLabel": "Family Photo Library: Casey"
   },
   "M202": {
@@ -3144,7 +3132,6 @@
     "sizeBytes": 564882,
     "missing": false,
     "iconFile": "./media/icons/I395-face.jpg",
-    "sourceUrl": "https://nas.tail54747.ts.net:8670/people/Sarah",
     "sourceLabel": "Family Photo Library: Sarah"
   },
   "M203": {
@@ -3158,7 +3145,6 @@
     "sizeBytes": 615978,
     "missing": false,
     "iconFile": "./media/icons/I396-face.jpg",
-    "sourceUrl": "https://nas.tail54747.ts.net:8670/people/Maia",
     "sourceLabel": "Family Photo Library: Maia"
   },
   "M204": {
@@ -3172,7 +3158,6 @@
     "sizeBytes": 534307,
     "missing": false,
     "iconFile": "./media/icons/I397-face.jpg",
-    "sourceUrl": "https://nas.tail54747.ts.net:8670/people/Lil%20Jay",
     "sourceLabel": "Family Photo Library: Lil Jay"
   },
   "M205": {
@@ -3186,7 +3171,6 @@
     "sizeBytes": 900747,
     "missing": false,
     "iconFile": "./media/icons/I429-face.jpg",
-    "sourceUrl": "https://nas.tail54747.ts.net:8670/people/Reid",
     "sourceLabel": "Family Photo Library: Reid"
   },
   "M206": {
@@ -3243,13 +3227,7 @@
     "format": "jpg",
     "type": "PHOTO",
     "title": "IMG_6983",
-    "sizeBytes": 3652530,
-    "iconCrop": {
-      "x": 22.62,
-      "y": 32.62,
-      "zoom": 2.1,
-      "aspect": 1.2568
-    }
+    "sizeBytes": 3652530
   },
   "M212": {
     "id": "M212",
@@ -3325,7 +3303,7 @@
     "type": "PHOTO",
     "title": "NARA M395 War Department & Andersonville POW Cards: Wiley Evans (Co. C, 7th Tennessee Cavalry)",
     "date": "1864-1875",
-    "note": "Composite of three original handwritten War Department cards from NARA Microfilm M395, Roll 65 (7th Tennessee Cavalry, E–Hi, FamilySearch DGS 9043678): Image 290 (July 15, 1875 notation: horse & equipments captured by surrender at Union City, Tenn., March 24, 1864; ark:/61903/3:1:3QHN-T3YX-BB4P), Image 291 (Jan. 24, 1870 notation: died while a prisoner of war at Andersonville, Ga., May 3, 1864; ark:/61903/3:1:3QHN-G3YX-BBX7), and Image 294 (Prisoner of War Memorandum: W./Wiley Evans, Co. C, 7th Tenn. Cav., admitted to hospital and died May 3, 1864 of pneumonia, Grave 848; ark:/61903/3:1:3QHN-R3YX-BYHW).",
+    "note": "Composite of three original handwritten War Department cards from NARA Microfilm M395, Roll 65 (7th Tennessee Cavalry, E\u2013Hi, FamilySearch DGS 9043678): Image 290 (July 15, 1875 notation: horse & equipments captured by surrender at Union City, Tenn., March 24, 1864; ark:/61903/3:1:3QHN-T3YX-BB4P), Image 291 (Jan. 24, 1870 notation: died while a prisoner of war at Andersonville, Ga., May 3, 1864; ark:/61903/3:1:3QHN-G3YX-BBX7), and Image 294 (Prisoner of War Memorandum: W./Wiley Evans, Co. C, 7th Tenn. Cav., admitted to hospital and died May 3, 1864 of pneumonia, Grave 848; ark:/61903/3:1:3QHN-R3YX-BYHW).",
     "sizeBytes": 1687475
   },
   "M219": {
@@ -4716,5 +4694,926 @@
     "sizeBytes": 6147,
     "sourceUrl": "https://www.tngenweb.org/records/chester/cemeteries/donahue/bailey.htm",
     "sourceLabel": "Bailey Cemetery, Chester County, Tennessee (TNGenWeb)"
+  },
+  "M327": {
+    "id": "M327",
+    "file": "./media/Paulette, Maye, and Linda Goodwin - 00001046.jpg",
+    "filename": "Paulette, Maye, and Linda Goodwin - 00001046.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Paulette, Maye, and Linda Goodwin",
+    "note": "Left to right: Paulette Goodwin, Ruby Maye Young (Goodwin), and Linda Evonne Goodwin. Photo scan from Basement Box 2 (00001046.jpg).",
+    "sizeBytes": 1585941,
+    "missing": false,
+    "originalPaths": [
+      "/photo/photo_scans/Basement Box 2/00001046.jpg"
+    ],
+    "sourceLabel": "Family Photo Library: Basement Box 2 (00001046.jpg)",
+    "tags": [
+      {
+        "id": "T1",
+        "xPct": 27.81,
+        "yPct": 51.32,
+        "personId": "I337",
+        "label": "Paulette Goodwin"
+      },
+      {
+        "id": "T2",
+        "xPct": 50.85,
+        "yPct": 51.35,
+        "personId": "I10",
+        "label": "Ruby Maye Young"
+      },
+      {
+        "id": "T3",
+        "xPct": 75.97,
+        "yPct": 49.94,
+        "personId": "I3",
+        "label": "Linda Evonne Goodwin"
+      }
+    ]
+  },
+  "M328": {
+    "id": "M328",
+    "file": "./media/Kevin, Loretta, Paulette, and Roy Watson - 00001056.jpg",
+    "filename": "Kevin, Loretta, Paulette, and Roy Watson - 00001056.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Kevin, Loretta, Paulette, and Roy Watson",
+    "note": "Left to right: Kevin Roy Watson, Loretta Lynn Watson, Paulette Goodwin (Watson), and Roy Allen Watson. Photo scan from Basement Box 2 (00001056.jpg).",
+    "sizeBytes": 1857776,
+    "missing": false,
+    "originalPaths": [
+      "/photo/photo_scans/Basement Box 2/00001056.jpg"
+    ],
+    "sourceLabel": "Family Photo Library: Basement Box 2 (00001056.jpg)",
+    "tags": [
+      {
+        "id": "T1",
+        "xPct": 30.29,
+        "yPct": 51.66,
+        "personId": "I400",
+        "label": "Kevin Roy Watson"
+      },
+      {
+        "id": "T2",
+        "xPct": 45.86,
+        "yPct": 55.98,
+        "personId": "I399",
+        "label": "Loretta Lynn Watson"
+      },
+      {
+        "id": "T3",
+        "xPct": 59.54,
+        "yPct": 54.89,
+        "personId": "I337",
+        "label": "Paulette Goodwin"
+      },
+      {
+        "id": "T4",
+        "xPct": 74.65,
+        "yPct": 50.45,
+        "personId": "I398",
+        "label": "Roy Allen Watson"
+      }
+    ]
+  },
+  "M329": {
+    "id": "M329",
+    "file": "./media/Johnson Family Reunion - P1010037.jpg",
+    "filename": "Johnson Family Reunion - P1010037.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Johnson Family Reunion (c. 2000)",
+    "date": "ABT 2000",
+    "note": "Extended Johnson family group photo on the back deck with Lucille Evans Johnson, Lou Nell Johnson, Jay and Linda Johnson, Ricky and Brenda Johnson, Brent and Tori Johnson (with Sarah, Casey, and baby Maia), David Bryan Johnson, and extended family.",
+    "sizeBytes": 380635,
+    "missing": false,
+    "originalPaths": [
+      "/photo/misc/P1010037.JPG"
+    ],
+    "sourceLabel": "Family Photo Library: /photo/misc/P1010037.JPG",
+    "tags": [
+      {
+        "id": "T1",
+        "xPct": 23,
+        "yPct": 55.2,
+        "personId": "I396",
+        "label": "Maia Elizabeth Johnson"
+      },
+      {
+        "id": "T2",
+        "xPct": 24.22,
+        "yPct": 48.97,
+        "personId": "I393",
+        "label": "Tori Sateren"
+      },
+      {
+        "id": "T3",
+        "xPct": 31.32,
+        "yPct": 49.75,
+        "personId": "I334",
+        "label": "Brent Paul Johnson"
+      },
+      {
+        "id": "T4",
+        "xPct": 38.69,
+        "yPct": 52.21,
+        "personId": "I395",
+        "label": "Sarah Michelle Johnson"
+      },
+      {
+        "id": "T5",
+        "xPct": 41.49,
+        "yPct": 30.15,
+        "personId": "I374",
+        "label": "Lou Nell Johnson"
+      },
+      {
+        "id": "T6",
+        "xPct": 45.23,
+        "yPct": 50.92,
+        "personId": "I394",
+        "label": "Casey Allen Johnson"
+      },
+      {
+        "id": "T7",
+        "xPct": 46.5,
+        "yPct": 27.6,
+        "personId": "I1",
+        "label": "David Bryan Johnson"
+      },
+      {
+        "id": "T8",
+        "xPct": 50.93,
+        "yPct": 41.17,
+        "personId": "I3",
+        "label": "Linda Evonne Goodwin"
+      },
+      {
+        "id": "T9",
+        "xPct": 52.8,
+        "yPct": 50.18,
+        "personId": "I2",
+        "label": "Jay Wolbert Johnson"
+      },
+      {
+        "id": "T10",
+        "xPct": 62.44,
+        "yPct": 39.19,
+        "personId": "I5",
+        "label": "Lucille Evans"
+      },
+      {
+        "id": "T11",
+        "xPct": 64.37,
+        "yPct": 48.59,
+        "personId": "I375",
+        "label": "Ricky Darryl Johnson"
+      },
+      {
+        "id": "T12",
+        "xPct": 73.72,
+        "yPct": 29.66,
+        "personId": "I452",
+        "label": "Brenda Barham"
+      }
+    ]
+  },
+  "M330": {
+    "id": "M330",
+    "file": "./media/granny.png",
+    "filename": "granny.png",
+    "format": "png",
+    "type": "PHOTO",
+    "title": "Granny Zada Goodwin with Great-Grandchildren (Dec 1979)",
+    "date": "DEC 1979",
+    "note": "Zada M. Smith (Goodwin) seated by the stove with great-grandchildren Kevin Roy Watson, Loretta Lynn Watson, Brent Paul Johnson, and David Bryan Johnson on her lap. December 1979.",
+    "sizeBytes": 1923458,
+    "missing": false,
+    "originalPaths": [
+      "/photo/misc/scans/Bryan/grannyandfamily.bmp"
+    ],
+    "sourceLabel": "Family Photo Library: misc/scans/Bryan/grannyandfamily.bmp",
+    "tags": [
+      {
+        "id": "T1",
+        "xPct": 44.5,
+        "yPct": 10.2,
+        "personId": "I400",
+        "label": "Kevin Roy Watson"
+      },
+      {
+        "id": "T2",
+        "xPct": 68,
+        "yPct": 12.2,
+        "personId": "I399",
+        "label": "Loretta Lynn Watson"
+      },
+      {
+        "id": "T3",
+        "xPct": 91,
+        "yPct": 9.2,
+        "personId": "I334",
+        "label": "Brent Paul Johnson"
+      },
+      {
+        "id": "T4",
+        "xPct": 77.5,
+        "yPct": 35,
+        "personId": "I1",
+        "label": "David Bryan Johnson"
+      },
+      {
+        "id": "T5",
+        "xPct": 69.2,
+        "yPct": 27.3,
+        "personId": "I12",
+        "label": "Zada M Smith"
+      }
+    ]
+  },
+  "M331": {
+    "id": "M331",
+    "file": "./media/Jay and Linda Johnson Wedding - Save0019.jpg",
+    "filename": "Jay and Linda Johnson Wedding - Save0019.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Jay Johnson and Linda Goodwin Wedding (1964)",
+    "date": "15 OCT 1964",
+    "note": "Jay Johnson and Linda Evonne Goodwin cutting their wedding cake on October 15, 1964 in Henderson County, Tennessee.",
+    "sizeBytes": 180457,
+    "missing": false,
+    "originalPaths": [
+      "/photo/misc/scans/Save0019.BMP"
+    ],
+    "sourceLabel": "Family Photo Library: misc/scans/Save0019.BMP"
+  },
+  "M332": {
+    "id": "M332",
+    "file": "./media/Brent and Baby Bryan Johnson - 1.jpg",
+    "filename": "Brent and Baby Bryan Johnson - 1.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Brent Holding Baby Bryan Johnson (1974)",
+    "date": "1974",
+    "note": "Five-year-old Brent Paul Johnson holding his baby brother David Bryan Johnson.",
+    "sizeBytes": 171671,
+    "missing": false,
+    "originalPaths": [
+      "/photo/misc/scans/Bryan/1.bmp"
+    ],
+    "sourceLabel": "Family Photo Library: misc/scans/Bryan/1.bmp"
+  },
+  "M333": {
+    "id": "M333",
+    "file": "./media/Jay and Linda Johnson - Save0038.jpg",
+    "filename": "Jay and Linda Johnson - Save0038.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Jay and Linda Johnson (1970s)",
+    "date": "ABT 1978",
+    "note": "Linda Evonne Goodwin and Jay Johnson seated together in the 1970s.",
+    "sizeBytes": 206200,
+    "missing": false,
+    "originalPaths": [
+      "/photo/misc/scans/Save0038.BMP"
+    ],
+    "sourceLabel": "Family Photo Library: misc/scans/Save0038.BMP"
+  },
+  "M334": {
+    "id": "M334",
+    "file": "./media/Jay, Linda, Brent, and Bryan Johnson - Save0039.jpg",
+    "filename": "Jay, Linda, Brent, and Bryan Johnson - Save0039.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Jay, Linda, Brent, and Bryan Johnson by the Pond (c. 1979)",
+    "date": "ABT 1979",
+    "note": "Left to right: David Bryan Johnson, Brent Paul Johnson, Linda Evonne Goodwin, and Jay Johnson in Columbus, Ohio.",
+    "sizeBytes": 186968,
+    "missing": false,
+    "originalPaths": [
+      "/photo/misc/scans/Save0039.BMP"
+    ],
+    "sourceLabel": "Family Photo Library: misc/scans/Save0039.BMP"
+  },
+  "M335": {
+    "id": "M335",
+    "file": "./media/Jay and Linda Johnson Portrait - 00001068.jpg",
+    "filename": "Jay and Linda Johnson Portrait - 00001068.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Jay and Linda Johnson Studio Portrait",
+    "date": "ABT 1995",
+    "note": "Studio portrait of Linda Evonne Goodwin and Jay Johnson.",
+    "sizeBytes": 702718,
+    "missing": false,
+    "originalPaths": [
+      "/photo/photo_scans/Basement Box 2/00001068.jpg"
+    ],
+    "sourceLabel": "Family Photo Library: photo_scans/Basement Box 2/00001068.jpg"
+  },
+  "M336": {
+    "id": "M336",
+    "file": "./media/Jay Johnson with Sarah and Casey - 00001023.jpg",
+    "filename": "Jay Johnson with Sarah and Casey - 00001023.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Jay Johnson with Grandchildren Sarah and Casey",
+    "date": "ABT 1996",
+    "note": "Jay Johnson sitting on the pickup tailgate with grandchildren Sarah Michelle Johnson and Casey Paul Johnson.",
+    "sizeBytes": 2267681,
+    "missing": false,
+    "originalPaths": [
+      "/photo/photo_scans/Basement Box 2/00001023.jpg"
+    ],
+    "sourceLabel": "Family Photo Library: photo_scans/Basement Box 2/00001023.jpg"
+  },
+  "M337": {
+    "id": "M337",
+    "file": "./media/Linda, Brent, and Bryan in Hawaii - brentbryanmomhawaii.jpg",
+    "filename": "Linda, Brent, and Bryan in Hawaii - brentbryanmomhawaii.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Linda, Brent, and Bryan Johnson in Hawaii",
+    "date": "ABT 1988",
+    "note": "Linda Evonne Goodwin with sons David Bryan Johnson and Brent Paul Johnson in Hawaii.",
+    "sizeBytes": 396412,
+    "missing": false,
+    "originalPaths": [
+      "/photo/misc/scans/Bryan/brentbryanmomhawaii.bmp"
+    ],
+    "sourceLabel": "Family Photo Library: misc/scans/Bryan/brentbryanmomhawaii.bmp"
+  },
+  "M338": {
+    "id": "M338",
+    "file": "./media/Paul Goodwin and Bryan Johnson with Puppy - Save0003.jpg",
+    "filename": "Paul Goodwin and Bryan Johnson with Puppy - Save0003.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Malcolm Paul Goodwin and Bryan Johnson (Jan 1983)",
+    "date": "JAN 1983",
+    "note": "Malcolm Paul Goodwin holding grandson David Bryan Johnson and a puppy. Extracted from composite scan Save0003.BMP.",
+    "sizeBytes": 316661,
+    "missing": false,
+    "originalPaths": [
+      "/photo/misc/scans/Save0003.BMP"
+    ],
+    "sourceLabel": "Family Photo Library: misc/scans/Save0003.BMP",
+    "tags": [
+      {
+        "id": "T1",
+        "xPct": 55.81,
+        "yPct": 41.07,
+        "label": "David Bryan Johnson",
+        "personId": "I1"
+      },
+      {
+        "id": "T2",
+        "xPct": 42.43,
+        "yPct": 22.8,
+        "label": "Malcolm Paul Goodwin",
+        "personId": "I9"
+      }
+    ]
+  },
+  "M339": {
+    "id": "M339",
+    "file": "./media/Brent and Bryan Johnson on Horse - Save0014.jpg",
+    "filename": "Brent and Bryan Johnson on Horse - Save0014.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Brent and Bryan Johnson Riding a Horse",
+    "date": "ABT 1980",
+    "note": "David Bryan Johnson and Brent Paul Johnson riding a horse together. Extracted from composite scan Save0014.BMP.",
+    "sizeBytes": 180072,
+    "missing": false,
+    "originalPaths": [
+      "/photo/misc/scans/Save0014.BMP"
+    ],
+    "sourceLabel": "Family Photo Library: misc/scans/Save0014.BMP"
+  },
+  "M340": {
+    "id": "M340",
+    "file": "./media/Brent and Toddler Bryan Johnson Portrait - Save0024.jpg",
+    "filename": "Brent and Toddler Bryan Johnson Portrait - Save0024.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Brent and Toddler Bryan Johnson Portrait (c. 1975)",
+    "date": "ABT 1975",
+    "note": "Young Brent Paul Johnson and toddler David Bryan Johnson studio portrait. Extracted from composite scan Save0024.BMP.",
+    "sizeBytes": 67553,
+    "missing": false,
+    "originalPaths": [
+      "/photo/misc/scans/Save0024.BMP"
+    ],
+    "sourceLabel": "Family Photo Library: misc/scans/Save0024.BMP",
+    "tags": [
+      {
+        "id": "T1",
+        "xPct": 74.11,
+        "yPct": 50.68,
+        "label": "David Bryan Johnson",
+        "personId": "I1"
+      },
+      {
+        "id": "T2",
+        "xPct": 41.02,
+        "yPct": 39.48,
+        "label": "Brent Paul Johnson",
+        "personId": "I334"
+      }
+    ]
+  },
+  "M341": {
+    "id": "M341",
+    "file": "./media/Jay and Linda Johnson by the Water - Save0032.jpg",
+    "filename": "Jay and Linda Johnson by the Water - Save0032.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Jay and Linda Johnson by the Water",
+    "date": "ABT 1998",
+    "note": "Jay Wolbert Johnson and Linda Evonne Goodwin smiling together by the water. Extracted from composite scan Save0032.BMP.",
+    "sizeBytes": 242680,
+    "missing": false,
+    "originalPaths": [
+      "/photo/misc/scans/Save0032.BMP"
+    ],
+    "sourceLabel": "Family Photo Library: misc/scans/Save0032.BMP",
+    "tags": [
+      {
+        "id": "T1",
+        "xPct": 29.57,
+        "yPct": 35.34,
+        "label": "Jay Wolbert Johnson",
+        "personId": "I2"
+      },
+      {
+        "id": "T2",
+        "xPct": 55.94,
+        "yPct": 32.96,
+        "label": "Linda Evonne Goodwin",
+        "personId": "I3"
+      }
+    ]
+  },
+  "M342": {
+    "id": "M342",
+    "file": "./media/Linda and Bryan Johnson Graduation - Save0033.jpg",
+    "filename": "Linda and Bryan Johnson Graduation - Save0033.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Linda and Bryan Johnson at Graduation",
+    "date": "ABT 1996",
+    "note": "Linda Evonne Goodwin with son David Bryan Johnson at college graduation. Extracted from composite scan Save0033.BMP.",
+    "sizeBytes": 384676,
+    "missing": false,
+    "originalPaths": [
+      "/photo/misc/scans/Save0033.BMP"
+    ],
+    "sourceLabel": "Family Photo Library: misc/scans/Save0033.BMP",
+    "tags": [
+      {
+        "id": "T1",
+        "xPct": 55.11,
+        "yPct": 37.46,
+        "label": "David Bryan Johnson",
+        "personId": "I1"
+      },
+      {
+        "id": "T2",
+        "xPct": 38,
+        "yPct": 45.79,
+        "label": "Linda Evonne Goodwin",
+        "personId": "I3"
+      }
+    ]
+  },
+  "M343": {
+    "id": "M343",
+    "file": "./media/Bryan and Jay Johnson Hiking - Save0034.jpg",
+    "filename": "Bryan and Jay Johnson Hiking - Save0034.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Bryan and Jay Johnson Hiking (1996)",
+    "date": "1996",
+    "note": "David Bryan Johnson and Jay Wolbert Johnson standing on a wooden trail bridge during a 1996 hiking trip. Extracted from composite scan Save0034.BMP.",
+    "sizeBytes": 459468,
+    "missing": false,
+    "originalPaths": [
+      "/photo/misc/scans/Save0034.BMP"
+    ],
+    "sourceLabel": "Family Photo Library: misc/scans/Save0034.BMP",
+    "tags": [
+      {
+        "id": "T1",
+        "xPct": 56.25,
+        "yPct": 43.27,
+        "label": "Jay Wolbert Johnson",
+        "personId": "I2"
+      },
+      {
+        "id": "T2",
+        "xPct": 47.81,
+        "yPct": 44.24,
+        "label": "David Bryan Johnson",
+        "personId": "I1"
+      }
+    ]
+  },
+  "M344": {
+    "id": "M344",
+    "file": "./media/Maye Goodwin and Bryan Johnson at Christmas - Save0034.jpg",
+    "filename": "Maye Goodwin and Bryan Johnson at Christmas - Save0034.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Maye Goodwin and Bryan Johnson at Christmas",
+    "date": "ABT 1996",
+    "note": "Ruby Maye Young (Goodwin) and grandson David Bryan Johnson seated in front of the Christmas fireplace. Extracted from composite scan Save0034.BMP.",
+    "sizeBytes": 280478,
+    "missing": false,
+    "originalPaths": [
+      "/photo/misc/scans/Save0034.BMP"
+    ],
+    "sourceLabel": "Family Photo Library: misc/scans/Save0034.BMP",
+    "tags": [
+      {
+        "id": "T1",
+        "xPct": 51.82,
+        "yPct": 51.84,
+        "label": "David Bryan Johnson",
+        "personId": "I1"
+      },
+      {
+        "id": "T2",
+        "xPct": 41.88,
+        "yPct": 56.48,
+        "label": "Ruby Maye Young",
+        "personId": "I10"
+      }
+    ]
+  },
+  "M345": {
+    "id": "M345",
+    "file": "./media/Maye, Bryan, and Lucille Graduation - Save0035.jpg",
+    "filename": "Maye, Bryan, and Lucille Graduation - Save0035.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Maye Goodwin, Bryan Johnson, and Lucille Johnson (Jun 1992)",
+    "date": "7 JUN 1992",
+    "note": "Left to right: Ruby Maye Young (Goodwin), David Bryan Johnson in high school graduation gown, and Lucille Evans (Johnson) on June 7, 1992. Extracted from composite scan Save0035.BMP.",
+    "sizeBytes": 411242,
+    "missing": false,
+    "originalPaths": [
+      "/photo/misc/scans/Save0035.BMP"
+    ],
+    "sourceLabel": "Family Photo Library: misc/scans/Save0035.BMP",
+    "tags": [
+      {
+        "id": "T1",
+        "xPct": 29.22,
+        "yPct": 47.22,
+        "label": "Ruby Maye Young",
+        "personId": "I10"
+      },
+      {
+        "id": "T2",
+        "xPct": 62.3,
+        "yPct": 46.37,
+        "label": "Lucille Evans",
+        "personId": "I5"
+      },
+      {
+        "id": "T3",
+        "xPct": 46.15,
+        "yPct": 34.91,
+        "label": "David Bryan Johnson",
+        "personId": "I1"
+      }
+    ]
+  },
+  "M346": {
+    "id": "M346",
+    "file": "./media/Brent and Tori Johnson Wedding Family - Save0036.jpg",
+    "filename": "Brent and Tori Johnson Wedding Family - Save0036.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Brent and Tori Johnson Wedding Family Group (Jun 1992)",
+    "date": "6 JUN 1992",
+    "note": "Brent Paul Johnson and Tori Sateren wedding day, June 6, 1992, with Lou Nell Johnson, Linda Evonne Goodwin, Lucille Evans Johnson, Jay Wolbert Johnson, Ruby Maye Goodwin, and David Bryan Johnson. Extracted from composite scan Save0036.BMP.",
+    "sizeBytes": 364538,
+    "missing": false,
+    "originalPaths": [
+      "/photo/misc/scans/Save0036.BMP"
+    ],
+    "sourceLabel": "Family Photo Library: misc/scans/Save0036.BMP",
+    "tags": [
+      {
+        "id": "T1",
+        "xPct": 64.92,
+        "yPct": 36.09,
+        "label": "Brent Paul Johnson",
+        "personId": "I334"
+      },
+      {
+        "id": "T2",
+        "xPct": 33.94,
+        "yPct": 42.18,
+        "label": "Lucille Evans",
+        "personId": "I5"
+      },
+      {
+        "id": "T3",
+        "xPct": 53.39,
+        "yPct": 42.12,
+        "label": "Ruby Maye Young",
+        "personId": "I10"
+      },
+      {
+        "id": "T4",
+        "xPct": 17.82,
+        "yPct": 37.11,
+        "label": "Lou Nell Johnson",
+        "personId": "I374"
+      },
+      {
+        "id": "T5",
+        "xPct": 75.08,
+        "yPct": 40.61,
+        "label": "Tori Sateren",
+        "personId": "I393"
+      },
+      {
+        "id": "T6",
+        "xPct": 57.64,
+        "yPct": 31.31,
+        "label": "David Bryan Johnson",
+        "personId": "I1"
+      },
+      {
+        "id": "T7",
+        "xPct": 24.9,
+        "yPct": 35.11,
+        "label": "Linda Evonne Goodwin",
+        "personId": "I3"
+      },
+      {
+        "id": "T8",
+        "xPct": 44.8,
+        "yPct": 32.31,
+        "label": "Jay Wolbert Johnson",
+        "personId": "I2"
+      }
+    ]
+  },
+  "M347": {
+    "id": "M347",
+    "file": "./media/Bryan Johnson Holding Baby Sarah - Save0036.jpg",
+    "filename": "Bryan Johnson Holding Baby Sarah - Save0036.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Bryan Johnson Holding Baby Sarah (Oct 1993)",
+    "date": "30 OCT 1993",
+    "note": "David Bryan Johnson holding niece Sarah Michelle Johnson on October 30, 1993. Extracted from composite scan Save0036.BMP.",
+    "sizeBytes": 348940,
+    "missing": false,
+    "originalPaths": [
+      "/photo/misc/scans/Save0036.BMP"
+    ],
+    "sourceLabel": "Family Photo Library: misc/scans/Save0036.BMP",
+    "tags": [
+      {
+        "id": "T1",
+        "xPct": 41.97,
+        "yPct": 38.51,
+        "label": "David Bryan Johnson",
+        "personId": "I1"
+      },
+      {
+        "id": "T2",
+        "xPct": 72.06,
+        "yPct": 62.43,
+        "label": "Sarah Michelle Johnson",
+        "personId": "I395"
+      }
+    ]
+  },
+  "M348": {
+    "id": "M348",
+    "file": "./media/Jed, Bryan, Tracy, and Darryn - Save0036.jpg",
+    "filename": "Jed, Bryan, Tracy, and Darryn - Save0036.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Jedd, Bryan, Traci, and Darryn",
+    "date": "ABT 1990",
+    "note": "Left to right: Jedd Johnson, David Bryan Johnson, Traci Leighan Johnson, and William Darryn Busby. Extracted from composite scan Save0036.BMP.",
+    "sizeBytes": 328563,
+    "missing": false,
+    "originalPaths": [
+      "/photo/misc/scans/Save0036.BMP"
+    ],
+    "sourceLabel": "Family Photo Library: misc/scans/Save0036.BMP",
+    "tags": [
+      {
+        "id": "T1",
+        "xPct": 40.64,
+        "yPct": 25.68,
+        "label": "Traci Leighan Johnson",
+        "personId": "I536"
+      },
+      {
+        "id": "T2",
+        "xPct": 20.74,
+        "yPct": 28.17,
+        "label": "Jedd Johnson",
+        "personId": "I531"
+      },
+      {
+        "id": "T3",
+        "xPct": 30.25,
+        "yPct": 23.01,
+        "label": "David Bryan Johnson",
+        "personId": "I1"
+      },
+      {
+        "id": "T4",
+        "xPct": 54.54,
+        "yPct": 22.51,
+        "label": "William Darryn Busby",
+        "personId": "I377"
+      }
+    ]
+  },
+  "M349": {
+    "id": "M349",
+    "file": "./media/Bryan and Jay Johnson with Puppy - Save0037.jpg",
+    "filename": "Bryan and Jay Johnson with Puppy - Save0037.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Bryan and Jay Johnson with Puppy (Jan 1983)",
+    "date": "JAN 1983",
+    "note": "David Bryan Johnson holding a puppy beside father Jay Wolbert Johnson on the couch, January 1983. Extracted from composite scan Save0037.BMP.",
+    "sizeBytes": 409972,
+    "missing": false,
+    "originalPaths": [
+      "/photo/misc/scans/Save0037.BMP"
+    ],
+    "sourceLabel": "Family Photo Library: misc/scans/Save0037.BMP",
+    "tags": [
+      {
+        "id": "T1",
+        "xPct": 55.17,
+        "yPct": 26.54,
+        "label": "Jay Wolbert Johnson",
+        "personId": "I2"
+      },
+      {
+        "id": "T2",
+        "xPct": 43.23,
+        "yPct": 44.3,
+        "label": "David Bryan Johnson",
+        "personId": "I1"
+      }
+    ]
+  },
+  "M350": {
+    "id": "M350",
+    "file": "./media/Maye Goodwin with Pink Panther - Save0037.jpg",
+    "filename": "Maye Goodwin with Pink Panther - Save0037.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Maye Goodwin with Pink Panther",
+    "date": "ABT 1983",
+    "note": "Ruby Maye Young (Goodwin) standing beside a Pink Panther costume. Extracted from composite scan Save0037.BMP.",
+    "sizeBytes": 207784,
+    "missing": false,
+    "originalPaths": [
+      "/photo/misc/scans/Save0037.BMP"
+    ],
+    "sourceLabel": "Family Photo Library: misc/scans/Save0037.BMP",
+    "tags": [
+      {
+        "id": "T1",
+        "xPct": 47.16,
+        "yPct": 22.53,
+        "label": "Ruby Maye Young",
+        "personId": "I10"
+      }
+    ]
+  },
+  "M351": {
+    "id": "M351",
+    "file": "./media/Johnson Family on Boat - Save0038.jpg",
+    "filename": "Johnson Family on Boat - Save0038.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Brent, Linda, Jay, and Bryan Johnson on Boat",
+    "date": "ABT 1988",
+    "note": "Brent Paul Johnson, Linda Evonne Goodwin, Jay Wolbert Johnson, and David Bryan Johnson on a boat trip. Extracted from composite scan Save0038.BMP.",
+    "sizeBytes": 344660,
+    "missing": false,
+    "originalPaths": [
+      "/photo/misc/scans/Save0038.BMP"
+    ],
+    "sourceLabel": "Family Photo Library: misc/scans/Save0038.BMP",
+    "tags": [
+      {
+        "id": "T1",
+        "xPct": 32.03,
+        "yPct": 37.54,
+        "label": "Linda Evonne Goodwin",
+        "personId": "I3"
+      },
+      {
+        "id": "T2",
+        "xPct": 43.23,
+        "yPct": 37.15,
+        "label": "Jay Wolbert Johnson",
+        "personId": "I2"
+      },
+      {
+        "id": "T3",
+        "xPct": 72.4,
+        "yPct": 43.59,
+        "label": "David Bryan Johnson",
+        "personId": "I1"
+      },
+      {
+        "id": "T4",
+        "xPct": 12.9,
+        "yPct": 43.11,
+        "label": "Brent Paul Johnson",
+        "personId": "I334"
+      }
+    ]
+  },
+  "M352": {
+    "id": "M352",
+    "file": "./media/Bryan, Darryn, Jed, and Tracy with Santa - Save0038.jpg",
+    "filename": "Bryan, Darryn, Jed, and Tracy with Santa - Save0038.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Bryan, Darryn, Jedd, and Traci with Santa",
+    "date": "ABT 1986",
+    "note": "David Bryan Johnson, William Darryn Busby, Jedd Johnson, and Traci Leighan Johnson gathered around Santa at Christmas. Extracted from composite scan Save0038.BMP.",
+    "sizeBytes": 344114,
+    "missing": false,
+    "originalPaths": [
+      "/photo/misc/scans/Save0038.BMP"
+    ],
+    "sourceLabel": "Family Photo Library: misc/scans/Save0038.BMP",
+    "tags": [
+      {
+        "id": "T1",
+        "xPct": 40.15,
+        "yPct": 31.74,
+        "label": "William Darryn Busby",
+        "personId": "I377"
+      },
+      {
+        "id": "T2",
+        "xPct": 25.07,
+        "yPct": 18.48,
+        "label": "David Bryan Johnson",
+        "personId": "I1"
+      },
+      {
+        "id": "T3",
+        "xPct": 60.3,
+        "yPct": 40.85,
+        "label": "Jedd Johnson",
+        "personId": "I531"
+      },
+      {
+        "id": "T4",
+        "xPct": 77.96,
+        "yPct": 30.16,
+        "label": "Traci Leighan Johnson",
+        "personId": "I536"
+      }
+    ]
+  },
+  "M353": {
+    "id": "M353",
+    "file": "./media/Johnson_Family_History.mp4",
+    "filename": "Johnson_Family_History.mp4",
+    "format": "mp4",
+    "type": "VIDEO",
+    "title": "Johnson Family History Documentary (29 min)",
+    "date": "2026",
+    "note": "Four-act family history documentary tracing twelve generations of Jay and Linda Johnson's family from seventeenth-century France, Britain, Maryland, and Virginia through West Tennessee, the Civil War, June 2002 interviews with Mamaw Lucille and Grandma Maye, and historical family photos.",
+    "sizeBytes": 350529615,
+    "missing": false
+  },
+  "M354": {
+    "id": "M354",
+    "file": "./media/wwi_draft_I11_robert_taylor_goodwin.jpg",
+    "filename": "wwi_draft_I11_robert_taylor_goodwin.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "1917 World War I Draft Registration Card: Robert Taylor Goodwin (Vandiver Mill, Chester County, Tennessee)",
+    "date": "5 JUN 1917",
+    "sizeBytes": 120519,
+    "missing": false
   }
 }

@@ -78,27 +78,38 @@ def normalize_token(tok: str) -> list[str]:
 
 
 def chunk_sentence(txt: str, max_chars: int = MAX_CHUNK_CHARS) -> list[str]:
-    """Split a long sentence into readable <=max_chars chunks without guessing timestamps."""
+    """Split a long sentence into balanced readable <=max_chars chunks without guessing timestamps."""
     if len(txt) <= max_chars:
         return [txt]
     words = txt.split()
-    n_chunks = max(2, math.ceil(len(txt) / max_chars))
-    target = len(txt) / n_chunks
     chunks: list[str] = []
-    cur: list[str] = []
-    cur_len = 0
-    for idx, w in enumerate(words):
-        cur.append(w)
-        cur_len += len(w) + (1 if cur_len > 0 else 0)
-        rem_w = len(words) - idx - 1
-        rem_c = n_chunks - len(chunks) - 1
-        if rem_c > 0 and rem_w >= rem_c:
-            at_punct = w.endswith((",", ";", ":")) and cur_len >= target * 0.65
+    start = 0
+    while start < len(words):
+        rem_words = words[start:]
+        rem_str = " ".join(rem_words)
+        if len(rem_str) <= max_chars:
+            chunks.append(rem_str)
+            break
+        n_rem = max(2, math.ceil(len(rem_str) / max_chars))
+        target = len(rem_str) / n_rem
+        cur: list[str] = []
+        cur_len = 0
+        split_idx = start + 1
+        for i in range(start, len(words)):
+            w = words[i]
+            cur.append(w)
+            cur_len += len(w) + (1 if cur_len > 0 else 0)
+            left_after = len(words) - i - 1
+            if left_after < n_rem - 1:
+                break
+            rem_after_len = len(" ".join(words[i + 1:]))
+            at_punct = w.endswith((",", ";", ":")) and cur_len >= target * 0.65 and rem_after_len <= max_chars * (n_rem - 1)
             if at_punct or cur_len >= target:
-                chunks.append(" ".join(cur))
-                cur, cur_len = [], 0
-    if cur:
-        chunks.append(" ".join(cur))
+                split_idx = i + 1
+                break
+            split_idx = i + 1
+        chunks.append(" ".join(words[start:split_idx]))
+        start = split_idx
     return chunks
 
 

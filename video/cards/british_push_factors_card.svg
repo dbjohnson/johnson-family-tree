@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <rect width="1920" height="1080" fill="#16201B"/>
+  <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.34" stroke-width="1.5"/>
+  <text x="960" y="106" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">ACT I  |  HISTORICAL PUSH FORCES (1620s TO 1775)</text>
+  <text x="960" y="164" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">Why Families Left England, Wales, Scotland &amp; Ulster</text>
+
+  <!-- Column 1: England -->
+  <g transform="translate(96, 214)">
+    <rect x="0" y="0" width="556" height="634" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.45" stroke-width="1.4"/>
+    <defs><clipPath id="top_eng_4"><rect x="18" y="0" width="520" height="6" rx="3"/></clipPath></defs>
+    <g clip-path="url(#top_eng_4)">
+      <rect x="18" y="0" width="131" height="6" fill="#68C49C"/>
+      <rect x="148" y="0" width="131" height="6" fill="#6CB5DF"/>
+      <rect x="278" y="0" width="131" height="6" fill="#E5B75B"/>
+      <rect x="408" y="0" width="131" height="6" fill="#E38472"/>
+    </g>
+    <text x="32" y="46" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#D5BA82">1620s TO 1730s  ·  ALL FOUR LINES</text>
+    <text x="32" y="88" font-family="Liberation Serif" font-size="32" font-weight="700" fill="#FAF6EE">England</text>
+    <line x1="32" y1="108" x2="524" y2="108" stroke="#C9B382" stroke-opacity="0.28" stroke-width="1.1"/>
+
+    <text x="32" y="150" font-family="Liberation Serif" font-size="22" font-weight="700" fill="#F2E4C6">Enclosure &amp; Stagnant Wages</text>
+    <text x="32" y="180" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Population growth outpaced rural work as landlords</text>
+    <text x="32" y="205" font-family="Noto Sans" font-size="17" fill="#E2DCD0">enclosed common pastures for commercial grazing,</text>
+    <text x="32" y="230" font-family="Noto Sans" font-size="17" fill="#C9C3B6">displacing cottagers and younger sons.</text>
+
+    <line x1="32" y1="258" x2="524" y2="258" stroke="#C9B382" stroke-opacity="0.20" stroke-width="1"/>
+    <text x="32" y="298" font-family="Liberation Serif" font-size="22" font-weight="700" fill="#F2E4C6">Tobacco &amp; Indentured Passage</text>
+    <text x="32" y="328" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Chesapeake labor shortages and 50-acre headrights</text>
+    <text x="32" y="353" font-family="Noto Sans" font-size="17" fill="#E2DCD0">financed passage for workers trading 4 to 7 years</text>
+    <text x="32" y="378" font-family="Noto Sans" font-size="17" fill="#C9C3B6">of labor for land (as Richard Tydings did in 1659).</text>
+
+    <line x1="32" y1="406" x2="524" y2="406" stroke="#C9B382" stroke-opacity="0.20" stroke-width="1"/>
+    <text x="32" y="446" font-family="Liberation Serif" font-size="22" font-weight="700" fill="#F2E4C6">Civil War &amp; Restoration</text>
+    <text x="32" y="476" font-family="Noto Sans" font-size="17" fill="#E2DCD0">The English Civil Wars (1642 to 1651) and 1660</text>
+    <text x="32" y="501" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Restoration displaced Royalists and dissenters alike,</text>
+    <text x="32" y="526" font-family="Noto Sans" font-size="17" fill="#C9C3B6">driving minorities toward Maryland toleration.</text>
+  </g>
+
+  <!-- Column 2: Wales -->
+  <g transform="translate(682, 214)">
+    <rect x="0" y="0" width="556" height="634" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.45" stroke-width="1.4"/>
+    <defs><clipPath id="top_wal_3"><rect x="18" y="0" width="520" height="6" rx="3"/></clipPath></defs>
+    <g clip-path="url(#top_wal_3)">
+      <rect x="18" y="0" width="174" height="6" fill="#6CB5DF"/>
+      <rect x="191" y="0" width="174" height="6" fill="#E5B75B"/>
+      <rect x="364" y="0" width="175" height="6" fill="#68C49C"/>
+    </g>
+    <text x="32" y="46" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#D5BA82">1660s TO 1760s  ·  EVANS, GOODWIN &amp; JOHNSON</text>
+    <text x="32" y="88" font-family="Liberation Serif" font-size="32" font-weight="700" fill="#FAF6EE">Wales</text>
+    <line x1="32" y1="108" x2="524" y2="108" stroke="#C9B382" stroke-opacity="0.28" stroke-width="1.1"/>
+
+    <text x="32" y="150" font-family="Liberation Serif" font-size="22" font-weight="700" fill="#F2E4C6">Anglican Penal Laws</text>
+    <text x="32" y="180" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Post-1660 laws fined, jailed, and barred Quakers</text>
+    <text x="32" y="205" font-family="Noto Sans" font-size="17" fill="#E2DCD0">and Baptists from public life while forcing tithes</text>
+    <text x="32" y="230" font-family="Noto Sans" font-size="17" fill="#C9C3B6">to the Church of England, spurring group exits.</text>
+
+    <line x1="32" y1="258" x2="524" y2="258" stroke="#C9B382" stroke-opacity="0.20" stroke-width="1"/>
+    <text x="32" y="298" font-family="Liberation Serif" font-size="22" font-weight="700" fill="#F2E4C6">Primogeniture &amp; Hill Farms</text>
+    <text x="32" y="328" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Shifting from divided inheritances to English</text>
+    <text x="32" y="353" font-family="Noto Sans" font-size="17" fill="#E2DCD0">primogeniture concentrated steep Welsh estates,</text>
+    <text x="32" y="378" font-family="Noto Sans" font-size="17" fill="#C9C3B6">leaving younger sons and artisans without land.</text>
+
+    <line x1="32" y1="406" x2="524" y2="406" stroke="#C9B382" stroke-opacity="0.20" stroke-width="1"/>
+    <text x="32" y="446" font-family="Liberation Serif" font-size="22" font-weight="700" fill="#F2E4C6">Penn's 1682 Welsh Tract</text>
+    <text x="32" y="476" font-family="Noto Sans" font-size="17" fill="#E2DCD0">A 40,000-acre Pennsylvania grant drew Welsh</text>
+    <text x="32" y="501" font-family="Noto Sans" font-size="17" fill="#E2DCD0">congregations who later expanded south through</text>
+    <text x="32" y="526" font-family="Noto Sans" font-size="17" fill="#C9C3B6">Delaware into Maryland and the Carolina valleys.</text>
+  </g>
+
+  <!-- Column 3: Scotland & Ulster -->
+  <g transform="translate(1268, 214)">
+    <rect x="0" y="0" width="556" height="634" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.45" stroke-width="1.4"/>
+    <defs><clipPath id="top_sco_4"><rect x="18" y="0" width="520" height="6" rx="3"/></clipPath></defs>
+    <g clip-path="url(#top_sco_4)">
+      <rect x="18" y="0" width="131" height="6" fill="#68C49C"/>
+      <rect x="148" y="0" width="131" height="6" fill="#6CB5DF"/>
+      <rect x="278" y="0" width="131" height="6" fill="#E5B75B"/>
+      <rect x="408" y="0" width="131" height="6" fill="#E38472"/>
+    </g>
+    <text x="32" y="46" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#D5BA82">1717 TO 1775  ·  ALL FOUR LINES</text>
+    <text x="32" y="88" font-family="Liberation Serif" font-size="32" font-weight="700" fill="#FAF6EE">Scotland &amp; Ulster</text>
+    <line x1="32" y1="108" x2="524" y2="108" stroke="#C9B382" stroke-opacity="0.28" stroke-width="1.1"/>
+
+    <text x="32" y="150" font-family="Liberation Serif" font-size="22" font-weight="700" fill="#F2E4C6">Expiring Leases &amp; Rack-Rents</text>
+    <text x="32" y="180" font-family="Noto Sans" font-size="17" fill="#E2DCD0">When 1600s Ulster Plantation leases expired after</text>
+    <text x="32" y="205" font-family="Noto Sans" font-size="17" fill="#E2DCD0">1717, landlords doubled and tripled rents, pushing</text>
+    <text x="32" y="230" font-family="Noto Sans" font-size="17" fill="#C9C3B6">Scottish Presbyterian tenants off their farms.</text>
+
+    <line x1="32" y1="258" x2="524" y2="258" stroke="#C9B382" stroke-opacity="0.20" stroke-width="1"/>
+    <text x="32" y="298" font-family="Liberation Serif" font-size="22" font-weight="700" fill="#F2E4C6">Woolens Act &amp; Famines</text>
+    <text x="32" y="328" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Britain's 1699 Woolens Act banned Irish wool</text>
+    <text x="32" y="353" font-family="Noto Sans" font-size="17" fill="#E2DCD0">exports, while severe droughts and crop failures</text>
+    <text x="32" y="378" font-family="Noto Sans" font-size="17" fill="#C9C3B6">in 1717, 1727, and 1740 sparked mass exits.</text>
+
+    <line x1="32" y1="406" x2="524" y2="406" stroke="#C9B382" stroke-opacity="0.20" stroke-width="1"/>
+    <text x="32" y="446" font-family="Liberation Serif" font-size="22" font-weight="700" fill="#F2E4C6">1704 Test Act &amp; Clearances</text>
+    <text x="32" y="476" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Ulster laws barred Presbyterians from office and</text>
+    <text x="32" y="501" font-family="Noto Sans" font-size="17" fill="#E2DCD0">levied Anglican tithes, while Lowland consolidation</text>
+    <text x="32" y="526" font-family="Noto Sans" font-size="17" fill="#C9C3B6">and breakup of Highland clan lands after 1745.</text>
+  </g>
+</svg>

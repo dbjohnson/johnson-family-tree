@@ -14,10 +14,10 @@
   <rect x="0" y="860" width="1920" height="220" fill="url(#botGrad)"/>
   <rect x="28" y="28" width="1864" height="1024" fill="none" stroke="#DFCFA9" stroke-opacity="0.22" stroke-width="1.5"/>
   <g transform="translate(56, 52)">
-    <rect x="0" y="0" width="876" height="104" rx="10" fill="#151E19" fill-opacity="0.88" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
+    <rect x="0" y="0" width="904" height="104" rx="10" fill="#151E19" fill-opacity="0.88" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
     <text x="24" y="30" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.4" fill="#D5BA82">PRIMARY SOURCE  |  1920 U.S. CENSUS</text>
     <text x="24" y="62" font-family="Liberation Serif" font-size="27" font-weight="700" fill="#FAF6EE">Chester County, Tennessee · Robert T. &amp; Zada Goodwin</text>
-    <text x="24" y="86" font-family="Liberation Serif" font-size="18" font-style="italic" fill="#D8CFBE">Carved out of Henderson and McNairy Counties between 1879 and 1882</text>
+    <text x="24" y="86" font-family="Liberation Serif" font-size="18" font-style="italic" fill="#D8CFBE">Carved from Henderson, McNairy, Madison, and Hardeman Counties (1879 to 1882)</text>
   </g>
 <!-- LINE_BADGE -->
   <g transform="translate(1659, 58)"><rect x="0" y="0" width="205" height="28" rx="14" fill="#3A2C16" stroke="#E5B75B" stroke-width="1.3"/><circle cx="13" cy="14" r="4" fill="#E5B75B"/><text x="24" y="18.5" font-family="Noto Sans" font-size="12" font-weight="700" letter-spacing="1.0" fill="#FCE5B2">MATERNAL · GOODWIN</text></g>

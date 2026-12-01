@@ -54,8 +54,7 @@
           "dx": 12,
           "dy": -6,
           "anchor": "start",
-          "color": "#2C5B46",
-          "ring": true
+          "color": "#2C5B46"
         },
         {
           "lon": -88.39,
@@ -65,8 +64,7 @@
           "dx": -14,
           "dy": -16,
           "anchor": "end",
-          "color": "#2B5B78",
-          "ring": true
+          "color": "#2B5B78"
         },
         {
           "lon": -88.62,
@@ -76,8 +74,7 @@
           "dx": -14,
           "dy": 6,
           "anchor": "end",
-          "color": "#A6721B",
-          "ring": true
+          "color": "#A6721B"
         },
         {
           "lon": -88.56,
@@ -87,8 +84,7 @@
           "dx": 12,
           "dy": 14,
           "anchor": "start",
-          "color": "#9E3E31",
-          "ring": true
+          "color": "#9E3E31"
         },
         {
           "lon": -90.05,
@@ -205,12 +201,11 @@
           "lon": 1.4,
           "lat": 51.35,
           "label": "Kent, England",
-          "sub": "Isle of Thanet · Brasseuir",
+          "sub": "Isle of Thanet · Brasseuir (Johnson)",
           "dx": 12,
           "dy": 6,
           "anchor": "start",
-          "color": "#2C5B46",
-          "ring": true
+          "color": "#2C5B46"
         },
         {
           "lon": 4.9,
@@ -225,23 +220,22 @@
         {
           "lon": -7.4,
           "lat": 49.3,
-          "label": "To Virginia & MD",
+          "label": "To Virginia & Maryland",
           "sub": "Brasseuir (Johnson)",
           "dx": 6,
           "dy": 24,
           "anchor": "start",
-          "color": "#2C5B46",
-          "ring": true
+          "color": "#2C5B46"
         }
       ]
     },
     "europe_origins": {
       "id": "europe_origins",
-      "caption": "BRITISH ISLES & FRANCE  ·  EUROPEAN ROOTS",
+      "caption": "BRITISH ISLES  ·  THREE COLONIAL STREAMS",
       "mode": "europe_uk",
-      "lonMin": -11.2,
-      "lonMax": 6.5,
-      "latMin": 43.2,
+      "lonMin": -11.4,
+      "lonMax": 5.2,
+      "latMin": 48.2,
       "latMax": 59.2,
       "legendLines": [
         "johnson",
@@ -252,42 +246,98 @@
       "arcs": [
         {
           "from": [
-            -1.15,
-            46.16
+            -4.9,
+            55.3
           ],
           "to": [
-            1.4,
-            51.2
+            -10.6,
+            55.55
           ],
           "color": "#2C5B46",
-          "curve": -0.18,
+          "curve": -0.06,
           "dashed": true,
           "arrow": true
         },
         {
           "from": [
-            1.4,
-            51.2
+            -4.9,
+            55.3
           ],
           "to": [
-            -10,
-            47.4
+            -10.6,
+            55.05
           ],
-          "color": "#2C5B46",
-          "curve": -0.09,
+          "color": "#2B5B78",
+          "curve": -0.08,
           "dashed": true,
           "arrow": true
         },
         {
           "from": [
-            -3.8,
+            -4.9,
+            55.3
+          ],
+          "to": [
+            -10.6,
+            54.55
+          ],
+          "color": "#A6721B",
+          "curve": -0.1,
+          "dashed": true,
+          "arrow": true
+        },
+        {
+          "from": [
+            -4.9,
+            55.3
+          ],
+          "to": [
+            -10.6,
+            54.05
+          ],
+          "color": "#9E3E31",
+          "curve": -0.12,
+          "dashed": true,
+          "arrow": true
+        },
+        {
+          "from": [
+            -3.7,
             52.3
           ],
           "to": [
-            -10.2,
-            51.6
+            -10.5,
+            52.15
           ],
           "color": "#2B5B78",
+          "curve": -0.06,
+          "dashed": true,
+          "arrow": true
+        },
+        {
+          "from": [
+            -3.7,
+            52.3
+          ],
+          "to": [
+            -10.5,
+            51.7
+          ],
+          "color": "#A6721B",
+          "curve": -0.08,
+          "dashed": true,
+          "arrow": true
+        },
+        {
+          "from": [
+            -3.7,
+            52.3
+          ],
+          "to": [
+            -10.5,
+            51.25
+          ],
+          "color": "#2C5B46",
           "curve": -0.1,
           "dashed": true,
           "arrow": true
@@ -295,90 +345,104 @@
         {
           "from": [
             -1.5,
-            52.6
+            52.2
           ],
           "to": [
-            -10,
-            49.8
+            -10.4,
+            50.2
           ],
-          "color": "#A6721B",
+          "color": "#2C5B46",
           "curve": 0.08,
           "dashed": true,
           "arrow": true
         },
         {
           "from": [
-            -5.4,
-            55.3
+            -1.5,
+            52.2
           ],
           "to": [
             -10.4,
-            54.4
+            49.7
+          ],
+          "color": "#2B5B78",
+          "curve": 0.1,
+          "dashed": true,
+          "arrow": true
+        },
+        {
+          "from": [
+            -1.5,
+            52.2
+          ],
+          "to": [
+            -10.4,
+            49.2
+          ],
+          "color": "#A6721B",
+          "curve": 0.12,
+          "dashed": true,
+          "arrow": true
+        },
+        {
+          "from": [
+            -1.5,
+            52.2
+          ],
+          "to": [
+            -10.4,
+            48.7
           ],
           "color": "#9E3E31",
-          "curve": -0.1,
+          "curve": 0.14,
           "dashed": true,
           "arrow": true
         }
       ],
       "pins": [
         {
-          "lon": -4.2,
-          "lat": 56.2,
+          "lon": -4.9,
+          "lat": 55.3,
           "label": "Scotland & Ulster",
-          "sub": "Young & Bailey (Young) · Hays (Evans)",
-          "dx": 12,
-          "dy": -6,
+          "sub": "Bailey · Burns · Graham · Hays · McCollum · Orr · Ross · Stewart · Young",
+          "dx": 14,
+          "dy": -8,
           "anchor": "start",
-          "color": "#9E3E31",
-          "color2": "#2B5B78",
-          "ring": true
+          "colors": [
+            "#2C5B46",
+            "#2B5B78",
+            "#A6721B",
+            "#9E3E31"
+          ]
         },
         {
           "lon": -3.7,
           "lat": 52.3,
           "label": "Wales",
-          "sub": "Evans (Evans) · Jarman (Goodwin)",
+          "sub": "Edwards · Evans · Jarman · Jones · Morgan · Price",
           "dx": -14,
-          "dy": -12,
+          "dy": -16,
           "anchor": "end",
-          "color": "#2B5B78",
-          "color2": "#A6721B",
-          "ring": true
+          "colors": [
+            "#2C5B46",
+            "#2B5B78",
+            "#A6721B"
+          ]
         },
         {
           "lon": -1.5,
-          "lat": 52.6,
+          "lat": 52.2,
           "label": "England",
-          "sub": "Goodwin (Goodwin) · Hodges (Young)",
-          "dx": 12,
-          "dy": -8,
+          "sub": "All 4 lines · Bennett through Tydings (incl. Richford)",
+          "dx": 14,
+          "dy": -4,
           "anchor": "start",
-          "color": "#A6721B",
-          "color2": "#9E3E31",
-          "ring": true
-        },
-        {
-          "lon": 1.4,
-          "lat": 51.2,
-          "label": "Kent, England",
-          "sub": "Brasseuir stop (Johnson)",
-          "dx": 12,
-          "dy": 8,
-          "anchor": "start",
-          "color": "#2C5B46",
-          "ring": true
-        },
-        {
-          "lon": -1.15,
-          "lat": 46.16,
-          "label": "France (La Rochelle)",
-          "sub": "Brasseuir (Johnson)",
-          "dx": 12,
-          "dy": 4,
-          "anchor": "start",
-          "color": "#2C5B46",
-          "ring": true
+          "colors": [
+            "#2C5B46",
+            "#2B5B78",
+            "#A6721B",
+            "#9E3E31"
+          ]
         }
       ]
     },
@@ -410,19 +474,17 @@
           "dx": -14,
           "dy": -6,
           "anchor": "end",
-          "color": "#2C5B46",
-          "ring": true
+          "color": "#2C5B46"
         },
         {
           "lon": -76.55,
           "lat": 38.8,
-          "label": "Anne Arundel Co.",
+          "label": "Anne Arundel County",
           "sub": "Dowell (Johnson)",
           "dx": -14,
           "dy": -6,
           "anchor": "end",
-          "color": "#2C5B46",
-          "ring": true
+          "color": "#2C5B46"
         },
         {
           "lon": -76.58,
@@ -433,8 +495,7 @@
           "dy": 12,
           "anchor": "end",
           "color": "#2C5B46",
-          "color2": "#A6721B",
-          "ring": true
+          "color2": "#A6721B"
         },
         {
           "lon": -76.08,
@@ -445,14 +506,13 @@
           "dy": 0,
           "anchor": "start",
           "color": "#2C5B46",
-          "color2": "#A6721B",
-          "ring": true
+          "color2": "#A6721B"
         }
       ]
     },
     "colonial_virginia": {
       "id": "colonial_virginia",
-      "caption": "COLONIAL VIRGINIA  ·  PIEDMONT & TIDEWATER (1680 TO 1794)",
+      "caption": "COLONIAL VIRGINIA  ·  PIEDMONT & TIDEWATER (1680 TO 1845)",
       "lonMin": -81.8,
       "lonMax": -75.6,
       "latMin": 35.8,
@@ -480,8 +540,7 @@
           "dx": 12,
           "dy": -6,
           "anchor": "start",
-          "color": "#2B5B78",
-          "ring": true
+          "color": "#2B5B78"
         },
         {
           "lon": -79.52,
@@ -491,8 +550,7 @@
           "dx": -12,
           "dy": -8,
           "anchor": "end",
-          "color": "#2C5B46",
-          "ring": true
+          "color": "#2C5B46"
         },
         {
           "lon": -78.24,
@@ -502,19 +560,18 @@
           "dx": 12,
           "dy": 2,
           "anchor": "start",
-          "color": "#9E3E31",
-          "ring": true
+          "color": "#9E3E31"
         },
         {
           "lon": -78.93,
           "lat": 36.77,
           "label": "Halifax Co.",
-          "sub": "Hodges & Moss (Young)",
+          "sub": "Adkisson (Johnson) · Hodges & Moss (Young)",
           "dx": 12,
           "dy": 18,
           "anchor": "start",
           "color": "#9E3E31",
-          "ring": true
+          "color2": "#2C5B46"
         },
         {
           "lon": -79.4,
@@ -524,8 +581,7 @@
           "dx": -12,
           "dy": 14,
           "anchor": "end",
-          "color": "#9E3E31",
-          "ring": true
+          "color": "#9E3E31"
         }
       ]
     },
@@ -567,7 +623,7 @@
           "lon": -79.79,
           "lat": 36.1,
           "label": "Buffalo Creek",
-          "sub": "Brashear (Johnson)",
+          "sub": "Brashear & Nicks (Johnson)",
           "dx": -14,
           "dy": -12,
           "anchor": "end",
@@ -599,11 +655,12 @@
           "lon": -80.42,
           "lat": 34.98,
           "label": "Union & Anson Cos.",
-          "sub": "Holley, Bennett & Stewart (Young)",
+          "sub": "Austin (Johnson) · Holley, Bennett & Stewart (Young)",
           "dx": 12,
           "dy": 16,
           "anchor": "start",
-          "color": "#9E3E31"
+          "color": "#9E3E31",
+          "color2": "#2C5B46"
         },
         {
           "lon": -77.9,
@@ -690,8 +747,7 @@
           "dx": -14,
           "dy": -8,
           "anchor": "end",
-          "color": "#9E3E31",
-          "ring": true
+          "color": "#9E3E31"
         },
         {
           "lon": -79.72,
@@ -702,8 +758,7 @@
           "dy": -4,
           "anchor": "start",
           "color": "#9E3E31",
-          "r": 5,
-          "ring": true
+          "r": 5
         },
         {
           "lon": -79.84,
@@ -731,7 +786,7 @@
           "lon": -76.51,
           "lat": 37.23,
           "label": "Yorktown, VA",
-          "sub": "British surrender · Oct 1781",
+          "sub": "British surrender · October 1781",
           "dx": -12,
           "dy": -20,
           "anchor": "end",
@@ -770,7 +825,7 @@
             -85.74,
             32.98
           ],
-          "color": "#8C4D2D",
+          "color": "#2C5B46",
           "curve": -0.18,
           "dashed": true,
           "arrow": true,
@@ -811,7 +866,7 @@
           "lon": -85.74,
           "lat": 32.98,
           "label": "Horseshoe Bend, AL",
-          "sub": "Mar 27, 1814 · Red Stick Creeks defeated",
+          "sub": "March 27, 1814 · Red Stick Creeks defeated",
           "dx": 14,
           "dy": 4,
           "anchor": "start",
@@ -822,7 +877,7 @@
         {
           "lon": -88.12,
           "lat": 35.61,
-          "label": "Decatur Co., TN",
+          "label": "Decatur County, TN",
           "sub": "Brashear & Adkisson (Johnson)",
           "dx": 12,
           "dy": 18,
@@ -870,7 +925,7 @@
           "lat": 35.46,
           "rx": 64,
           "ry": 54,
-          "color": "#2C5B46",
+          "color": "#5A7268",
           "label": "Tennessee River counties",
           "labelDx": 10,
           "labelDy": -86,
@@ -954,15 +1009,6 @@
         "goodwin",
         "young"
       ],
-      "regions": [
-        {
-          "lon": -88.25,
-          "lat": 35.62,
-          "rx": 56,
-          "ry": 44,
-          "color": "#2C5B46"
-        }
-      ],
       "pins": [
         {
           "lon": -88.12,
@@ -972,8 +1018,7 @@
           "dx": 12,
           "dy": -6,
           "anchor": "start",
-          "color": "#2C5B46",
-          "ring": true
+          "color": "#2C5B46"
         },
         {
           "lon": -88.39,
@@ -983,8 +1028,7 @@
           "dx": -14,
           "dy": -12,
           "anchor": "end",
-          "color": "#2B5B78",
-          "ring": true
+          "color": "#2B5B78"
         },
         {
           "lon": -88.56,
@@ -995,8 +1039,7 @@
           "dy": 12,
           "anchor": "start",
           "color": "#A6721B",
-          "color2": "#9E3E31",
-          "ring": true
+          "color2": "#9E3E31"
         },
         {
           "lon": -90.05,
@@ -1013,7 +1056,7 @@
     },
     "civil_war_homefront": {
       "id": "civil_war_homefront",
-      "caption": "1862  ·  WEST TN HOMEFRONT & BATTLEFIELDS",
+      "caption": "1862  ·  WEST TENNESSEE HOME FRONT & BATTLEFIELDS",
       "lonMin": -89.8,
       "lonMax": -87,
       "latMin": 34.4,
@@ -1038,7 +1081,7 @@
           "lon": -88.39,
           "lat": 35.8,
           "label": "Parker's Cross Roads",
-          "sub": "Dec 31, 1862",
+          "sub": "December 31, 1862",
           "dx": 14,
           "dy": -10,
           "anchor": "start",
@@ -1050,7 +1093,7 @@
           "lon": -88.39,
           "lat": 35.65,
           "label": "Henderson Co.",
-          "sub": "Evans (Evans) · Holley & Moss (Young)",
+          "sub": "Wiley Evans (Evans) · Holley & Moss (Young)",
           "dx": -14,
           "dy": 4,
           "anchor": "end",
@@ -1162,8 +1205,7 @@
           "dx": -12,
           "dy": -14,
           "anchor": "end",
-          "color": "#2C5B46",
-          "ring": true
+          "color": "#2C5B46"
         },
         {
           "lon": -84.52,
@@ -1173,8 +1215,7 @@
           "dx": 0,
           "dy": -26,
           "anchor": "middle",
-          "color": "#2C5B46",
-          "ring": true
+          "color": "#2C5B46"
         },
         {
           "lon": -88.12,
@@ -1185,8 +1226,283 @@
           "dy": 24,
           "anchor": "start",
           "color": "#2C5B46",
-          "color2": "#9E3E31",
-          "ring": true
+          "color2": "#9E3E31"
+        }
+      ]
+    },
+    "settlement_trends": {
+      "id": "settlement_trends",
+      "caption": "COLONIAL CORRIDORS  ·  FUSING IN THE CAROLINA PIEDMONT",
+      "lonMin": -85.0,
+      "lonMax": -73.2,
+      "latMin": 31.8,
+      "latMax": 41.2,
+      "focalStates": [
+        "MD",
+        "VA",
+        "NC",
+        "SC",
+        "PA"
+      ],
+      "stateLabels": [
+        "PA",
+        "MD",
+        "VA",
+        "NC",
+        "SC",
+        "GA"
+      ],
+      "legendLines": [
+        "johnson",
+        "evans",
+        "goodwin",
+        "young"
+      ],
+      "arcs": [
+        {
+          "from": [
+            -75.16,
+            39.95
+          ],
+          "to": [
+            -78.9,
+            38.45
+          ],
+          "color": "#9E3E31",
+          "curve": -0.18,
+          "dashed": true,
+          "arrow": true
+        },
+        {
+          "from": [
+            -75.16,
+            39.95
+          ],
+          "to": [
+            -78.9,
+            38.45
+          ],
+          "color": "#2B5B78",
+          "curve": -0.11,
+          "dashed": true,
+          "arrow": true
+        },
+        {
+          "from": [
+            -75.16,
+            39.95
+          ],
+          "to": [
+            -78.9,
+            38.45
+          ],
+          "color": "#2C5B46",
+          "curve": -0.04,
+          "dashed": true,
+          "arrow": true
+        },
+        {
+          "from": [
+            -78.9,
+            38.45
+          ],
+          "to": [
+            -79.95,
+            35.85
+          ],
+          "color": "#9E3E31",
+          "curve": -0.14,
+          "dashed": true,
+          "arrow": true
+        },
+        {
+          "from": [
+            -78.9,
+            38.45
+          ],
+          "to": [
+            -79.95,
+            35.85
+          ],
+          "color": "#2B5B78",
+          "curve": -0.07,
+          "dashed": true,
+          "arrow": true
+        },
+        {
+          "from": [
+            -78.9,
+            38.45
+          ],
+          "to": [
+            -79.95,
+            35.85
+          ],
+          "color": "#2C5B46",
+          "curve": 0.0,
+          "dashed": true,
+          "arrow": true
+        },
+        {
+          "from": [
+            -76.55,
+            38.6
+          ],
+          "to": [
+            -79.95,
+            35.85
+          ],
+          "color": "#2C5B46",
+          "curve": 0.12,
+          "dashed": true,
+          "arrow": true
+        },
+        {
+          "from": [
+            -76.55,
+            38.6
+          ],
+          "to": [
+            -79.95,
+            35.85
+          ],
+          "color": "#2B5B78",
+          "curve": 0.19,
+          "dashed": true,
+          "arrow": true
+        },
+        {
+          "from": [
+            -76.55,
+            38.6
+          ],
+          "to": [
+            -77.85,
+            34.95
+          ],
+          "color": "#A6721B",
+          "curve": 0.16,
+          "dashed": true,
+          "arrow": true
+        },
+        {
+          "from": [
+            -79.93,
+            32.78
+          ],
+          "to": [
+            -81.65,
+            34.35
+          ],
+          "color": "#2B5B78",
+          "curve": -0.18,
+          "dashed": true,
+          "arrow": true
+        },
+        {
+          "from": [
+            -79.93,
+            32.78
+          ],
+          "to": [
+            -81.65,
+            34.35
+          ],
+          "color": "#9E3E31",
+          "curve": -0.09,
+          "dashed": true,
+          "arrow": true
+        }
+      ],
+      "pins": [
+        {
+          "lon": -75.16,
+          "lat": 39.95,
+          "label": "Philadelphia",
+          "sub": "Ulster Scots & Welsh",
+          "dx": -12,
+          "dy": -12,
+          "anchor": "end",
+          "colors": [
+            "#2C5B46",
+            "#2B5B78",
+            "#9E3E31"
+          ]
+        },
+        {
+          "lon": -76.55,
+          "lat": 38.6,
+          "label": "Chesapeake Bay",
+          "sub": "English & Huguenots",
+          "dx": 12,
+          "dy": 4,
+          "anchor": "start",
+          "colors": [
+            "#2C5B46",
+            "#2B5B78",
+            "#A6721B"
+          ]
+        },
+        {
+          "lon": -78.9,
+          "lat": 38.45,
+          "label": "Shenandoah Valley",
+          "sub": "Great Wagon Road",
+          "dx": -12,
+          "dy": -8,
+          "anchor": "end",
+          "colors": [
+            "#2C5B46",
+            "#2B5B78",
+            "#9E3E31"
+          ]
+        },
+        {
+          "lon": -79.95,
+          "lat": 35.85,
+          "label": "Carolina Piedmont",
+          "sub": "All 4 waves converge",
+          "dx": -14,
+          "dy": -6,
+          "anchor": "end",
+          "colors": [
+            "#2C5B46",
+            "#2B5B78",
+            "#A6721B",
+            "#9E3E31"
+          ]
+        },
+        {
+          "lon": -77.85,
+          "lat": 34.95,
+          "label": "Coastal NC",
+          "sub": "English & Welsh planters",
+          "dx": 12,
+          "dy": 6,
+          "anchor": "start",
+          "color": "#A6721B"
+        },
+        {
+          "lon": -81.65,
+          "lat": 34.35,
+          "label": "Interior SC",
+          "sub": "Scottish, Ulster Scots & Welsh",
+          "dx": -12,
+          "dy": -4,
+          "anchor": "end",
+          "color": "#2B5B78",
+          "color2": "#9E3E31"
+        },
+        {
+          "lon": -79.93,
+          "lat": 32.78,
+          "label": "Charleston",
+          "sub": "Scottish, Ulster Scots & Welsh",
+          "dx": 12,
+          "dy": 4,
+          "anchor": "start",
+          "color": "#2B5B78",
+          "color2": "#9E3E31"
         }
       ]
     }
@@ -1203,9 +1519,14 @@
       "mapId": "huguenot_france"
     },
     {
-      "pattern": "how far back each main line reaches",
+      "pattern": "british isles origins",
       "flags": "i",
       "mapId": "europe_origins"
+    },
+    {
+      "pattern": "colonial settlement trends",
+      "flags": "i",
+      "mapId": "settlement_trends"
     },
     {
       "pattern": "colonial maryland planters",
@@ -1228,7 +1549,7 @@
       "mapId": "guilford_courthouse"
     },
     {
-      "pattern": "war of 1812",
+      "pattern": "crossing the appalachians|war of 1812",
       "flags": "i",
       "mapId": "frontier_1812"
     },

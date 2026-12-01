@@ -1702,7 +1702,20 @@
     "id": "F141",
     "husbandId": "I375",
     "wifeId": "I452",
-    "childIds": []
+    "childIds": [
+      "I536",
+      "I531"
+    ],
+    "marriage": {
+      "date": "31 DEC 1971",
+      "place": "Chester County, Tennessee, USA",
+      "citations": [
+        {
+          "sourceId": "S81",
+          "page": "Ricky Darryl Johnson Obituary, January 2022"
+        }
+      ]
+    }
   },
   "F112": {
     "id": "F112",
@@ -2265,5 +2278,23 @@
     "childIds": [
       "I192"
     ]
+  },
+  "F165": {
+    "id": "F165",
+    "husbandId": "I531",
+    "wifeId": "I532",
+    "childIds": [
+      "I533",
+      "I534",
+      "I535"
+    ],
+    "notes": [],
+    "citations": [
+      {
+        "sourceId": "S81",
+        "page": "Ricky Darryl Johnson Obituary (Jan 2022)"
+      }
+    ],
+    "media": []
   }
 }
