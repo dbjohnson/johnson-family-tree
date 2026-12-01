@@ -41,8 +41,8 @@ CHAPTER_PARTS = {
     ],
     'ch02_prologue': [
         ('ch02_prologue_p0.mp3', [
-            'Twenty-four years after that afternoon in Henderson, Tennessee, seventy primary source collections, federal censuses, land patents, pension ledgers, and family Bibles have answered that question.',
-            "They trace the shared ancestry of Jay and Linda Johnson's family, passed down to their sons Brent and Bryan and their children, across twelve generations and more than three hundred and fifty years, documenting one hundred and fifty direct ancestors and nearly five hundred relatives.",
+            'Twenty-four years after that afternoon in Henderson, Tennessee, eighty primary source collections, federal censuses, land patents, pension ledgers, and family Bibles have answered that question.',
+            "They trace the shared ancestry of Jay and Linda Johnson's family, passed down to their sons Brent and Bryan and their children, across twelve generations and more than three hundred and fifty years, documenting one hundred and fifty-two direct ancestors and nearly five hundred relatives.",
         ]),
         ('ch02_prologue_p1.mp3', [
             'Nearly every branch of the tree eventually converges on four neighboring counties in West Tennessee: Decatur, Henderson, McNairy, and Chester.',
@@ -137,9 +137,9 @@ CHAPTER_PARTS = {
         ('ch08_civil_war_p0.mp3', [
             "When Tennessee voted on secession in June 1861, West Tennessee as a whole swung sharply Confederate, yet the family's core counties stood out as a Unionist island.",
             'Decatur County voted sixty-four percent against secession, and Henderson County voted nearly fifty-six percent against.',
-            'Third great-grandfather Wiley Evans enlisted for the Union in Company C of the Seventh Tennessee Volunteer Cavalry.',
+            'Third great-grandfather Wiley Evans enlisted for the Union in Company C of the Seventh Tennessee Volunteer Cavalry, was first captured after the Battle of Lexington and paroled to Camp Chase, Ohio, and returned to his regiment in time for the spring of 1864.',
             "On March 24, 1864, during Nathan Bedford Forrest's West Tennessee raid, Confederate cavalry bluffed the Union garrison at Union City into surrendering using a fake cannon made from a log mounted on wagon wheels.",
-            'Sent south as a Southern Unionist prisoner to Andersonville, Georgia, Wiley Evans died of pneumonia on May 3, 1864, just forty days after capture, and rests in Grave 848, leaving his widow Sarah Johnson, whose brother Charles James Johnson fought alongside Wiley in the same regiment, to raise their nine children in Henderson County.',
+            'Sent south as a Southern Unionist prisoner stripped of coats, shoes, and pay, Wiley Evans reached Andersonville, Georgia on April 21, 1864, died of pneumonia twelve days later on May 3, and rests in Grave 848, while his widow Sarah Johnson, whose brother Charles James Johnson served beside him, buried two young children that September and raised their surviving family in Henderson County.',
         ]),
         ('ch08_civil_war_p1.mp3', [
             "Yet the war literally divided the family's own ancestral lines.",

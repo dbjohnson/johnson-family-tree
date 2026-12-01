@@ -20,7 +20,7 @@
     <circle cx="12" cy="12" r="3.5" fill="#6CB5DF"/>
     <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#C5E8FC">PATERNAL · EVANS</text>
   </g>
-        <text x="248" y="170" font-family="Noto Sans" font-size="18.5" fill="#E2DCD0"><tspan font-weight="700" fill="#F2E4C6">Henderson Co.:</tspan> Evans, Rains, Hays, Cole</text>
+        <text x="248" y="170" font-family="Noto Sans" font-size="18.5" fill="#E2DCD0"><tspan font-weight="700" fill="#F2E4C6">Henderson Co.:</tspan> Evans, Rains, Hays, York</text>
         <g transform="translate(34, 196)">
     <rect x="0" y="0" width="196" height="24" rx="12" fill="#3A2C16" stroke="#E5B75B" stroke-width="1.2"/>
     <circle cx="12" cy="12" r="3.5" fill="#E5B75B"/>

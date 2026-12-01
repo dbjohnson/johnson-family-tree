@@ -4513,5 +4513,246 @@
     "date": "3 MAY 1864",
     "note": "Original handwritten Civil War Casualty Sheet from NARA Microfilm M395, Roll 65 (7th Tennessee Cavalry, FamilySearch DGS 9043678, Image 295, ark:/61903/3:1:3QHN-G3YX-BBHC): W. Evans, Sergt. of Company C, 7th Regiment of Tennessee State Volunteers; Nature of Casualty: Death, Died at Andersonville, Ga., May 3, 1864 (Page 84, E, Richmond Records).",
     "sizeBytes": 6429601
+  },
+  "M308": {
+    "id": "M308",
+    "file": "./media/wiley_evans_family_history_p3.jpg",
+    "filename": "wiley_evans_family_history_p3.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Compiled Evans & Johnson Family History (Page 3): Wiley Evans, Sarah Johnson Cole, Children & Marshall Co. Court Minutes",
+    "note": "Secondary family-history typescript (page 3) compiling census records, Sarah Evans Civil War widow pension birth dates for her children, Marshall County Court Minutes (Nov. 1852 and Jan. 3, 1853) on Jordan Johnson estate land sale and guardianship, Charles Johnson pension letter on migration through Weakley and Decatur Counties, and a Maury County Genealogist p. 13 note on an 1840 George Cole homicide case. Caution: contains several secondary-source typos disproved by primary records in this archive (prints 1054 for Margaret birth year 1854; lists Wiley D. Evans death as 29 May 1912 before his 1916 second marriage whereas 1950 TN death certificate M260 proves 29 Apr 1950; estimates Thomas J. Evans marriage as abt. 1872/1873 with 4 children vs Jan. 5, 1871 marriage record and 5 children; gives Sarah birth year as 1828 vs May 1830 on the 1900 census).",
+    "sizeBytes": 392073
+  },
+  "M309": {
+    "id": "M309",
+    "file": "./media/wiley_evans_1864_andersonville_interments_p106.jpg",
+    "filename": "wiley_evans_1864_andersonville_interments_p106.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Andersonville National Cemetery Record of Interments, Page 106: Sgt. Wiley Evans (Co. C, 7th Tenn. Cav., Grave 848)",
+    "date": "3 MAY 1864",
+    "note": "Official Quartermaster General burial ledger, Record of Interments in the National Cemetery at Andersonville, Ga., page 106 (copied and compared with the Register of Burials). Line 12 records: Evans, Wiley, Sgt., Co. C, 7 Tenn. Cav., died May 3, 1864, Grave Mark No. 848. Unlike the 1866 printed Atwater list (M208, W. Evans), this official register spells out his full first name and rank. Line 4 also shows fellow 7th Tennessee Cavalry soldier James M. Evans (Pvt., Co. M, died May 9, 1864, Grave 970).",
+    "sizeBytes": 359476,
+    "highlights": [
+      {
+        "personId": "I87",
+        "label": "Evans, Wiley, Sgt., Co. C, 7 Tenn. Cav., May 3, 1864, Grave 848",
+        "yStartPct": 41,
+        "yEndPct": 43.8,
+        "xStartPct": 14,
+        "xEndPct": 68.5
+      }
+    ]
+  },
+  "M310": {
+    "id": "M310",
+    "file": "./media/wiley_evans_1864_pow_death_register_f0261.jpg",
+    "filename": "wiley_evans_1864_pow_death_register_f0261.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "1864 Handwritten POW Death Register (Frame 0261, Page 34): Sergt. Wiley Evans (Co. C, 7th Tenn. Cav., Elz. 14, 70)",
+    "date": "3 MAY 1864",
+    "note": "Original handwritten War Department / Andersonville Prisoner of War Death Register (alphabetical section E, March to May 1864, page 34, microfilm frame 0261). Records: Evans, Wiley, Sergt., Co. C, 7 Tenn. Cav., Died May 3 [1864], with the clerk cross-reference \"(Elz. 14, 70)\" matching Book mark Elz-14-1870 on his January 24, 1870 Adjutant General Office notation card and POW memorandum (M218).",
+    "sizeBytes": 337732,
+    "highlights": [
+      {
+        "personId": "I87",
+        "label": "Evans, Wiley, Sergt., Co. C, 7 Tenn. Cav., (Elz. 14, 70), Died May 3",
+        "yStartPct": 60.5,
+        "yEndPct": 63.8,
+        "xStartPct": 4,
+        "xEndPct": 97
+      }
+    ]
+  },
+  "M311": {
+    "id": "M311",
+    "file": "./media/wiley_evans_1928_qmc_form14_interment_card.jpg",
+    "filename": "wiley_evans_1928_qmc_form14_interment_card.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "1928 War Department Q.M.C. Form No. 14 Interment Card: Sgt. Wiley Evans (Andersonville National Cemetery, Grave 848)",
+    "date": "1928",
+    "note": "War Department Quartermaster Corps Form No. 14 (Revised Oct. 6, 1928), Interment in the Andersonville, Ga. National Cemetery, To The Quartermaster General, Washington, D.C. Records: Evans, Wiley, Sgt., Co. C, 7 Tenn. Cav., Date of Death May 3, 1864, Grave Mark No. 848.",
+    "sizeBytes": 543587
+  },
+  "M312": {
+    "id": "M312",
+    "file": "./media/wiley_evans_portrait.jpg",
+    "filename": "wiley_evans_portrait.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Wiley Evans (Antique Portrait, c. 1860-1864)",
+    "date": "ABT 1862",
+    "note": "Antique cased portrait photograph of Sergeant Wiley Evans (about 1830 to May 3, 1864, Company C, 7th Tennessee Volunteer Cavalry), extracted from his Find a Grave memorial printout (M314).",
+    "sizeBytes": 128313,
+    "iconFile": "./media/icons/I87-face.jpg"
+  },
+  "M313": {
+    "id": "M313",
+    "file": "./media/wiley_evans_grave_848_headstone.jpg",
+    "filename": "wiley_evans_grave_848_headstone.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Andersonville National Cemetery Headstone: Grave 848, Wiley Evans, Sgt., Tenn.",
+    "note": "Photograph of marble headstone No. 848 at Andersonville National Cemetery, Sumter County, Georgia, inscribed: \"848 / WILEY EVANS / SGT. / TENN.\" Extracted from Find a Grave memorial printout (M314, photo added by Donnie).",
+    "sizeBytes": 106137
+  },
+  "M314": {
+    "id": "M314",
+    "file": "./media/wiley_evans_findagrave_memorial.jpg",
+    "filename": "wiley_evans_findagrave_memorial.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "Find a Grave Memorial Printout: Wiley Evans (Andersonville National Cemetery, Grave 848)",
+    "note": "Find a Grave memorial printout for Wiley Evans (1830 to May 3, 1864, Andersonville National Cemetery, Grave 848), combining his headstone photograph (M313), antique portrait (M312), Civil War service summary (noting December 1862 capture after the Battle of Lexington, parole by N. B. Forrest, Camp Chase Ohio detention, return to unit, and March 1864 capture at Union City), and family links showing married surnames and death years for his children. Note: primary muster roll M306 shows enlistment on Sept. 1, 1862 (memorial prints 9/5/1862), and primary military records spell his name Wiley Evans without a middle initial.",
+    "sizeBytes": 541179
+  },
+  "M315": {
+    "id": "M315",
+    "file": "./media/Evans Cemetery, Henderson County, TN.htm",
+    "filename": "Evans Cemetery, Henderson County, TN.htm",
+    "format": "htm",
+    "type": "DOCUMENT",
+    "title": "Evans Cemetery, Henderson County, Tennessee (TNGenWeb Transcription)",
+    "date": "2003",
+    "note": "Complete tombstone transcription of Evans Cemetery (five miles north of Darden on Darden-Christian Chapel Road, Henderson County, Tennessee), recorded by David Donahue (May 3, 1992; updated December 2003), incorporating Jonathan K. T. Smith (1995) and Charles and Brenda Fiddler (1976). Documents graves of Thomas Evans, Louisa Holder Evans, Sarah Johnson Evans, John A. Evans, Sarah E. Evans, Elvira Tennessee (E. T.) McComic and J. T. McComic, Kate (Evans) Taylor, W. D. Evans and Frances Evans, Drew Evans (Co. C, 7th Tenn. Cav.), and the Black Burials section for Thomas Johnson (Co. H, 3rd U.S.C.H.A.) and Sarah Johnson.",
+    "sizeBytes": 5122,
+    "sourceUrl": "https://www.tngenweb.org/records/henderson/cemeteries/evans.htm",
+    "sourceLabel": "TNGenWeb: Evans Cemetery, Henderson County, Tennessee (David Donahue, 1992/2003)"
+  },
+  "M316": {
+    "id": "M316",
+    "file": "./media/The 7th at Andersonville - Peggy Scott Holley.htm",
+    "filename": "The 7th at Andersonville - Peggy Scott Holley.htm",
+    "format": "htm",
+    "type": "DOCUMENT",
+    "title": "The 7th at Andersonville: Seventh Tennessee Volunteer Cavalry in Andersonville Prison (Peggy Scott Holley, 1988)",
+    "date": "1988",
+    "note": "Historical article by Peggy Scott Holley (Austin Community College), originally published in West Tennessee Historical Society Papers, Vol. XLII (1988), chronicling the capture of the 7th Tennessee Volunteer Cavalry (USA) at Union City on March 24, 1864, the forced march through Gardner Station, Trenton, Humboldt, Jackson, Purdy, Tupelo, and Mobile, arrival at Andersonville Prison at 8 a.m. on April 21, 1864, stockade conditions, and mortality (about 66 percent of enlisted captives died, including 207 at Andersonville).",
+    "sizeBytes": 32308
+  },
+  "M317": {
+    "id": "M317",
+    "file": "./media/Descendants of Anthony Hays - James Beltz (Decatur TNGenWeb).htm",
+    "filename": "Descendants of Anthony Hays - James Beltz (Decatur TNGenWeb).htm",
+    "format": "htm",
+    "type": "DOCUMENT",
+    "title": "Descendants of Anthony Hays (James Beltz, Decatur Co. TNGenWeb)",
+    "note": "Compiled descendant report for Anthony Hays (1815 to 1900) hosted on Decatur County TNGenWeb, naming Tamara York's parents as Tobias York and Martha Peggy Jones of Randolph County, NC, identifying Anthony's second wife Charlotte Elizabeth McIllwain (1826 to 1865) and third wife Elizabeth Adeline Duke (1825 to 1906), and listing all 14 children with dates and cemeteries.",
+    "sizeBytes": 4511,
+    "date": "2016",
+    "sourceUrl": "https://tngenweb.org/decatur/anthony-hays/",
+    "sourceLabel": "Decatur County TNGenWeb: Descendants of Anthony Hays"
+  },
+  "M318": {
+    "id": "M318",
+    "file": "./media/Henderson Co. Probate, Guardian & Newspaper Abstracts (TNGenWeb GM).htm",
+    "filename": "Henderson Co. Probate, Guardian & Newspaper Abstracts (TNGenWeb GM).htm",
+    "format": "htm",
+    "type": "DOCUMENT",
+    "title": "Henderson County Probate, Guardian Bond & Newspaper Abstracts (Jonathan K. T. Smith, TNGenWeb)",
+    "note": "Verbatim abstracts from Jonathan Kennon Thompson Smith's Genealogical Miscellany of Henderson County, Tennessee (Vols. I to V): June 1860 Jesse Goodwin insolvent estate notice, Jan. 6, 1862 Harris and Jane S. Hodges guardian bond (5 minor children), Jan. 25, 1876 Wiley Evans estate settlement ($98 U.S. government payout), Mar. 6, 1876 Sarah Evans guardian bond for Wiley's 4 minor children, Sept. 6, 1888 Louisa Evans executor record, and 1890 Union Widows Census listing Sarah Evans.",
+    "sizeBytes": 3296,
+    "sourceUrl": "https://www.tngenweb.org/records/henderson/misc/gm/gm1-01.html",
+    "sourceLabel": "TNGenWeb: A Genealogical Miscellany Henderson County, Tennessee"
+  },
+  "M319": {
+    "id": "M319",
+    "file": "./media/Goodspeed Decatur & Chester Biographies - Rains & Hodges.htm",
+    "filename": "Goodspeed Decatur & Chester Biographies - Rains & Hodges.htm",
+    "format": "htm",
+    "type": "DOCUMENT",
+    "title": "Goodspeed's History of Tennessee (1887): Balaam Rains / Anthony Rains & Josiah Hodges Excerpts",
+    "note": "Verbatim 1887 Goodspeed biographical excerpts for Balaam Rains of Decaturville (naming father Anthony Rains and noting Revolutionary service under Gen. Francis Marion) and Mary J. Hodges of Chester County (naming parents Josiah and Mary Hodges of Henderson County).",
+    "sizeBytes": 3124,
+    "date": "1887",
+    "sourceUrl": "https://tngenweb.org/goodspeed/decatur/bios.html",
+    "sourceLabel": "TNGenWeb: Goodspeed's History of Tennessee (1887)"
+  },
+  "M320": {
+    "id": "M320",
+    "file": "./media/Duke Chapel Cemetery, Henderson County, TN.htm",
+    "filename": "Duke Chapel Cemetery, Henderson County, TN.htm",
+    "format": "htm",
+    "type": "DOCUMENT",
+    "title": "Duke's Chapel Cemetery, Henderson County, Tennessee (TNGenWeb)",
+    "note": "Complete TNGenWeb cemetery transcription archived from https://www.tngenweb.org/records/henderson/cemeteries/dukechap.htm.",
+    "sizeBytes": 40666,
+    "sourceUrl": "https://www.tngenweb.org/records/henderson/cemeteries/dukechap.htm",
+    "sourceLabel": "Duke's Chapel Cemetery, Henderson County, Tennessee (TNGenWeb)"
+  },
+  "M321": {
+    "id": "M321",
+    "file": "./media/Union Hill Cemetery, Henderson County, TN.htm",
+    "filename": "Union Hill Cemetery, Henderson County, TN.htm",
+    "format": "htm",
+    "type": "DOCUMENT",
+    "title": "Union Hill Cemetery, Henderson County, Tennessee (TNGenWeb)",
+    "note": "Complete TNGenWeb cemetery transcription archived from https://www.tngenweb.org/records/henderson/cemeteries/unionhil.htm.",
+    "sizeBytes": 17308,
+    "sourceUrl": "https://www.tngenweb.org/records/henderson/cemeteries/unionhil.htm",
+    "sourceLabel": "Union Hill Cemetery, Henderson County, Tennessee (TNGenWeb)"
+  },
+  "M322": {
+    "id": "M322",
+    "file": "./media/Bear Creek Cemetery, Decatur County, TN.htm",
+    "filename": "Bear Creek Cemetery, Decatur County, TN.htm",
+    "format": "htm",
+    "type": "DOCUMENT",
+    "title": "Bear Creek Cemetery, Decatur County, Tennessee (TNGenWeb)",
+    "note": "Complete TNGenWeb cemetery transcription archived from https://www.tngenweb.org/records/decatur/cemeteries/bear.htm.",
+    "sizeBytes": 51349,
+    "sourceUrl": "https://www.tngenweb.org/records/decatur/cemeteries/bear.htm",
+    "sourceLabel": "Bear Creek Cemetery, Decatur County, Tennessee (TNGenWeb)"
+  },
+  "M323": {
+    "id": "M323",
+    "file": "./media/Pleasant Hill (Adkisson) Cemetery, Decatur County, TN.htm",
+    "filename": "Pleasant Hill (Adkisson) Cemetery, Decatur County, TN.htm",
+    "format": "htm",
+    "type": "DOCUMENT",
+    "title": "Pleasant Hill (Adkisson) Cemetery, Decatur County, Tennessee (TNGenWeb)",
+    "note": "Complete TNGenWeb cemetery transcription archived from https://www.tngenweb.org/records/decatur/cemeteries/pleasant.htm.",
+    "sizeBytes": 59338,
+    "sourceUrl": "https://www.tngenweb.org/records/decatur/cemeteries/pleasant.htm",
+    "sourceLabel": "Pleasant Hill (Adkisson) Cemetery, Decatur County, Tennessee (TNGenWeb)"
+  },
+  "M324": {
+    "id": "M324",
+    "file": "./media/Brasher Cemetery, Decatur County, TN.htm",
+    "filename": "Brasher Cemetery, Decatur County, TN.htm",
+    "format": "htm",
+    "type": "DOCUMENT",
+    "title": "Brasher Cemetery, Decatur County, Tennessee (TNGenWeb)",
+    "note": "Complete TNGenWeb cemetery transcription archived from https://www.tngenweb.org/records/decatur/cemeteries/brasher.htm.",
+    "sizeBytes": 10267,
+    "sourceUrl": "https://www.tngenweb.org/records/decatur/cemeteries/brasher.htm",
+    "sourceLabel": "Brasher Cemetery, Decatur County, Tennessee (TNGenWeb)"
+  },
+  "M325": {
+    "id": "M325",
+    "file": "./media/Corinth Cemetery, Decatur County, TN.htm",
+    "filename": "Corinth Cemetery, Decatur County, TN.htm",
+    "format": "htm",
+    "type": "DOCUMENT",
+    "title": "Corinth Cemetery, Decatur County, Tennessee (TNGenWeb)",
+    "note": "Complete TNGenWeb cemetery transcription archived from https://www.tngenweb.org/records/decatur/cemeteries/corinth.htm.",
+    "sizeBytes": 28623,
+    "sourceUrl": "https://www.tngenweb.org/records/decatur/cemeteries/corinth.htm",
+    "sourceLabel": "Corinth Cemetery, Decatur County, Tennessee (TNGenWeb)"
+  },
+  "M326": {
+    "id": "M326",
+    "file": "./media/Bailey Cemetery, Chester County, TN.htm",
+    "filename": "Bailey Cemetery, Chester County, TN.htm",
+    "format": "htm",
+    "type": "DOCUMENT",
+    "title": "Bailey Cemetery, Chester County, Tennessee (TNGenWeb)",
+    "note": "Complete TNGenWeb cemetery transcription archived from https://www.tngenweb.org/records/chester/cemeteries/donahue/bailey.htm.",
+    "sizeBytes": 6147,
+    "sourceUrl": "https://www.tngenweb.org/records/chester/cemeteries/donahue/bailey.htm",
+    "sourceLabel": "Bailey Cemetery, Chester County, Tennessee (TNGenWeb)"
   }
 }

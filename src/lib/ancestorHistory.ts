@@ -816,15 +816,27 @@ export function generateAncestorHistory(data: FamilyTreeData, rootId: string): s
       );
     }
     civilWarParts.push(
-      `**Union service and Andersonville:** ${personLink(p, true)} (${describeNodeRelation(nodeOf('I87')!)}) enlisted in **Company C, 7th Tennessee Volunteer Cavalry (USA)** under Col. Isaac R. Hawkins, a regiment raised from West Tennessee Unionists${
+      `**Union service and Andersonville:** ${personLink(p, true)} (${describeNodeRelation(nodeOf('I87')!)}) enlisted on September 1, 1862 at Jackson, Tennessee in **Company C, 7th Tennessee Volunteer Cavalry (USA)** under Col. Isaac R. Hawkins, a regiment raised from West Tennessee Unionists${
         hasKin('I511') && data.people.I511
           ? `, serving alongside his brother-in-law ${personLink(data.people.I511)}`
           : ''
-      }. On **March 24, 1864**, during Nathan Bedford Forrest's West Tennessee raid, Col. William L. Duckworth's Confederate cavalry besieged Hawkins's garrison at Union City and bluffed a surrender of nearly 500 men using a log mounted on wagon wheels ("Quaker gun") and bugle calls. Sent south as one of the earliest contingents to **Andersonville Prison (Camp Sumter), Georgia**, Wiley Evans died of pneumonia on **May 3, 1864**, 40 days after capture, and is buried in Grave 848 at Andersonville National Cemetery (${mediaRefOrText(
+      }. First captured in December 1862 after the Battle of Lexington and paroled to Camp Chase, Ohio, he returned to his regiment in time for the **March 24, 1864** surrender at Union City, where Col. William L. Duckworth's Confederate cavalry bluffed Hawkins's garrison of nearly 500 men using a log mounted on wagon wheels ("Quaker gun") and bugle calls. Stripped of money and gear at Trenton and marched through Mobile, the regiment reached **Andersonville Prison (Camp Sumter), Georgia** on April 21, 1864. Twelve days later, on **May 3, 1864**, Wiley Evans died of pneumonia and was buried in Grave 848 at Andersonville National Cemetery (${mediaRefOrText(
         data,
-        /wiley_evans_nara_m395|IMG_6993\.JPG/i,
-        'Andersonville POW record',
-      )}). His widow ${has('I81') ? personLink(nodeOf('I81')!.person) : 'Sarah Johnson'} (formerly Cole from her 1846 Marshall County first marriage) raised their nine children in Henderson County.`,
+        /wiley_evans_nara_m395/i,
+        'War Department POW cards',
+      )}, ${mediaRefOrText(
+        data,
+        /wiley_evans_1864_pow_death_register_f0261/i,
+        '1864 POW death register',
+      )}, and ${mediaRefOrText(
+        data,
+        /The 7th at Andersonville/i,
+        'The 7th at Andersonville',
+      )}). Four months later, in September 1864, his widow ${has('I81') ? personLink(nodeOf('I81')!.person) : 'Sarah Johnson'} (formerly Cole from her 1846 Marshall County first marriage) buried two young children (John A., age 9, and Sarah E., age 7) at Evans Cemetery before raising their surviving children in Henderson County, where she posted guardian bond on March 6, 1876 following a $98 federal settlement on Wiley's estate (${mediaRefOrText(
+        data,
+        /Henderson Co\. Probate, Guardian/i,
+        'Henderson County probate and guardian abstracts',
+      )}).`,
     );
   }
 

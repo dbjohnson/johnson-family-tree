@@ -1275,10 +1275,10 @@
   "S55": {
     "id": "S55",
     "abbr": "Evans Cemetery, Henderson Co., TN",
-    "title": "TN GenWeb.org hosted by UsGenNet, <i>Evans Cemetery, Henderson Co., TN</i> (N.p.: n.p., n.d.).",
+    "title": "David Donahue, Evans Cemetery, Henderson County, Tennessee (May 3, 1992; updated December 2003), incorporating Jonathan K. T. Smith (1995) and Charles & Brenda Fiddler (1976). TNGenWeb Henderson County Cemetery Records.",
     "shortTitle": "UsGenNet, <i>Evans Cemetery, Henderson Co., TN</i>.",
     "bibliography": "UsGenNet, TN GenWeb.org hosted by. <i>Evans Cemetery, Henderson Co., TN</i>. N.p.: n.p., n.d..",
-    "refn": "http://www.tngenweb.org/records/henderson/cemeteries/evans.htm",
+    "refn": "https://www.tngenweb.org/records/henderson/cemeteries/evans.htm",
     "templateId": "439",
     "templateFields": [
       {
@@ -1408,5 +1408,52 @@
     "author": "United States. War Department. Record and Pension Office",
     "publisher": "National Archives and Records Administration / FamilySearch",
     "abbr": "NARA M395, Roll 65 (7th Tennessee Cavalry)"
+  },
+  "S72": {
+    "id": "S72",
+    "abbr": "Compiled Evans and Johnson Family History (Page 3 Typescript)",
+    "title": "Compiled Evans and Johnson Family History (Page 3 Typescript), citing Sarah Evans Civil War widow pension application, Marshall County Court Minutes (Nov. 1852 and Jan. 3, 1853), Charles Johnson pension letter, and Descendants of Thomas and Louisa Evans."
+  },
+  "S73": {
+    "id": "S73",
+    "abbr": "Andersonville National Cemetery Record of Interments & Q.M.C. Form 14",
+    "title": "United States War Department, Office of the Quartermaster General. Record of Interments in the National Cemetery at Andersonville, Georgia (Page 106) and National Cemetery Interment Control Forms, 1928 to 1962 (Q.M.C. Form No. 14).",
+    "repositoryId": "R2"
+  },
+  "S74": {
+    "id": "S74",
+    "abbr": "Civil War Prisoner of War Death Register (Andersonville, Ga.)",
+    "title": "National Archives and Records Administration (NARA). Selected Records of the War Department Relating to Confederate Prisoners of War, 1861 to 1865 (Andersonville, Georgia Prisoner of War Death Register, Microfilm Frame 0261, Page 34).",
+    "repositoryId": "R2"
+  },
+  "S75": {
+    "id": "S75",
+    "abbr": "Find a Grave Memorial: Wiley Evans (Grave 848)",
+    "title": "Find a Grave Memorial printout for Wiley Evans (1830 to May 3, 1864), Andersonville National Cemetery, Grave 848, Sumter County, Georgia (created by Donnie; includes headstone photograph, antique portrait, service summary, and family links)."
+  },
+  "S76": {
+    "id": "S76",
+    "abbr": "Peggy Scott Holley, The 7th at Andersonville (1988)",
+    "title": "Peggy Scott Holley, \"The 7th at Andersonville: The Seventh Tennessee Volunteer Cavalry, West Tennessee Unionists in Andersonville Prison,\" West Tennessee Historical Society Papers, Vol. XLII (1988)."
+  },
+  "S77": {
+    "id": "S77",
+    "abbr": "Decatur Co. TNGenWeb: Descendants of Anthony Hays (James Beltz)",
+    "title": "James Beltz, \"Descendants of Anthony Hays\" (Decatur County TNGenWeb, https://tngenweb.org/decatur/anthony-hays/, 2016)."
+  },
+  "S78": {
+    "id": "S78",
+    "abbr": "Henderson Co. Genealogical Miscellany (J. K. T. Smith, TNGenWeb)",
+    "title": "Jonathan Kennon Thompson Smith, A Genealogical Miscellany Henderson County, Tennessee, Volumes I to V (probate settlements, executor bonds, guardian bonds 1861 to 1890, 1890 Union veterans schedule, and Jackson West Tennessee Whig newspaper gleanings). TNGenWeb Henderson County Records Repository."
+  },
+  "S79": {
+    "id": "S79",
+    "abbr": "Goodspeed's History of Tennessee (1887), Decatur & Chester Biographies",
+    "title": "Goodspeed Publishing Company, History of Tennessee (1887), Biographical Sketches for Decatur County (Balaam Rains) and Chester County (Mary J. Hodges). Transcribed on TNGenWeb."
+  },
+  "S80": {
+    "id": "S80",
+    "abbr": "TNGenWeb Cemetery Transcriptions (Henderson, Decatur, Chester Counties)",
+    "title": "David Donahue et al., TNGenWeb Cemetery Transcriptions: Duke's Chapel and Union Hill (Henderson Co.), Bear Creek, Pleasant Hill/Adkisson, Brasher, and Corinth (Decatur Co.), and Bailey Cemetery (Chester Co.)."
   }
 }

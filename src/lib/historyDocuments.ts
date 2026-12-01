@@ -175,6 +175,31 @@ export const HISTORY_DOCUMENT_PLATES: Record<string, HistoryDocumentPlateSpec> =
     ],
   },
 
+  wiley_portrait_headstone: {
+    id: 'wiley_portrait_headstone',
+    tag: 'PORTRAIT & ANDERSONVILLE NATIONAL CEMETERY · GRAVE 848',
+    title: 'Sergeant Wiley Evans (c. 1830 to May 3, 1864)',
+    caption:
+      'Antique c. 1860s cased portrait of Sergeant Wiley Evans (Company C, 7th Tennessee Volunteer Cavalry, USA) beside his marble headstone at Andersonville National Cemetery, Sumter County, Georgia.',
+    subjectPersonIds: ['I87'],
+    requiredAnyIds: ['I87', 'M312', 'M313'],
+    multiLayout: 'pair',
+    items: [
+      {
+        file: './media/history-docs/wiley_portrait.jpg',
+        mediaId: 'M312',
+        label: 'Wiley Evans (Antique Portrait, c. 1860-1864)',
+        alt: 'Antique cased portrait photograph of Sergeant Wiley Evans, Company C, 7th Tennessee Cavalry',
+      },
+      {
+        file: './media/history-docs/wiley_headstone.jpg',
+        mediaId: 'M313',
+        label: 'Andersonville National Cemetery Headstone (Grave 848)',
+        alt: 'Marble headstone at Andersonville National Cemetery inscribed 848, Wiley Evans, Sgt., Tenn.',
+      },
+    ],
+  },
+
   wiley_pow_record: {
     id: 'wiley_pow_record',
     tag: 'PRIMARY SOURCE · NARA M395 WAR DEPARTMENT & POW CARDS',
@@ -299,9 +324,9 @@ const HEADING_DOC_RULES: Array<[RegExp, string[]]> = [
   [/documented slaveholders/i, ['slavery_schedules']],
   [/documented non-slaveholding/i, ['pittsylvania_1782']],
   [/\bslavery:/i, ['slavery_schedules', 'pittsylvania_1782']],
-  [/union service and andersonville/i, ['wiley_pow_record', 'andersonville_register']],
+  [/union service and andersonville/i, ['wiley_portrait_headstone', 'wiley_pow_record', 'andersonville_register']],
   [/home front.*direct taxes/i, ['direct_tax_1862']],
-  [/the american civil war/i, ['wiley_pow_record', 'andersonville_register', 'direct_tax_1862']],
+  [/the american civil war/i, ['wiley_portrait_headstone', 'wiley_pow_record', 'andersonville_register', 'direct_tax_1862']],
   [/religious traditions/i, ['bailey_obits']],
   [/reconstruction to the modern era|recent generations/i, ['goodwin_census_1920', 'decatur_album']],
 ];

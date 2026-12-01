@@ -547,13 +547,15 @@ test('getPrimaryPortrait does not auto-select un-marked document or census image
 
   // People who only have attached document scans (slave schedules, Bible pages, bios, grave registers)
   // without an explicit portrait must not get a default thumbnail.
-  for (const id of ['I87', 'I110', 'I117', 'I178', 'I179', 'I188']) {
+  for (const id of ['I81', 'I110', 'I117', 'I178', 'I179', 'I188']) {
     assert.equal(
       getPrimaryPortrait(data, id),
       undefined,
       `Expected no default thumbnail for ${id} (${data.people[id]?.fullName})`,
     );
   }
+  // Wiley Evans (I87) has an explicitly marked antique portrait (M312) and should resolve it.
+  assert.equal(getPrimaryPortrait(data, 'I87')?.photo.id, 'M312');
 
   // Newly attached unmarked image on a new person does not become a default thumbnail.
   const { data: d1, personId } = createPerson(data, { givenName: 'Doc', surname: 'Holder', sex: 'M' });
@@ -1546,7 +1548,7 @@ test('buildMigrationData derives live settlements, chronological routes, and era
 
   const anc = buildMigrationData(data, 'I1', 'ancestors');
   assert.equal(anc.rootPersonId, 'I1');
-  assert.equal(anc.totalScopePeople, 151);
+  assert.equal(anc.totalScopePeople, 153);
   assert.equal(anc.lines.length, 4);
   assert.ok(anc.hubById.france, 'Expected France hub');
   assert.ok(anc.hubById.nansemond, 'Expected Nansemond Co. VA hub');
@@ -1581,7 +1583,7 @@ test('buildMigrationData derives live settlements, chronological routes, and era
   // Era birthplace totals match sum of segments
   const eraSum = anc.eraBirthplaces.reduce((acc, row) => acc + row.total, 0);
   assert.equal(eraSum, anc.datedLocatedBirthCount);
-  assert.equal(anc.datedLocatedBirthCount, 121);
+  assert.equal(anc.datedLocatedBirthCount, 123);
 
   // Entire tree scope expands coverage to include collateral/modern locations like Corinth, MS
   const all = buildMigrationData(data, 'I1', 'all');

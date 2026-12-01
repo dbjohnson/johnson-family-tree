@@ -494,13 +494,12 @@
       "I88",
       "I89",
       "I83",
-      "I90",
       "I84",
       "I85",
       "I86"
     ],
     "marriage": {
-      "date": "1851",
+      "date": "1 NOV 1851",
       "place": "Tennessee, USA",
       "citations": [
         {
@@ -511,6 +510,16 @@
             {
               "name": "U.S. and International Marriage Records, 1560-1900",
               "url": "http://search.ancestry.com/cgi-bin/sse.dll?db=worldmarr_ga&h=391753&ti=0&indiv=try&gss=pt"
+            }
+          ]
+        },
+        {
+          "sourceId": "S72",
+          "page": "Page 3: Nov. 1, 1851 marriage of Sarah \"Johnson\" \"Cole\" and Wiley Evans.",
+          "text": "Nov. 1, 1851 Sarah \"Johnson\" \"Cole\" married Wiley Evans (son of Thomas Evans and Louisa Holder).",
+          "mediaRefs": [
+            {
+              "mediaId": "M308"
             }
           ]
         }
@@ -917,7 +926,29 @@
     "id": "F43",
     "husbandId": "I191",
     "wifeId": "I346",
-    "childIds": []
+    "childIds": [],
+    "marriage": {
+      "date": "4 NOV 1874",
+      "place": "Decatur County, Tennessee, USA",
+      "citations": [
+        {
+          "sourceId": "S77",
+          "page": "Generation 1: Tamara York, daughter of Tobias York and Martha Peggy Jones, married Anthony Hays 15 Jul 1841 in Randolph Co., NC.",
+          "text": "Anthony Hays married (1) Tamara York, daughter of Tobias York and Martha Peggy Jones, on 15 Jul 1841 in Randolph Co., NC.",
+          "webTags": [
+            {
+              "name": "Decatur Co. TNGenWeb: Descendants of Anthony Hays",
+              "url": "https://tngenweb.org/decatur/anthony-hays/"
+            }
+          ],
+          "mediaRefs": [
+            {
+              "mediaId": "M317"
+            }
+          ]
+        }
+      ]
+    }
   },
   "F44": {
     "id": "F44",
@@ -927,8 +958,8 @@
       "I73"
     ],
     "marriage": {
-      "date": "1841",
-      "place": "North Carolina, USA",
+      "date": "15 JUL 1841",
+      "place": "Randolph County, North Carolina, USA",
       "citations": [
         {
           "sourceId": "S21",
@@ -942,6 +973,22 @@
             {
               "name": "U.S. and International Marriage Records, 1560-1900",
               "url": "http://search.ancestry.com/cgi-bin/sse.dll?db=worldmarr_ga&h=1377455&ti=0&indiv=try&gss=pt"
+            }
+          ]
+        },
+        {
+          "sourceId": "S77",
+          "page": "Generation 1: Tamara York, daughter of Tobias York and Martha Peggy Jones, married Anthony Hays 15 Jul 1841 in Randolph Co., NC.",
+          "text": "Anthony Hays married (1) Tamara York, daughter of Tobias York and Martha Peggy Jones, on 15 Jul 1841 in Randolph Co., NC.",
+          "webTags": [
+            {
+              "name": "Decatur Co. TNGenWeb: Descendants of Anthony Hays",
+              "url": "https://tngenweb.org/decatur/anthony-hays/"
+            }
+          ],
+          "mediaRefs": [
+            {
+              "mediaId": "M317"
             }
           ]
         }
@@ -2226,6 +2273,14 @@
     "wifeId": "I528",
     "childIds": [
       "I522"
+    ]
+  },
+  "F164": {
+    "id": "F164",
+    "husbandId": "I529",
+    "wifeId": "I530",
+    "childIds": [
+      "I192"
     ]
   }
 }

@@ -100,7 +100,7 @@ function lineLegendStrip(y = 874): string {
   ];
   const subs: Record<LineKey, string> = {
     johnson: 'Johnson · Brashear · Creasy · Adkisson',
-    evans: 'Evans · Rains · Hays · Cole',
+    evans: 'Evans · Rains · Hays · York',
     goodwin: 'Goodwin · Jarman · Sewell · Bishop',
     young: 'Young · Bailey · Hodges · Echols · Moss',
   };
@@ -533,7 +533,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
         ${linePill('johnson', 34, 108, 'PATERNAL · JOHNSON', true)}
         <text x="248" y="126" font-family="Noto Sans" font-size="18.5" fill="#E2DCD0"><tspan font-weight="700" fill="#F2E4C6">Decatur Co.:</tspan> Johnson, Creasy, Brashear, Adkisson</text>
         ${linePill('evans', 34, 152, 'PATERNAL · EVANS', true)}
-        <text x="248" y="170" font-family="Noto Sans" font-size="18.5" fill="#E2DCD0"><tspan font-weight="700" fill="#F2E4C6">Henderson Co.:</tspan> Evans, Rains, Hays, Cole</text>
+        <text x="248" y="170" font-family="Noto Sans" font-size="18.5" fill="#E2DCD0"><tspan font-weight="700" fill="#F2E4C6">Henderson Co.:</tspan> Evans, Rains, Hays, York</text>
         ${linePill('goodwin', 34, 196, 'MATERNAL · GOODWIN', true)}
         <text x="248" y="214" font-family="Noto Sans" font-size="18.5" fill="#E2DCD0"><tspan font-weight="700" fill="#F2E4C6">Chester &amp; McNairy:</tspan> Goodwin, Sewell, Bishop</text>
         ${linePill('young', 34, 240, 'MATERNAL · YOUNG', true)}
@@ -649,7 +649,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
         ${linePill('evans', 26, 178, 'PATERNAL · EVANS', true)}
         <text x="248" y="196" font-family="Liberation Serif" font-size="21" font-weight="700" fill="#FAF6EE">Thomas Evans (b. 1797, NC) &amp; Henry Rains (c. 1730, VA)</text>
         <text x="26" y="236" font-family="Noto Sans" font-size="18" fill="#E2DCD0"><tspan font-weight="700" fill="${LINES.evans.pillText}">Fades:</tspan> Evans trail ends in sparse pre-1850 NC records; Rains reaches 1730s Caroline Co., VA.</text>
-        <text x="26" y="268" font-family="Noto Sans" font-size="18" fill="#C9C3B6"><tspan font-weight="700" fill="#F2E4C6">Likely European Roots:</tspan> Welsh (Evans) alongside English &amp; Scots-Irish (Rains, Hays, Cole, Holder).</text>
+        <text x="26" y="268" font-family="Noto Sans" font-size="18" fill="#C9C3B6"><tspan font-weight="700" fill="#F2E4C6">Likely European Roots:</tspan> Welsh (Evans) alongside English &amp; Scots-Irish (Rains, Hays, York, Holder).</text>
 
         <!-- Maternal Goodwin -->
         <rect x="0" y="324" width="980" height="148" rx="12" fill="${LINES.goodwin.cardTint}" stroke="${LINES.goodwin.pillBorder}" stroke-opacity="0.55" stroke-width="1.3"/>
