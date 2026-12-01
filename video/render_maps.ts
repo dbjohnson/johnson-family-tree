@@ -4,7 +4,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import {
   US_STATES_GEO,
   projectLonLat,
-} from '../src/lib/migration.ts';
+} from '../../family-tree-app/src/lib/migration.ts';
 
 const MAPS_DIR = path.join(import.meta.dirname, 'maps');
 fs.mkdirSync(MAPS_DIR, { recursive: true });

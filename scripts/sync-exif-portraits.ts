@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { FamilyTreeData, MediaItem, Person } from '../src/types/familyTree.ts';
+import type { FamilyTreeData, MediaItem, Person } from '../../family-tree-app/src/types/familyTree.ts';
 
 const BASE = 'https://nas.tail54747.ts.net:8670';
 const ROOT = process.cwd();

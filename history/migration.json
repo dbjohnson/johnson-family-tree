@@ -1,0 +1,884 @@
+{
+  "hubs": {
+    "france": {
+      "id": "france",
+      "name": "France (Atlantic arrival)",
+      "shortLabel": "From France",
+      "lon": -72.2,
+      "lat": 37.3,
+      "region": "fr-md",
+      "labelOffset": [
+        -4,
+        -10,
+        "middle"
+      ]
+    },
+    "calvert": {
+      "id": "calvert",
+      "name": "Chesapeake Maryland (Calvert, Anne Arundel, Prince George's & Talbot Cos.)",
+      "shortLabel": "Chesapeake, MD",
+      "lon": -76.62,
+      "lat": 38.72,
+      "region": "fr-md",
+      "labelOffset": [
+        -9,
+        3,
+        "end"
+      ],
+      "stateCode": "MD",
+      "major": true
+    },
+    "nansemond": {
+      "id": "nansemond",
+      "name": "Nansemond County, Virginia",
+      "shortLabel": "Nansemond Co., VA",
+      "lon": -76.58,
+      "lat": 36.73,
+      "region": "va",
+      "labelOffset": [
+        -9,
+        5,
+        "end"
+      ],
+      "stateCode": "VA",
+      "major": true
+    },
+    "caroline": {
+      "id": "caroline",
+      "name": "Caroline & Fairfax Counties, Virginia",
+      "shortLabel": "Caroline Co., VA",
+      "lon": -77.35,
+      "lat": 38.05,
+      "region": "va",
+      "labelOffset": [
+        9,
+        6,
+        "start"
+      ],
+      "stateCode": "VA"
+    },
+    "bedford": {
+      "id": "bedford",
+      "name": "Bedford County (Goose Creek), Virginia",
+      "shortLabel": "Bedford Co., VA",
+      "lon": -79.52,
+      "lat": 37.33,
+      "region": "va",
+      "labelOffset": [
+        -8,
+        -7,
+        "end"
+      ],
+      "stateCode": "VA"
+    },
+    "halifax": {
+      "id": "halifax",
+      "name": "Southside Virginia (Halifax, Pittsylvania & Lunenburg Cos.)",
+      "shortLabel": "Halifax/Pittsylvania, VA",
+      "lon": -79.15,
+      "lat": 36.78,
+      "region": "va",
+      "labelOffset": [
+        -9,
+        5,
+        "end"
+      ],
+      "stateCode": "VA"
+    },
+    "va_general": {
+      "id": "va_general",
+      "name": "Virginia (county unspecified)",
+      "shortLabel": "Virginia",
+      "lon": -78.25,
+      "lat": 37.55,
+      "region": "va",
+      "labelOffset": [
+        -7,
+        -9,
+        "end"
+      ],
+      "stateCode": "VA"
+    },
+    "guilford": {
+      "id": "guilford",
+      "name": "Guilford, Randolph & Rockingham Counties, North Carolina",
+      "shortLabel": "Guilford & Randolph, NC",
+      "lon": -79.8,
+      "lat": 35.92,
+      "region": "nc-sc",
+      "labelOffset": [
+        8,
+        -6,
+        "start"
+      ],
+      "stateCode": "NC",
+      "major": true
+    },
+    "duplin": {
+      "id": "duplin",
+      "name": "Coastal Plain North Carolina (Duplin, Onslow & Craven Cos.)",
+      "shortLabel": "Duplin & Onslow, NC",
+      "lon": -77.72,
+      "lat": 34.86,
+      "region": "nc-sc",
+      "labelOffset": [
+        9,
+        6,
+        "start"
+      ],
+      "stateCode": "NC"
+    },
+    "anson": {
+      "id": "anson",
+      "name": "Anson & Union Counties, North Carolina",
+      "shortLabel": "Anson & Union, NC",
+      "lon": -80.1,
+      "lat": 34.97,
+      "region": "nc-sc",
+      "labelOffset": [
+        0,
+        15,
+        "middle"
+      ],
+      "stateCode": "NC"
+    },
+    "nc_general": {
+      "id": "nc_general",
+      "name": "North Carolina (county unspecified)",
+      "shortLabel": "North Carolina",
+      "lon": -78.55,
+      "lat": 35.42,
+      "region": "nc-sc",
+      "labelOffset": [
+        9,
+        4,
+        "start"
+      ],
+      "stateCode": "NC"
+    },
+    "sc96": {
+      "id": "sc96",
+      "name": "Upstate South Carolina",
+      "shortLabel": "Upstate SC",
+      "lon": -82.15,
+      "lat": 34.35,
+      "region": "nc-sc",
+      "labelOffset": [
+        -8,
+        4,
+        "end"
+      ],
+      "stateCode": "SC"
+    },
+    "roane": {
+      "id": "roane",
+      "name": "Roane & East Tennessee",
+      "shortLabel": "Roane Co., TN",
+      "lon": -84.51,
+      "lat": 35.87,
+      "region": "tn",
+      "labelOffset": [
+        -6,
+        -9,
+        "end"
+      ],
+      "stateCode": "TN"
+    },
+    "knoxville": {
+      "id": "knoxville",
+      "name": "Knoxville, Knox County, Tennessee",
+      "shortLabel": "Knoxville, TN",
+      "lon": -83.92,
+      "lat": 35.96,
+      "region": "tn",
+      "labelOffset": [
+        9,
+        6,
+        "start"
+      ],
+      "stateCode": "TN",
+      "major": true
+    },
+    "wilson": {
+      "id": "wilson",
+      "name": "Middle Tennessee (Wilson, Williamson, Marshall & Giles Cos.)",
+      "shortLabel": "Middle TN",
+      "lon": -86.65,
+      "lat": 35.85,
+      "region": "tn",
+      "labelOffset": [
+        0,
+        -10,
+        "middle"
+      ],
+      "stateCode": "TN"
+    },
+    "ky": {
+      "id": "ky",
+      "name": "Kentucky",
+      "shortLabel": "Kentucky",
+      "lon": -86.2,
+      "lat": 37.4,
+      "region": "other",
+      "labelOffset": [
+        0,
+        -10,
+        "middle"
+      ],
+      "stateCode": "KY"
+    },
+    "alabama": {
+      "id": "alabama",
+      "name": "Northern Alabama (Lauderdale Co.)",
+      "shortLabel": "Alabama",
+      "lon": -87.3,
+      "lat": 34.55,
+      "region": "other",
+      "labelOffset": [
+        0,
+        14,
+        "middle"
+      ],
+      "stateCode": "AL"
+    },
+    "westtn": {
+      "id": "westtn",
+      "name": "West Tennessee (Decatur, Henderson, McNairy, Chester, Hardin & Fayette Cos.)",
+      "shortLabel": "West TN",
+      "lon": -88.42,
+      "lat": 35.52,
+      "region": "tn",
+      "labelOffset": [
+        -12,
+        3,
+        "end"
+      ],
+      "stateCode": "TN",
+      "major": true
+    },
+    "corinth": {
+      "id": "corinth",
+      "name": "Northern Mississippi (Tishomingo, Prentiss, Alcorn & Marshall Cos.)",
+      "shortLabel": "Northern MS",
+      "lon": -88.52,
+      "lat": 34.93,
+      "region": "other",
+      "labelOffset": [
+        -10,
+        11,
+        "end"
+      ],
+      "stateCode": "MS"
+    },
+    "georgia": {
+      "id": "georgia",
+      "name": "Georgia (Oglethorpe Co.)",
+      "shortLabel": "Georgia",
+      "lon": -83.1,
+      "lat": 33.85,
+      "region": "other",
+      "labelOffset": [
+        9,
+        -4,
+        "start"
+      ],
+      "stateCode": "GA"
+    },
+    "andersonville": {
+      "id": "andersonville",
+      "name": "Andersonville, Sumter County, Georgia",
+      "shortLabel": "Andersonville, GA",
+      "lon": -84.13,
+      "lat": 32.19,
+      "region": "other",
+      "labelOffset": [
+        9,
+        4,
+        "start"
+      ],
+      "stateCode": "GA"
+    },
+    "texas": {
+      "id": "texas",
+      "name": "North & East Texas (Denton, Bowie, Hunt & Palo Pinto Cos.)",
+      "shortLabel": "Texas",
+      "lon": -94.8,
+      "lat": 33.3,
+      "region": "other",
+      "labelOffset": [
+        9,
+        4,
+        "start"
+      ],
+      "stateCode": "TX"
+    },
+    "champaign": {
+      "id": "champaign",
+      "name": "Champaign County, Illinois",
+      "shortLabel": "Champaign Co., IL",
+      "lon": -88.24,
+      "lat": 40.12,
+      "region": "other",
+      "labelOffset": [
+        9,
+        3,
+        "start"
+      ],
+      "stateCode": "IL",
+      "major": true
+    },
+    "ohio": {
+      "id": "ohio",
+      "name": "Columbus, Ohio",
+      "shortLabel": "Columbus, OH",
+      "lon": -82.99,
+      "lat": 39.96,
+      "region": "other",
+      "labelOffset": [
+        9,
+        3,
+        "start"
+      ],
+      "stateCode": "OH",
+      "major": true
+    },
+    "michigan": {
+      "id": "michigan",
+      "name": "Chelsea & Ann Arbor, Michigan",
+      "shortLabel": "Chelsea, MI",
+      "lon": -84.02,
+      "lat": 42.32,
+      "region": "other",
+      "labelOffset": [
+        9,
+        4,
+        "start"
+      ],
+      "stateCode": "MI",
+      "major": true
+    },
+    "arkansas": {
+      "id": "arkansas",
+      "name": "Jonesboro, Arkansas",
+      "shortLabel": "Arkansas",
+      "lon": -90.7,
+      "lat": 35.84,
+      "region": "other",
+      "labelOffset": [
+        -9,
+        -6,
+        "end"
+      ],
+      "stateCode": "AR"
+    }
+  },
+  "regions": [
+    {
+      "id": "fr-md",
+      "label": "France / Maryland",
+      "shortLabel": "FR/MD",
+      "colorVar": "var(--mig-reg-frmd)"
+    },
+    {
+      "id": "va",
+      "label": "Virginia",
+      "shortLabel": "VA",
+      "colorVar": "var(--mig-reg-va)"
+    },
+    {
+      "id": "nc-sc",
+      "label": "North & South Carolina",
+      "shortLabel": "NC/SC",
+      "colorVar": "var(--mig-reg-ncsc)"
+    },
+    {
+      "id": "tn",
+      "label": "Tennessee",
+      "shortLabel": "TN",
+      "colorVar": "var(--mig-reg-tn)"
+    },
+    {
+      "id": "other",
+      "label": "KY / AL / IL / Other",
+      "shortLabel": "Other",
+      "colorVar": "var(--mig-reg-other)"
+    }
+  ],
+  "regionRules": [
+    {
+      "region": "fr-md",
+      "keywords": [
+        "france",
+        "maryland",
+        "calvert",
+        "anne arundel",
+        "prince george"
+      ]
+    },
+    {
+      "region": "va",
+      "keywords": [
+        "virginia"
+      ],
+      "excludePattern": "west virginia"
+    },
+    {
+      "region": "nc-sc",
+      "keywords": [
+        "north carolina",
+        "south carolina"
+      ]
+    },
+    {
+      "region": "tn",
+      "keywords": [
+        "tennessee"
+      ]
+    },
+    {
+      "region": "other",
+      "keywords": [
+        "kentucky",
+        "alabama",
+        "illinois",
+        "georgia",
+        "mississippi",
+        "ohio",
+        "michigan",
+        "arkansas",
+        "louisiana",
+        "texas",
+        "arizona"
+      ]
+    }
+  ],
+  "placeRules": [
+    {
+      "hubId": "france",
+      "keywords": [
+        "france"
+      ]
+    },
+    {
+      "hubId": "calvert",
+      "stateCode": "MD",
+      "keywords": [
+        "calvert",
+        "anne arundel",
+        "prince george",
+        "talbot",
+        "queen anne",
+        "st. mary",
+        "brashear"
+      ]
+    },
+    {
+      "hubId": "calvert",
+      "stateCode": "MD",
+      "isStateOnly": true,
+      "keywords": [
+        "maryland"
+      ]
+    },
+    {
+      "hubId": "nansemond",
+      "stateCode": "VA",
+      "keywords": [
+        "nansemond"
+      ]
+    },
+    {
+      "hubId": "caroline",
+      "stateCode": "VA",
+      "keywords": [
+        "caroline",
+        "fairfax"
+      ]
+    },
+    {
+      "hubId": "bedford",
+      "stateCode": "VA",
+      "keywords": [
+        "bedford",
+        "goose creek"
+      ]
+    },
+    {
+      "hubId": "halifax",
+      "stateCode": "VA",
+      "keywords": [
+        "halifax",
+        "pittsylvania",
+        "lunenburg"
+      ]
+    },
+    {
+      "hubId": "guilford",
+      "stateCode": "NC",
+      "keywords": [
+        "guilford",
+        "randolph",
+        "rockingham",
+        "buffalo creek",
+        "greensboro",
+        "hillsboro",
+        "salisbury"
+      ]
+    },
+    {
+      "hubId": "duplin",
+      "stateCode": "NC",
+      "keywords": [
+        "duplin",
+        "onslow",
+        "craven",
+        "jones county"
+      ]
+    },
+    {
+      "hubId": "anson",
+      "stateCode": "NC",
+      "keywords": [
+        "anson",
+        "union county, north carolina"
+      ]
+    },
+    {
+      "hubId": "sc96",
+      "stateCode": "SC",
+      "keywords": [
+        "south carolina",
+        "newberry"
+      ]
+    },
+    {
+      "hubId": "knoxville",
+      "stateCode": "TN",
+      "keywords": [
+        "knoxville",
+        "knox county",
+        "knox,"
+      ]
+    },
+    {
+      "hubId": "roane",
+      "stateCode": "TN",
+      "keywords": [
+        "roane",
+        "sullivan",
+        "sugar grove",
+        "kingston"
+      ]
+    },
+    {
+      "hubId": "wilson",
+      "stateCode": "TN",
+      "keywords": [
+        "wilson",
+        "lebanon",
+        "williamson",
+        "giles",
+        "marshall county, tennessee"
+      ]
+    },
+    {
+      "hubId": "westtn",
+      "stateCode": "TN",
+      "keywords": [
+        "decatur",
+        "henderson",
+        "mcnairy",
+        "chester",
+        "perry",
+        "hardin",
+        "fayette",
+        "gibson",
+        "shelby",
+        "madison",
+        "benton",
+        "wayne",
+        "lawrence",
+        "carroll",
+        "memphis",
+        "bath springs",
+        "scotts hill",
+        "parsons",
+        "lexington",
+        "darden",
+        "enville",
+        "finger",
+        "sweet lips",
+        "vandiver",
+        "safford"
+      ]
+    },
+    {
+      "hubId": "andersonville",
+      "stateCode": "GA",
+      "keywords": [
+        "andersonville",
+        "sumter county, georgia"
+      ]
+    },
+    {
+      "hubId": "georgia",
+      "stateCode": "GA",
+      "keywords": [
+        "oglethorpe"
+      ]
+    },
+    {
+      "hubId": "georgia",
+      "stateCode": "GA",
+      "isStateOnly": true,
+      "keywords": [
+        "georgia"
+      ]
+    },
+    {
+      "hubId": "corinth",
+      "stateCode": "MS",
+      "keywords": [
+        "corinth",
+        "alcorn",
+        "tishomingo",
+        "prentiss",
+        "marshall county, mississippi",
+        "mississippi"
+      ]
+    },
+    {
+      "hubId": "champaign",
+      "stateCode": "IL",
+      "keywords": [
+        "champaign",
+        "illinois"
+      ]
+    },
+    {
+      "hubId": "ky",
+      "stateCode": "KY",
+      "keywords": [
+        "kentucky"
+      ]
+    },
+    {
+      "hubId": "alabama",
+      "stateCode": "AL",
+      "keywords": [
+        "lauderdale",
+        "alabama"
+      ]
+    },
+    {
+      "hubId": "texas",
+      "stateCode": "TX",
+      "keywords": [
+        "texas",
+        "denton",
+        "palo pinto",
+        "bowie",
+        "hunt county"
+      ]
+    },
+    {
+      "hubId": "ohio",
+      "stateCode": "OH",
+      "keywords": [
+        "ohio",
+        "columbus"
+      ]
+    },
+    {
+      "hubId": "michigan",
+      "stateCode": "MI",
+      "keywords": [
+        "michigan",
+        "chelsea",
+        "ann arbor",
+        "rochester"
+      ]
+    },
+    {
+      "hubId": "arkansas",
+      "stateCode": "AR",
+      "keywords": [
+        "arkansas",
+        "jonesboro"
+      ]
+    },
+    {
+      "hubId": "roane",
+      "stateCode": "TN",
+      "isStateOnly": true,
+      "beforeYear": 1818,
+      "keywords": [
+        "tennessee"
+      ]
+    },
+    {
+      "hubId": "westtn",
+      "stateCode": "TN",
+      "isStateOnly": true,
+      "keywords": [
+        "tennessee"
+      ]
+    },
+    {
+      "hubId": "va_general",
+      "stateCode": "VA",
+      "isStateOnly": true,
+      "keywords": [
+        "virginia"
+      ],
+      "excludePattern": "west virginia"
+    },
+    {
+      "hubId": "nc_general",
+      "stateCode": "NC",
+      "isStateOnly": true,
+      "keywords": [
+        "north carolina"
+      ]
+    }
+  ],
+  "eraBuckets": [
+    {
+      "era": "1600s",
+      "minYear": 1600,
+      "maxYear": 1699
+    },
+    {
+      "era": "1700 to 1774",
+      "minYear": 1700,
+      "maxYear": 1774
+    },
+    {
+      "era": "1775 to 1819",
+      "minYear": 1775,
+      "maxYear": 1819
+    },
+    {
+      "era": "1820 to 1864",
+      "minYear": 1820,
+      "maxYear": 1864
+    },
+    {
+      "era": "1865 to 1919",
+      "minYear": 1865,
+      "maxYear": 1919
+    },
+    {
+      "era": "1920 to present",
+      "minYear": 1920,
+      "maxYear": 2100
+    }
+  ],
+  "eraDescriptions": [
+    {
+      "maxYear": 1657,
+      "label": "Huguenot flight from France to Nansemond County, Virginia"
+    },
+    {
+      "maxYear": 1675,
+      "label": "North across the Potomac to Calvert & Anne Arundel, Maryland"
+    },
+    {
+      "maxYear": 1775,
+      "label": "Colonial Maryland, Piedmont Virginia & Carolina Piedmont"
+    },
+    {
+      "maxYear": 1785,
+      "label": "American Revolution & Battle of Guilford Court House"
+    },
+    {
+      "maxYear": 1817,
+      "label": "Crossing the Appalachians into Roane County & East Tennessee"
+    },
+    {
+      "maxYear": 1860,
+      "label": "Post-1818 Chickasaw Cession convergence on West Tennessee"
+    },
+    {
+      "maxYear": 1865,
+      "label": "Civil War years: West Tennessee, Corinth & Andersonville"
+    },
+    {
+      "maxYear": 1966,
+      "label": "Post-Civil War generations in rural West Tennessee"
+    },
+    {
+      "maxYear": 1973,
+      "label": "West Tennessee to Knoxville (1967) & Champaign, Illinois (1969)"
+    },
+    {
+      "maxYear": 9999,
+      "label": "Settling in Columbus, Ohio (1974) & Chelsea, Michigan"
+    }
+  ],
+  "dashedFromHubs": [
+    "france"
+  ],
+  "dashedToHubs": [
+    "andersonville",
+    "corinth"
+  ],
+  "routeCurves": {
+    "france->nansemond": 16,
+    "nansemond->calvert": -22,
+    "westtn->andersonville": 30,
+    "westtn->knoxville": -20,
+    "knoxville->champaign": -22,
+    "champaign->ohio": -18,
+    "ohio->michigan": -16,
+    "westtn->champaign": -22,
+    "bedford->westtn": -34,
+    "duplin->westtn": 36,
+    "sc96->westtn": 24
+  },
+  "preYearStateGuards": [
+    {
+      "stateCode": "TN",
+      "avoidHubId": "westtn",
+      "beforeYear": 1818
+    }
+  ],
+  "riverOverlay": [
+    [
+      -83.9,
+      35.95
+    ],
+    [
+      -84.5,
+      35.85
+    ],
+    [
+      -85.3,
+      35.05
+    ],
+    [
+      -86.5,
+      34.5
+    ],
+    [
+      -87.7,
+      34.8
+    ],
+    [
+      -88.2,
+      35.05
+    ],
+    [
+      -88,
+      35.65
+    ],
+    [
+      -88.05,
+      36.5
+    ],
+    [
+      -88.6,
+      37.05
+    ]
+  ]
+}

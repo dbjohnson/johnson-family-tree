@@ -1,0 +1,14 @@
+{
+  "slug": "johnson-family-tree",
+  "title": "Johnson Family Tree",
+  "r2Bucket": "johnson-family-tree",
+  "r2Worker": "johnson-family-tree",
+  "defaultSeedFile": "seeds/Johnson.ged",
+  "historyTracks": [
+    {
+      "id": "all",
+      "label": "Full History",
+      "rootPersonId": "I1"
+    }
+  ]
+}

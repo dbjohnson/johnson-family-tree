@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { US_STATES_GEO } from '../src/lib/migration.ts';
+import { US_STATES_GEO } from '../../family-tree-app/src/lib/migration.ts';
 import { EUROPE_COUNTRIES_GEO } from './europeGeo.ts';
 
 const CARDS = path.join(import.meta.dirname, 'cards');

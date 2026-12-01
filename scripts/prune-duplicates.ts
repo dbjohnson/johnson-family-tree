@@ -12,8 +12,8 @@ import type {
   PersonNote,
   ResidenceEvent,
   WebTag,
-} from '../src/types/familyTree.ts';
-import { getNoteBody, getNoteTitle, noteMergeKey, toPersonNote } from '../src/lib/noteFormat.ts';
+} from '../../family-tree-app/src/types/familyTree.ts';
+import { getNoteBody, getNoteTitle, noteMergeKey, toPersonNote } from '../../family-tree-app/src/lib/noteFormat.ts';
 
 const ROOT = process.cwd();
 

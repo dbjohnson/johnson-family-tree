@@ -8,11 +8,11 @@
  * Preserves all existing hand-written notes and updates any existing "**Summary.**" note
  * in place so the script is safe to re-run.
  */
-import type { Family, FamilyTreeData, MediaItem, Person, PersonNote } from '../src/types/familyTree.ts';
-import { extractYear, parseGenealogyDate } from '../src/lib/dates.ts';
-import { getNoteBody, getNoteTitle } from '../src/lib/noteFormat.ts';
-import { getAllMediaForPerson } from '../src/lib/treeOps.ts';
-import { loadTreeFromDisk, saveTreeToDisk } from '../src/server/treeApi.ts';
+import type { Family, FamilyTreeData, MediaItem, Person, PersonNote } from '../../family-tree-app/src/types/familyTree.ts';
+import { extractYear, parseGenealogyDate } from '../../family-tree-app/src/lib/dates.ts';
+import { getNoteBody, getNoteTitle } from '../../family-tree-app/src/lib/noteFormat.ts';
+import { getAllMediaForPerson } from '../../family-tree-app/src/lib/treeOps.ts';
+import { loadTreeFromDisk, saveTreeToDisk } from '../../family-tree-app/src/server/treeApi.ts';
 
 const ROOT = process.cwd();
 

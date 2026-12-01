@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { Citation, Family, MediaItem, Person } from '../src/types/familyTree.ts';
+import type { Citation, Family, MediaItem, Person } from '../../family-tree-app/src/types/familyTree.ts';
 
 interface MatchedEntry {
   mediaId: string;

@@ -3,7 +3,9 @@ dist/
 .cache/
 .env
 .env.*
+exports/
 *.export.ged
+tsconfig.tsbuildinfo
 .DS_Store
 Johnson_Family_History.mp4
 Johnson_Family_History.mov

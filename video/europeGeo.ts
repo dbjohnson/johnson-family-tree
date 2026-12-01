@@ -1,1 +1,1 @@
-export * from '../src/lib/europeGeo.ts';
+export * from '../../family-tree-app/src/lib/europeGeo.ts';

@@ -1,11 +1,11 @@
-import type { Citation, FamilyTreeData } from '../src/types/familyTree.ts';
+import type { Citation, FamilyTreeData } from '../../family-tree-app/src/types/familyTree.ts';
 import {
   addParentToPerson,
   createPerson,
   mergeDuplicateFamilies,
   updateFamilyMarriage,
-} from '../src/lib/treeOps.ts';
-import { loadTreeFromDisk, saveTreeToDisk } from '../src/server/treeApi.ts';
+} from '../../family-tree-app/src/lib/treeOps.ts';
+import { loadTreeFromDisk, saveTreeToDisk } from '../../family-tree-app/src/server/treeApi.ts';
 
 const rootDir = process.cwd();
 let data: FamilyTreeData = loadTreeFromDisk(rootDir);

@@ -5,9 +5,9 @@ import type {
   FamilyTreeData,
   Person,
   WebTag,
-} from '../src/types/familyTree.ts';
-import { createPerson, addChildToFamily, addSpouseToPerson, mergeDuplicateFamilies } from '../src/lib/treeOps.ts';
-import { loadTreeFromDisk, saveTreeToDisk } from '../src/server/treeApi.ts';
+} from '../../family-tree-app/src/types/familyTree.ts';
+import { createPerson, addChildToFamily, addSpouseToPerson, mergeDuplicateFamilies } from '../../family-tree-app/src/lib/treeOps.ts';
+import { loadTreeFromDisk, saveTreeToDisk } from '../../family-tree-app/src/server/treeApi.ts';
 
 const rootDir = process.cwd();
 
