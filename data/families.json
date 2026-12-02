@@ -2364,5 +2364,24 @@
         }
       ]
     }
+  },
+  "F169": {
+    "id": "F169",
+    "husbandId": "I549",
+    "wifeId": "I550",
+    "childIds": [
+      "I546"
+    ],
+    "marriage": {
+      "date": "BEF 1743",
+      "place": "Virginia, USA",
+      "citations": [
+        {
+          "sourceId": "S88",
+          "page": "Rockingham County, NC Deed Book B, pp. 24-25 (17 Feb 1788)",
+          "text": "John Thrasher Sr. and his wife Ruth Thrasher (who joined the conveyance to relinquish her dower right) deeded 220 acres on Lick Fork and Hamblin Branch of Hogan's Creek (part of John Thrasher Sr.'s 693-acre Granville grant) to John Thrasher Jr., bounded by Joseph Cloud Thrasher's lands."
+        }
+      ]
+    }
   }
 }

@@ -93,7 +93,7 @@ test('I1 and sibling I334 resolve curated Johnson ancestor history with zero vis
   assert.deepEqual(findVisibleRawRecordIds(bryan.markdown), []);
 
   assert.equal(brent.source, 'sibling');
-  assert.match(brent.markdown, /^# History of the ancestors of Brent/m);
+  assert.match(brent.markdown, /^# History of Jay Wolbert Johnson and Linda Evonne Goodwin$/m);
   assert.deepEqual(findVisibleRawRecordIds(brent.markdown), []);
 });
 
