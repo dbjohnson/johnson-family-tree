@@ -1479,5 +1479,28 @@
     "publisher": "Henderson, Tennessee",
     "notes": [],
     "mediaRefs": []
+  },
+  "S84": {
+    "id": "S84",
+    "abbr": "Wake County, NC Marriage Bonds (1796) & Probate Records (1802)",
+    "title": "North Carolina State Archives: Wake County Marriage Bonds (Isaac McCallum and Martha Thweatt Rogers, 22 Dec 1796, FamilySearch QP9J-KLPL) and Wake County Probate Court estate records and 1802 will of John Rogers Jr. (FamilySearch images 33SQ-GP5X-9HP4, 33S7-9P5X-97YF, S7WF-S5ZB-W9).",
+    "repositoryId": "R2"
+  },
+  "S85": {
+    "id": "S85",
+    "abbr": "NC Land Grants, Salisbury Equity Docket (1789-1794) & DAR Patriot Records (McCollum)",
+    "title": "North Carolina Land Grant Book 56, p. 187, file 942 (Daniel McCollum, 30 Mar 1779, 483 acres west of Hogan's Creek); Salisbury District, NC Equity Enrolling Docket 1789-1794, pp. 29-42; North Carolina Revolutionary War Pay Vouchers #814 (Roll #S.115.109); DAR Patriot Ancestors #A213524 (Daniel McCollum) and #A075396 (Mary Thrasher McCollum).",
+    "repositoryId": "R2"
+  },
+  "S86": {
+    "id": "S86",
+    "abbr": "Maury County Wills & Settlements (1807-1810) & Federal Censuses (McCollum Line)",
+    "title": "Maury County, Tennessee Wills and Settlements Book A, Vol. 1 (1807-1810); U.S. Federal Census schedules for Wake County, NC (1800, FamilySearch XHRD-H8V) and Henderson County, TN (1830 XHG2-DW5; 1840 XHYD-YMV; 1850 District 12 M432 Roll 883; 1870 District 12 M593 Roll 1537).",
+    "repositoryId": "R2"
+  },
+  "S87": {
+    "id": "S87",
+    "abbr": "Chester County, TN Cemetery Transcriptions (Cabo, Unity & Carroll Cemeteries)",
+    "title": "TNGenWeb Chester County cemetery transcriptions and Find a Grave memorials: Cabo Cemetery (Edmund Bishop, #19747047), Unity Cemetery (Isaac L. McCollum, #50020681), Carroll Cemetery (Amanda A. McCollum Carroll, #73587411), and Artesian Cemetery, Nevada County, AR (Ambrose Baird McCollum, #53896132)."
   }
 }

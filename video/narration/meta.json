@@ -33,7 +33,7 @@
     ]
   },
   "ch02_prologue": {
-    "duration": 66.21,
+    "duration": 65.25,
     "parts": [
       "ch02_prologue_p0.mp3",
       "ch02_prologue_p1.mp3"
@@ -41,28 +41,28 @@
     "captions": [
       {
         "start": 0.0,
-        "end": 14.366,
-        "text": "Twenty-four years after that afternoon in Henderson, Tennessee, eighty-three cited source collections, including federal censuses, land patents, pension ledgers, and family Bibles, have answered that question."
+        "end": 14.082,
+        "text": "Twenty-four years after that afternoon in Henderson, Tennessee, eighty-seven cited source collections, including federal censuses, land patents, pension ledgers, and family Bibles, have answered that question."
       },
       {
-        "start": 14.366,
-        "end": 35.44,
-        "text": "They trace the shared ancestry of Jay and Linda Johnson's family, carried forward by their sons Brent and Bryan and their children, across twelve ancestral generations and more than three hundred and fifty years, documenting one hundred and fifty-two direct ancestors and four hundred and ninety-four relatives."
+        "start": 14.082,
+        "end": 34.48,
+        "text": "They trace the shared ancestry of Jay and Linda Johnson's family, carried forward by their sons Brent and Bryan and their children, across twelve ancestral generations and more than three hundred and fifty years, documenting one hundred and fifty-eight direct ancestors and five hundred and six relatives."
       },
       {
-        "start": 36.29,
-        "end": 46.428,
+        "start": 35.33,
+        "end": 45.468,
         "text": "Nearly every branch of the tree eventually converges on four neighboring counties in West Tennessee: Decatur, Henderson, McNairy, and Chester."
       },
       {
-        "start": 46.428,
-        "end": 66.21,
+        "start": 45.468,
+        "end": 65.25,
         "text": "Those frontier communities grew so closely knit that the tree records two cases of pedigree collapse, where related branches intermarried, linking the family twice to seventeenth-century Huguenot immigrant Benois Brasseuir, and twice to Revolutionary War veterans Anthony Rains and Edmond Hays."
       }
     ]
   },
   "ch03_colonial_md": {
-    "duration": 342.84,
+    "duration": 347.96,
     "parts": [
       "ch03_colonial_md_p0.mp3",
       "ch03_colonial_md_pbritish.mp3",
@@ -118,87 +118,87 @@
       },
       {
         "start": 97.81,
-        "end": 109.749,
+        "end": 109.657,
         "text": "Yet Benois Brasseuir is only one thread of the family's European roots, because most lines in this tree came from the British Isles: England, Wales, Scotland, and Ulster."
       },
       {
-        "start": 109.749,
-        "end": 126.366,
+        "start": 109.657,
+        "end": 126.294,
         "text": "Benois left a paper trail back to France precisely because a French-born colonist needed formal Crown denization to hold Maryland land, whereas British subjects needed no naturalization papers, and few early ship lists survived."
       },
       {
-        "start": 126.366,
-        "end": 147.601,
-        "text": "Even so, primary records and family narratives preserve direct Atlantic ties: Richard Tydings's 1659 Maryland indenture headright, Mary Richford's passage from England, early Chesapeake planters like Price, Nicks, Jones, Meade, and Jarman, and Virginia traditions for John Echols and Mary Collins."
+        "start": 126.294,
+        "end": 154.896,
+        "text": "Even so, primary records and family narratives preserve direct Atlantic ties: Richard Tydings's 1659 Maryland indenture headright, Mary Richford's passage from England, Scottish-born Daniel McCollum's settlement in Guilford County, North Carolina, early Chesapeake planters like Price, Nicks, Jones, Meade, and Jarman, and Virginia traditions for John Echols and Mary Collins."
       },
       {
-        "start": 147.601,
-        "end": 167.49,
-        "text": "Across all four grandparent lines, English colonists formed the largest group, alongside Welsh families like Evans, Jones, Price, and Morgan, and Scottish and Ulster Scots families including Graham, Hays, Stewart, Ross, Bailey, Burns, Young, and Orr."
+        "start": 154.896,
+        "end": 172.61,
+        "text": "Across all four grandparent lines, English colonists formed the largest group, alongside Welsh families like Evans, Jones, Price, and Morgan, and Scottish and Ulster Scots families including McCollum, Graham, Hays, Stewart, Ross, Bailey, Burns, Young, and Orr."
       },
       {
-        "start": 168.34,
-        "end": 173.228,
+        "start": 173.46,
+        "end": 178.348,
         "text": "Each of these British Isles migrations was driven by distinct pressures at home."
       },
       {
-        "start": 173.228,
-        "end": 189.486,
+        "start": 178.348,
+        "end": 194.606,
         "text": "In seventeenth-century England, population growth, enclosure of common farmland, stagnant wages, and the turmoil of the English Civil Wars pushed rural workers and younger sons to seek work and land overseas."
       },
       {
-        "start": 189.486,
-        "end": 204.668,
+        "start": 194.606,
+        "end": 209.788,
         "text": "In Wales, Anglican tithes and Restoration laws targeting Quakers and Baptists, paired with the shift toward primogeniture on small hill farms, prompted entire congregations and rural artisans to seek land and religious freedom overseas."
       },
       {
-        "start": 204.668,
-        "end": 228.1,
+        "start": 209.788,
+        "end": 233.22,
         "text": "And across Ulster and Scotland after 1717, expiring Plantation leases and sharp rent hikes, British restrictions on Irish wool exports, legal exclusion of Presbyterians under the 1704 Test Act, recurring crop failures, and the breakup of Highland clan lands after 1745 drove a massive wave of departure."
       },
       {
-        "start": 228.95,
-        "end": 235.299,
+        "start": 234.07,
+        "end": 240.419,
         "text": "Each European group arrived in its own wave and settled different terrain across the colonial South."
       },
       {
-        "start": 235.299,
-        "end": 248.825,
+        "start": 240.419,
+        "end": 253.945,
         "text": "In the seventeenth century, roughly half to two-thirds of English immigrants to the Chesapeake arrived as indentured servants working four to seven years before turning to export tobacco along tidal rivers."
       },
       {
-        "start": 248.825,
-        "end": 263.835,
+        "start": 253.945,
+        "end": 268.955,
         "text": "Small French Huguenot communities anglicized their names and intermarried within two or three generations, while Welsh settlers spread across Maryland, Pennsylvania's Welsh Tract, and the Carolina river valleys."
       },
       {
-        "start": 263.835,
-        "end": 284.138,
+        "start": 268.955,
+        "end": 289.258,
         "text": "Then, through the mid-eighteenth century, more than two hundred thousand Scottish and Ulster Scots newcomers landed at Philadelphia and Charleston, bypassing the crowded Tidewater coast and moving down the Great Wagon Road into the Carolina Piedmont for mixed grain and livestock farms."
       },
       {
-        "start": 284.138,
-        "end": 295.51,
+        "start": 289.258,
+        "end": 300.63,
         "text": "By the 1750s, all four European waves met and blended in the Carolina interior, though in this family archive the colonial story begins first along the tidal creeks of Maryland."
       },
       {
-        "start": 296.36,
-        "end": 308.47,
+        "start": 301.48,
+        "end": 313.59,
         "text": "Beside the Brashears along the Chesapeake Bay lived several more ancestral families, rooted in Maryland for nearly ninety years, from the late 1650s into the 1740s."
       },
       {
-        "start": 308.47,
-        "end": 319.167,
+        "start": 313.59,
+        "end": 324.287,
         "text": "For three generations, these tidewater planters raised tobacco for export to England across Calvert, Anne Arundel, Prince George's, and Talbot Counties."
       },
       {
-        "start": 319.167,
-        "end": 332.592,
+        "start": 324.287,
+        "end": 337.712,
         "text": "One of them, Richard Tydings, arrived as an indentured servant, claimed fifty acres in 1659 after earning his freedom, and went on to build a five-hundred-acre estate on the Gunpowder River."
       },
       {
-        "start": 332.592,
-        "end": 342.84,
+        "start": 337.712,
+        "end": 347.96,
         "text": "Eventually, as repeated tobacco crops exhausted the coastal soil, younger generations packed up and moved southwest toward Virginia and Carolina."
       }
     ]
@@ -238,7 +238,7 @@
     ]
   },
   "ch05_revolution": {
-    "duration": 87.81,
+    "duration": 101.89,
     "parts": [
       "ch05_revolution_p0.mp3",
       "ch05_revolution_p1.mp3"
@@ -246,32 +246,32 @@
     "captions": [
       {
         "start": 0.0,
-        "end": 17.328,
-        "text": "When the American Revolution reached the South, primary pension rolls, military rosters, and DAR lineage records document four direct ancestors who answered the call: Jesse Hodges, Anthony Rains, Edmond Hays, and Samuel Sewell."
+        "end": 32.777,
+        "text": "When the American Revolution reached the South, primary pension rolls, military rosters, pay vouchers, and DAR lineage records document six direct ancestors who answered the call: Jesse Hodges, Anthony Rains, Edmond Hays, Samuel Sewell, and the husband-and-wife Patriot pair of Daniel McCollum and Mary Thrasher in Guilford County, North Carolina, where Mary furnished supplies to the American army after British troops destroyed her husband's will."
       },
       {
-        "start": 17.328,
-        "end": 35.12,
+        "start": 32.777,
+        "end": 49.2,
         "text": "Remarkably, two direct ancestors from opposite sides of the family tree fought on the exact same battlefield: the Battle of Guilford Court House on March 15, 1781, the clash that crippled Lord Cornwallis's British army before Yorktown."
       },
       {
-        "start": 35.97,
-        "end": 46.864,
+        "start": 50.05,
+        "end": 60.944,
         "text": "In October 1780, twenty-six-year-old Jesse Hodges volunteered in Pittsylvania County, Virginia, marching south to join General Nathanael Greene's army."
       },
       {
-        "start": 46.864,
-        "end": 61.702,
+        "start": 60.944,
+        "end": 75.782,
         "text": "When Greene ran short of transport in February 1781, commanders sent Jesse home with three guards to fetch his own wagon and team, which he drove through the Guilford Court House campaign and on to Troublesome Iron Works."
       },
       {
-        "start": 61.702,
-        "end": 67.24,
+        "start": 75.782,
+        "end": 81.32,
         "text": "Across the same field stood Anthony Rains of the North Carolina Continental Line."
       },
       {
-        "start": 67.24,
-        "end": 87.81,
+        "start": 81.32,
+        "end": 101.89,
         "text": "More than fifty years later, on the 1835 North Carolina Revolutionary Pension Roll, South Carolina Militia veteran Edmond Hays appeared seven lines above Anthony Rains in Randolph County, separated by six names, and Anthony's widow Nancy later collected her pension at Jackson, Tennessee."
       }
     ]
@@ -331,7 +331,7 @@
     ]
   },
   "ch07_slavery": {
-    "duration": 107.65,
+    "duration": 119.33,
     "parts": [
       "ch07_slavery_p0.mp3",
       "ch07_slavery_p1.mp3"
@@ -339,37 +339,42 @@
     "captions": [
       {
         "start": 0.0,
-        "end": 10.12,
+        "end": 9.906,
         "text": "Primary records also let us examine the history of slavery in this lineage honestly, separating contemporary documents from later family stories."
       },
       {
-        "start": 10.12,
-        "end": 35.12,
+        "start": 9.906,
+        "end": 22.059,
+        "text": "On the maternal McCollum line, the 1800 Wake County, North Carolina census records twelve enslaved people in Isaac McCollum's household before he moved west to Tennessee."
+      },
+      {
+        "start": 22.059,
+        "end": 46.63,
         "text": "On the paternal Brashear line, Isaac Brashear appears as a slaveholder in early Roane County records, and his son Samuel Brasher is documented on two original Federal Slave Schedules in Decatur County: holding five enslaved people in 1850, and eight in 1860, tracing the aging of the same enslaved parents and children across a decade."
       },
       {
-        "start": 35.12,
-        "end": 60.64,
+        "start": 46.63,
+        "end": 72.32,
         "text": "While a later family biography recalled twenty enslaved people, a marriage license for a favored man named Uncle Bill, and a wartime land gift to his enslaved families, the census schedules fix the actual count at five and eight; antebellum Tennessee law restricted private manumission, and the state did not legalize formerly enslaved marriages until 1866."
       },
       {
-        "start": 61.49,
-        "end": 66.388,
+        "start": 73.17,
+        "end": 78.068,
         "text": "Other direct ancestors were documented non-slaveholding yeoman farmers."
       },
       {
-        "start": 66.388,
-        "end": 78.962,
+        "start": 78.068,
+        "end": 90.642,
         "text": "The 1782 Pittsylvania County, Virginia enumeration lists Jesse Hodges with five white residents and zero enslaved people, directly beside neighbors holding up to thirty-seven."
       },
       {
-        "start": 78.962,
-        "end": 83.851,
+        "start": 90.642,
+        "end": 95.531,
         "text": "Joseph Adkisson's 1820 and 1830 Tennessee censuses likewise record zero enslaved residents."
       },
       {
-        "start": 83.851,
-        "end": 107.65,
+        "start": 95.531,
+        "end": 119.33,
         "text": "In 1860, unlike Mississippi River plantation counties where enslaved people exceeded sixty percent of the population, upland Decatur and McNairy Counties in the Tennessee River valley stood near thirteen percent, and Henderson County near twenty-three percent, a divide that soon shaped how this region reacted to secession."
       }
     ]

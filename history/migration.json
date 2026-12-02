@@ -13,6 +13,19 @@
         "middle"
       ]
     },
+    "scotland": {
+      "id": "scotland",
+      "name": "Scotland (Atlantic arrival)",
+      "shortLabel": "From Scotland",
+      "lon": -72.2,
+      "lat": 39.4,
+      "region": "fr-md",
+      "labelOffset": [
+        -4,
+        -10,
+        "middle"
+      ]
+    },
     "calvert": {
       "id": "calvert",
       "name": "Chesapeake Maryland (Calvert, Anne Arundel, Prince George's & Talbot Cos.)",
@@ -101,7 +114,7 @@
     },
     "guilford": {
       "id": "guilford",
-      "name": "Guilford, Randolph & Rockingham Counties, North Carolina",
+      "name": "Guilford, Randolph, Rockingham & Wake Counties, North Carolina",
       "shortLabel": "Guilford & Randolph, NC",
       "lon": -79.8,
       "lat": 35.92,
@@ -201,7 +214,7 @@
     },
     "wilson": {
       "id": "wilson",
-      "name": "Middle Tennessee (Wilson, Williamson, Marshall & Giles Cos.)",
+      "name": "Middle Tennessee (Wilson, Williamson, Maury, Marshall & Giles Cos.)",
       "shortLabel": "Middle TN",
       "lon": -86.65,
       "lat": 35.85,
@@ -409,6 +422,7 @@
       "region": "fr-md",
       "keywords": [
         "france",
+        "scotland",
         "maryland",
         "calvert",
         "anne arundel",
@@ -457,6 +471,12 @@
       "hubId": "france",
       "keywords": [
         "france"
+      ]
+    },
+    {
+      "hubId": "scotland",
+      "keywords": [
+        "scotland"
       ]
     },
     {
@@ -519,6 +539,7 @@
         "guilford",
         "randolph",
         "rockingham",
+        "wake",
         "buffalo creek",
         "greensboro",
         "hillsboro",
@@ -577,6 +598,7 @@
         "wilson",
         "lebanon",
         "williamson",
+        "maury",
         "giles",
         "marshall county, tennessee"
       ]
@@ -817,7 +839,8 @@
     }
   ],
   "dashedFromHubs": [
-    "france"
+    "france",
+    "scotland"
   ],
   "dashedToHubs": [
     "andersonville",

@@ -2,70 +2,94 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
   <rect width="1920" height="1080" fill="#16201B"/>
   <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.34" stroke-width="1.5"/>
-  <text x="960" y="114" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">THE AMERICAN REVOLUTION  |  1775 TO 1783</text>
-  <text x="960" y="172" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">Four Documented Direct Ancestors in the Revolution</text>
-  <text x="960" y="214" text-anchor="middle" font-family="Liberation Serif" font-size="24" font-style="italic" fill="#F2D086">Two from opposite sides of the tree stood together at Guilford Court House · March 15, 1781</text>
+  <text x="960" y="106" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">THE AMERICAN REVOLUTION  |  1775 TO 1783</text>
+  <text x="960" y="162" text-anchor="middle" font-family="Liberation Serif" font-size="46" font-weight="700" fill="#FAF6EE">Six Documented Direct Ancestors in the Revolution</text>
+  <text x="960" y="202" text-anchor="middle" font-family="Liberation Serif" font-size="23" font-style="italic" fill="#F2D086">Two from opposite sides of the tree stood together at Guilford Court House · March 15, 1781</text>
 
-  <g transform="translate(110, 254)">
+  <g transform="translate(110, 236)">
     <!-- Jesse Hodges: Maternal Young (HIGHLIGHTED) -->
-    <rect x="-4" y="-4" width="828" height="278" rx="17" fill="none" stroke="#F2D086" stroke-opacity="0.28" stroke-width="8"/>
-    <rect x="0" y="0" width="820" height="270" rx="14" fill="#341F1C" stroke="#F2D086" stroke-opacity="0.95" stroke-width="3.2"/>
-    <rect x="0" y="12" width="6" height="246" rx="3" fill="#E38472"/>
-    <g transform="translate(34, 24)">
+    <rect x="-4" y="-4" width="828" height="194" rx="17" fill="none" stroke="#F2D086" stroke-opacity="0.28" stroke-width="8"/>
+    <rect x="0" y="0" width="820" height="186" rx="14" fill="#341F1C" stroke="#F2D086" stroke-opacity="0.95" stroke-width="3.2"/>
+    <rect x="0" y="10" width="6" height="166" rx="3" fill="#E38472"/>
+    <g transform="translate(30, 18)">
     <rect x="0" y="0" width="191" height="26" rx="13" fill="#3D201E" stroke="#E38472" stroke-width="1.2"/>
     <circle cx="12" cy="13" r="4" fill="#E38472"/>
     <text x="22" y="17.5" font-family="Noto Sans" font-size="12" font-weight="700" letter-spacing="1.0" fill="#FCD5CD">MATERNAL · YOUNG</text>
   </g>
-    <text x="296" y="42" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2" fill="#F2D086">6TH GREAT-GRANDFATHER · DAR #A056171</text>
-    <text x="34" y="96" font-family="Liberation Serif" font-size="32" font-weight="700" fill="#FFFFFF">Jesse Hodges (1754 to 1842)</text>
-    <text x="34" y="144" font-family="Noto Sans" font-size="20" fill="#F2ECE0">Virginia Militia · Gen. Nathanael Greene's Southern Army</text>
-    <text x="34" y="184" font-family="Noto Sans" font-size="19" fill="#DDD5C6">Volunteered in Pittsylvania County, VA (October 1780).</text>
-    <rect x="34" y="210" width="448" height="34" rx="17" fill="#3B2E18" stroke="#F2D086" stroke-opacity="0.85" stroke-width="1.4"/>
-    <text x="54" y="232" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="1.8" fill="#F6DC9E">GUILFORD COURT HOUSE · MARCH 15, 1781</text>
+    <text x="292" y="36" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="1.8" fill="#F2D086">6TH GREAT-GRANDFATHER · DAR #A056171</text>
+    <text x="30" y="80" font-family="Liberation Serif" font-size="28" font-weight="700" fill="#FFFFFF">Jesse Hodges (1754 to 1842)</text>
+    <text x="30" y="114" font-family="Noto Sans" font-size="18.5" fill="#F2ECE0">Virginia Militia · Gen. Nathanael Greene's Southern Army</text>
+    <rect x="30" y="136" width="440" height="32" rx="16" fill="#3B2E18" stroke="#F2D086" stroke-opacity="0.85" stroke-width="1.4"/>
+    <text x="50" y="157" font-family="Noto Sans" font-size="13" font-weight="700" letter-spacing="1.8" fill="#F6DC9E">GUILFORD COURT HOUSE · MARCH 15, 1781</text>
 
     <!-- Anthony Rains: Paternal Evans (HIGHLIGHTED) -->
-    <rect x="876" y="-4" width="828" height="278" rx="17" fill="none" stroke="#F2D086" stroke-opacity="0.28" stroke-width="8"/>
-    <rect x="880" y="0" width="820" height="270" rx="14" fill="#1E2D38" stroke="#F2D086" stroke-opacity="0.95" stroke-width="3.2"/>
-    <rect x="880" y="12" width="6" height="246" rx="3" fill="#6CB5DF"/>
-    <g transform="translate(914, 24)">
+    <rect x="876" y="-4" width="828" height="194" rx="17" fill="none" stroke="#F2D086" stroke-opacity="0.28" stroke-width="8"/>
+    <rect x="880" y="0" width="820" height="186" rx="14" fill="#1E2D38" stroke="#F2D086" stroke-opacity="0.95" stroke-width="3.2"/>
+    <rect x="880" y="10" width="6" height="166" rx="3" fill="#6CB5DF"/>
+    <g transform="translate(910, 18)">
     <rect x="0" y="0" width="191" height="26" rx="13" fill="#192F40" stroke="#6CB5DF" stroke-width="1.2"/>
     <circle cx="12" cy="13" r="4" fill="#6CB5DF"/>
     <text x="22" y="17.5" font-family="Noto Sans" font-size="12" font-weight="700" letter-spacing="1.0" fill="#C5E8FC">PATERNAL · EVANS</text>
   </g>
-    <text x="1172" y="42" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2" fill="#F2D086">DOUBLE LINE · 1835 NC PENSION ROLL</text>
-    <text x="914" y="96" font-family="Liberation Serif" font-size="32" font-weight="700" fill="#FFFFFF">Anthony Rains (1757 to 1837)</text>
-    <text x="914" y="144" font-family="Noto Sans" font-size="20" fill="#F2ECE0">Private, North Carolina Militia &amp; Continental Line</text>
-    <text x="914" y="184" font-family="Noto Sans" font-size="19" fill="#DDD5C6">Stood on the same Guilford Court House field as Jesse Hodges.</text>
-    <rect x="914" y="210" width="448" height="34" rx="17" fill="#3B2E18" stroke="#F2D086" stroke-opacity="0.85" stroke-width="1.4"/>
-    <text x="934" y="232" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="1.8" fill="#F6DC9E">GUILFORD COURT HOUSE · MARCH 15, 1781</text>
+    <text x="1168" y="36" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="1.8" fill="#F2D086">DOUBLE LINE · 1835 NC PENSION ROLL</text>
+    <text x="910" y="80" font-family="Liberation Serif" font-size="28" font-weight="700" fill="#FFFFFF">Anthony Rains (1757 to 1837)</text>
+    <text x="910" y="114" font-family="Noto Sans" font-size="18.5" fill="#F2ECE0">Private, North Carolina Militia &amp; Continental Line</text>
+    <rect x="910" y="136" width="440" height="32" rx="16" fill="#3B2E18" stroke="#F2D086" stroke-opacity="0.85" stroke-width="1.4"/>
+    <text x="930" y="157" font-family="Noto Sans" font-size="13" font-weight="700" letter-spacing="1.8" fill="#F6DC9E">GUILFORD COURT HOUSE · MARCH 15, 1781</text>
 
     <!-- Dimmed non-Guilford ancestors -->
     <g opacity="0.34">
       <!-- Edmond Hays: Paternal Evans -->
-      <rect x="0" y="302" width="820" height="266" rx="14" fill="#1A252E" stroke="#6CB5DF" stroke-opacity="0.6" stroke-width="1.5"/>
-      <rect x="0" y="314" width="6" height="242" rx="3" fill="#6CB5DF"/>
-      <g transform="translate(34, 326)">
+      <rect x="0" y="208" width="820" height="186" rx="14" fill="#1A252E" stroke="#6CB5DF" stroke-opacity="0.6" stroke-width="1.5"/>
+      <rect x="0" y="218" width="6" height="166" rx="3" fill="#6CB5DF"/>
+      <g transform="translate(30, 226)">
     <rect x="0" y="0" width="191" height="26" rx="13" fill="#192F40" stroke="#6CB5DF" stroke-width="1.2"/>
     <circle cx="12" cy="13" r="4" fill="#6CB5DF"/>
     <text x="22" y="17.5" font-family="Noto Sans" font-size="12" font-weight="700" letter-spacing="1.0" fill="#C5E8FC">PATERNAL · EVANS</text>
   </g>
-      <text x="292" y="344" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2" fill="#D5BA82">DOUBLE LINE · 1835 NC PENSION ROLL</text>
-      <text x="34" y="398" font-family="Liberation Serif" font-size="32" font-weight="700" fill="#FAF6EE">Edmond Hays (1760 to 1856)</text>
-      <text x="34" y="446" font-family="Noto Sans" font-size="20" fill="#E2DCD0">Private, South Carolina Militia (Old Ninety-Six District)</text>
-      <text x="34" y="486" font-family="Noto Sans" font-size="19" fill="#C9C3B6">Later settled beside Anthony Rains in Randolph County, NC.</text>
+      <text x="288" y="244" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="1.8" fill="#D5BA82">DOUBLE LINE · 1835 NC PENSION ROLL</text>
+      <text x="30" y="290" font-family="Liberation Serif" font-size="28" font-weight="700" fill="#FAF6EE">Edmond Hays (1760 to 1856)</text>
+      <text x="30" y="326" font-family="Noto Sans" font-size="18.5" fill="#E2DCD0">Private, South Carolina Militia (Old Ninety-Six District)</text>
+      <text x="30" y="358" font-family="Noto Sans" font-size="17.5" fill="#C9C3B6">Later settled beside Anthony Rains in Randolph County, NC.</text>
 
       <!-- Samuel Sewell: Maternal Goodwin -->
-      <rect x="880" y="302" width="820" height="266" rx="14" fill="#262219" stroke="#E5B75B" stroke-opacity="0.6" stroke-width="1.5"/>
-      <rect x="880" y="314" width="6" height="242" rx="3" fill="#E5B75B"/>
-      <g transform="translate(914, 326)">
+      <rect x="880" y="208" width="820" height="186" rx="14" fill="#262219" stroke="#E5B75B" stroke-opacity="0.6" stroke-width="1.5"/>
+      <rect x="880" y="218" width="6" height="166" rx="3" fill="#E5B75B"/>
+      <g transform="translate(910, 226)">
     <rect x="0" y="0" width="210" height="26" rx="13" fill="#3A2C16" stroke="#E5B75B" stroke-width="1.2"/>
     <circle cx="12" cy="13" r="4" fill="#E5B75B"/>
     <text x="22" y="17.5" font-family="Noto Sans" font-size="12" font-weight="700" letter-spacing="1.0" fill="#FCE5B2">MATERNAL · GOODWIN</text>
   </g>
-      <text x="1192" y="344" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2" fill="#D5BA82">5TH GREAT-GRANDFATHER · DAR #A207211</text>
-      <text x="914" y="398" font-family="Liberation Serif" font-size="32" font-weight="700" fill="#FAF6EE">Samuel Sewell (about 1755 to 1809)</text>
-      <text x="914" y="446" font-family="Noto Sans" font-size="20" fill="#E2DCD0">North Carolina Revolutionary Patriot · Duplin &amp; Onslow Counties</text>
-      <text x="914" y="486" font-family="Noto Sans" font-size="19" fill="#C9C3B6">Recognized DAR Patriot; estate probated in Onslow County (1809).</text>
+      <text x="1188" y="244" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="1.8" fill="#D5BA82">5TH GREAT-GRANDFATHER · DAR #A207211</text>
+      <text x="910" y="290" font-family="Liberation Serif" font-size="28" font-weight="700" fill="#FAF6EE">Samuel Sewell (about 1755 to 1809)</text>
+      <text x="910" y="326" font-family="Noto Sans" font-size="18.5" fill="#E2DCD0">North Carolina Revolutionary Patriot · Duplin &amp; Onslow Counties</text>
+      <text x="910" y="358" font-family="Noto Sans" font-size="17.5" fill="#C9C3B6">Recognized DAR Patriot; estate probated in Onslow County (1809).</text>
+
+      <!-- Daniel McCollum: Maternal Goodwin -->
+      <rect x="0" y="416" width="820" height="186" rx="14" fill="#262219" stroke="#E5B75B" stroke-opacity="0.6" stroke-width="1.5"/>
+      <rect x="0" y="426" width="6" height="166" rx="3" fill="#E5B75B"/>
+      <g transform="translate(30, 434)">
+    <rect x="0" y="0" width="210" height="26" rx="13" fill="#3A2C16" stroke="#E5B75B" stroke-width="1.2"/>
+    <circle cx="12" cy="13" r="4" fill="#E5B75B"/>
+    <text x="22" y="17.5" font-family="Noto Sans" font-size="12" font-weight="700" letter-spacing="1.0" fill="#FCE5B2">MATERNAL · GOODWIN</text>
+  </g>
+      <text x="308" y="452" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="1.8" fill="#D5BA82">6TH GREAT-GRANDFATHER · DAR #A213524</text>
+      <text x="30" y="498" font-family="Liberation Serif" font-size="28" font-weight="700" fill="#FAF6EE">Daniel McCollum (about 1729 to 1779)</text>
+      <text x="30" y="534" font-family="Noto Sans" font-size="18.5" fill="#E2DCD0">North Carolina Patriot · Hogan's Creek, Guilford County (born Scotland)</text>
+      <text x="30" y="566" font-family="Noto Sans" font-size="17.5" fill="#C9C3B6">Oath of Allegiance &amp; 1779 land entry; original will destroyed by British troops.</text>
+
+      <!-- Mary Thrasher McCollum: Maternal Goodwin -->
+      <rect x="880" y="416" width="820" height="186" rx="14" fill="#262219" stroke="#E5B75B" stroke-opacity="0.6" stroke-width="1.5"/>
+      <rect x="880" y="426" width="6" height="166" rx="3" fill="#E5B75B"/>
+      <g transform="translate(910, 434)">
+    <rect x="0" y="0" width="210" height="26" rx="13" fill="#3A2C16" stroke="#E5B75B" stroke-width="1.2"/>
+    <circle cx="12" cy="13" r="4" fill="#E5B75B"/>
+    <text x="22" y="17.5" font-family="Noto Sans" font-size="12" font-weight="700" letter-spacing="1.0" fill="#FCE5B2">MATERNAL · GOODWIN</text>
+  </g>
+      <text x="1188" y="452" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="1.8" fill="#D5BA82">6TH GREAT-GRANDMOTHER · DAR #A075396</text>
+      <text x="910" y="498" font-family="Liberation Serif" font-size="28" font-weight="700" fill="#FAF6EE">Mary Thrasher McCollum (about 1743 to 1783)</text>
+      <text x="910" y="534" font-family="Noto Sans" font-size="18.5" fill="#E2DCD0">North Carolina Woman Patriot · Guilford County (wife of Daniel McCollum)</text>
+      <text x="910" y="566" font-family="Noto Sans" font-size="17.5" fill="#C9C3B6">Furnished supplies to the American Army (NC Revolutionary War Pay Voucher #814).</text>
     </g>
   </g>
 </svg>

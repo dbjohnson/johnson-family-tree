@@ -41,8 +41,8 @@ CHAPTER_PARTS = {
     ],
     'ch02_prologue': [
         ('ch02_prologue_p0.mp3', [
-            'Twenty-four years after that afternoon in Henderson, Tennessee, eighty-three cited source collections, including federal censuses, land patents, pension ledgers, and family Bibles, have answered that question.',
-            "They trace the shared ancestry of Jay and Linda Johnson's family, carried forward by their sons Brent and Bryan and their children, across twelve ancestral generations and more than three hundred and fifty years, documenting one hundred and fifty-two direct ancestors and four hundred and ninety-four relatives.",
+            'Twenty-four years after that afternoon in Henderson, Tennessee, eighty-seven cited source collections, including federal censuses, land patents, pension ledgers, and family Bibles, have answered that question.',
+            "They trace the shared ancestry of Jay and Linda Johnson's family, carried forward by their sons Brent and Bryan and their children, across twelve ancestral generations and more than three hundred and fifty years, documenting one hundred and fifty-eight direct ancestors and five hundred and six relatives.",
         ]),
         ('ch02_prologue_p1.mp3', [
             'Nearly every branch of the tree eventually converges on four neighboring counties in West Tennessee: Decatur, Henderson, McNairy, and Chester.',
@@ -64,8 +64,8 @@ CHAPTER_PARTS = {
         ('ch03_colonial_md_pbritish.mp3', [
             "Yet Benois Brasseuir is only one thread of the family's European roots, because most lines in this tree came from the British Isles: England, Wales, Scotland, and Ulster.",
             'Benois left a paper trail back to France precisely because a French-born colonist needed formal Crown denization to hold Maryland land, whereas British subjects needed no naturalization papers, and few early ship lists survived.',
-            "Even so, primary records and family narratives preserve direct Atlantic ties: Richard Tydings's 1659 Maryland indenture headright, Mary Richford's passage from England, early Chesapeake planters like Price, Nicks, Jones, Meade, and Jarman, and Virginia traditions for John Echols and Mary Collins.",
-            'Across all four grandparent lines, English colonists formed the largest group, alongside Welsh families like Evans, Jones, Price, and Morgan, and Scottish and Ulster Scots families including Graham, Hays, Stewart, Ross, Bailey, Burns, Young, and Orr.',
+            "Even so, primary records and family narratives preserve direct Atlantic ties: Richard Tydings's 1659 Maryland indenture headright, Mary Richford's passage from England, Scottish-born Daniel McCollum's settlement in Guilford County, North Carolina, early Chesapeake planters like Price, Nicks, Jones, Meade, and Jarman, and Virginia traditions for John Echols and Mary Collins.",
+            'Across all four grandparent lines, English colonists formed the largest group, alongside Welsh families like Evans, Jones, Price, and Morgan, and Scottish and Ulster Scots families including McCollum, Graham, Hays, Stewart, Ross, Bailey, Burns, Young, and Orr.',
         ]),
         ('ch03_colonial_md_ppush.mp3', [
             'Each of these British Isles migrations was driven by distinct pressures at home.',
@@ -100,7 +100,7 @@ CHAPTER_PARTS = {
     ],
     'ch05_revolution': [
         ('ch05_revolution_p0.mp3', [
-            'When the American Revolution reached the South, primary pension rolls, military rosters, and DAR lineage records document four direct ancestors who answered the call: Jesse Hodges, Anthony Rains, Edmond Hays, and Samuel Sewell.',
+            "When the American Revolution reached the South, primary pension rolls, military rosters, pay vouchers, and DAR lineage records document six direct ancestors who answered the call: Jesse Hodges, Anthony Rains, Edmond Hays, Samuel Sewell, and the husband-and-wife Patriot pair of Daniel McCollum and Mary Thrasher in Guilford County, North Carolina, where Mary furnished supplies to the American army after British troops destroyed her husband's will.",
             "Remarkably, two direct ancestors from opposite sides of the family tree fought on the exact same battlefield: the Battle of Guilford Court House on March 15, 1781, the clash that crippled Lord Cornwallis's British army before Yorktown.",
         ]),
         ('ch05_revolution_p1.mp3', [
@@ -128,6 +128,7 @@ CHAPTER_PARTS = {
     'ch07_slavery': [
         ('ch07_slavery_p0.mp3', [
             'Primary records also let us examine the history of slavery in this lineage honestly, separating contemporary documents from later family stories.',
+            'On the maternal McCollum line, the 1800 Wake County, North Carolina census records twelve enslaved people in Isaac McCollum\'s household before he moved west to Tennessee.',
             'On the paternal Brashear line, Isaac Brashear appears as a slaveholder in early Roane County records, and his son Samuel Brasher is documented on two original Federal Slave Schedules in Decatur County: holding five enslaved people in 1850, and eight in 1860, tracing the aging of the same enslaved parents and children across a decade.',
             'While a later family biography recalled twenty enslaved people, a marriage license for a favored man named Uncle Bill, and a wartime land gift to his enslaved families, the census schedules fix the actual count at five and eight; antebellum Tennessee law restricted private manumission, and the state did not legalize formerly enslaved marriages until 1866.',
         ]),

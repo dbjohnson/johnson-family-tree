@@ -1544,7 +1544,7 @@
       "mapId": "nc_regulators"
     },
     {
-      "pattern": "guilford court house|american revolution",
+      "pattern": "guilford court house",
       "flags": "i",
       "mapId": "guilford_courthouse"
     },
