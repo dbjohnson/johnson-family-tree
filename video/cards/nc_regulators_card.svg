@@ -6,40 +6,40 @@
   <text x="960" y="164" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">Buffalo Creek &amp; the War of the Regulation</text>
   
       <g transform="translate(96, 214)">
-        <rect x="0" y="0" width="980" height="314" rx="14" fill="#1B2922" stroke="#68C49C" stroke-opacity="0.45" stroke-width="1.3"/>
-        <rect x="0" y="12" width="6" height="290" rx="3" fill="#68C49C"/>
+        <rect x="0" y="0" width="980" height="314" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
+        <defs><clipPath id="bar_nc_4"><rect x="0" y="12" width="6" height="290" rx="3"/></clipPath></defs><g clip-path="url(#bar_nc_4)"><rect x="0" y="12.0" width="6" height="73.0" fill="#68C49C"/><rect x="0" y="84.5" width="6" height="73.0" fill="#6CB5DF"/><rect x="0" y="157.0" width="6" height="73.0" fill="#E5B75B"/><rect x="0" y="229.5" width="6" height="73.0" fill="#E38472"/></g>
         <text x="34" y="44" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.5" fill="#D5BA82">GUILFORD, RANDOLPH &amp; COASTAL PLAIN</text>
-        <g transform="translate(708, 22)">
-    <rect x="0" y="0" width="210" height="26" rx="13" fill="#1A362B" stroke="#68C49C" stroke-width="1.2"/>
-    <circle cx="12" cy="13" r="4" fill="#68C49C"/>
-    <text x="22" y="17.5" font-family="Noto Sans" font-size="12" font-weight="700" letter-spacing="1.0" fill="#BCF2DA">PATERNAL · JOHNSON</text>
-  </g>
         <text x="34" y="84" font-family="Liberation Serif" font-size="28" font-weight="700" fill="#FAF6EE">Settling the Carolina Frontier</text>
         <text x="34" y="130" font-family="Noto Sans" font-size="19" fill="#E2DCD0"><tspan font-weight="700" fill="#F2E4C6">1746:</tspan> Robert C. Brashears &amp; Charity Dowell settle Buffalo Creek.</text>
         <text x="34" y="166" font-family="Noto Sans" font-size="19" fill="#E2DCD0"><tspan font-weight="700" fill="#F2E4C6">1756:</tspan> Co-founders of Buffalo Presbyterian Church; Grant #171 (1760).</text>
-        <g transform="translate(34, 198)">
+        <line x1="34" y1="192" x2="946" y2="192" stroke="#C9B382" stroke-opacity="0.22" stroke-width="1"/>
+        <g transform="translate(34, 212)">
           <g transform="translate(0, 0)">
-    <rect x="0" y="0" width="340" height="24" rx="12" fill="#1A362B" stroke="#68C49C" stroke-width="1.2"/>
+    <rect x="0" y="0" width="98" height="24" rx="12" fill="#1A362B" stroke="#68C49C" stroke-width="1.2"/>
     <circle cx="12" cy="12" r="3.5" fill="#68C49C"/>
-    <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#BCF2DA">JOHNSON: Brashear · Nicks · Austin</text>
+    <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#BCF2DA">JOHNSON</text>
   </g>
-          <g transform="translate(360, 0)">
-    <rect x="0" y="0" width="205" height="24" rx="12" fill="#192F40" stroke="#6CB5DF" stroke-width="1.2"/>
+          <text x="114" y="17.5" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Brashear · Nicks · Austin</text>
+          <g transform="translate(488, 0)">
+    <rect x="0" y="0" width="80" height="24" rx="12" fill="#192F40" stroke="#6CB5DF" stroke-width="1.2"/>
     <circle cx="12" cy="12" r="3.5" fill="#6CB5DF"/>
-    <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#C5E8FC">EVANS: Rains · Hays</text>
+    <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#C5E8FC">EVANS</text>
   </g>
+          <text x="584" y="17.5" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Rains · Hays</text>
         </g>
-        <g transform="translate(34, 240)">
+        <g transform="translate(34, 252)">
           <g transform="translate(0, 0)">
-    <rect x="0" y="0" width="430" height="24" rx="12" fill="#3A2C16" stroke="#E5B75B" stroke-width="1.2"/>
+    <rect x="0" y="0" width="98" height="24" rx="12" fill="#3A2C16" stroke="#E5B75B" stroke-width="1.2"/>
     <circle cx="12" cy="12" r="3.5" fill="#E5B75B"/>
-    <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#FCE5B2">GOODWIN: Sewell · Jarman · McCollum · Rogers</text>
+    <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#FCE5B2">GOODWIN</text>
   </g>
-          <g transform="translate(456, 0)">
-    <rect x="0" y="0" width="331" height="24" rx="12" fill="#3D201E" stroke="#E38472" stroke-width="1.2"/>
+          <text x="114" y="17.5" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Sewell · Jarman · McCollum · Rogers</text>
+          <g transform="translate(488, 0)">
+    <rect x="0" y="0" width="80" height="24" rx="12" fill="#3D201E" stroke="#E38472" stroke-width="1.2"/>
     <circle cx="12" cy="12" r="3.5" fill="#E38472"/>
-    <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#FCD5CD">YOUNG: Holley · Bennett · Stewart</text>
+    <text x="22" y="16" font-family="Noto Sans" font-size="11" font-weight="700" letter-spacing="1.0" fill="#FCD5CD">YOUNG</text>
   </g>
+          <text x="584" y="17.5" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Holley · Bennett · Stewart</text>
         </g>
 
         <rect x="0" y="338" width="980" height="296" rx="14" fill="#231D18" stroke="#D5BA82" stroke-opacity="0.45" stroke-width="1.3"/>

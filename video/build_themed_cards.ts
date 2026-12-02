@@ -76,13 +76,20 @@ export const LINES: Record<
   },
 };
 
-function linePill(key: LineKey, x: number, y: number, customText?: string, compact = false): string {
+function linePill(
+  key: LineKey,
+  x: number,
+  y: number,
+  customText?: string,
+  compact = false,
+  width?: number,
+): string {
   const L = LINES[key];
   const txt = customText ?? L.label;
   const fsSize = compact ? 11.0 : 12.0;
   const h = compact ? 24 : 26;
   const charW = compact ? 9.0 : 9.8;
-  const w = Math.round(txt.length * charW + 34);
+  const w = width ?? Math.round(txt.length * charW + 34);
   const dotR = compact ? 3.5 : 4;
   return `<g transform="translate(${x}, ${y})">
     <rect x="0" y="0" width="${w}" height="${h}" rx="${h / 2}" fill="${L.pillBg}" stroke="${L.pillBorder}" stroke-width="1.2"/>
@@ -1097,20 +1104,24 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
       title: 'Buffalo Creek & the War of the Regulation',
       leftContent: `
       <g transform="translate(96, 214)">
-        <rect x="0" y="0" width="980" height="314" rx="14" fill="${LINES.johnson.cardTint}" stroke="${LINES.johnson.pillBorder}" stroke-opacity="0.45" stroke-width="1.3"/>
-        ${accentBar(0, 12, 290, 'johnson')}
+        <rect x="0" y="0" width="980" height="314" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
+        ${multiAccentBar(0, 12, 290, ['johnson', 'evans', 'goodwin', 'young'], 'bar_nc_4')}
         <text x="34" y="44" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.5" fill="#D5BA82">GUILFORD, RANDOLPH &amp; COASTAL PLAIN</text>
-        ${linePill('johnson', 708, 22)}
         <text x="34" y="84" font-family="Liberation Serif" font-size="28" font-weight="700" fill="#FAF6EE">Settling the Carolina Frontier</text>
         <text x="34" y="130" font-family="Noto Sans" font-size="19" fill="#E2DCD0"><tspan font-weight="700" fill="#F2E4C6">1746:</tspan> Robert C. Brashears &amp; Charity Dowell settle Buffalo Creek.</text>
         <text x="34" y="166" font-family="Noto Sans" font-size="19" fill="#E2DCD0"><tspan font-weight="700" fill="#F2E4C6">1756:</tspan> Co-founders of Buffalo Presbyterian Church; Grant #171 (1760).</text>
-        <g transform="translate(34, 198)">
-          ${linePill('johnson', 0, 0, 'JOHNSON: Brashear · Nicks · Austin', true)}
-          ${linePill('evans', 360, 0, 'EVANS: Rains · Hays', true)}
+        <line x1="34" y1="192" x2="946" y2="192" stroke="#C9B382" stroke-opacity="0.22" stroke-width="1"/>
+        <g transform="translate(34, 212)">
+          ${linePill('johnson', 0, 0, 'JOHNSON', true, 98)}
+          <text x="114" y="17.5" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Brashear · Nicks · Austin</text>
+          ${linePill('evans', 488, 0, 'EVANS', true, 80)}
+          <text x="584" y="17.5" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Rains · Hays</text>
         </g>
-        <g transform="translate(34, 240)">
-          ${linePill('goodwin', 0, 0, 'GOODWIN: Sewell · Jarman · McCollum · Rogers', true)}
-          ${linePill('young', 456, 0, 'YOUNG: Holley · Bennett · Stewart', true)}
+        <g transform="translate(34, 252)">
+          ${linePill('goodwin', 0, 0, 'GOODWIN', true, 98)}
+          <text x="114" y="17.5" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Sewell · Jarman · McCollum · Rogers</text>
+          ${linePill('young', 488, 0, 'YOUNG', true, 80)}
+          <text x="584" y="17.5" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Holley · Bennett · Stewart</text>
         </g>
 
         <rect x="0" y="338" width="980" height="296" rx="14" fill="#231D18" stroke="#D5BA82" stroke-opacity="0.45" stroke-width="1.3"/>
