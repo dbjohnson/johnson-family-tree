@@ -1,90 +1,95 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg"
-     width="1375.49pt" height="900pt"
-     viewBox="0 0 1910.4 1250">
+     width="1393.2pt" height="907.2pt"
+     viewBox="0 0 1935 1260">
 
-  <!-- Full-bleed Tudor oxblood cloth ground (19.104" x 12.500") -->
-  <rect x="0" y="0" width="1910.4" height="1250" fill="#3B1219"/>
+  <!-- Full-bleed Tudor oxblood cloth ground for Mixam 8.5x11 Hardcover Photo Quality Book
+       Canvas: 19.350" x 12.600" (1393.20 x 907.20 pt) = 17.750" x 11.000" flat + 0.800" bleed all 4 sides
+       Back panel: x = 80..950 (8.70", hinge 930..950), safe x = 105..890 (center 497.5)
+       Spine:      x = 950..985 (0.350", center 967.5)
+       Front panel: x = 985..1855 (8.70", hinge 985..1005), safe x = 1045..1830 (center 1437.5)
+       Vertical safe area: y = 105..1155 (10.50", center 630.0) -->
+  <rect x="0" y="0" width="1935" height="1260" fill="#3B1219"/>
 
-  <!-- ==================== BACK COVER (safe center x = 478.125) ==================== -->
+  <!-- ==================== BACK COVER (safe center x = 497.5, y = 630) ==================== -->
   <g id="back-cover">
-    <!-- Double gold border well inside back safety area (x: 81.25..875, y: 81.25..1168.75) -->
-    <rect x="128" y="130" width="700" height="990" fill="none" stroke="#C9B382" stroke-opacity="0.54" stroke-width="2.2"/>
-    <rect x="142" y="144" width="672" height="962" fill="none" stroke="#C9B382" stroke-opacity="0.24" stroke-width="1.2"/>
+    <!-- Double gold border well inside Mixam back quiet zone (x: 105..890, y: 105..1155) -->
+    <rect x="150" y="145" width="695" height="970" fill="none" stroke="#C9B382" stroke-opacity="0.54" stroke-width="2.2"/>
+    <rect x="164" y="159" width="667" height="942" fill="none" stroke="#C9B382" stroke-opacity="0.24" stroke-width="1.2"/>
     <!-- Subtle corner diamonds matching front -->
-    <polygon points="142,144 150,152 142,160 134,152" fill="#C9B382" fill-opacity="0.48"/>
-    <polygon points="814,144 822,152 814,160 806,152" fill="#C9B382" fill-opacity="0.48"/>
-    <polygon points="142,1106 150,1098 142,1090 134,1098" fill="#C9B382" fill-opacity="0.48"/>
-    <polygon points="814,1106 822,1098 814,1090 806,1098" fill="#C9B382" fill-opacity="0.48"/>
+    <polygon points="164,159 172,167 164,175 156,167" fill="#C9B382" fill-opacity="0.48"/>
+    <polygon points="831,159 839,167 831,175 823,167" fill="#C9B382" fill-opacity="0.48"/>
+    <polygon points="164,1101 172,1093 164,1085 156,1093" fill="#C9B382" fill-opacity="0.48"/>
+    <polygon points="831,1101 839,1093 831,1085 823,1093" fill="#C9B382" fill-opacity="0.48"/>
 
-    <text x="478" y="340" text-anchor="middle" font-family="Noto Sans" font-size="15.5" font-weight="600" letter-spacing="5" fill="#D5BA82">EIGHT CONVERGING WEST TENNESSEE LINES</text>
-    <line x1="338" y1="368" x2="618" y2="368" stroke="#C9B382" stroke-opacity="0.45" stroke-width="1.4"/>
+    <text x="497.5" y="345" text-anchor="middle" font-family="Noto Sans" font-size="15.5" font-weight="600" letter-spacing="5" fill="#D5BA82">EIGHT CONVERGING WEST TENNESSEE LINES</text>
+    <line x1="357.5" y1="373" x2="637.5" y2="373" stroke="#C9B382" stroke-opacity="0.45" stroke-width="1.4"/>
 
-    <text x="478" y="428" text-anchor="middle" font-family="Noto Serif" font-size="26" font-weight="500" fill="#FAF6EE">Johnson  ·  Creasy  ·  Evans  ·  Brashear</text>
-    <text x="478" y="470" text-anchor="middle" font-family="Noto Serif" font-size="26" font-weight="500" fill="#FAF6EE">Goodwin  ·  Young  ·  Bailey  ·  Hodges</text>
+    <text x="497.5" y="433" text-anchor="middle" font-family="Noto Serif" font-size="26" font-weight="500" fill="#FAF6EE">Johnson  ·  Creasy  ·  Evans  ·  Brashear</text>
+    <text x="497.5" y="475" text-anchor="middle" font-family="Noto Serif" font-size="26" font-weight="500" fill="#FAF6EE">Goodwin  ·  Young  ·  Bailey  ·  Hodges</text>
 
-    <line x1="398" y1="518" x2="558" y2="518" stroke="#C9B382" stroke-opacity="0.38" stroke-width="1.2"/>
+    <line x1="417.5" y1="523" x2="577.5" y2="523" stroke="#C9B382" stroke-opacity="0.38" stroke-width="1.2"/>
 
-    <text x="478" y="578" text-anchor="middle" font-family="Noto Serif" font-size="19.5" fill="#DDD3BE">Twelve ancestral generations traced from seventeenth-century</text>
-    <text x="478" y="612" text-anchor="middle" font-family="Noto Serif" font-size="19.5" fill="#DDD3BE">France and the British Isles across Chesapeake Maryland,</text>
-    <text x="478" y="646" text-anchor="middle" font-family="Noto Serif" font-size="19.5" fill="#DDD3BE">colonial Virginia, and Piedmont North Carolina into Decatur,</text>
-    <text x="478" y="680" text-anchor="middle" font-family="Noto Serif" font-size="19.5" fill="#DDD3BE">Henderson, Chester, and McNairy Counties, Tennessee.</text>
+    <text x="497.5" y="583" text-anchor="middle" font-family="Noto Serif" font-size="19.5" fill="#DDD3BE">Twelve ancestral generations traced from seventeenth-century</text>
+    <text x="497.5" y="617" text-anchor="middle" font-family="Noto Serif" font-size="19.5" fill="#DDD3BE">France and the British Isles across Chesapeake Maryland,</text>
+    <text x="497.5" y="651" text-anchor="middle" font-family="Noto Serif" font-size="19.5" fill="#DDD3BE">colonial Virginia, and Piedmont North Carolina into Decatur,</text>
+    <text x="497.5" y="685" text-anchor="middle" font-family="Noto Serif" font-size="19.5" fill="#DDD3BE">Henderson, Chester, and McNairy Counties, Tennessee.</text>
 
-    <line x1="358" y1="746" x2="598" y2="746" stroke="#C9B382" stroke-opacity="0.32" stroke-width="1.2"/>
+    <line x1="377.5" y1="751" x2="617.5" y2="751" stroke="#C9B382" stroke-opacity="0.32" stroke-width="1.2"/>
 
-    <text x="478" y="798" text-anchor="middle" font-family="Noto Sans" font-size="14.5" font-weight="500" letter-spacing="2.8" fill="#C9B382">160 DIRECT ANCESTORS  ·  508 RELATIVES  ·  352 RECORDS</text>
+    <text x="497.5" y="803" text-anchor="middle" font-family="Noto Sans" font-size="14.5" font-weight="500" letter-spacing="2.8" fill="#C9B382">160 DIRECT ANCESTORS  ·  508 RELATIVES  ·  352 RECORDS</text>
 
-    <text x="478" y="998" text-anchor="middle" font-family="Noto Serif" font-size="19" font-style="italic" fill="#DFD5C0">For Jay &amp; Linda Johnson and their family</text>
-    <text x="478" y="1038" text-anchor="middle" font-family="Noto Sans" font-size="14" font-weight="500" letter-spacing="4.5" fill="#A69F90">1620  ·  2026</text>
+    <text x="497.5" y="998" text-anchor="middle" font-family="Noto Serif" font-size="19" font-style="italic" fill="#DFD5C0">For Jay &amp; Linda Johnson and their family</text>
+    <text x="497.5" y="1038" text-anchor="middle" font-family="Noto Sans" font-size="14" font-weight="500" letter-spacing="4.5" fill="#A69F90">1620  ·  2026</text>
   </g>
 
-  <!-- ==================== SPINE (x = 937.5..972.9, width = 0.354", center = 955.2) ==================== -->
+  <!-- ==================== SPINE (x = 950..985, width = 0.350", center = 967.5) ==================== -->
   <g id="spine">
-    <line x1="945" y1="144" x2="965.4" y2="144" stroke="#C9B382" stroke-opacity="0.62" stroke-width="1.5"/>
-    <line x1="945" y1="1106" x2="965.4" y2="1106" stroke="#C9B382" stroke-opacity="0.62" stroke-width="1.5"/>
-    <text x="955.2" y="625" dy="0.35em" text-anchor="middle"
-          transform="rotate(90 955.2 625)"
-          font-family="Noto Serif" font-size="16" font-weight="500" letter-spacing="4.2" fill="#FAF6EE">THE JOHNSON FAMILY HISTORY   ·   1620–2026</text>
+    <line x1="957.5" y1="159" x2="977.5" y2="159" stroke="#C9B382" stroke-opacity="0.62" stroke-width="1.5"/>
+    <line x1="957.5" y1="1101" x2="977.5" y2="1101" stroke="#C9B382" stroke-opacity="0.62" stroke-width="1.5"/>
+    <text x="967.5" y="630" dy="0.35em" text-anchor="middle"
+          transform="rotate(90 967.5 630)"
+          font-family="Noto Serif" font-size="15.5" font-weight="500" letter-spacing="4.2" fill="#FAF6EE">THE JOHNSON FAMILY HISTORY   ·   1620–2026</text>
   </g>
 
-  <!-- ==================== FRONT COVER (safe center x = 1432.275) ==================== -->
+  <!-- ==================== FRONT COVER (safe center x = 1437.5, y = 630) ==================== -->
   <g id="front-cover">
-    <!-- Double gold border well inside front safety area (x: 1035.4..1829.15, y: 81.25..1168.75) -->
-    <rect x="1082" y="130" width="700" height="990" fill="none" stroke="#C9B382" stroke-opacity="0.64" stroke-width="2.5"/>
-    <rect x="1096" y="144" width="672" height="962" fill="none" stroke="#C9B382" stroke-opacity="0.28" stroke-width="1.3"/>
+    <!-- Double gold border well inside Mixam front quiet zone (x: 1045..1830, y: 105..1155) -->
+    <rect x="1090" y="145" width="695" height="970" fill="none" stroke="#C9B382" stroke-opacity="0.64" stroke-width="2.5"/>
+    <rect x="1104" y="159" width="667" height="942" fill="none" stroke="#C9B382" stroke-opacity="0.28" stroke-width="1.3"/>
 
     <!-- Corner diamonds -->
-    <polygon points="1096,144 1106,154 1096,164 1086,154" fill="#C9B382" fill-opacity="0.62"/>
-    <polygon points="1768,144 1778,154 1768,164 1758,154" fill="#C9B382" fill-opacity="0.62"/>
-    <polygon points="1096,1106 1106,1096 1096,1086 1086,1096" fill="#C9B382" fill-opacity="0.62"/>
-    <polygon points="1768,1106 1778,1096 1768,1086 1758,1096" fill="#C9B382" fill-opacity="0.62"/>
+    <polygon points="1104,159 1114,169 1104,179 1094,169" fill="#C9B382" fill-opacity="0.62"/>
+    <polygon points="1771,159 1781,169 1771,179 1761,169" fill="#C9B382" fill-opacity="0.62"/>
+    <polygon points="1104,1101 1114,1091 1104,1081 1094,1091" fill="#C9B382" fill-opacity="0.62"/>
+    <polygon points="1771,1101 1781,1091 1771,1081 1761,1091" fill="#C9B382" fill-opacity="0.62"/>
 
     <!-- Top quiet ornamental divider -->
-    <line x1="1332" y1="274" x2="1414" y2="274" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.4"/>
-    <polygon points="1432,268 1438,274 1432,280 1426,274" fill="#C9B382" fill-opacity="0.68"/>
-    <line x1="1450" y1="274" x2="1532" y2="274" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.4"/>
+    <line x1="1337.5" y1="279" x2="1419.5" y2="279" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.4"/>
+    <polygon points="1437.5,273 1443.5,279 1437.5,285 1431.5,279" fill="#C9B382" fill-opacity="0.68"/>
+    <line x1="1455.5" y1="279" x2="1537.5" y2="279" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.4"/>
 
     <!-- Main title -->
-    <text x="1432" y="388" text-anchor="middle" font-family="Noto Serif" font-size="68" font-weight="700" letter-spacing="1.5" fill="#FAF6EE">The Johnson</text>
-    <text x="1432" y="470" text-anchor="middle" font-family="Noto Serif" font-size="68" font-weight="700" letter-spacing="1.5" fill="#FAF6EE">Family History</text>
+    <text x="1437.5" y="393" text-anchor="middle" font-family="Noto Serif" font-size="68" font-weight="700" letter-spacing="1.5" fill="#FAF6EE">The Johnson</text>
+    <text x="1437.5" y="475" text-anchor="middle" font-family="Noto Serif" font-size="68" font-weight="700" letter-spacing="1.5" fill="#FAF6EE">Family History</text>
 
     <!-- Subtitle -->
-    <line x1="1312" y1="518" x2="1552" y2="518" stroke="#C9B382" stroke-opacity="0.45" stroke-width="1.4"/>
-    <text x="1432" y="574" text-anchor="middle" font-family="Noto Serif" font-size="25" font-style="italic" fill="#DFD5C0">Twelve Generations from France and Britain</text>
-    <text x="1432" y="612" text-anchor="middle" font-family="Noto Serif" font-size="25" font-style="italic" fill="#DFD5C0">to West Tennessee</text>
+    <line x1="1317.5" y1="523" x2="1557.5" y2="523" stroke="#C9B382" stroke-opacity="0.45" stroke-width="1.4"/>
+    <text x="1437.5" y="579" text-anchor="middle" font-family="Noto Serif" font-size="25" font-style="italic" fill="#DFD5C0">Twelve Generations from France and Britain</text>
+    <text x="1437.5" y="617" text-anchor="middle" font-family="Noto Serif" font-size="25" font-style="italic" fill="#DFD5C0">to West Tennessee</text>
 
     <!-- Engraved 4-branch monogram emblem -->
-    <circle cx="1432" cy="768" r="66" fill="none" stroke="#C9B382" stroke-opacity="0.60" stroke-width="1.8"/>
-    <circle cx="1432" cy="768" r="55" fill="none" stroke="#C9B382" stroke-opacity="0.28" stroke-width="1.2"/>
-    <text x="1432" y="786" text-anchor="middle" font-family="Noto Serif" font-size="58" font-weight="400" fill="#D5BA82">J</text>
+    <circle cx="1437.5" cy="773" r="66" fill="none" stroke="#C9B382" stroke-opacity="0.60" stroke-width="1.8"/>
+    <circle cx="1437.5" cy="773" r="55" fill="none" stroke="#C9B382" stroke-opacity="0.28" stroke-width="1.2"/>
+    <text x="1437.5" y="791" text-anchor="middle" font-family="Noto Serif" font-size="58" font-weight="400" fill="#D5BA82">J</text>
     <!-- Four branch cardinal pips: Johnson, Evans, Goodwin, Young -->
-    <circle cx="1432" cy="702" r="4.8" fill="#4BA37B"/>
-    <circle cx="1498" cy="768" r="4.8" fill="#6AA1C4"/>
-    <circle cx="1432" cy="834" r="4.8" fill="#D4A64A"/>
-    <circle cx="1366" cy="768" r="4.8" fill="#C96B5E"/>
+    <circle cx="1437.5" cy="707" r="4.8" fill="#4BA37B"/>
+    <circle cx="1503.5" cy="773" r="4.8" fill="#6AA1C4"/>
+    <circle cx="1437.5" cy="839" r="4.8" fill="#D4A64A"/>
+    <circle cx="1371.5" cy="773" r="4.8" fill="#C96B5E"/>
 
     <!-- Dates -->
-    <line x1="1332" y1="908" x2="1532" y2="908" stroke="#C9B382" stroke-opacity="0.45" stroke-width="1.4"/>
-    <text x="1432" y="968" text-anchor="middle" font-family="Noto Sans" font-size="23" font-weight="500" letter-spacing="7.5" fill="#D5BA82">1620  ·  2026</text>
+    <line x1="1337.5" y1="913" x2="1537.5" y2="913" stroke="#C9B382" stroke-opacity="0.45" stroke-width="1.4"/>
+    <text x="1437.5" y="973" text-anchor="middle" font-family="Noto Sans" font-size="23" font-weight="500" letter-spacing="7.5" fill="#D5BA82">1620  ·  2026</text>
   </g>
 </svg>
