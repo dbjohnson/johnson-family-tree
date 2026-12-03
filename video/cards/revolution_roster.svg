@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-  <rect width="1920" height="1080" fill="#16201B"/>
+  <rect width="1920" height="1080" fill="#241115"/>
   <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.34" stroke-width="1.5"/>
   <text x="960" y="106" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">THE AMERICAN REVOLUTION  |  1775 TO 1783</text>
   <text x="960" y="162" text-anchor="middle" font-family="Liberation Serif" font-size="46" font-weight="700" fill="#FAF6EE">Six Documented Direct Ancestors in the Revolution</text>
@@ -8,7 +8,7 @@
 
   <g transform="translate(110, 236)">
     <!-- Jesse Hodges: Maternal Young -->
-    <rect x="0" y="0" width="820" height="186" rx="14" fill="#281D1B" stroke="#E38472" stroke-opacity="0.6" stroke-width="1.5"/>
+    <rect x="0" y="0" width="820" height="186" rx="14" fill="#3D191B" stroke="#E38472" stroke-opacity="0.6" stroke-width="1.5"/>
     <rect x="0" y="10" width="6" height="166" rx="3" fill="#E38472"/>
     <g transform="translate(30, 18)">
     <rect x="0" y="0" width="191" height="26" rx="13" fill="#3D201E" stroke="#E38472" stroke-width="1.2"/>
@@ -21,7 +21,7 @@
     <text x="30" y="150" font-family="Noto Sans" font-size="17.5" fill="#C9C3B6">Volunteered in Pittsylvania County, VA (Oct. 1780); fought at Guilford Court House.</text>
 
     <!-- Anthony Rains: Paternal Evans -->
-    <rect x="880" y="0" width="820" height="186" rx="14" fill="#1A252E" stroke="#6CB5DF" stroke-opacity="0.6" stroke-width="1.5"/>
+    <rect x="880" y="0" width="820" height="186" rx="14" fill="#2D1623" stroke="#6CB5DF" stroke-opacity="0.6" stroke-width="1.5"/>
     <rect x="880" y="10" width="6" height="166" rx="3" fill="#6CB5DF"/>
     <g transform="translate(910, 18)">
     <rect x="0" y="0" width="191" height="26" rx="13" fill="#192F40" stroke="#6CB5DF" stroke-width="1.2"/>
@@ -34,7 +34,7 @@
     <text x="910" y="150" font-family="Noto Sans" font-size="17.5" fill="#C9C3B6">Stood on the same Guilford Court House field as Jesse Hodges (March 15, 1781).</text>
 
     <!-- Edmond Hays: Paternal Evans -->
-    <rect x="0" y="208" width="820" height="186" rx="14" fill="#1A252E" stroke="#6CB5DF" stroke-opacity="0.6" stroke-width="1.5"/>
+    <rect x="0" y="208" width="820" height="186" rx="14" fill="#2D1623" stroke="#6CB5DF" stroke-opacity="0.6" stroke-width="1.5"/>
     <rect x="0" y="218" width="6" height="166" rx="3" fill="#6CB5DF"/>
     <g transform="translate(30, 226)">
     <rect x="0" y="0" width="191" height="26" rx="13" fill="#192F40" stroke="#6CB5DF" stroke-width="1.2"/>
@@ -47,7 +47,7 @@
     <text x="30" y="358" font-family="Noto Sans" font-size="17.5" fill="#C9C3B6">Later settled beside Anthony Rains in Randolph County, NC.</text>
 
     <!-- Samuel Sewell: Maternal Goodwin -->
-    <rect x="880" y="208" width="820" height="186" rx="14" fill="#262219" stroke="#E5B75B" stroke-opacity="0.6" stroke-width="1.5"/>
+    <rect x="880" y="208" width="820" height="186" rx="14" fill="#361D17" stroke="#E5B75B" stroke-opacity="0.6" stroke-width="1.5"/>
     <rect x="880" y="218" width="6" height="166" rx="3" fill="#E5B75B"/>
     <g transform="translate(910, 226)">
     <rect x="0" y="0" width="210" height="26" rx="13" fill="#3A2C16" stroke="#E5B75B" stroke-width="1.2"/>
@@ -60,7 +60,7 @@
     <text x="910" y="358" font-family="Noto Sans" font-size="17.5" fill="#C9C3B6">Recognized DAR Patriot; estate probated in Onslow County (1809).</text>
 
     <!-- Daniel McCollum: Maternal Goodwin -->
-    <rect x="0" y="416" width="820" height="186" rx="14" fill="#262219" stroke="#E5B75B" stroke-opacity="0.6" stroke-width="1.5"/>
+    <rect x="0" y="416" width="820" height="186" rx="14" fill="#361D17" stroke="#E5B75B" stroke-opacity="0.6" stroke-width="1.5"/>
     <rect x="0" y="426" width="6" height="166" rx="3" fill="#E5B75B"/>
     <g transform="translate(30, 434)">
     <rect x="0" y="0" width="210" height="26" rx="13" fill="#3A2C16" stroke="#E5B75B" stroke-width="1.2"/>
@@ -73,7 +73,7 @@
     <text x="30" y="566" font-family="Noto Sans" font-size="17.5" fill="#C9C3B6">Oath of Allegiance &amp; 1779 land entry; original will destroyed by British troops.</text>
 
     <!-- Mary Thrasher McCollum: Maternal Goodwin -->
-    <rect x="880" y="416" width="820" height="186" rx="14" fill="#262219" stroke="#E5B75B" stroke-opacity="0.6" stroke-width="1.5"/>
+    <rect x="880" y="416" width="820" height="186" rx="14" fill="#361D17" stroke="#E5B75B" stroke-opacity="0.6" stroke-width="1.5"/>
     <rect x="880" y="426" width="6" height="166" rx="3" fill="#E5B75B"/>
     <g transform="translate(910, 434)">
     <rect x="0" y="0" width="210" height="26" rx="13" fill="#3A2C16" stroke="#E5B75B" stroke-width="1.2"/>

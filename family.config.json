@@ -1,6 +1,7 @@
 {
   "slug": "johnson-family-tree",
   "title": "Johnson Family Tree",
+  "theme": "oxblood",
   "r2Bucket": "johnson-family-tree",
   "r2Worker": "johnson-family-tree",
   "defaultSeedFile": "seeds/Johnson.ged",

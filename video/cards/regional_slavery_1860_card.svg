@@ -6,7 +6,7 @@
   <text x="960" y="164" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">Enslaved Share of Population on the Eve of War</text>
   
       <g transform="translate(96, 214)">
-        <rect x="0" y="0" width="980" height="236" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.5" stroke-width="1.5"/>
+        <rect x="0" y="0" width="980" height="236" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.5" stroke-width="1.5"/>
         <defs><clipPath id="bar_upland_4"><rect x="0" y="12" width="6" height="212" rx="3"/></clipPath></defs><g clip-path="url(#bar_upland_4)"><rect x="0" y="12.0" width="6" height="53.5" fill="#68C49C"/><rect x="0" y="65.0" width="6" height="53.5" fill="#6CB5DF"/><rect x="0" y="118.0" width="6" height="53.5" fill="#E5B75B"/><rect x="0" y="171.0" width="6" height="53.5" fill="#E38472"/></g>
         <text x="36" y="44" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.8" fill="#D5BA82">TENNESSEE RIVER UPLAND COUNTIES</text>
         <text x="36" y="130" font-family="Liberation Serif" font-size="82" font-weight="700" fill="#FAF6EE">~13%</text>
@@ -42,7 +42,7 @@
         <text x="284" y="392" font-family="Noto Sans" font-size="19" fill="#C9B8B0">Large cotton plantation estates dominating</text>
         <text x="284" y="420" font-family="Noto Sans" font-size="19" fill="#C9B8B0">far western Tennessee beside the Mississippi.</text>
 
-        <rect x="0" y="496" width="980" height="138" rx="12" fill="#212722" stroke="#C9B382" stroke-opacity="0.35" stroke-width="1.2"/>
+        <rect x="0" y="496" width="980" height="138" rx="12" fill="#31171D" stroke="#C9B382" stroke-opacity="0.35" stroke-width="1.2"/>
         <text x="36" y="552" font-family="Liberation Serif" font-size="24" font-style="italic" fill="#F2E4C6">That sharp economic divide along the Tennessee River directly</text>
         <text x="36" y="588" font-family="Liberation Serif" font-size="24" font-style="italic" fill="#F2E4C6">shaped how Decatur and Henderson Counties voted on secession.</text>
       </g>
@@ -56,7 +56,7 @@
     </clipPath>
   </defs>
   <g clip-path="url(#map_slavery_1860_outer)">
-    <rect x="1108" y="214" width="716" height="44" fill="#141C18"/>
+    <rect x="1108" y="214" width="716" height="44" fill="#210F13"/>
     <text x="1130" y="242" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#D5BA82">1860 CENSUS  |  WEST TENNESSEE REGIONAL DIVIDE</text>
     
     <rect x="1108" y="258" width="716" height="590" fill="#C8D6D0"/>

@@ -1,33 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-  <rect width="1920" height="1080" fill="#16201B"/>
+  <rect width="1920" height="1080" fill="#241115"/>
   <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.34" stroke-width="1.5"/>
   <text x="960" y="106" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">ACT I  |  COLONIAL SETTLEMENT TRENDS</text>
   <text x="960" y="164" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">How Four European Waves Settled the South</text>
   
       <g transform="translate(96, 214)">
-        <rect x="0" y="0" width="980" height="145" rx="12" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
+        <rect x="0" y="0" width="980" height="145" rx="12" fill="#31171D" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
         <defs><clipPath id="bar_st_eng"><rect x="0" y="10" width="6" height="125" rx="3"/></clipPath></defs><g clip-path="url(#bar_st_eng)"><rect x="0" y="10.0" width="6" height="31.8" fill="#68C49C"/><rect x="0" y="41.3" width="6" height="31.8" fill="#6CB5DF"/><rect x="0" y="72.5" width="6" height="31.8" fill="#E5B75B"/><rect x="0" y="103.8" width="6" height="31.8" fill="#E38472"/></g>
         <text x="28" y="34" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="2.2" fill="#D5BA82">1620s TO 1730s  ·  CHESAPEAKE &amp; TIDEWATER  ·  ALL FOUR LINES</text>
         <text x="28" y="68" font-family="Liberation Serif" font-size="24" font-weight="700" fill="#FAF6EE">English Planters &amp; Indentured Servants</text>
         <text x="28" y="100" font-family="Noto Sans" font-size="17.5" fill="#E2DCD0">Half to two-thirds arrived under 4-to-7-year indentures for tobacco creeks in MD &amp; VA.</text>
         <text x="28" y="126" font-family="Noto Sans" font-size="17.5" fill="#C9C3B6">Soil exhaustion pushed younger families inland to Southside Virginia &amp; coastal NC.</text>
 
-        <rect x="0" y="163" width="980" height="145" rx="12" fill="#1B2922" stroke="#68C49C" stroke-opacity="0.52" stroke-width="1.3"/>
+        <rect x="0" y="163" width="980" height="145" rx="12" fill="#36161E" stroke="#68C49C" stroke-opacity="0.52" stroke-width="1.3"/>
         <rect x="0" y="173" width="6" height="125" rx="3" fill="#68C49C"/>
         <text x="28" y="197" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="2.2" fill="#BCF2DA">1620s TO 1700s  ·  TOLERANT CHESAPEAKE ENCLAVES  ·  JOHNSON</text>
         <text x="28" y="231" font-family="Liberation Serif" font-size="24" font-weight="700" fill="#FAF6EE">French Huguenot Exiles</text>
         <text x="28" y="263" font-family="Noto Sans" font-size="17.5" fill="#E2DCD0">Fled via England &amp; Holland for Maryland and Virginia; required Crown denization.</text>
         <text x="28" y="289" font-family="Noto Sans" font-size="17.5" fill="#C9C3B6">Anglicized names (Brasseuir to Brashear) and intermarried within two or three generations.</text>
 
-        <rect x="0" y="326" width="980" height="145" rx="12" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
+        <rect x="0" y="326" width="980" height="145" rx="12" fill="#31171D" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
         <defs><clipPath id="bar_st_wal"><rect x="0" y="336" width="6" height="125" rx="3"/></clipPath></defs><g clip-path="url(#bar_st_wal)"><rect x="0" y="336.0" width="6" height="42.2" fill="#6CB5DF"/><rect x="0" y="377.7" width="6" height="42.2" fill="#E5B75B"/><rect x="0" y="419.3" width="6" height="42.2" fill="#68C49C"/></g>
         <text x="28" y="360" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="2.2" fill="#D5BA82">1660s TO 1760s  ·  CHESAPEAKE, WELSH TRACT &amp; CAROLINAS  ·  3 LINES</text>
         <text x="28" y="394" font-family="Liberation Serif" font-size="24" font-weight="700" fill="#FAF6EE">Welsh Planters &amp; Dissenting Communities</text>
         <text x="28" y="426" font-family="Noto Sans" font-size="17.5" fill="#E2DCD0">Settled early Maryland parishes, Pennsylvania's Welsh Tract, and the Cape Fear &amp; Pee Dee.</text>
         <text x="28" y="452" font-family="Noto Sans" font-size="17.5" fill="#C9C3B6">Artisans, smallholders, and Baptist or Quaker churches blended rapidly into NC counties.</text>
 
-        <rect x="0" y="489" width="980" height="145" rx="12" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
+        <rect x="0" y="489" width="980" height="145" rx="12" fill="#31171D" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
         <defs><clipPath id="bar_st_sco"><rect x="0" y="499" width="6" height="125" rx="3"/></clipPath></defs><g clip-path="url(#bar_st_sco)"><rect x="0" y="499.0" width="6" height="31.8" fill="#68C49C"/><rect x="0" y="530.3" width="6" height="31.8" fill="#6CB5DF"/><rect x="0" y="561.5" width="6" height="31.8" fill="#E5B75B"/><rect x="0" y="592.8" width="6" height="31.8" fill="#E38472"/></g>
         <text x="28" y="523" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="2.2" fill="#D5BA82">1717 TO 1775  ·  GREAT WAGON ROAD &amp; BACKCOUNTRY  ·  ALL FOUR LINES</text>
         <text x="28" y="557" font-family="Liberation Serif" font-size="24" font-weight="700" fill="#FAF6EE">Scottish &amp; Ulster Scots (Scots-Irish) Wave</text>
@@ -44,7 +44,7 @@
     </clipPath>
   </defs>
   <g clip-path="url(#map_settlement_trends_outer)">
-    <rect x="1108" y="214" width="716" height="44" fill="#141C18"/>
+    <rect x="1108" y="214" width="716" height="44" fill="#210F13"/>
     <text x="1130" y="242" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#D5BA82">COLONIAL CORRIDORS  |  FUSING IN THE CAROLINA PIEDMONT</text>
     
     <rect x="1108" y="258" width="716" height="590" fill="#C8D6D0"/>

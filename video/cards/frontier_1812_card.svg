@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-  <rect width="1920" height="1080" fill="#16201B"/>
+  <rect width="1920" height="1080" fill="#241115"/>
   <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.34" stroke-width="1.5"/>
   <text x="960" y="106" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">WAR OF 1812  |  THE CREEK WAR CAMPAIGN (1813 TO 1814)</text>
   <text x="960" y="164" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">Sgt. Joseph Adkisson &amp; Horseshoe Bend</text>
   
       <g transform="translate(96, 214)">
-        <rect x="0" y="0" width="980" height="634" rx="14" fill="#1B2922" stroke="#68C49C" stroke-opacity="0.55" stroke-width="1.4"/>
+        <rect x="0" y="0" width="980" height="634" rx="14" fill="#36161E" stroke="#68C49C" stroke-opacity="0.55" stroke-width="1.4"/>
         <rect x="0" y="14" width="6" height="606" rx="3" fill="#68C49C"/>
         <g transform="translate(38, 28)">
     <rect x="0" y="0" width="210" height="26" rx="13" fill="#1A362B" stroke="#68C49C" stroke-width="1.2"/>
@@ -36,7 +36,7 @@
     </clipPath>
   </defs>
   <g clip-path="url(#map_1812_creek_outer)">
-    <rect x="1108" y="214" width="716" height="44" fill="#141C18"/>
+    <rect x="1108" y="214" width="716" height="44" fill="#210F13"/>
     <text x="1130" y="242" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#D5BA82">1794 TO 1818  |  ROANE CO., HORSESHOE BEND &amp; DECATUR CO.</text>
     <g transform="translate(1746, 237)">
         <polygon points="4,-5 9,0 4,5 -1,0" fill="#3B3A37" stroke="#D5D0C5" stroke-width="1.3"/>

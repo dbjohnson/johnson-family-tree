@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-  <rect width="1920" height="1080" fill="#16201B"/>
+  <rect width="1920" height="1080" fill="#241115"/>
   <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.34" stroke-width="1.5"/>
   <text x="960" y="106" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">MARCH 15, 1781  |  THE SOUTHERN CAMPAIGN</text>
   <text x="960" y="164" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">Two Ancestors at the Battle of Guilford Court House</text>
   
       <g transform="translate(96, 214)">
-        <rect x="0" y="0" width="980" height="304" rx="14" fill="#281D1B" stroke="#E38472" stroke-opacity="0.6" stroke-width="1.4"/>
+        <rect x="0" y="0" width="980" height="304" rx="14" fill="#3D191B" stroke="#E38472" stroke-opacity="0.6" stroke-width="1.4"/>
         <rect x="0" y="12" width="6" height="280" rx="3" fill="#E38472"/>
         <g transform="translate(34, 22)">
     <rect x="0" y="0" width="191" height="26" rx="13" fill="#3D201E" stroke="#E38472" stroke-width="1.2"/>
@@ -21,7 +21,7 @@
         <text x="34" y="246" font-family="Noto Sans" font-size="19" fill="#E2DCD0">•  Drove supplies through "Ramouis Mills" (likely Ramsey's Mill), Guilford</text>
         <text x="34" y="274" font-family="Noto Sans" font-size="19" fill="#C9C3B6">   Court House, and Troublesome Iron Works across the NC Piedmont.</text>
 
-        <rect x="0" y="328" width="980" height="306" rx="14" fill="#1A252E" stroke="#6CB5DF" stroke-opacity="0.6" stroke-width="1.4"/>
+        <rect x="0" y="328" width="980" height="306" rx="14" fill="#2D1623" stroke="#6CB5DF" stroke-opacity="0.6" stroke-width="1.4"/>
         <rect x="0" y="340" width="6" height="282" rx="3" fill="#6CB5DF"/>
         <g transform="translate(34, 350)">
     <rect x="0" y="0" width="191" height="26" rx="13" fill="#192F40" stroke="#6CB5DF" stroke-width="1.2"/>
@@ -45,7 +45,7 @@
     </clipPath>
   </defs>
   <g clip-path="url(#map_guilford_ch_outer)">
-    <rect x="1108" y="214" width="716" height="44" fill="#141C18"/>
+    <rect x="1108" y="214" width="716" height="44" fill="#210F13"/>
     <text x="1130" y="242" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#D5BA82">1781 SOUTHERN CAMPAIGN  |  GUILFORD COURT HOUSE</text>
     <g transform="translate(1746, 237)">
         <polygon points="4,-5 9,0 4,5 -1,0" fill="#3B3A37" stroke="#D5D0C5" stroke-width="1.3"/>

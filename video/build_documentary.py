@@ -104,7 +104,7 @@ def make_plaque_overlay(out_png: Path, tag: str, title: str, subtitle: str = "",
 <svg xmlns="http://www.w3.org/2000/svg" width="{W_OUT}" height="{H_OUT}" viewBox="0 0 {W_OUT} {H_OUT}">
   <rect x="28" y="28" width="{W_OUT-56}" height="{H_OUT-56}" fill="none" stroke="#DFCFA9" stroke-opacity="0.24" stroke-width="1.5"/>
   <g transform="translate(56, 52)">
-    <rect x="0" y="0" width="{plaque_w}" height="{plaque_h}" rx="10" fill="#151E19" fill-opacity="0.90" stroke="{stroke_col}" stroke-opacity="0.60" stroke-width="1.4"/>
+    <rect x="0" y="0" width="{plaque_w}" height="{plaque_h}" rx="10" fill="#221014" fill-opacity="0.90" stroke="{stroke_col}" stroke-opacity="0.60" stroke-width="1.4"/>
     {accent_bar}
     <text x="28" y="30" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.4" fill="#D5BA82">{esc_xml(tag)}</text>
     <text x="28" y="62" font-family="Liberation Serif" font-size="27" font-weight="700" fill="#FAF6EE">{esc_xml(title)}</text>
@@ -1166,7 +1166,7 @@ ScaledBorderAndShadow: yes
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Narrator,Noto Sans,36,&H00EEF6FA,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0.4,0,1,0,0,2,160,160,42,1
 Style: Quote,Liberation Serif,38,&H00C6E4F2,&H000000FF,&H00000000,&H00000000,0,-1,0,0,100,100,0.4,0,1,0,0,2,160,160,42,1
-Style: SubBox,Noto Sans,36,&H4A121814,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+Style: SubBox,Noto Sans,36,&H4A130F20,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -1196,7 +1196,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         st_s, en_s = fmt_ass_time(st), fmt_ass_time(en)
         ass_lines.append(
             f"Dialogue: 0,{st_s},{en_s},SubBox,,0,0,0,,"
-            f"{{\\an7\\pos({bx:.1f},{by:.1f})\\1c&H121814&\\1a&H{alpha_hex}&\\p1}}{box_path}{{\\p0}}"
+            f"{{\\an7\\pos({bx:.1f},{by:.1f})\\1c&H130F20&\\1a&H{alpha_hex}&\\p1}}{box_path}{{\\p0}}"
         )
         ass_lines.append(
             f"Dialogue: 1,{st_s},{en_s},{style},,0,0,0,,{wrapped}"

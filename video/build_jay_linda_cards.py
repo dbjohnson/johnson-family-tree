@@ -34,8 +34,8 @@ def draw_rounded_rect(ctx: cairo.Context, x: float, y: float, w: float, h: float
 
 
 def draw_base_frame(ctx: cairo.Context, eyebrow: str, title: str):
-    # Forest archival background (#16201B)
-    ctx.set_source_rgb(0x16 / 255, 0x20 / 255, 0x1B / 255)
+    # Tudor oxblood archival background (#241115)
+    ctx.set_source_rgb(0x24 / 255, 0x11 / 255, 0x15 / 255)
     ctx.paint()
 
     # Outer gold hairline border
@@ -85,7 +85,7 @@ def draw_matted_photo(
     """Draw a dark card panel with cream-matted photo (letterbox-fit or cover-crop) and crisp caption below."""
     # Panel backdrop
     draw_rounded_rect(ctx, box_x, box_y, box_w, box_h, 14)
-    ctx.set_source_rgb(0x1D / 255, 0x29 / 255, 0x22 / 255)
+    ctx.set_source_rgb(0x31 / 255, 0x17 / 255, 0x1D / 255)
     ctx.fill_preserve()
     ctx.set_source_rgba(0xC9 / 255, 0xB3 / 255, 0x82 / 255, 0.42)
     ctx.set_line_width(1.4)

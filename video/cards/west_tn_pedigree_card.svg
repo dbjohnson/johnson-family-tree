@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-  <rect width="1920" height="1080" fill="#16201B"/>
+  <rect width="1920" height="1080" fill="#241115"/>
   <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.34" stroke-width="1.5"/>
   <text x="960" y="106" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">CONVERGENCE  |  FOUR NEIGHBORING COUNTIES</text>
   <text x="960" y="164" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">West Tennessee Crossroads &amp; Pedigree Collapse</text>
   
       <g transform="translate(96, 214)">
-        <rect x="0" y="0" width="980" height="332" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.38" stroke-width="1.3"/>
+        <rect x="0" y="0" width="980" height="332" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.38" stroke-width="1.3"/>
         <text x="34" y="44" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.5" fill="#D5BA82">THE FOUR CORE COUNTIES</text>
         <text x="34" y="84" font-family="Liberation Serif" font-size="29" font-weight="700" fill="#FAF6EE">Where All Four Main Lines Met</text>
         <g transform="translate(34, 108)">
@@ -35,7 +35,7 @@
         <text x="248" y="258" font-family="Noto Sans" font-size="18.5" fill="#E2DCD0"><tspan font-weight="700" fill="#F2E4C6">Chester &amp; McNairy:</tspan> Young, Bailey, Hodges, Moss</text>
         <text x="34" y="308" font-family="Liberation Serif" font-size="19" font-style="italic" fill="#D5C8AE">Nearly every line settled within thirty miles along the western Tennessee River valley.</text>
 
-        <rect x="0" y="352" width="980" height="282" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.38" stroke-width="1.3"/>
+        <rect x="0" y="352" width="980" height="282" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.38" stroke-width="1.3"/>
         <text x="34" y="396" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.5" fill="#D5BA82">TWO DOCUMENTED PEDIGREE COLLAPSES</text>
         <rect x="20" y="418" width="6" height="86" rx="3" fill="#68C49C"/>
         <g transform="translate(42, 418)">
@@ -65,7 +65,7 @@
     </clipPath>
   </defs>
   <g clip-path="url(#map_wtn_ped_outer)">
-    <rect x="1108" y="214" width="716" height="44" fill="#141C18"/>
+    <rect x="1108" y="214" width="716" height="44" fill="#210F13"/>
     <text x="1130" y="242" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#D5BA82">WEST TENNESSEE  |  FOUR CORE COUNTIES</text>
     
     <rect x="1108" y="258" width="716" height="590" fill="#C8D6D0"/>

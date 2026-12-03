@@ -405,8 +405,8 @@ function renderSvgFrame(act: MapAct, frac: number): string {
       <stop offset="100%" stop-color="#B9C7C1"/>
     </radialGradient>
     <radialGradient id="vignette" cx="50%" cy="50%" r="72%">
-      <stop offset="68%" stop-color="#141916" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#141916" stop-opacity="0.48"/>
+      <stop offset="68%" stop-color="#1E0E11" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#1E0E11" stop-opacity="0.48"/>
     </radialGradient>
   </defs>
 
@@ -422,21 +422,21 @@ function renderSvgFrame(act: MapAct, frac: number): string {
   </g>
 
   <rect width="1920" height="1080" fill="url(#vignette)"/>
-  <rect x="28" y="28" width="1864" height="1024" fill="none" stroke="#2C5B46" stroke-opacity="0.28" stroke-width="1.5"/>
+  <rect x="28" y="28" width="1864" height="1024" fill="none" stroke="#842534" stroke-opacity="0.34" stroke-width="1.5"/>
 
   <g transform="translate(56, 54)">
-    <rect x="0" y="0" width="710" height="92" rx="10" fill="#18211C" fill-opacity="0.86" stroke="#C7B793" stroke-opacity="0.45" stroke-width="1.2"/>
+    <rect x="0" y="0" width="710" height="92" rx="10" fill="#221014" fill-opacity="0.86" stroke="#C7B793" stroke-opacity="0.45" stroke-width="1.2"/>
     <text x="24" y="34" font-family="sans-serif" font-size="16" font-weight="700" letter-spacing="2.4" fill="#D5BA82">${escapeXml(act.chapterTag)}</text>
     <text x="24" y="70" font-family="Georgia, serif" font-size="27" font-weight="700" fill="#FAF6EE">${escapeXml(act.title)}</text>
   </g>
 
   <g transform="translate(1690, 54)">
-    <rect x="0" y="0" width="174" height="72" rx="10" fill="#18211C" fill-opacity="0.86" stroke="#C7B793" stroke-opacity="0.45" stroke-width="1.2"/>
+    <rect x="0" y="0" width="174" height="72" rx="10" fill="#221014" fill-opacity="0.86" stroke="#C7B793" stroke-opacity="0.45" stroke-width="1.2"/>
     <text x="87" y="49" text-anchor="middle" font-family="Georgia, serif" font-size="38" font-weight="700" fill="#F2E4C6">${yearNow}</text>
   </g>
 
   <g transform="translate(56, 158)">
-    <rect x="0" y="0" width="546" height="34" rx="17" fill="#18211C" fill-opacity="0.82" stroke="#C7B793" stroke-opacity="0.38" stroke-width="1"/>
+    <rect x="0" y="0" width="546" height="34" rx="17" fill="#221014" fill-opacity="0.82" stroke="#C7B793" stroke-opacity="0.38" stroke-width="1"/>
     <circle cx="22" cy="17" r="5" fill="#68C49C"/><text x="34" y="21.5" font-family="sans-serif" font-size="12" font-weight="700" letter-spacing="0.8" fill="#BCF2DA">JOHNSON</text>
     <circle cx="152" cy="17" r="5" fill="#6CB5DF"/><text x="164" y="21.5" font-family="sans-serif" font-size="12" font-weight="700" letter-spacing="0.8" fill="#C5E8FC">EVANS</text>
     <circle cx="268" cy="17" r="5" fill="#E5B75B"/><text x="280" y="21.5" font-family="sans-serif" font-size="12" font-weight="700" letter-spacing="0.8" fill="#FCE5B2">GOODWIN</text>

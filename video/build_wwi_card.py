@@ -13,10 +13,10 @@ TMP.mkdir(parents=True, exist_ok=True)
 W, H = 1920, 1080
 
 LINES = {
-    "johnson": ("PATERNAL · JOHNSON", "#1A362B", "#68C49C", "#BCF2DA", "#1B2922"),
-    "evans":   ("PATERNAL · EVANS",   "#192F40", "#6CB5DF", "#C5E8FC", "#1A252E"),
-    "goodwin": ("MATERNAL · GOODWIN", "#3A2C16", "#E5B75B", "#FCE5B2", "#262219"),
-    "young":   ("MATERNAL · YOUNG",   "#3D201E", "#E38472", "#FCD5CD", "#281D1B"),
+    "johnson": ("PATERNAL · JOHNSON", "#1A362B", "#68C49C", "#BCF2DA", "#36161E"),
+    "evans":   ("PATERNAL · EVANS",   "#192F40", "#6CB5DF", "#C5E8FC", "#2D1623"),
+    "goodwin": ("MATERNAL · GOODWIN", "#3A2C16", "#E5B75B", "#FCE5B2", "#361D17"),
+    "young":   ("MATERNAL · YOUNG",   "#3D201E", "#E38472", "#FCD5CD", "#3D191B"),
 }
 
 
@@ -84,7 +84,7 @@ def build_wwi_draft_cards():
     ctx = cairo.Context(surf)
 
     # Background & gold frame
-    ctx.set_source_rgb(*hex_rgb("#16201B"))
+    ctx.set_source_rgb(*hex_rgb("#241115"))
     ctx.paint()
     ctx.set_source_rgba(*hex_rgb("#C9B382"), 0.34)
     ctx.set_line_width(1.5)

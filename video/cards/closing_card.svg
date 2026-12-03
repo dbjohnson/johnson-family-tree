@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-  <rect width="1920" height="1080" fill="#16201B"/>
+  <rect width="1920" height="1080" fill="#241115"/>
   <rect x="44" y="44" width="1832" height="992" fill="none" stroke="#C9B382" stroke-opacity="0.34" stroke-width="1.5"/>
   <rect x="56" y="56" width="1808" height="968" fill="none" stroke="#C9B382" stroke-opacity="0.16" stroke-width="1"/>
   <text x="960" y="286" text-anchor="middle" font-family="Noto Sans" font-size="19" font-weight="700" letter-spacing="5" fill="#D5BA82">EIGHT CONVERGING WEST TENNESSEE LINES</text>

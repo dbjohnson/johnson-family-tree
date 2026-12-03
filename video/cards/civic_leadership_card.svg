@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-  <rect width="1920" height="1080" fill="#16201B"/>
+  <rect width="1920" height="1080" fill="#241115"/>
   <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.34" stroke-width="1.5"/>
   <text x="960" y="106" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">ACT IV  |  CIVIC LEADERSHIP ACROSS GENERATIONS</text>
   <text x="960" y="164" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">Building Counties, Courts, Schools &amp; Cemeteries</text>
   
       <g transform="translate(96, 214)">
-        <rect x="0" y="0" width="980" height="144" rx="12" fill="#1B2922" stroke="#68C49C" stroke-opacity="0.5" stroke-width="1.3"/>
+        <rect x="0" y="0" width="980" height="144" rx="12" fill="#36161E" stroke="#68C49C" stroke-opacity="0.5" stroke-width="1.3"/>
         <rect x="0" y="10" width="6" height="124" rx="3" fill="#68C49C"/>
         <text x="32" y="48" font-family="Liberation Serif" font-size="25" font-weight="700" fill="#FAF6EE">Benois Brasseuir (1661 to 1663)</text>
         <g transform="translate(708, 22)">
@@ -17,7 +17,7 @@
         <text x="32" y="86" font-family="Noto Sans" font-size="19" fill="#D8D2C5">Justice of the Peace and County Commissioner of Calvert County,</text>
         <text x="32" y="114" font-family="Noto Sans" font-size="19" fill="#B6AFA2">Province of Maryland.</text>
 
-        <rect x="0" y="164" width="980" height="144" rx="12" fill="#1B2922" stroke="#68C49C" stroke-opacity="0.5" stroke-width="1.3"/>
+        <rect x="0" y="164" width="980" height="144" rx="12" fill="#36161E" stroke="#68C49C" stroke-opacity="0.5" stroke-width="1.3"/>
         <rect x="0" y="174" width="6" height="124" rx="3" fill="#68C49C"/>
         <text x="32" y="212" font-family="Liberation Serif" font-size="25" font-weight="700" fill="#FAF6EE">Robert Samuel &amp; Isaac Brashear (1801)</text>
         <g transform="translate(708, 186)">
@@ -28,7 +28,7 @@
         <text x="32" y="250" font-family="Noto Sans" font-size="19" fill="#D8D2C5">Petitioned to create Roane County, TN; grandson Robert Samuel</text>
         <text x="32" y="278" font-family="Noto Sans" font-size="19" fill="#B6AFA2">Gilliland served as Roane County's second sheriff.</text>
 
-        <rect x="0" y="328" width="980" height="144" rx="12" fill="#1B2922" stroke="#68C49C" stroke-opacity="0.5" stroke-width="1.3"/>
+        <rect x="0" y="328" width="980" height="144" rx="12" fill="#36161E" stroke="#68C49C" stroke-opacity="0.5" stroke-width="1.3"/>
         <rect x="0" y="338" width="6" height="124" rx="3" fill="#68C49C"/>
         <text x="32" y="376" font-family="Liberation Serif" font-size="25" font-weight="700" fill="#FAF6EE">Samuel Brasher (1846)</text>
         <g transform="translate(708, 350)">
@@ -39,7 +39,7 @@
         <text x="32" y="414" font-family="Noto Sans" font-size="19" fill="#D8D2C5">Co-purchased 35 acres to organize Decatur County, TN, serving as</text>
         <text x="32" y="442" font-family="Noto Sans" font-size="19" fill="#B6AFA2">founding commissioner, county trustee, and first County Judge.</text>
 
-        <rect x="0" y="492" width="980" height="144" rx="12" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
+        <rect x="0" y="492" width="980" height="144" rx="12" fill="#31171D" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
         <defs><clipPath id="bar_civic_2"><rect x="0" y="502" width="6" height="124" rx="3"/></clipPath></defs><g clip-path="url(#bar_civic_2)"><rect x="0" y="502.0" width="6" height="62.5" fill="#E38472"/><rect x="0" y="564.0" width="6" height="62.5" fill="#68C49C"/></g>
         <text x="32" y="540" font-family="Liberation Serif" font-size="25" font-weight="700" fill="#FAF6EE">William Hardy Moss &amp; Ellender Adkisson</text>
         <g transform="translate(540, 514)">
@@ -65,7 +65,7 @@
     </clipPath>
   </defs>
   <g clip-path="url(#map_civic_arc_outer)">
-    <rect x="1108" y="214" width="716" height="44" fill="#141C18"/>
+    <rect x="1108" y="214" width="716" height="44" fill="#210F13"/>
     <text x="1130" y="242" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#D5BA82">1661 TO 1890s  |  THREE CENTURIES OF CIVIC ROOTS</text>
     
     <rect x="1108" y="258" width="716" height="590" fill="#C8D6D0"/>

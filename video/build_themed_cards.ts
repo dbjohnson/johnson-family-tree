@@ -42,7 +42,7 @@ export const LINES: Record<
     pillText: '#BCF2DA',
     accent: '#56B38B',
     mapColor: '#2C5B46',
-    cardTint: '#1B2922',
+    cardTint: '#36161E',
   },
   evans: {
     label: 'PATERNAL · EVANS',
@@ -52,7 +52,7 @@ export const LINES: Record<
     pillText: '#C5E8FC',
     accent: '#58A4D1',
     mapColor: '#2B5B78',
-    cardTint: '#1A252E',
+    cardTint: '#2D1623',
   },
   goodwin: {
     label: 'MATERNAL · GOODWIN',
@@ -62,7 +62,7 @@ export const LINES: Record<
     pillText: '#FCE5B2',
     accent: '#D9A648',
     mapColor: '#A6721B',
-    cardTint: '#262219',
+    cardTint: '#361D17',
   },
   young: {
     label: 'MATERNAL · YOUNG',
@@ -72,7 +72,7 @@ export const LINES: Record<
     pillText: '#FCD5CD',
     accent: '#D47260',
     mapColor: '#9E3E31',
-    cardTint: '#281D1B',
+    cardTint: '#3D191B',
   },
 };
 
@@ -484,7 +484,7 @@ function renderInsetMap(spec: InsetMapSpec): string {
     </clipPath>
   </defs>
   <g clip-path="url(#${clipId}_outer)">
-    <rect x="${x}" y="${y}" width="${w}" height="${headerH}" fill="#141C18"/>
+    <rect x="${x}" y="${y}" width="${w}" height="${headerH}" fill="#210F13"/>
     <text x="${x + 22}" y="${y + 28}" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#D5BA82">${esc(caption)}</text>
     ${eventKeySvg}
     <rect x="${x}" y="${mapY}" width="${w}" height="${mapH}" fill="#C8D6D0"/>
@@ -516,7 +516,7 @@ function buildSplitCardSvg(opts: {
   map: InsetMapSpec;
   showLegend?: boolean;
 }): string {
-  const bg = opts.bg ?? '#16201B';
+  const bg = opts.bg ?? '#241115';
   const tagCol = opts.tagColor ?? '#D5BA82';
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
@@ -553,35 +553,35 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
     name: 'overview_card',
     svg: `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-  <rect width="1920" height="1080" fill="#16201B"/>
+  <rect width="1920" height="1080" fill="#241115"/>
   <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.32" stroke-width="1.5"/>
   <text x="960" y="108" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">DOCUMENTARY OVERVIEW  |  FOUR ACTS ACROSS 350 YEARS</text>
   <text x="960" y="166" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">What Follows: Twelve Generations in Primary Records &amp; Voices</text>
   <line x1="560" y1="196" x2="1360" y2="196" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.4"/>
 
   <g transform="translate(120, 224)">
-    <rect x="0" y="0" width="800" height="270" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
+    <rect x="0" y="0" width="800" height="270" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
     <text x="36" y="50" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="3" fill="#D5BA82">ACT I  ·  1620 TO 1783</text>
     <text x="36" y="94" font-family="Liberation Serif" font-size="31" font-weight="700" fill="#FAF6EE">European Roots, Colonies &amp; Revolution</text>
     <text x="36" y="142" font-family="Noto Sans" font-size="20" fill="#E2DCD0">French Huguenots &amp; British Isles roots across all four</text>
     <text x="36" y="174" font-family="Noto Sans" font-size="20" fill="#E2DCD0">main lines, Chesapeake planters, colonial Virginia, NC</text>
     <text x="36" y="206" font-family="Noto Sans" font-size="20" fill="#C9C3B6">Regulators, and four ancestors in the American Revolution.</text>
 
-    <rect x="880" y="0" width="800" height="270" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
+    <rect x="880" y="0" width="800" height="270" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
     <text x="916" y="50" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="3" fill="#D5BA82">ACT II  ·  1794 TO 1850</text>
     <text x="916" y="94" font-family="Liberation Serif" font-size="31" font-weight="700" fill="#FAF6EE">Across the Mountains to West Tennessee</text>
     <text x="916" y="142" font-family="Noto Sans" font-size="20" fill="#E2DCD0">Roane County pioneers, Horseshoe Bend in the War of 1812,</text>
     <text x="916" y="174" font-family="Noto Sans" font-size="20" fill="#E2DCD0">and the 1818 Chickasaw Cession drawing every ancestral</text>
     <text x="916" y="206" font-family="Noto Sans" font-size="20" fill="#C9C3B6">branch onto Decatur, Henderson, McNairy &amp; Chester Counties.</text>
 
-    <rect x="0" y="300" width="800" height="270" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
+    <rect x="0" y="300" width="800" height="270" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
     <text x="36" y="350" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="3" fill="#D5BA82">ACT III  ·  1850 TO 1865</text>
     <text x="36" y="394" font-family="Liberation Serif" font-size="31" font-weight="700" fill="#FAF6EE">Slavery, Secession &amp; Civil War</text>
     <text x="36" y="442" font-family="Noto Sans" font-size="20" fill="#E2DCD0">Federal Slave Schedules vs. yeoman censuses, West</text>
     <text x="36" y="474" font-family="Noto Sans" font-size="20" fill="#E2DCD0">Tennessee's Unionist pocket, Wiley Evans at Andersonville,</text>
     <text x="36" y="506" font-family="Noto Sans" font-size="20" fill="#C9C3B6">and family branches divided across both sides of the war.</text>
 
-    <rect x="880" y="300" width="800" height="270" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
+    <rect x="880" y="300" width="800" height="270" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
     <text x="916" y="350" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="3" fill="#D5BA82">ACT IV  ·  1865 TO 2026</text>
     <text x="916" y="394" font-family="Liberation Serif" font-size="31" font-weight="700" fill="#FAF6EE">Civic Life, Naming Customs &amp; Living Voices</text>
     <text x="916" y="442" font-family="Noto Sans" font-size="20" fill="#E2DCD0">County founders, 130 years of political given names,</text>
@@ -604,7 +604,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
       title: 'West Tennessee Crossroads & Pedigree Collapse',
       leftContent: `
       <g transform="translate(96, 214)">
-        <rect x="0" y="0" width="980" height="332" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.38" stroke-width="1.3"/>
+        <rect x="0" y="0" width="980" height="332" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.38" stroke-width="1.3"/>
         <text x="34" y="44" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.5" fill="#D5BA82">THE FOUR CORE COUNTIES</text>
         <text x="34" y="84" font-family="Liberation Serif" font-size="29" font-weight="700" fill="#FAF6EE">Where All Four Main Lines Met</text>
         ${linePill('johnson', 34, 108, 'PATERNAL · JOHNSON', true)}
@@ -617,7 +617,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
         <text x="248" y="258" font-family="Noto Sans" font-size="18.5" fill="#E2DCD0"><tspan font-weight="700" fill="#F2E4C6">Chester &amp; McNairy:</tspan> Young, Bailey, Hodges, Moss</text>
         <text x="34" y="308" font-family="Liberation Serif" font-size="19" font-style="italic" fill="#D5C8AE">Nearly every line settled within thirty miles along the western Tennessee River valley.</text>
 
-        <rect x="0" y="352" width="980" height="282" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.38" stroke-width="1.3"/>
+        <rect x="0" y="352" width="980" height="282" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.38" stroke-width="1.3"/>
         <text x="34" y="396" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.5" fill="#D5BA82">TWO DOCUMENTED PEDIGREE COLLAPSES</text>
         ${accentBar(20, 418, 86, 'johnson')}
         ${linePill('johnson', 42, 418, 'PATERNAL · JOHNSON', true)}
@@ -658,7 +658,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
       title: 'Why the Huguenots Fled Europe',
       leftContent: `
       <g transform="translate(96, 214)">
-        <rect x="0" y="0" width="980" height="364" rx="14" fill="#1D2A23" stroke="${LINES.johnson.pillBorder}" stroke-opacity="0.45" stroke-width="1.4"/>
+        <rect x="0" y="0" width="980" height="364" rx="14" fill="#31171D" stroke="${LINES.johnson.pillBorder}" stroke-opacity="0.45" stroke-width="1.4"/>
         ${accentBar(0, 14, 336, 'johnson')}
         <text x="34" y="48" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.5" fill="#D5BA82">THE HUGUENOT CRISIS</text>
         ${linePill('johnson', 708, 26)}
@@ -712,7 +712,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
       title: 'English, Welsh, Scottish & Ulster Scots Roots',
       leftContent: `
       <g transform="translate(96, 214)">
-        <rect x="0" y="0" width="980" height="270" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.42" stroke-width="1.3"/>
+        <rect x="0" y="0" width="980" height="270" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.42" stroke-width="1.3"/>
         <text x="34" y="42" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.5" fill="#D5BA82">CROWN SUBJECTS &amp; PRIMARY ATLANTIC LINKS</text>
         <text x="34" y="82" font-family="Liberation Serif" font-size="28" font-weight="700" fill="#FAF6EE">Why British Trails Start at the Colonial Coast</text>
         <text x="34" y="122" font-family="Noto Sans" font-size="18.5" fill="#E2DCD0">British subjects needed no Crown naturalization decree like French-born colonists,</text>
@@ -721,7 +721,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
         <text x="34" y="218" font-family="Noto Sans" font-size="18" fill="#E2DCD0">•  <tspan font-weight="700" fill="#F2E4C6">Direct Origins:</tspan> Mary Richford (England), Daniel McCollum (Scotland to NC).</text>
         <text x="34" y="248" font-family="Noto Sans" font-size="18" fill="#E2DCD0">•  <tspan font-weight="700" fill="#F2E4C6">Early Chesapeake Parishes:</tspan> Jarman, Jones, Meade, Nicks &amp; Price in 1600s MD.</text>
 
-        <rect x="0" y="292" width="980" height="342" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.42" stroke-width="1.3"/>
+        <rect x="0" y="292" width="980" height="342" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.42" stroke-width="1.3"/>
         <text x="34" y="334" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.5" fill="#D5BA82">THREE BRITISH ISLES STREAMS ACROSS ALL FOUR LINES</text>
 
         ${multiAccentBar(22, 354, 74, ['johnson', 'evans', 'goodwin', 'young'], 'bar_eng_4')}
@@ -825,14 +825,14 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
     name: 'british_push_factors_card',
     svg: `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-  <rect width="1920" height="1080" fill="#16201B"/>
+  <rect width="1920" height="1080" fill="#241115"/>
   <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.34" stroke-width="1.5"/>
   <text x="960" y="106" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">ACT I  |  HISTORICAL PUSH FORCES (1620s TO 1775)</text>
   <text x="960" y="164" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">Why Families Left England, Wales, Scotland &amp; Ulster</text>
 
   <!-- Column 1: England -->
   <g transform="translate(96, 214)">
-    <rect x="0" y="0" width="556" height="634" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.45" stroke-width="1.4"/>
+    <rect x="0" y="0" width="556" height="634" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.45" stroke-width="1.4"/>
     <defs><clipPath id="top_eng_4"><rect x="18" y="0" width="520" height="6" rx="3"/></clipPath></defs>
     <g clip-path="url(#top_eng_4)">
       <rect x="18" y="0" width="131" height="6" fill="${LINES.johnson.pillBorder}"/>
@@ -864,7 +864,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
 
   <!-- Column 2: Wales -->
   <g transform="translate(682, 214)">
-    <rect x="0" y="0" width="556" height="634" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.45" stroke-width="1.4"/>
+    <rect x="0" y="0" width="556" height="634" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.45" stroke-width="1.4"/>
     <defs><clipPath id="top_wal_3"><rect x="18" y="0" width="520" height="6" rx="3"/></clipPath></defs>
     <g clip-path="url(#top_wal_3)">
       <rect x="18" y="0" width="174" height="6" fill="${LINES.evans.pillBorder}"/>
@@ -895,7 +895,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
 
   <!-- Column 3: Scotland & Ulster -->
   <g transform="translate(1268, 214)">
-    <rect x="0" y="0" width="556" height="634" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.45" stroke-width="1.4"/>
+    <rect x="0" y="0" width="556" height="634" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.45" stroke-width="1.4"/>
     <defs><clipPath id="top_sco_4"><rect x="18" y="0" width="520" height="6" rx="3"/></clipPath></defs>
     <g clip-path="url(#top_sco_4)">
       <rect x="18" y="0" width="131" height="6" fill="${LINES.johnson.pillBorder}"/>
@@ -937,7 +937,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
       title: 'How Four European Waves Settled the South',
       leftContent: `
       <g transform="translate(96, 214)">
-        <rect x="0" y="0" width="980" height="145" rx="12" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
+        <rect x="0" y="0" width="980" height="145" rx="12" fill="#31171D" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
         ${multiAccentBar(0, 10, 125, ['johnson', 'evans', 'goodwin', 'young'], 'bar_st_eng')}
         <text x="28" y="34" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="2.2" fill="#D5BA82">1620s TO 1730s  ·  CHESAPEAKE &amp; TIDEWATER  ·  ALL FOUR LINES</text>
         <text x="28" y="68" font-family="Liberation Serif" font-size="24" font-weight="700" fill="#FAF6EE">English Planters &amp; Indentured Servants</text>
@@ -951,14 +951,14 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
         <text x="28" y="263" font-family="Noto Sans" font-size="17.5" fill="#E2DCD0">Fled via England &amp; Holland for Maryland and Virginia; required Crown denization.</text>
         <text x="28" y="289" font-family="Noto Sans" font-size="17.5" fill="#C9C3B6">Anglicized names (Brasseuir to Brashear) and intermarried within two or three generations.</text>
 
-        <rect x="0" y="326" width="980" height="145" rx="12" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
+        <rect x="0" y="326" width="980" height="145" rx="12" fill="#31171D" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
         ${multiAccentBar(0, 336, 125, ['evans', 'goodwin', 'johnson'], 'bar_st_wal')}
         <text x="28" y="360" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="2.2" fill="#D5BA82">1660s TO 1760s  ·  CHESAPEAKE, WELSH TRACT &amp; CAROLINAS  ·  3 LINES</text>
         <text x="28" y="394" font-family="Liberation Serif" font-size="24" font-weight="700" fill="#FAF6EE">Welsh Planters &amp; Dissenting Communities</text>
         <text x="28" y="426" font-family="Noto Sans" font-size="17.5" fill="#E2DCD0">Settled early Maryland parishes, Pennsylvania's Welsh Tract, and the Cape Fear &amp; Pee Dee.</text>
         <text x="28" y="452" font-family="Noto Sans" font-size="17.5" fill="#C9C3B6">Artisans, smallholders, and Baptist or Quaker churches blended rapidly into NC counties.</text>
 
-        <rect x="0" y="489" width="980" height="145" rx="12" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
+        <rect x="0" y="489" width="980" height="145" rx="12" fill="#31171D" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
         ${multiAccentBar(0, 499, 125, ['johnson', 'evans', 'goodwin', 'young'], 'bar_st_sco')}
         <text x="28" y="523" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="2.2" fill="#D5BA82">1717 TO 1775  ·  GREAT WAGON ROAD &amp; BACKCOUNTRY  ·  ALL FOUR LINES</text>
         <text x="28" y="557" font-family="Liberation Serif" font-size="24" font-weight="700" fill="#FAF6EE">Scottish &amp; Ulster Scots (Scots-Irish) Wave</text>
@@ -1013,7 +1013,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
         <text x="34" y="252" font-family="Liberation Serif" font-size="20" font-style="italic" fill="#F2E4C6">Daughter Charity Dowell married Robert C. Brashears in 1728,</text>
         <text x="34" y="280" font-family="Liberation Serif" font-size="20" font-style="italic" fill="#F2E4C6">uniting the Tydings, Dowell, and Brashear lines.</text>
 
-        <rect x="0" y="328" width="980" height="306" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
+        <rect x="0" y="328" width="980" height="306" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
         <text x="34" y="372" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.5" fill="#D5BA82">CALVERT COUNTY &amp; EASTERN SHORE</text>
         <text x="34" y="412" font-family="Liberation Serif" font-size="28" font-weight="700" fill="#FAF6EE">Jones, Nicks, Price, Jarman &amp; Meade</text>
         ${linePill('johnson', 34, 434, 'PATERNAL · JOHNSON', true)}
@@ -1066,7 +1066,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
         <text x="34" y="344" font-family="Noto Sans" font-size="19" fill="#E2DCD0">Farmed adjoining Goose Creek smallholdings for three generations (1735 to</text>
         <text x="34" y="374" font-family="Noto Sans" font-size="19" fill="#C9C3B6">1830), raising corn, grain, and livestock before moving west to Tennessee.</text>
 
-        <rect x="0" y="436" width="980" height="198" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
+        <rect x="0" y="436" width="980" height="198" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
         <text x="34" y="476" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.5" fill="#D5BA82">CAROLINE, HALIFAX &amp; PITTSYLVANIA COUNTIES</text>
         <text x="34" y="514" font-family="Liberation Serif" font-size="27" font-weight="700" fill="#FAF6EE">Rains, Adkisson, Moss &amp; Puckett</text>
         ${linePill('evans', 34, 534, 'PATERNAL · EVANS', true)}
@@ -1104,7 +1104,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
       title: 'Buffalo Creek & the War of the Regulation',
       leftContent: `
       <g transform="translate(96, 214)">
-        <rect x="0" y="0" width="980" height="314" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
+        <rect x="0" y="0" width="980" height="314" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
         ${multiAccentBar(0, 12, 290, ['johnson', 'evans', 'goodwin', 'young'], 'bar_nc_4')}
         <text x="34" y="44" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.5" fill="#D5BA82">GUILFORD, RANDOLPH &amp; COASTAL PLAIN</text>
         <text x="34" y="84" font-family="Liberation Serif" font-size="28" font-weight="700" fill="#FAF6EE">Settling the Carolina Frontier</text>
@@ -1159,7 +1159,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
     name: 'revolution_roster',
     svg: `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-  <rect width="1920" height="1080" fill="#16201B"/>
+  <rect width="1920" height="1080" fill="#241115"/>
   <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.34" stroke-width="1.5"/>
   <text x="960" y="106" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">THE AMERICAN REVOLUTION  |  1775 TO 1783</text>
   <text x="960" y="162" text-anchor="middle" font-family="Liberation Serif" font-size="46" font-weight="700" fill="#FAF6EE">Six Documented Direct Ancestors in the Revolution</text>
@@ -1228,7 +1228,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
     name: 'revolution_roster_guilford_hl',
     svg: `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-  <rect width="1920" height="1080" fill="#16201B"/>
+  <rect width="1920" height="1080" fill="#241115"/>
   <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.34" stroke-width="1.5"/>
   <text x="960" y="106" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">THE AMERICAN REVOLUTION  |  1775 TO 1783</text>
   <text x="960" y="162" text-anchor="middle" font-family="Liberation Serif" font-size="46" font-weight="700" fill="#FAF6EE">Six Documented Direct Ancestors in the Revolution</text>
@@ -1248,7 +1248,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
 
     <!-- Anthony Rains: Paternal Evans (HIGHLIGHTED) -->
     <rect x="876" y="-4" width="828" height="194" rx="17" fill="none" stroke="#F2D086" stroke-opacity="0.28" stroke-width="8"/>
-    <rect x="880" y="0" width="820" height="186" rx="14" fill="#1E2D38" stroke="#F2D086" stroke-opacity="0.95" stroke-width="3.2"/>
+    <rect x="880" y="0" width="820" height="186" rx="14" fill="#3F1924" stroke="#F2D086" stroke-opacity="0.95" stroke-width="3.2"/>
     ${accentBar(880, 10, 166, 'evans')}
     ${linePill('evans', 910, 18)}
     <text x="1168" y="36" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="1.8" fill="#F2D086">DOUBLE LINE · 1835 NC PENSION ROLL</text>
@@ -1431,7 +1431,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
       title: 'Enslaved Share of Population on the Eve of War',
       leftContent: `
       <g transform="translate(96, 214)">
-        <rect x="0" y="0" width="980" height="236" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.5" stroke-width="1.5"/>
+        <rect x="0" y="0" width="980" height="236" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.5" stroke-width="1.5"/>
         ${multiAccentBar(0, 12, 212, ['johnson', 'evans', 'goodwin', 'young'], 'bar_upland_4')}
         <text x="36" y="44" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.8" fill="#D5BA82">TENNESSEE RIVER UPLAND COUNTIES</text>
         <text x="36" y="130" font-family="Liberation Serif" font-size="82" font-weight="700" fill="#FAF6EE">~13%</text>
@@ -1451,7 +1451,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
         <text x="284" y="392" font-family="Noto Sans" font-size="19" fill="#C9B8B0">Large cotton plantation estates dominating</text>
         <text x="284" y="420" font-family="Noto Sans" font-size="19" fill="#C9B8B0">far western Tennessee beside the Mississippi.</text>
 
-        <rect x="0" y="496" width="980" height="138" rx="12" fill="#212722" stroke="#C9B382" stroke-opacity="0.35" stroke-width="1.2"/>
+        <rect x="0" y="496" width="980" height="138" rx="12" fill="#31171D" stroke="#C9B382" stroke-opacity="0.35" stroke-width="1.2"/>
         <text x="36" y="552" font-family="Liberation Serif" font-size="24" font-style="italic" fill="#F2E4C6">That sharp economic divide along the Tennessee River directly</text>
         <text x="36" y="588" font-family="Liberation Serif" font-size="24" font-style="italic" fill="#F2E4C6">shaped how Decatur and Henderson Counties voted on secession.</text>
       </g>`,
@@ -1545,7 +1545,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
       title: 'Both Sides of the War Inside One Family Tree',
       leftContent: `
       <g transform="translate(96, 214)">
-        <rect x="0" y="0" width="980" height="294" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.5" stroke-width="1.4"/>
+        <rect x="0" y="0" width="980" height="294" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.5" stroke-width="1.4"/>
         ${multiAccentBar(0, 12, 270, ['evans', 'johnson', 'young'], 'bar_union_3')}
         <text x="34" y="38" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="2.0" fill="#D5BA82">UNION LOYALTY · BOTH SIDES</text>
         ${linePill('evans', 382, 18, 'PATERNAL · EVANS', true)}
@@ -1624,7 +1624,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
         <text x="32" y="414" font-family="Noto Sans" font-size="19" fill="#D8D2C5">Co-purchased 35 acres to organize Decatur County, TN, serving as</text>
         <text x="32" y="442" font-family="Noto Sans" font-size="19" fill="#B6AFA2">founding commissioner, county trustee, and first County Judge.</text>
 
-        <rect x="0" y="492" width="980" height="144" rx="12" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
+        <rect x="0" y="492" width="980" height="144" rx="12" fill="#31171D" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
         ${multiAccentBar(0, 502, 124, ['young', 'johnson'], 'bar_civic_2')}
         <text x="32" y="540" font-family="Liberation Serif" font-size="25" font-weight="700" fill="#FAF6EE">William Hardy Moss &amp; Ellender Adkisson</text>
         ${linePill('young', 540, 514, 'YOUNG: Moss', true)}
@@ -1834,12 +1834,12 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
 
       return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-  <rect width="1920" height="1080" fill="#16201B"/>
+  <rect width="1920" height="1080" fill="#241115"/>
   <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.32" stroke-width="1.5"/>
   <text x="960" y="106" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">ACT IV  |  POLITICAL MEMORY IN GIVEN NAMES</text>
   <text x="960" y="164" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">130 Years of Politics Preserved in Family Names</text>
   <g transform="translate(100, 210)">
-    <rect x="0" y="0" width="1720" height="${tableHeight}" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.35" stroke-width="1.3"/>
+    <rect x="0" y="0" width="1720" height="${tableHeight}" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.35" stroke-width="1.3"/>
     <text x="${xYear}" y="46" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">YEAR</text>
     <text x="${xLine}" y="46" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">LINE</text>
     <text x="${xRelative}" y="46" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">RELATIVE</text>
@@ -1860,7 +1860,7 @@ ${renderedRows}
     name: 'six_faiths_card',
     svg: `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-  <rect width="1920" height="1080" fill="#16201B"/>
+  <rect width="1920" height="1080" fill="#241115"/>
   <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.32" stroke-width="1.5"/>
   <text x="960" y="114" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">TWELVE GENERATIONS OF SPIRITUAL HERITAGE</text>
   <text x="960" y="172" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">Six Religious Traditions Across One Family Tree</text>
@@ -1929,13 +1929,13 @@ ${renderedRows}
     name: 'middle_names_card',
     svg: `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-  <rect width="1920" height="1080" fill="#16201B"/>
+  <rect width="1920" height="1080" fill="#241115"/>
   <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.32" stroke-width="1.5"/>
   <text x="960" y="114" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">ACT IV  |  A SOUTHERN NAMING TRADITION</text>
   <text x="960" y="172" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">Why Both Sides of the Tree Went by Their Middle Names</text>
 
   <g transform="translate(110, 228)">
-    <rect x="0" y="0" width="800" height="606" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.38" stroke-width="1.3"/>
+    <rect x="0" y="0" width="800" height="606" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.38" stroke-width="1.3"/>
     <text x="36" y="52" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">THE HISTORICAL SHIFT IN THIS ARCHIVE</text>
     <text x="36" y="98" font-family="Liberation Serif" font-size="30" font-weight="700" fill="#FAF6EE">From Rare in 1650 to Standard by 1890</text>
     <text x="36" y="154" font-family="Noto Sans" font-size="20" fill="#E2DCD0">•  1600s: Only 7% of dated relatives carried a middle name</text>
@@ -1948,7 +1948,7 @@ ${renderedRows}
     <text x="36" y="448" font-family="Noto Sans" font-size="20" fill="#C9C3B6">   Tillman, Kinchin) alongside traditional first names</text>
     <text x="36" y="504" font-family="Noto Sans" font-size="20" fill="#E2DCD0">•  A lasting Upland South cadence passed across generations</text>
 
-    <rect x="840" y="0" width="860" height="606" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.38" stroke-width="1.3"/>
+    <rect x="840" y="0" width="860" height="606" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.38" stroke-width="1.3"/>
     <text x="876" y="52" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">TWO CENTURIES ACROSS THE LINES</text>
     <text x="876" y="98" font-family="Liberation Serif" font-size="30" font-weight="700" fill="#FAF6EE">Documented Call Names in the Lineage</text>
 
@@ -1984,7 +1984,7 @@ function buildActIntroCardSvg(opts: {
 }): string {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-  <rect width="1920" height="1080" fill="#16201B"/>
+  <rect width="1920" height="1080" fill="#241115"/>
   <rect x="40" y="40" width="1840" height="1000" fill="none" stroke="#C9B382" stroke-opacity="0.34" stroke-width="1.5"/>
   <rect x="54" y="54" width="1812" height="972" fill="none" stroke="#C9B382" stroke-opacity="0.16" stroke-width="1.0"/>
   <text x="960" y="382" text-anchor="middle" font-family="Noto Sans" font-size="22" font-weight="700" letter-spacing="8" fill="#D5BA82">${esc(opts.actLabel)}</text>
@@ -2037,7 +2037,7 @@ const ACT_INTRO_CARDS: Array<{ name: string; svg: string }> = [
     name: 'pause_card',
     svg: `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-  <rect width="1920" height="1080" fill="#16201B"/>
+  <rect width="1920" height="1080" fill="#241115"/>
   <rect x="40" y="40" width="1840" height="1000" fill="none" stroke="#C9B382" stroke-opacity="0.20" stroke-width="1.2"/>
 </svg>`,
   },

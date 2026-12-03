@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-  <rect width="1920" height="1080" fill="#16201B"/>
+  <rect width="1920" height="1080" fill="#241115"/>
   <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.34" stroke-width="1.5"/>
   <text x="960" y="106" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">COLONIAL MARYLAND  |  1659 TO 1753</text>
   <text x="960" y="164" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">Four More Ancestral Lines Along the Chesapeake</text>
   
       <g transform="translate(96, 214)">
-        <rect x="0" y="0" width="980" height="304" rx="14" fill="#1B2922" stroke="#68C49C" stroke-opacity="0.5" stroke-width="1.3"/>
+        <rect x="0" y="0" width="980" height="304" rx="14" fill="#36161E" stroke="#68C49C" stroke-opacity="0.5" stroke-width="1.3"/>
         <rect x="0" y="12" width="6" height="280" rx="3" fill="#68C49C"/>
         <text x="34" y="44" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.5" fill="#D5BA82">ANNE ARUNDEL &amp; CALVERT COUNTIES</text>
         <g transform="translate(708, 22)">
@@ -21,7 +21,7 @@
         <text x="34" y="252" font-family="Liberation Serif" font-size="20" font-style="italic" fill="#F2E4C6">Daughter Charity Dowell married Robert C. Brashears in 1728,</text>
         <text x="34" y="280" font-family="Liberation Serif" font-size="20" font-style="italic" fill="#F2E4C6">uniting the Tydings, Dowell, and Brashear lines.</text>
 
-        <rect x="0" y="328" width="980" height="306" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
+        <rect x="0" y="328" width="980" height="306" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
         <text x="34" y="372" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.5" fill="#D5BA82">CALVERT COUNTY &amp; EASTERN SHORE</text>
         <text x="34" y="412" font-family="Liberation Serif" font-size="28" font-weight="700" fill="#FAF6EE">Jones, Nicks, Price, Jarman &amp; Meade</text>
         <g transform="translate(34, 434)">
@@ -49,7 +49,7 @@
     </clipPath>
   </defs>
   <g clip-path="url(#map_md_ches_outer)">
-    <rect x="1108" y="214" width="716" height="44" fill="#141C18"/>
+    <rect x="1108" y="214" width="716" height="44" fill="#210F13"/>
     <text x="1130" y="242" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#D5BA82">CHESAPEAKE BAY  |  COLONIAL MARYLAND (1659 TO 1753)</text>
     
     <rect x="1108" y="258" width="716" height="590" fill="#C8D6D0"/>

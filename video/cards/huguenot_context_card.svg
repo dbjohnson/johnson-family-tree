@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-  <rect width="1920" height="1080" fill="#16201B"/>
+  <rect width="1920" height="1080" fill="#241115"/>
   <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.34" stroke-width="1.5"/>
   <text x="960" y="106" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">ACT I  |  SEVENTEENTH-CENTURY FRANCE</text>
   <text x="960" y="164" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">Why the Huguenots Fled Europe</text>
   
       <g transform="translate(96, 214)">
-        <rect x="0" y="0" width="980" height="364" rx="14" fill="#1D2A23" stroke="#68C49C" stroke-opacity="0.45" stroke-width="1.4"/>
+        <rect x="0" y="0" width="980" height="364" rx="14" fill="#31171D" stroke="#68C49C" stroke-opacity="0.45" stroke-width="1.4"/>
         <rect x="0" y="14" width="6" height="336" rx="3" fill="#68C49C"/>
         <text x="34" y="48" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.5" fill="#D5BA82">THE HUGUENOT CRISIS</text>
         <g transform="translate(708, 26)">
@@ -22,7 +22,7 @@
         <text x="34" y="296" font-family="Noto Sans" font-size="20" fill="#E2DCD0"><tspan font-weight="700" fill="#E8D8B3">European Exodus:</tspan> Royal pressure, restrictions on worship, and fears of</text>
         <text x="34" y="324" font-family="Noto Sans" font-size="20" fill="#C9C3B6">forced conversion drove thousands of Huguenots to England, Holland, and America.</text>
 
-        <rect x="0" y="388" width="980" height="246" rx="14" fill="#1B2922" stroke="#68C49C" stroke-opacity="0.55" stroke-width="1.4"/>
+        <rect x="0" y="388" width="980" height="246" rx="14" fill="#36161E" stroke="#68C49C" stroke-opacity="0.55" stroke-width="1.4"/>
         <rect x="0" y="402" width="6" height="218" rx="3" fill="#68C49C"/>
         <text x="34" y="434" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.5" fill="#BCF2DA">ATLANTIC SANCTUARY</text>
         <text x="34" y="476" font-family="Liberation Serif" font-size="28" font-weight="700" fill="#FAF6EE">Benois Brasseuir (about 1620 to 1663)</text>
@@ -40,7 +40,7 @@
     </clipPath>
   </defs>
   <g clip-path="url(#map_huguenot_eu_outer)">
-    <rect x="1108" y="214" width="716" height="44" fill="#141C18"/>
+    <rect x="1108" y="214" width="716" height="44" fill="#210F13"/>
     <text x="1130" y="242" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#D5BA82">WESTERN EUROPE  |  HUGUENOT FLIGHT (1620s TO 1640s)</text>
     <g transform="translate(1746, 237)">
         <polygon points="4,-5 9,0 4,5 -1,0" fill="#3B3A37" stroke="#D5D0C5" stroke-width="1.3"/>

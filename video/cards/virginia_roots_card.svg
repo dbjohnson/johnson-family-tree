@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-  <rect width="1920" height="1080" fill="#16201B"/>
+  <rect width="1920" height="1080" fill="#241115"/>
   <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.34" stroke-width="1.5"/>
   <text x="960" y="106" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">COLONIAL VIRGINIA  |  1680 TO 1845</text>
   <text x="960" y="164" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">Six Ancestral Branches Across Virginia</text>
   
       <g transform="translate(96, 214)">
-        <rect x="0" y="0" width="980" height="196" rx="14" fill="#281D1B" stroke="#E38472" stroke-opacity="0.5" stroke-width="1.3"/>
+        <rect x="0" y="0" width="980" height="196" rx="14" fill="#3D191B" stroke="#E38472" stroke-opacity="0.5" stroke-width="1.3"/>
         <rect x="0" y="12" width="6" height="172" rx="3" fill="#E38472"/>
         <text x="34" y="42" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.5" fill="#D5BA82">LUNENBURG &amp; HALIFAX COUNTIES</text>
         <g transform="translate(728, 20)">
@@ -18,7 +18,7 @@
         <text x="34" y="126" font-family="Noto Sans" font-size="19" fill="#E2DCD0">Patented creek-bottom tobacco and grain tracts along Childrey and Bradley</text>
         <text x="34" y="156" font-family="Noto Sans" font-size="19" fill="#C9C3B6">Creeks (1748 tithe list); lore recalls Mary Collins's passage paid in tobacco.</text>
 
-        <rect x="0" y="218" width="980" height="196" rx="14" fill="#1B2922" stroke="#68C49C" stroke-opacity="0.5" stroke-width="1.3"/>
+        <rect x="0" y="218" width="980" height="196" rx="14" fill="#36161E" stroke="#68C49C" stroke-opacity="0.5" stroke-width="1.3"/>
         <rect x="0" y="230" width="6" height="172" rx="3" fill="#68C49C"/>
         <text x="34" y="260" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.5" fill="#D5BA82">BLUE RIDGE FOOTHILLS · BEDFORD COUNTY</text>
         <g transform="translate(708, 238)">
@@ -30,7 +30,7 @@
         <text x="34" y="344" font-family="Noto Sans" font-size="19" fill="#E2DCD0">Farmed adjoining Goose Creek smallholdings for three generations (1735 to</text>
         <text x="34" y="374" font-family="Noto Sans" font-size="19" fill="#C9C3B6">1830), raising corn, grain, and livestock before moving west to Tennessee.</text>
 
-        <rect x="0" y="436" width="980" height="198" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
+        <rect x="0" y="436" width="980" height="198" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
         <text x="34" y="476" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.5" fill="#D5BA82">CAROLINE, HALIFAX &amp; PITTSYLVANIA COUNTIES</text>
         <text x="34" y="514" font-family="Liberation Serif" font-size="27" font-weight="700" fill="#FAF6EE">Rains, Adkisson, Moss &amp; Puckett</text>
         <g transform="translate(34, 534)">
@@ -62,7 +62,7 @@
     </clipPath>
   </defs>
   <g clip-path="url(#map_va_roots_outer)">
-    <rect x="1108" y="214" width="716" height="44" fill="#141C18"/>
+    <rect x="1108" y="214" width="716" height="44" fill="#210F13"/>
     <text x="1130" y="242" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#D5BA82">COLONIAL VIRGINIA  |  PIEDMONT &amp; TIDEWATER</text>
     
     <rect x="1108" y="258" width="716" height="590" fill="#C8D6D0"/>

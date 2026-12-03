@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-  <rect width="1920" height="1080" fill="#16201B"/>
+  <rect width="1920" height="1080" fill="#241115"/>
   <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.34" stroke-width="1.5"/>
   <text x="960" y="106" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">ACT I  |  HISTORICAL PUSH FORCES (1620s TO 1775)</text>
   <text x="960" y="164" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">Why Families Left England, Wales, Scotland &amp; Ulster</text>
 
   <!-- Column 1: England -->
   <g transform="translate(96, 214)">
-    <rect x="0" y="0" width="556" height="634" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.45" stroke-width="1.4"/>
+    <rect x="0" y="0" width="556" height="634" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.45" stroke-width="1.4"/>
     <defs><clipPath id="top_eng_4"><rect x="18" y="0" width="520" height="6" rx="3"/></clipPath></defs>
     <g clip-path="url(#top_eng_4)">
       <rect x="18" y="0" width="131" height="6" fill="#68C49C"/>
@@ -39,7 +39,7 @@
 
   <!-- Column 2: Wales -->
   <g transform="translate(682, 214)">
-    <rect x="0" y="0" width="556" height="634" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.45" stroke-width="1.4"/>
+    <rect x="0" y="0" width="556" height="634" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.45" stroke-width="1.4"/>
     <defs><clipPath id="top_wal_3"><rect x="18" y="0" width="520" height="6" rx="3"/></clipPath></defs>
     <g clip-path="url(#top_wal_3)">
       <rect x="18" y="0" width="174" height="6" fill="#6CB5DF"/>
@@ -70,7 +70,7 @@
 
   <!-- Column 3: Scotland & Ulster -->
   <g transform="translate(1268, 214)">
-    <rect x="0" y="0" width="556" height="634" rx="14" fill="#1D2A23" stroke="#C9B382" stroke-opacity="0.45" stroke-width="1.4"/>
+    <rect x="0" y="0" width="556" height="634" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.45" stroke-width="1.4"/>
     <defs><clipPath id="top_sco_4"><rect x="18" y="0" width="520" height="6" rx="3"/></clipPath></defs>
     <g clip-path="url(#top_sco_4)">
       <rect x="18" y="0" width="131" height="6" fill="#68C49C"/>
