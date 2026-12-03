@@ -1426,7 +1426,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
   {
     name: 'regional_slavery_1860_card',
     svg: buildSplitCardSvg({
-      bg: '#181C19',
+      bg: '#200E12',
       tag: '1860 U.S. CENSUS  |  TWO DIFFERENT WEST TENNESSEES',
       title: 'Enslaved Share of Population on the Eve of War',
       leftContent: `

@@ -2,19 +2,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
   <defs>
     <radialGradient id="vig" cx="50%" cy="50%" r="72%">
-      <stop offset="65%" stop-color="#0E1411" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#0E1411" stop-opacity="0.52"/>
+      <stop offset="65%" stop-color="#1A0B0E" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#1A0B0E" stop-opacity="0.52"/>
     </radialGradient>
     <linearGradient id="botGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0E1411" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#0E1411" stop-opacity="0.64"/>
+      <stop offset="0%" stop-color="#1A0B0E" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#1A0B0E" stop-opacity="0.64"/>
     </linearGradient>
   </defs>
   <rect width="1920" height="1080" fill="url(#vig)"/>
   <rect x="0" y="860" width="1920" height="220" fill="url(#botGrad)"/>
   <rect x="28" y="28" width="1864" height="1024" fill="none" stroke="#DFCFA9" stroke-opacity="0.22" stroke-width="1.5"/>
   <g transform="translate(56, 52)">
-    <rect x="0" y="0" width="806" height="104" rx="10" fill="#151E19" fill-opacity="0.88" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
+    <rect x="0" y="0" width="806" height="104" rx="10" fill="#221014" fill-opacity="0.88" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
     <text x="24" y="30" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.4" fill="#D5BA82">EAST TENNESSEE  |  AUGUST 11, 1794</text>
     <text x="24" y="62" font-family="Liberation Serif" font-size="27" font-weight="700" fill="#FAF6EE">Brashear Cemetery, Roane County</text>
     <text x="24" y="86" font-family="Liberation Serif" font-size="18" font-style="italic" fill="#D8CFBE">First documented white settlers along Poplar Creek and the Clinch River</text>

@@ -33,7 +33,7 @@
     ]
   },
   "ch02_prologue": {
-    "duration": 65.25,
+    "duration": 65.89,
     "parts": [
       "ch02_prologue_p0.mp3",
       "ch02_prologue_p1.mp3"
@@ -51,13 +51,13 @@
       },
       {
         "start": 35.33,
-        "end": 45.468,
+        "end": 45.691,
         "text": "Nearly every branch of the tree eventually converges on four neighboring counties in West Tennessee: Decatur, Henderson, McNairy, and Chester."
       },
       {
-        "start": 45.468,
-        "end": 65.25,
-        "text": "Those frontier communities grew so closely knit that the tree records two cases of pedigree collapse, where related branches intermarried, linking the family twice to seventeenth-century Huguenot immigrant Benois Brasseuir, and twice to Revolutionary War veterans Anthony Rains and Edmond Hays."
+        "start": 45.691,
+        "end": 65.89,
+        "text": "Those frontier communities grew so closely knit that the tree shows two cases of pedigree collapse, where related branches intermarried, linking the family twice to seventeenth-century Huguenot immigrant Benois Brasseuir, and twice to Revolutionary War veterans Anthony Rains and Edmond Hays."
       }
     ]
   },
@@ -331,7 +331,7 @@
     ]
   },
   "ch07_slavery": {
-    "duration": 119.33,
+    "duration": 158.61,
     "parts": [
       "ch07_slavery_p0.mp3",
       "ch07_slavery_p1.mp3"
@@ -339,42 +339,62 @@
     "captions": [
       {
         "start": 0.0,
-        "end": 9.906,
-        "text": "Primary records also let us examine the history of slavery in this lineage honestly, separating contemporary documents from later family stories."
+        "end": 5.883,
+        "text": "Both federal records and family biographies preserve the history of slavery in this lineage."
       },
       {
-        "start": 9.906,
-        "end": 22.059,
-        "text": "On the maternal McCollum line, the 1800 Wake County, North Carolina census records twelve enslaved people in Isaac McCollum's household before he moved west to Tennessee."
+        "start": 5.883,
+        "end": 17.56,
+        "text": "On the maternal McCollum line, the 1800 Wake County, North Carolina census lists twelve enslaved people in Isaac McCollum's household before he moved west to Tennessee."
       },
       {
-        "start": 22.059,
-        "end": 46.63,
-        "text": "On the paternal Brashear line, Isaac Brashear appears as a slaveholder in early Roane County records, and his son Samuel Brasher is documented on two original Federal Slave Schedules in Decatur County: holding five enslaved people in 1850, and eight in 1860, tracing the aging of the same enslaved parents and children across a decade."
+        "start": 17.56,
+        "end": 39.843,
+        "text": "On the paternal Brashear line, Isaac Brashear appears as a slaveholder in early Roane County court records, and his son Samuel Brasher appears on two Federal Slave Schedules in Decatur County, with five enslaved people in 1850 and eight in 1860, tracing the aging of the same parents and children across a decade."
       },
       {
-        "start": 46.63,
-        "end": 72.32,
-        "text": "While a later family biography recalled twenty enslaved people, a marriage license for a favored man named Uncle Bill, and a wartime land gift to his enslaved families, the census schedules fix the actual count at five and eight; antebellum Tennessee law restricted private manumission, and the state did not legalize formerly enslaved marriages until 1866."
+        "start": 39.843,
+        "end": 50.035,
+        "text": "Alongside those census counts, the Brasher family biography preserves a vivid story about Samuel and a favored enslaved man named Uncle Bill."
       },
       {
-        "start": 73.17,
-        "end": 78.068,
+        "start": 50.035,
+        "end": 66.843,
+        "text": "According to that account, Samuel freed Uncle Bill, purchased the wife of his choice so they could be together, gave him a dollar for a marriage license, and insisted the couple legally marry, an event remembered locally as the first Black marriage in West Tennessee."
+      },
+      {
+        "start": 66.843,
+        "end": 77.945,
+        "text": "When the Civil War broke out, Samuel deeded land in neighboring Hardin County to his enslaved families, telling them they were free to settle and farm there or go their own way."
+      },
+      {
+        "start": 77.945,
+        "end": 89.429,
+        "text": "And in one family account of the wartime violence in Decatur County, when Civil War fugitives attempted to hang Samuel, it was Uncle Bill who stepped in and foiled the attack."
+      },
+      {
+        "start": 89.429,
+        "end": 111.6,
+        "text": "Antebellum Tennessee law restricted private emancipation and did not formally recognize formerly enslaved marriages until 1866, so the family account likely remembers events that unfolded informally or across the war years, alongside the smaller household counts captured on the 1850 and 1860 censuses."
+      },
+      {
+        "start": 112.45,
+        "end": 117.348,
         "text": "Other direct ancestors were documented non-slaveholding yeoman farmers."
       },
       {
-        "start": 78.068,
-        "end": 90.642,
+        "start": 117.348,
+        "end": 129.922,
         "text": "The 1782 Pittsylvania County, Virginia enumeration lists Jesse Hodges with five white residents and zero enslaved people, directly beside neighbors holding up to thirty-seven."
       },
       {
-        "start": 90.642,
-        "end": 95.531,
+        "start": 129.922,
+        "end": 134.811,
         "text": "Joseph Adkisson's 1820 and 1830 Tennessee censuses likewise record zero enslaved residents."
       },
       {
-        "start": 95.531,
-        "end": 119.33,
+        "start": 134.811,
+        "end": 158.61,
         "text": "In 1860, unlike Mississippi River plantation counties where enslaved people exceeded sixty percent of the population, upland Decatur and McNairy Counties in the Tennessee River valley stood near thirteen percent, and Henderson County near twenty-three percent, a divide that soon shaped how this region reacted to secession."
       }
     ]

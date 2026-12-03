@@ -46,7 +46,7 @@ CHAPTER_PARTS = {
         ]),
         ('ch02_prologue_p1.mp3', [
             'Nearly every branch of the tree eventually converges on four neighboring counties in West Tennessee: Decatur, Henderson, McNairy, and Chester.',
-            'Those frontier communities grew so closely knit that the tree records two cases of pedigree collapse, where related branches intermarried, linking the family twice to seventeenth-century Huguenot immigrant Benois Brasseuir, and twice to Revolutionary War veterans Anthony Rains and Edmond Hays.',
+            'Those frontier communities grew so closely knit that the tree shows two cases of pedigree collapse, where related branches intermarried, linking the family twice to seventeenth-century Huguenot immigrant Benois Brasseuir, and twice to Revolutionary War veterans Anthony Rains and Edmond Hays.',
         ]),
     ],
     'ch03_colonial_md': [
@@ -127,10 +127,14 @@ CHAPTER_PARTS = {
     ],
     'ch07_slavery': [
         ('ch07_slavery_p0.mp3', [
-            'Primary records also let us examine the history of slavery in this lineage honestly, separating contemporary documents from later family stories.',
-            'On the maternal McCollum line, the 1800 Wake County, North Carolina census records twelve enslaved people in Isaac McCollum\'s household before he moved west to Tennessee.',
-            'On the paternal Brashear line, Isaac Brashear appears as a slaveholder in early Roane County records, and his son Samuel Brasher is documented on two original Federal Slave Schedules in Decatur County: holding five enslaved people in 1850, and eight in 1860, tracing the aging of the same enslaved parents and children across a decade.',
-            'While a later family biography recalled twenty enslaved people, a marriage license for a favored man named Uncle Bill, and a wartime land gift to his enslaved families, the census schedules fix the actual count at five and eight; antebellum Tennessee law restricted private manumission, and the state did not legalize formerly enslaved marriages until 1866.',
+            'Both federal records and family biographies preserve the history of slavery in this lineage.',
+            "On the maternal McCollum line, the 1800 Wake County, North Carolina census lists twelve enslaved people in Isaac McCollum's household before he moved west to Tennessee.",
+            'On the paternal Brashear line, Isaac Brashear appears as a slaveholder in early Roane County court records, and his son Samuel Brasher appears on two Federal Slave Schedules in Decatur County, with five enslaved people in 1850 and eight in 1860, tracing the aging of the same parents and children across a decade.',
+            'Alongside those census counts, the Brasher family biography preserves a vivid story about Samuel and a favored enslaved man named Uncle Bill.',
+            'According to that account, Samuel freed Uncle Bill, purchased the wife of his choice so they could be together, gave him a dollar for a marriage license, and insisted the couple legally marry, an event remembered locally as the first Black marriage in West Tennessee.',
+            'When the Civil War broke out, Samuel deeded land in neighboring Hardin County to his enslaved families, telling them they were free to settle and farm there or go their own way.',
+            'And in one family account of the wartime violence in Decatur County, when Civil War fugitives attempted to hang Samuel, it was Uncle Bill who stepped in and foiled the attack.',
+            'Antebellum Tennessee law restricted private emancipation and did not formally recognize formerly enslaved marriages until 1866, so the family account likely remembers events that unfolded informally or across the war years, alongside the smaller household counts captured on the 1850 and 1860 censuses.',
         ]),
         ('ch07_slavery_p1.mp3', [
             'Other direct ancestors were documented non-slaveholding yeoman farmers.',

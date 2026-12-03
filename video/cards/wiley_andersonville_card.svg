@@ -5,7 +5,7 @@
     <clipPath id="clip-stone"><rect x="1005" y="328" width="248" height="324" rx="8"/></clipPath>
   </defs>
 
-  <rect width="1920" height="1080" fill="#171512"/>
+  <rect width="1920" height="1080" fill="#200E12"/>
   <rect x="34" y="34" width="1852" height="1012" rx="14" fill="none" stroke="#C9B382" stroke-opacity="0.28" stroke-width="1.5"/>
 
   <!-- Left column: NARA M395 War Department & POW Cards tightly framed -->
@@ -52,7 +52,7 @@
   <text x="727" y="704" font-family="Noto Sans" font-size="20" fill="#E2DCD0">• Stripped of coats, shoes, and pay at Trenton; marched south via Mobile.</text>
   <text x="727" y="738" font-family="Noto Sans" font-size="20" fill="#E2DCD0">• Reached Andersonville April 21, 1864; died of pneumonia May 3 (Grave 848).</text>
 
-  <rect x="727" y="768" width="1089" height="128" rx="12" fill="#1A2835" stroke="#6BA3D6" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="727" y="768" width="1089" height="128" rx="12" fill="#2D1623" stroke="#6BA3D6" stroke-opacity="0.55" stroke-width="1.5"/>
   <text x="757" y="814" font-family="Liberation Serif" font-size="23.5" font-style="italic" fill="#F2E4C6">Four months later, Sarah Johnson Evans also lost young children</text>
   <text x="757" y="848" font-family="Liberation Serif" font-size="23.5" font-style="italic" fill="#F2E4C6">John A. (age 9) and Sarah E. (age 7), yet raised their surviving family.</text>
   <text x="757" y="880" font-family="Noto Sans" font-size="16" fill="#B9CEE3">Henderson County Probate (1876): $98 U.S. government payout &amp; guardian bond</text>

@@ -222,9 +222,9 @@
           "lat": 49.3,
           "label": "To Virginia & Maryland",
           "sub": "Brasseuir (Johnson)",
-          "dx": 6,
-          "dy": 24,
-          "anchor": "start",
+          "dx": 0,
+          "dy": -26,
+          "anchor": "middle",
           "color": "#2C5B46"
         }
       ]
@@ -405,9 +405,9 @@
           "lat": 55.3,
           "label": "Scotland & Ulster",
           "sub": "Bailey · Burns · Graham · Hays · McCollum · Orr · Ross · Stewart · Young",
-          "dx": 14,
-          "dy": -8,
-          "anchor": "start",
+          "dx": 0,
+          "dy": -28,
+          "anchor": "middle",
           "colors": [
             "#2C5B46",
             "#2B5B78",
@@ -420,8 +420,8 @@
           "lat": 52.3,
           "label": "Wales",
           "sub": "Edwards · Evans · Jarman · Jones · Morgan · Price",
-          "dx": -14,
-          "dy": -16,
+          "dx": -10,
+          "dy": -18,
           "anchor": "end",
           "colors": [
             "#2C5B46",
@@ -434,9 +434,9 @@
           "lat": 52.2,
           "label": "England",
           "sub": "All 4 lines · Bennett through Tydings (incl. Richford)",
-          "dx": 14,
-          "dy": -4,
-          "anchor": "start",
+          "dx": 24,
+          "dy": 26,
+          "anchor": "middle",
           "colors": [
             "#2C5B46",
             "#2B5B78",
@@ -558,7 +558,7 @@
           "label": "Lunenburg Co.",
           "sub": "Hodges & Echols (Young)",
           "dx": 12,
-          "dy": 2,
+          "dy": -10,
           "anchor": "start",
           "color": "#9E3E31"
         },
@@ -568,7 +568,7 @@
           "label": "Halifax Co.",
           "sub": "Adkisson (Johnson) · Hodges & Moss (Young)",
           "dx": 12,
-          "dy": 18,
+          "dy": 24,
           "anchor": "start",
           "color": "#9E3E31",
           "color2": "#2C5B46"
@@ -656,9 +656,9 @@
           "lat": 34.98,
           "label": "Union & Anson Cos.",
           "sub": "Austin (Johnson) · Holley, Bennett & Stewart (Young)",
-          "dx": 12,
-          "dy": 16,
-          "anchor": "start",
+          "dx": -10,
+          "dy": 24,
+          "anchor": "middle",
           "color": "#9E3E31",
           "color2": "#2C5B46"
         },
@@ -830,9 +830,9 @@
           "dashed": true,
           "arrow": true,
           "label": "Sgt. Joseph Adkisson · Creek War march (1814)",
-          "labelDx": 12,
+          "labelDx": -12,
           "labelDy": 4,
-          "labelAnchor": "start"
+          "labelAnchor": "end"
         },
         {
           "from": [
@@ -916,7 +916,7 @@
           "ry": 54,
           "color": "#5A5346",
           "label": "Cotton plantation belt",
-          "labelDx": -16,
+          "labelDx": -36,
           "labelDy": -64,
           "labelAnchor": "middle"
         },
@@ -1233,7 +1233,7 @@
     "settlement_trends": {
       "id": "settlement_trends",
       "caption": "COLONIAL CORRIDORS  ·  FUSING IN THE CAROLINA PIEDMONT",
-      "lonMin": -85.0,
+      "lonMin": -85,
       "lonMax": -73.2,
       "latMin": 31.8,
       "latMax": 41.2,
@@ -1339,7 +1339,7 @@
             35.85
           ],
           "color": "#2C5B46",
-          "curve": 0.0,
+          "curve": 0,
           "dashed": true,
           "arrow": true
         },
