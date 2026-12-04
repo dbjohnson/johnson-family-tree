@@ -12820,7 +12820,7 @@
       },
       {
         "title": "Unidentified Biological Smith Father and Ruled-Out Leads",
-        "body": "His biological Smith father remains unidentified in primary records. Pre-1865 marriage registers for Giles, Hardin, and McNairy Counties were largely destroyed, and both Federic L. Smith's 1940 death certificate (informant son Gus Smith) and sister Mattie Smith Robison's 1931 death certificate list their father's given name as unknown. Some FamilySearch Tree profiles attach Solomon Daniel Smith (GB1R-1DR, born about 1836 in Giles County, son of Solomon B. Smith and Roseanna Leath) as Docia's husband, but no marriage record, census household, or probate document links him to Docia Harwell or her children, so he is not attached here. Two earlier 1870 Tennessee census leads for Lafayette Smith (Lawrence County MDD8-FMD, proven to be Lewis Franklin Smith; and McNairy County MDDJ-K1W, son of Robert and Eda C. Smith who was still living at home on Sheet 173C in 1880) were also ruled out."
+        "body": "His biological Smith father remains unidentified in primary records. Pre-1865 marriage registers for Giles, Hardin, and McNairy Counties were largely destroyed, and both Federic L. Smith's 1940 death certificate (informant son Gus Smith) and sister Mattie Smith Robison's 1931 death certificate list their father's given name as unknown. An 8 April 1873 Hardin County heirs' deed settling Frederick Harwell's estate (FamilySearch 3Q9M-CS5Q-N9L7-G) further confirms that Docia had no living husband in 1873: while her two married sisters (Martha J. Dulaney and Malissa T. Smith) signed jointly with their husbands and underwent separate privy examinations under Tennessee law, Ladocia Ann Smith signed alone. That primary deed also rules out the unverified FamilySearch Tree claim attaching Solomon Daniel Smith (GB1R-1DR, 1836 to 1906, buried in Lawrence County), whose profile merges two separate men (1836 to 1867 and 1836 to 1906) and has no marriage, census, or probate record linking him to Docia Harwell or her children. Two earlier 1870 Tennessee census leads for Lafayette Smith (Lawrence County MDD8-FMD, proven to be Lewis Franklin Smith; and McNairy County MDDJ-K1W, son of Robert and Eda C. Smith who was still living at home on Sheet 173C in 1880) were also ruled out."
       }
     ],
     "nameCitations": [
@@ -61312,6 +61312,28 @@
             ]
           }
         ]
+      },
+      {
+        "date": "8 APR 1873",
+        "place": "Civil District 13, Hardin County, Tennessee, USA",
+        "citations": [
+          {
+            "sourceId": "S89",
+            "page": "Hardin County, Tennessee Deeds, 1880 to 1884 (Heirs of Frederick Harwell to G. W. Harwell, dated 8 April 1873, privy examination 5 May 1873, registered 5 February 1883).",
+            "text": "L. K. Dulaney & wife Martha J. Dulaney, Lucinda C. Harwell, Ladocia Ann Smith, C. G. Smith & wife M. T. Smith, T. J. Harwell, S. G. Harwell, and Alfred Pitts convey seven undivided shares of Frederick Harwell's White Oak Creek land in Civil District 13, Hardin County to G. W. Harwell for $600. Married sisters Martha J. Dulaney and Malissa T. Smith underwent separate privy examination apart from their husbands; Ladocia Ann Smith signed alone as an unmarried or widowed woman.",
+            "webTags": [
+              {
+                "name": "FamilySearch: Hardin County Deeds (Frederick Harwell Heirs to G. W. Harwell, 1873)",
+                "url": "https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS5Q-N9L7-G"
+              }
+            ],
+            "mediaRefs": [
+              {
+                "mediaId": "M369"
+              }
+            ]
+          }
+        ]
       }
     ],
     "events": [],
@@ -61322,7 +61344,7 @@
       },
       {
         "title": "Unverified Smith Husband Claim",
-        "body": "Collaborative FamilySearch Tree entries attach Solomon Daniel Smith (GB1R-1DR, born about 1836 in Giles County, son of Solomon B. Smith and Roseanna Leath) as Docia's Smith husband, but no surviving marriage record, census household, or probate document proves that link. Both of her Smith children's Tennessee death certificates (Fedrick in 1940 and Mattie in 1931) list their father's given name as unknown."
+        "body": "On 8 April 1873, Ladocia Ann Smith signed a Hardin County heirs' deed (registered 5 February 1883, FamilySearch 3Q9M-CS5Q-N9L7-G) conveying her undivided share of her father Frederick Harwell's 69-acre farm to her brother Granville W. Harwell. Whereas her married sisters Martha J. Dulaney and Malissa T. Smith had to sign jointly with their husbands and undergo separate privy examinations on 5 May 1873 under Tennessee coverture law, Ladocia Ann Smith signed alone without a husband. That proves she had no living husband in April 1873 and rules out collaborative FamilySearch Tree entries attaching Solomon Daniel Smith (GB1R-1DR, 1836 to 1906, Lawrence County), which also lack any marriage, census, or probate link to Docia or her children. Both of her Smith children's Tennessee death certificates (Fedrick in 1940 and Mattie in 1931) list their father's given name as unknown."
       }
     ],
     "nameCitations": [
@@ -61378,6 +61400,9 @@
       },
       {
         "mediaId": "M356"
+      },
+      {
+        "mediaId": "M369"
       }
     ],
     "familyAsSpouseIds": [
@@ -61463,6 +61488,32 @@
         ]
       },
       {
+        "date": "1880",
+        "place": "Civil District 13, Hardin County, Tennessee, USA",
+        "citations": [
+          {
+            "sourceId": "S10",
+            "page": "Year: 1880; Census Place: Civil District 13, Hardin County, Tennessee (mis-standardized as Grainger in FamilySearch index); Roll: T9_1260.",
+            "text": "Nancy Harwell (73, widow, b. Kentucky), Samuel G. Harwell (51, TN), Lucinda Harwell (47, TN), Martha Smith (20, TN, granddaughter), and Tiney Smith (2, TN).",
+            "webTags": [
+              {
+                "name": "FamilySearch: 1880 U.S. Census (Nancy Harwell & Martha Smith, Hardin Co., TN)",
+                "url": "https://www.familysearch.org/ark:/61903/1:1:MD76-M4Y"
+              },
+              {
+                "name": "FamilySearch Image: 1880 U.S. Census Sheet (33S7-9YB2-VN8)",
+                "url": "https://www.familysearch.org/ark:/61903/3:1:33S7-9YB2-VN8"
+              }
+            ],
+            "mediaRefs": [
+              {
+                "mediaId": "M370"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "date": "1900",
         "place": "Civil District 12, McNairy County, Tennessee, USA"
       },
@@ -61512,6 +61563,9 @@
     "media": [
       {
         "mediaId": "M355"
+      },
+      {
+        "mediaId": "M370"
       }
     ],
     "familyAsSpouseIds": [],
@@ -61567,22 +61621,38 @@
     },
     "death": {
       "deceased": true,
-      "date": "BET 1860 AND 1880",
+      "date": "BEF JAN 1871",
       "place": "Hardin County, Tennessee, USA",
       "citations": [
         {
-          "sourceId": "S17",
-          "page": "Year: 1860; Census Place: 13th Civil District, Saltillo Post Office, Hardin County, Tennessee; Roll: M653; Page: 216; Dwelling: 1475; Family: 1529; Enumerated: 29 September 1860.",
-          "text": "Federic Harwell (53, Farmer, $1000/$2000, b. NC), Nancy (55, b. KY), Samuel (31, TN), Lucinda (25, TN), Wm (25, TN), Lafayett (22, TN), Alfred M (16, TN), Rebecca Harwell (95, NC), Dosiann Smith (33, Weaver, TN), Safronia C (9, TN), Manerva A (7, TN), Federic L (4, TN), and Martha C (2, TN); immediately below G. W. Harwell (30, TN) on Line 2.",
+          "sourceId": "S89",
+          "page": "Hardin County, Tennessee County Court Minutes, 1856 to 1875, p. 212 (6 February 1871, Dower of Mrs. Nancy Harwell, widow of Fredric Harwell dec'd).",
+          "text": "Commissioners appointed at the January Term 1871 laid off widow's dower to Mrs. Nancy Harwell out of the 69-acre White Oak Creek tract in Civil District 13 (part of an 182.5-acre entry conveyed to Frederick Harwell by C. G. Smith) of which Frederick Harwell died seized and possessed.",
           "webTags": [
             {
-              "name": "FamilySearch: 1860 U.S. Census (Federic L. Smith in Federic Harwell household, Hardin Co., TN)",
-              "url": "https://www.familysearch.org/ark:/61903/1:1:M8TD-JVT"
+              "name": "FamilySearch: Hardin County Court Minutes (Nancy Harwell Dower, 6 February 1871)",
+              "url": "https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS5Q-SSML-6"
             }
           ],
           "mediaRefs": [
             {
-              "mediaId": "M355"
+              "mediaId": "M368"
+            }
+          ]
+        },
+        {
+          "sourceId": "S89",
+          "page": "Hardin County, Tennessee Deeds, 1880 to 1884 (Heirs of Frederick Harwell to G. W. Harwell, dated 8 April 1873, privy examination 5 May 1873, registered 5 February 1883).",
+          "text": "L. K. Dulaney & wife Martha J. Dulaney, Lucinda C. Harwell, Ladocia Ann Smith, C. G. Smith & wife M. T. Smith, T. J. Harwell, S. G. Harwell, and Alfred Pitts convey seven undivided shares of Frederick Harwell's White Oak Creek land in Civil District 13, Hardin County to G. W. Harwell for $600. Married sisters Martha J. Dulaney and Malissa T. Smith underwent separate privy examination apart from their husbands; Ladocia Ann Smith signed alone as an unmarried or widowed woman.",
+          "webTags": [
+            {
+              "name": "FamilySearch: Hardin County Deeds (Frederick Harwell Heirs to G. W. Harwell, 1873)",
+              "url": "https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS5Q-N9L7-G"
+            }
+          ],
+          "mediaRefs": [
+            {
+              "mediaId": "M369"
             }
           ]
         }
@@ -61739,6 +61809,12 @@
       },
       {
         "mediaId": "M357"
+      },
+      {
+        "mediaId": "M368"
+      },
+      {
+        "mediaId": "M369"
       }
     ],
     "familyAsSpouseIds": [
@@ -61844,13 +61920,50 @@
         ]
       },
       {
+        "date": "6 FEB 1871",
+        "place": "Civil District 13, Hardin County, Tennessee, USA",
+        "citations": [
+          {
+            "sourceId": "S89",
+            "page": "Hardin County, Tennessee County Court Minutes, 1856 to 1875, p. 212 (6 February 1871, Dower of Mrs. Nancy Harwell, widow of Fredric Harwell dec'd).",
+            "text": "Commissioners appointed at the January Term 1871 laid off widow's dower to Mrs. Nancy Harwell out of the 69-acre White Oak Creek tract in Civil District 13 (part of an 182.5-acre entry conveyed to Frederick Harwell by C. G. Smith) of which Frederick Harwell died seized and possessed.",
+            "webTags": [
+              {
+                "name": "FamilySearch: Hardin County Court Minutes (Nancy Harwell Dower, 6 February 1871)",
+                "url": "https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS5Q-SSML-6"
+              }
+            ],
+            "mediaRefs": [
+              {
+                "mediaId": "M368"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "date": "1880",
-        "place": "13th Civil District, Hardin County, Tennessee, USA",
+        "place": "Civil District 13, Hardin County, Tennessee, USA",
         "citations": [
           {
             "sourceId": "S10",
-            "page": "Year: 1880; Census Place: District 13, Hardin County, Tennessee (indexed under Grainger/Jackson in FamilySearch).",
-            "text": "Widowed Nancy Harwell (born about 1807, Kentucky) enumerated with children Samuel G. Harwell and Lucinda Harwell and young Tiney Smith."
+            "page": "Year: 1880; Census Place: Civil District 13, Hardin County, Tennessee (mis-standardized as Grainger in FamilySearch index); Roll: T9_1260.",
+            "text": "Nancy Harwell (73, widow, b. Kentucky), Samuel G. Harwell (51, TN), Lucinda Harwell (47, TN), Martha Smith (20, TN, granddaughter), and Tiney Smith (2, TN).",
+            "webTags": [
+              {
+                "name": "FamilySearch: 1880 U.S. Census (Nancy Harwell & Martha Smith, Hardin Co., TN)",
+                "url": "https://www.familysearch.org/ark:/61903/1:1:MD76-M4Y"
+              },
+              {
+                "name": "FamilySearch Image: 1880 U.S. Census Sheet (33S7-9YB2-VN8)",
+                "url": "https://www.familysearch.org/ark:/61903/3:1:33S7-9YB2-VN8"
+              }
+            ],
+            "mediaRefs": [
+              {
+                "mediaId": "M370"
+              }
+            ]
           }
         ]
       }
@@ -61919,6 +62032,12 @@
       },
       {
         "mediaId": "M356"
+      },
+      {
+        "mediaId": "M368"
+      },
+      {
+        "mediaId": "M370"
       }
     ],
     "familyAsSpouseIds": [
@@ -61940,7 +62059,17 @@
         {
           "sourceId": "S89",
           "page": "1850 U.S. Federal Census Mortality Schedule, Civil District 18, Giles County, Tennessee, Line 11.",
-          "text": "Samuel Harwell, male, age 76 (born about 1773, Virginia), died October 1849 of flux in Civil District 18, Giles County, Tennessee."
+          "text": "Samuel Harwell, male, age 76 (born about 1773, Virginia), died October 1849 of flux in Civil District 18, Giles County, Tennessee.",
+          "webTags": [
+            {
+              "name": "FamilySearch Tree Sources: Samuel Harwell (KP4M-4Q5, Mortality Schedule entry)",
+              "url": "https://www.familysearch.org/en/tree/person/sources/KP4M-4Q5"
+            },
+            {
+              "name": "FamilySearch Collection: U.S. Census Mortality Schedules, 1850 to 1880",
+              "url": "https://www.familysearch.org/en/search/collection/1420441"
+            }
+          ]
         }
       ]
     },
@@ -61969,7 +62098,17 @@
         {
           "sourceId": "S89",
           "page": "1850 U.S. Federal Census Mortality Schedule, Civil District 18, Giles County, Tennessee, Line 11.",
-          "text": "Samuel Harwell, male, age 76 (born about 1773, Virginia), died October 1849 of flux in Civil District 18, Giles County, Tennessee."
+          "text": "Samuel Harwell, male, age 76 (born about 1773, Virginia), died October 1849 of flux in Civil District 18, Giles County, Tennessee.",
+          "webTags": [
+            {
+              "name": "FamilySearch Tree Sources: Samuel Harwell (KP4M-4Q5, Mortality Schedule entry)",
+              "url": "https://www.familysearch.org/en/tree/person/sources/KP4M-4Q5"
+            },
+            {
+              "name": "FamilySearch Collection: U.S. Census Mortality Schedules, 1850 to 1880",
+              "url": "https://www.familysearch.org/en/search/collection/1420441"
+            }
+          ]
         }
       ]
     },
@@ -61987,6 +62126,11 @@
                 "name": "FamilySearch: Iredell Co., NC Estate File of Ambrose Harwell (1807)",
                 "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-L9GX-Y9S2-6"
               }
+            ],
+            "mediaRefs": [
+              {
+                "mediaId": "M366"
+              }
             ]
           }
         ]
@@ -62003,6 +62147,15 @@
               {
                 "name": "FamilySearch: 1820 U.S. Census (Samuel Harwell, Giles Co., TN)",
                 "url": "https://www.familysearch.org/ark:/61903/1:1:XHLR-B6S"
+              },
+              {
+                "name": "FamilySearch Image: 1820 U.S. Census (33S7-9YB9-SVW5)",
+                "url": "https://www.familysearch.org/ark:/61903/3:1:33S7-9YB9-SVW5"
+              }
+            ],
+            "mediaRefs": [
+              {
+                "mediaId": "M367"
               }
             ]
           }
@@ -62064,6 +62217,11 @@
             "name": "FamilySearch: Iredell Co., NC Estate File of Ambrose Harwell (1807)",
             "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-L9GX-Y9S2-6"
           }
+        ],
+        "mediaRefs": [
+          {
+            "mediaId": "M366"
+          }
         ]
       }
     ],
@@ -62086,6 +62244,12 @@
       },
       {
         "mediaId": "M358"
+      },
+      {
+        "mediaId": "M366"
+      },
+      {
+        "mediaId": "M367"
       }
     ],
     "familyAsSpouseIds": [
@@ -62246,6 +62410,11 @@
               "name": "FamilySearch: Iredell Co., NC Estate File of Ambrose Harwell (1807)",
               "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-L9GX-Y9S2-6"
             }
+          ],
+          "mediaRefs": [
+            {
+              "mediaId": "M366"
+            }
           ]
         }
       ]
@@ -62259,7 +62428,24 @@
             "sourceId": "S90",
             "page": "Brunswick County, Virginia Deed Book 8, pp. 22 to 24 (20 October 1764, proved 25 February 1765).",
             "text": "Ambrose Harwell and wife Margaret Harwell of Brunswick County, Virginia convey 125 acres on Reedy Creek (part of a tract patented to Thomas Bull on 12 January 1746, adjoining Ralph Jackson's line) to Edward Sanders of Lancaster County for 5 pounds; Margaret relinquishes her right of dower.",
-            "webTags": []
+            "webTags": [
+              {
+                "name": "FamilySearch: Brunswick County Deed Book 8, pp. 22 to 23 (Ambrose Harwell Deed, 1764)",
+                "url": "https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS4C-S992-1"
+              },
+              {
+                "name": "FamilySearch: Brunswick County Deed Book 8, p. 24 (Ambrose & Margaret Harwell Signatures, 1765)",
+                "url": "https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS4C-S99Y-Z"
+              }
+            ],
+            "mediaRefs": [
+              {
+                "mediaId": "M361"
+              },
+              {
+                "mediaId": "M362"
+              }
+            ]
           }
         ]
       },
@@ -62275,6 +62461,11 @@
               {
                 "name": "FamilySearch: Iredell Co., NC Deed to Ambrose Harwell (1796)",
                 "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-998G-G7JT"
+              }
+            ],
+            "mediaRefs": [
+              {
+                "mediaId": "M365"
               }
             ]
           }
@@ -62292,6 +62483,11 @@
               {
                 "name": "FamilySearch: Iredell Co., NC Estate File of Ambrose Harwell (1807)",
                 "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-L9GX-Y9S2-6"
+              }
+            ],
+            "mediaRefs": [
+              {
+                "mediaId": "M366"
               }
             ]
           }
@@ -62335,6 +62531,11 @@
             "name": "FamilySearch: Iredell Co., NC Estate File of Ambrose Harwell (1807)",
             "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-L9GX-Y9S2-6"
           }
+        ],
+        "mediaRefs": [
+          {
+            "mediaId": "M366"
+          }
         ]
       }
     ],
@@ -62354,6 +62555,18 @@
     "media": [
       {
         "mediaId": "M358"
+      },
+      {
+        "mediaId": "M361"
+      },
+      {
+        "mediaId": "M362"
+      },
+      {
+        "mediaId": "M365"
+      },
+      {
+        "mediaId": "M366"
       }
     ],
     "familyAsSpouseIds": [
@@ -62388,7 +62601,24 @@
             "sourceId": "S90",
             "page": "Brunswick County, Virginia Deed Book 8, pp. 22 to 24 (20 October 1764, proved 25 February 1765).",
             "text": "Ambrose Harwell and wife Margaret Harwell of Brunswick County, Virginia convey 125 acres on Reedy Creek (part of a tract patented to Thomas Bull on 12 January 1746, adjoining Ralph Jackson's line) to Edward Sanders of Lancaster County for 5 pounds; Margaret relinquishes her right of dower.",
-            "webTags": []
+            "webTags": [
+              {
+                "name": "FamilySearch: Brunswick County Deed Book 8, pp. 22 to 23 (Ambrose Harwell Deed, 1764)",
+                "url": "https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS4C-S992-1"
+              },
+              {
+                "name": "FamilySearch: Brunswick County Deed Book 8, p. 24 (Ambrose & Margaret Harwell Signatures, 1765)",
+                "url": "https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS4C-S99Y-Z"
+              }
+            ],
+            "mediaRefs": [
+              {
+                "mediaId": "M361"
+              },
+              {
+                "mediaId": "M362"
+              }
+            ]
           }
         ]
       },
@@ -62415,12 +62645,23 @@
             "name": "FamilySearch Tree: Margaret (L781-FLP)",
             "url": "https://www.familysearch.org/en/tree/person/details/L781-FLP"
           }
+        ],
+        "mediaRefs": [
+          {
+            "mediaId": "M358"
+          }
         ]
       }
     ],
     "media": [
       {
         "mediaId": "M358"
+      },
+      {
+        "mediaId": "M361"
+      },
+      {
+        "mediaId": "M362"
       }
     ],
     "familyAsSpouseIds": [
@@ -62453,6 +62694,19 @@
             {
               "name": "FamilySearch Tree: Samuel Harwell III (L67S-B2X)",
               "url": "https://www.familysearch.org/en/tree/person/details/L67S-B2X"
+            },
+            {
+              "name": "FamilySearch: Brunswick County Deed Book 15, p. 206 (Samuel Harwell Deed of Gift, 1792)",
+              "url": "https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSKH-47FN-N"
+            },
+            {
+              "name": "DAR Patriot Ancestor #A052251: Samuel Harwell (Virginia Patriotic Service)",
+              "url": "https://services.dar.org/Public/DAR_Research/search_adb/?action=full&p_id=A052251"
+            }
+          ],
+          "mediaRefs": [
+            {
+              "mediaId": "M364"
             }
           ]
         }
@@ -62466,7 +62720,18 @@
           {
             "sourceId": "S90",
             "page": "1748 Brunswick County, Virginia Poll List (William and Mary Quarterly, Vol. 26, No. 1, p. 59).",
-            "text": "Listed among the three landowning Samuel Harwells voting in Brunswick County in 1748 (distinguished in local records as 'Little Sam' versus his kinsman 'Long Sam' Harwell)."
+            "text": "Listed among the three landowning Samuel Harwells voting in Brunswick County in 1748 (distinguished in local records as 'Little Sam' versus his kinsman 'Long Sam' Harwell).",
+            "webTags": [
+              {
+                "name": "Internet Archive: William and Mary Quarterly, Vol. 26, No. 1 (1748 Brunswick Poll List, p. 60)",
+                "url": "https://archive.org/details/jstor-1914578/page/n2/mode/1up"
+              }
+            ],
+            "mediaRefs": [
+              {
+                "mediaId": "M363"
+              }
+            ]
           }
         ]
       },
@@ -62482,6 +62747,19 @@
               {
                 "name": "FamilySearch Tree: Samuel Harwell III (L67S-B2X)",
                 "url": "https://www.familysearch.org/en/tree/person/details/L67S-B2X"
+              },
+              {
+                "name": "FamilySearch: Brunswick County Deed Book 15, p. 206 (Samuel Harwell Deed of Gift, 1792)",
+                "url": "https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSKH-47FN-N"
+              },
+              {
+                "name": "DAR Patriot Ancestor #A052251: Samuel Harwell (Virginia Patriotic Service)",
+                "url": "https://services.dar.org/Public/DAR_Research/search_adb/?action=full&p_id=A052251"
+              }
+            ],
+            "mediaRefs": [
+              {
+                "mediaId": "M364"
               }
             ]
           }
@@ -62499,6 +62777,19 @@
               {
                 "name": "FamilySearch Tree: Samuel Harwell III (L67S-B2X)",
                 "url": "https://www.familysearch.org/en/tree/person/details/L67S-B2X"
+              },
+              {
+                "name": "FamilySearch: Brunswick County Deed Book 15, p. 206 (Samuel Harwell Deed of Gift, 1792)",
+                "url": "https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSKH-47FN-N"
+              },
+              {
+                "name": "DAR Patriot Ancestor #A052251: Samuel Harwell (Virginia Patriotic Service)",
+                "url": "https://services.dar.org/Public/DAR_Research/search_adb/?action=full&p_id=A052251"
+              }
+            ],
+            "mediaRefs": [
+              {
+                "mediaId": "M364"
               }
             ]
           }
@@ -62521,6 +62812,19 @@
               {
                 "name": "FamilySearch Tree: Samuel Harwell III (L67S-B2X)",
                 "url": "https://www.familysearch.org/en/tree/person/details/L67S-B2X"
+              },
+              {
+                "name": "FamilySearch: Brunswick County Deed Book 15, p. 206 (Samuel Harwell Deed of Gift, 1792)",
+                "url": "https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSKH-47FN-N"
+              },
+              {
+                "name": "DAR Patriot Ancestor #A052251: Samuel Harwell (Virginia Patriotic Service)",
+                "url": "https://services.dar.org/Public/DAR_Research/search_adb/?action=full&p_id=A052251"
+              }
+            ],
+            "mediaRefs": [
+              {
+                "mediaId": "M364"
               }
             ]
           }
@@ -62542,6 +62846,19 @@
           {
             "name": "FamilySearch Tree: Samuel Harwell III (L67S-B2X)",
             "url": "https://www.familysearch.org/en/tree/person/details/L67S-B2X"
+          },
+          {
+            "name": "FamilySearch: Brunswick County Deed Book 15, p. 206 (Samuel Harwell Deed of Gift, 1792)",
+            "url": "https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSKH-47FN-N"
+          },
+          {
+            "name": "DAR Patriot Ancestor #A052251: Samuel Harwell (Virginia Patriotic Service)",
+            "url": "https://services.dar.org/Public/DAR_Research/search_adb/?action=full&p_id=A052251"
+          }
+        ],
+        "mediaRefs": [
+          {
+            "mediaId": "M364"
           }
         ]
       }
@@ -62555,11 +62872,31 @@
           {
             "name": "FamilySearch Tree: Samuel Harwell III (L67S-B2X)",
             "url": "https://www.familysearch.org/en/tree/person/details/L67S-B2X"
+          },
+          {
+            "name": "FamilySearch: Brunswick County Deed Book 15, p. 206 (Samuel Harwell Deed of Gift, 1792)",
+            "url": "https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSKH-47FN-N"
+          },
+          {
+            "name": "DAR Patriot Ancestor #A052251: Samuel Harwell (Virginia Patriotic Service)",
+            "url": "https://services.dar.org/Public/DAR_Research/search_adb/?action=full&p_id=A052251"
+          }
+        ],
+        "mediaRefs": [
+          {
+            "mediaId": "M364"
           }
         ]
       }
     ],
-    "media": [],
+    "media": [
+      {
+        "mediaId": "M363"
+      },
+      {
+        "mediaId": "M364"
+      }
+    ],
     "familyAsSpouseIds": [
       "F174"
     ],
@@ -62590,7 +62927,24 @@
             "sourceId": "S90",
             "page": "Brunswick County, Virginia Will Book 2, p. 109 (Will of Ambrose Jackson Sr., dated 14 June 1745, proved 5 December 1745).",
             "text": "Ambrose Jackson Sr. names wife Ann (executrix), sons Henry, Ambrose, and John Jackson, and daughters Anne Harwell and Tabitha Sims; witnessed by Thomas Lanier, Ralph Jackson, Daniel Jackson, and John Ogburn.",
-            "webTags": []
+            "webTags": [
+              {
+                "name": "FamilySearch: Brunswick County Will Book 2, p. 109 (Ambrose Jackson Will, Page 1)",
+                "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-89PH-SNF9"
+              },
+              {
+                "name": "FamilySearch: Brunswick County Will Book 2, p. 110 (Ambrose Jackson Will, Page 2)",
+                "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-89PH-SNNS"
+              }
+            ],
+            "mediaRefs": [
+              {
+                "mediaId": "M359"
+              },
+              {
+                "mediaId": "M360"
+              }
+            ]
           }
         ]
       }
@@ -62607,7 +62961,24 @@
         "sourceId": "S90",
         "page": "Brunswick County, Virginia Will Book 2, p. 109 (Will of Ambrose Jackson Sr., dated 14 June 1745, proved 5 December 1745).",
         "text": "Ambrose Jackson Sr. names wife Ann (executrix), sons Henry, Ambrose, and John Jackson, and daughters Anne Harwell and Tabitha Sims; witnessed by Thomas Lanier, Ralph Jackson, Daniel Jackson, and John Ogburn.",
-        "webTags": []
+        "webTags": [
+          {
+            "name": "FamilySearch: Brunswick County Will Book 2, p. 109 (Ambrose Jackson Will, Page 1)",
+            "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-89PH-SNF9"
+          },
+          {
+            "name": "FamilySearch: Brunswick County Will Book 2, p. 110 (Ambrose Jackson Will, Page 2)",
+            "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-89PH-SNNS"
+          }
+        ],
+        "mediaRefs": [
+          {
+            "mediaId": "M359"
+          },
+          {
+            "mediaId": "M360"
+          }
+        ]
       }
     ],
     "citations": [
@@ -62615,7 +62986,24 @@
         "sourceId": "S90",
         "page": "Brunswick County, Virginia Will Book 2, p. 109 (Will of Ambrose Jackson Sr., dated 14 June 1745, proved 5 December 1745).",
         "text": "Ambrose Jackson Sr. names wife Ann (executrix), sons Henry, Ambrose, and John Jackson, and daughters Anne Harwell and Tabitha Sims; witnessed by Thomas Lanier, Ralph Jackson, Daniel Jackson, and John Ogburn.",
-        "webTags": []
+        "webTags": [
+          {
+            "name": "FamilySearch: Brunswick County Will Book 2, p. 109 (Ambrose Jackson Will, Page 1)",
+            "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-89PH-SNF9"
+          },
+          {
+            "name": "FamilySearch: Brunswick County Will Book 2, p. 110 (Ambrose Jackson Will, Page 2)",
+            "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-89PH-SNNS"
+          }
+        ],
+        "mediaRefs": [
+          {
+            "mediaId": "M359"
+          },
+          {
+            "mediaId": "M360"
+          }
+        ]
       },
       {
         "sourceId": "S90",
@@ -62629,7 +63017,14 @@
         ]
       }
     ],
-    "media": [],
+    "media": [
+      {
+        "mediaId": "M359"
+      },
+      {
+        "mediaId": "M360"
+      }
+    ],
     "familyAsSpouseIds": [
       "F174"
     ],
@@ -62657,7 +63052,24 @@
           "sourceId": "S90",
           "page": "Brunswick County, Virginia Will Book 2, p. 109 (Will of Ambrose Jackson Sr., dated 14 June 1745, proved 5 December 1745).",
           "text": "Ambrose Jackson Sr. names wife Ann (executrix), sons Henry, Ambrose, and John Jackson, and daughters Anne Harwell and Tabitha Sims; witnessed by Thomas Lanier, Ralph Jackson, Daniel Jackson, and John Ogburn.",
-          "webTags": []
+          "webTags": [
+            {
+              "name": "FamilySearch: Brunswick County Will Book 2, p. 109 (Ambrose Jackson Will, Page 1)",
+              "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-89PH-SNF9"
+            },
+            {
+              "name": "FamilySearch: Brunswick County Will Book 2, p. 110 (Ambrose Jackson Will, Page 2)",
+              "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-89PH-SNNS"
+            }
+          ],
+          "mediaRefs": [
+            {
+              "mediaId": "M359"
+            },
+            {
+              "mediaId": "M360"
+            }
+          ]
         }
       ]
     },
@@ -62670,7 +63082,24 @@
             "sourceId": "S90",
             "page": "Brunswick County, Virginia Will Book 2, p. 109 (Will of Ambrose Jackson Sr., dated 14 June 1745, proved 5 December 1745).",
             "text": "Ambrose Jackson Sr. names wife Ann (executrix), sons Henry, Ambrose, and John Jackson, and daughters Anne Harwell and Tabitha Sims; witnessed by Thomas Lanier, Ralph Jackson, Daniel Jackson, and John Ogburn.",
-            "webTags": []
+            "webTags": [
+              {
+                "name": "FamilySearch: Brunswick County Will Book 2, p. 109 (Ambrose Jackson Will, Page 1)",
+                "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-89PH-SNF9"
+              },
+              {
+                "name": "FamilySearch: Brunswick County Will Book 2, p. 110 (Ambrose Jackson Will, Page 2)",
+                "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-89PH-SNNS"
+              }
+            ],
+            "mediaRefs": [
+              {
+                "mediaId": "M359"
+              },
+              {
+                "mediaId": "M360"
+              }
+            ]
           }
         ]
       }
@@ -62687,7 +63116,24 @@
         "sourceId": "S90",
         "page": "Brunswick County, Virginia Will Book 2, p. 109 (Will of Ambrose Jackson Sr., dated 14 June 1745, proved 5 December 1745).",
         "text": "Ambrose Jackson Sr. names wife Ann (executrix), sons Henry, Ambrose, and John Jackson, and daughters Anne Harwell and Tabitha Sims; witnessed by Thomas Lanier, Ralph Jackson, Daniel Jackson, and John Ogburn.",
-        "webTags": []
+        "webTags": [
+          {
+            "name": "FamilySearch: Brunswick County Will Book 2, p. 109 (Ambrose Jackson Will, Page 1)",
+            "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-89PH-SNF9"
+          },
+          {
+            "name": "FamilySearch: Brunswick County Will Book 2, p. 110 (Ambrose Jackson Will, Page 2)",
+            "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-89PH-SNNS"
+          }
+        ],
+        "mediaRefs": [
+          {
+            "mediaId": "M359"
+          },
+          {
+            "mediaId": "M360"
+          }
+        ]
       }
     ],
     "citations": [
@@ -62695,10 +63141,45 @@
         "sourceId": "S90",
         "page": "Brunswick County, Virginia Will Book 2, p. 109 (Will of Ambrose Jackson Sr., dated 14 June 1745, proved 5 December 1745).",
         "text": "Ambrose Jackson Sr. names wife Ann (executrix), sons Henry, Ambrose, and John Jackson, and daughters Anne Harwell and Tabitha Sims; witnessed by Thomas Lanier, Ralph Jackson, Daniel Jackson, and John Ogburn.",
-        "webTags": []
+        "webTags": [
+          {
+            "name": "FamilySearch: Brunswick County Will Book 2, p. 109 (Ambrose Jackson Will, Page 1)",
+            "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-89PH-SNF9"
+          },
+          {
+            "name": "FamilySearch: Brunswick County Will Book 2, p. 110 (Ambrose Jackson Will, Page 2)",
+            "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-89PH-SNNS"
+          }
+        ],
+        "mediaRefs": [
+          {
+            "mediaId": "M359"
+          },
+          {
+            "mediaId": "M360"
+          }
+        ]
+      },
+      {
+        "sourceId": "S90",
+        "page": "FamilySearch Tree Profile MW9Q-92K; Ambrose Jackson Sr. (about 1685 to 1745).",
+        "text": "Brunswick County, Virginia planter; Will Book 2, pp. 109 to 110 (14 June 1745, proved 5 December 1745).",
+        "webTags": [
+          {
+            "name": "FamilySearch Tree: Ambrose Jackson Sr. (MW9Q-92K)",
+            "url": "https://www.familysearch.org/en/tree/person/details/MW9Q-92K"
+          }
+        ]
       }
     ],
-    "media": [],
+    "media": [
+      {
+        "mediaId": "M359"
+      },
+      {
+        "mediaId": "M360"
+      }
+    ],
     "familyAsSpouseIds": [
       "F175"
     ],
@@ -62724,7 +63205,24 @@
           "sourceId": "S90",
           "page": "Brunswick County, Virginia Will Book 2, p. 109 (Will of Ambrose Jackson Sr., dated 14 June 1745, proved 5 December 1745).",
           "text": "Ambrose Jackson Sr. names wife Ann (executrix), sons Henry, Ambrose, and John Jackson, and daughters Anne Harwell and Tabitha Sims; witnessed by Thomas Lanier, Ralph Jackson, Daniel Jackson, and John Ogburn.",
-          "webTags": []
+          "webTags": [
+            {
+              "name": "FamilySearch: Brunswick County Will Book 2, p. 109 (Ambrose Jackson Will, Page 1)",
+              "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-89PH-SNF9"
+            },
+            {
+              "name": "FamilySearch: Brunswick County Will Book 2, p. 110 (Ambrose Jackson Will, Page 2)",
+              "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-89PH-SNNS"
+            }
+          ],
+          "mediaRefs": [
+            {
+              "mediaId": "M359"
+            },
+            {
+              "mediaId": "M360"
+            }
+          ]
         }
       ]
     },
@@ -62737,7 +63235,24 @@
             "sourceId": "S90",
             "page": "Brunswick County, Virginia Will Book 2, p. 109 (Will of Ambrose Jackson Sr., dated 14 June 1745, proved 5 December 1745).",
             "text": "Ambrose Jackson Sr. names wife Ann (executrix), sons Henry, Ambrose, and John Jackson, and daughters Anne Harwell and Tabitha Sims; witnessed by Thomas Lanier, Ralph Jackson, Daniel Jackson, and John Ogburn.",
-            "webTags": []
+            "webTags": [
+              {
+                "name": "FamilySearch: Brunswick County Will Book 2, p. 109 (Ambrose Jackson Will, Page 1)",
+                "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-89PH-SNF9"
+              },
+              {
+                "name": "FamilySearch: Brunswick County Will Book 2, p. 110 (Ambrose Jackson Will, Page 2)",
+                "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-89PH-SNNS"
+              }
+            ],
+            "mediaRefs": [
+              {
+                "mediaId": "M359"
+              },
+              {
+                "mediaId": "M360"
+              }
+            ]
           }
         ]
       }
@@ -62754,7 +63269,24 @@
         "sourceId": "S90",
         "page": "Brunswick County, Virginia Will Book 2, p. 109 (Will of Ambrose Jackson Sr., dated 14 June 1745, proved 5 December 1745).",
         "text": "Ambrose Jackson Sr. names wife Ann (executrix), sons Henry, Ambrose, and John Jackson, and daughters Anne Harwell and Tabitha Sims; witnessed by Thomas Lanier, Ralph Jackson, Daniel Jackson, and John Ogburn.",
-        "webTags": []
+        "webTags": [
+          {
+            "name": "FamilySearch: Brunswick County Will Book 2, p. 109 (Ambrose Jackson Will, Page 1)",
+            "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-89PH-SNF9"
+          },
+          {
+            "name": "FamilySearch: Brunswick County Will Book 2, p. 110 (Ambrose Jackson Will, Page 2)",
+            "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-89PH-SNNS"
+          }
+        ],
+        "mediaRefs": [
+          {
+            "mediaId": "M359"
+          },
+          {
+            "mediaId": "M360"
+          }
+        ]
       }
     ],
     "citations": [
@@ -62762,10 +63294,45 @@
         "sourceId": "S90",
         "page": "Brunswick County, Virginia Will Book 2, p. 109 (Will of Ambrose Jackson Sr., dated 14 June 1745, proved 5 December 1745).",
         "text": "Ambrose Jackson Sr. names wife Ann (executrix), sons Henry, Ambrose, and John Jackson, and daughters Anne Harwell and Tabitha Sims; witnessed by Thomas Lanier, Ralph Jackson, Daniel Jackson, and John Ogburn.",
-        "webTags": []
+        "webTags": [
+          {
+            "name": "FamilySearch: Brunswick County Will Book 2, p. 109 (Ambrose Jackson Will, Page 1)",
+            "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-89PH-SNF9"
+          },
+          {
+            "name": "FamilySearch: Brunswick County Will Book 2, p. 110 (Ambrose Jackson Will, Page 2)",
+            "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-89PH-SNNS"
+          }
+        ],
+        "mediaRefs": [
+          {
+            "mediaId": "M359"
+          },
+          {
+            "mediaId": "M360"
+          }
+        ]
+      },
+      {
+        "sourceId": "S90",
+        "page": "FamilySearch Tree Profile LJJ9-SJV; Ann (wife of Ambrose Jackson Sr.).",
+        "text": "Named sole executrix in Ambrose Jackson Sr.'s 14 June 1745 will, proved 5 December 1745 in Brunswick County, Virginia.",
+        "webTags": [
+          {
+            "name": "FamilySearch Tree: Ann Jackson (LJJ9-SJV)",
+            "url": "https://www.familysearch.org/en/tree/person/details/LJJ9-SJV"
+          }
+        ]
       }
     ],
-    "media": [],
+    "media": [
+      {
+        "mediaId": "M359"
+      },
+      {
+        "mediaId": "M360"
+      }
+    ],
     "familyAsSpouseIds": [
       "F175"
     ],

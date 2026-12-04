@@ -2477,7 +2477,32 @@
     ],
     "marriage": {
       "date": "BEF 1768",
-      "place": "Virginia, USA"
+      "place": "Virginia, USA",
+      "citations": [
+        {
+          "sourceId": "S90",
+          "page": "Brunswick County, Virginia Deed Book 8, pp. 22 to 24 (20 October 1764, proved 25 February 1765).",
+          "text": "Ambros Harwell and Margret his wife convey 125 acres on Reedy Creek in Brunswick County, Virginia to Edward Sanders.",
+          "webTags": [
+            {
+              "name": "FamilySearch: Brunswick County Deed Book 8, pp. 22 to 23 (Ambrose Harwell Deed, 1764)",
+              "url": "https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS4C-S992-1"
+            },
+            {
+              "name": "FamilySearch: Brunswick County Deed Book 8, p. 24 (Ambrose & Margaret Harwell Signatures, 1765)",
+              "url": "https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS4C-S99Y-Z"
+            }
+          ],
+          "mediaRefs": [
+            {
+              "mediaId": "M361"
+            },
+            {
+              "mediaId": "M362"
+            }
+          ]
+        }
+      ]
     }
   },
   "F174": {
@@ -2495,7 +2520,24 @@
           "sourceId": "S90",
           "page": "Brunswick County, Virginia Will Book 2, p. 109 (Will of Ambrose Jackson Sr., dated 14 June 1745, proved 5 December 1745).",
           "text": "Ambrose Jackson Sr. names wife Ann (executrix), sons Henry, Ambrose, and John Jackson, and daughters Anne Harwell and Tabitha Sims; witnessed by Thomas Lanier, Ralph Jackson, Daniel Jackson, and John Ogburn.",
-          "webTags": []
+          "webTags": [
+            {
+              "name": "FamilySearch: Brunswick County Will Book 2, p. 109 (Ambrose Jackson Will, Page 1)",
+              "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-89PH-SNF9"
+            },
+            {
+              "name": "FamilySearch: Brunswick County Will Book 2, p. 110 (Ambrose Jackson Will, Page 2)",
+              "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-89PH-SNNS"
+            }
+          ],
+          "mediaRefs": [
+            {
+              "mediaId": "M359"
+            },
+            {
+              "mediaId": "M360"
+            }
+          ]
         }
       ]
     }
@@ -2515,7 +2557,24 @@
           "sourceId": "S90",
           "page": "Brunswick County, Virginia Will Book 2, p. 109 (Will of Ambrose Jackson Sr., dated 14 June 1745, proved 5 December 1745).",
           "text": "Ambrose Jackson Sr. names wife Ann (executrix), sons Henry, Ambrose, and John Jackson, and daughters Anne Harwell and Tabitha Sims; witnessed by Thomas Lanier, Ralph Jackson, Daniel Jackson, and John Ogburn.",
-          "webTags": []
+          "webTags": [
+            {
+              "name": "FamilySearch: Brunswick County Will Book 2, p. 109 (Ambrose Jackson Will, Page 1)",
+              "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-89PH-SNF9"
+            },
+            {
+              "name": "FamilySearch: Brunswick County Will Book 2, p. 110 (Ambrose Jackson Will, Page 2)",
+              "url": "https://www.familysearch.org/ark:/61903/3:1:3QS7-89PH-SNNS"
+            }
+          ],
+          "mediaRefs": [
+            {
+              "mediaId": "M359"
+            },
+            {
+              "mediaId": "M360"
+            }
+          ]
         }
       ]
     }
