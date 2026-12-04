@@ -5602,7 +5602,7 @@
     "title": "Johnson Family History Documentary (30 min)",
     "date": "2026",
     "note": "Four-act family history documentary tracing twelve generations of Jay and Linda Johnson's family from seventeenth-century France, Britain, Maryland, and Virginia through West Tennessee, the Civil War, June 2002 interviews with Mamaw Lucille and Grandma Maye, and historical family photos.",
-    "sizeBytes": 353374137,
+    "sizeBytes": 352650871,
     "missing": false
   },
   "M354": {
@@ -5615,5 +5615,57 @@
     "date": "5 JUN 1917",
     "sizeBytes": 120519,
     "missing": false
+  },
+  "M355": {
+    "id": "M355",
+    "file": "./media/sh_federic_l_smith_1860_census_hardin_tn.jpg",
+    "filename": "sh_federic_l_smith_1860_census_hardin_tn.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "1860 U.S. Federal Census: Federic L. Smith and Dosiann Smith in Federic Harwell household (13th Civil District, Saltillo, Hardin County, Tennessee, p. 216)",
+    "date": "29 SEP 1860",
+    "sizeBytes": 1312206,
+    "missing": false,
+    "sourceUrl": "https://www.familysearch.org/ark:/61903/1:1:M8TD-JVT",
+    "sourceLabel": "FamilySearch: 1860 U.S. Census (Hardin Co., TN, 13th Civil District, p. 216)"
+  },
+  "M356": {
+    "id": "M356",
+    "file": "./media/sh_frederick_harwell_1850_census_giles_tn.jpg",
+    "filename": "sh_frederick_harwell_1850_census_giles_tn.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "1850 U.S. Federal Census: Frederick Harwell and Ladocia Ann Harwell household (District 5, Giles County, Tennessee, Dwelling 80)",
+    "date": "29 OCT 1850",
+    "sizeBytes": 549495,
+    "missing": false,
+    "sourceUrl": "https://www.familysearch.org/ark:/61903/1:1:MCD6-JFT",
+    "sourceLabel": "FamilySearch: 1850 U.S. Census (Giles Co., TN, District 5, Dwelling 80)"
+  },
+  "M357": {
+    "id": "M357",
+    "file": "./media/sh_samuel_harwell_1849_will_giles_tn.jpg",
+    "filename": "sh_samuel_harwell_1849_will_giles_tn.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "1849 Last Will and Testament of Samuel Harwell (Giles County, Tennessee, dated 17 September 1849)",
+    "date": "17 SEP 1849",
+    "sizeBytes": 521207,
+    "missing": false,
+    "sourceUrl": "https://www.familysearch.org/ark:/61903/3:1:3QHV-135R-VYP3",
+    "sourceLabel": "FamilySearch: Giles County, Tennessee WPA Will Transcripts (Samuel Harwell Will, 1849)"
+  },
+  "M358": {
+    "id": "M358",
+    "file": "./media/sh_ambrose_harwell_1802_will_iredell_nc.jpg",
+    "filename": "sh_ambrose_harwell_1802_will_iredell_nc.jpg",
+    "format": "jpg",
+    "type": "PHOTO",
+    "title": "1802 Last Will and Testament of Ambrose Harwell (Iredell County, North Carolina Will Book I, pp. 112 to 113, dated 19 June 1802, immediately above brother Lemuel Harwell's 1805 will)",
+    "date": "19 JUN 1802",
+    "sizeBytes": 1710212,
+    "missing": false,
+    "sourceUrl": "https://www.familysearch.org/ark:/61903/3:1:939L-J6QJ-DZ",
+    "sourceLabel": "FamilySearch: Iredell County, North Carolina Will Book I, pp. 112 to 113 (Ambrose Harwell Will, 1802)"
   }
 }
