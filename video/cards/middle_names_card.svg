@@ -9,8 +9,8 @@
     <rect x="0" y="0" width="800" height="606" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.38" stroke-width="1.3"/>
     <text x="36" y="52" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">THE HISTORICAL SHIFT IN THIS ARCHIVE</text>
     <text x="36" y="98" font-family="Liberation Serif" font-size="30" font-weight="700" fill="#FAF6EE">From Rare in 1650 to Standard by 1890</text>
-    <text x="36" y="154" font-family="Noto Sans" font-size="20" fill="#E2DCD0">•  1600s: Only 7% of dated relatives carried a middle name</text>
-    <text x="36" y="192" font-family="Noto Sans" font-size="20" fill="#E2DCD0">•  1700s: 22%   ·   1800 to 1849: 48%   ·   1850 to 1899: 64%</text>
+    <text x="36" y="154" font-family="Noto Sans" font-size="20" fill="#E2DCD0">•  1600s: Only 6% (1 of 17) of dated relatives had a middle name</text>
+    <text x="36" y="192" font-family="Noto Sans" font-size="20" fill="#E2DCD0">•  1700s: 19%   ·   1800 to 1849: 50%   ·   1850 to 1899: 73%</text>
     <line x1="36" y1="232" x2="764" y2="232" stroke="#C9B382" stroke-opacity="0.3" stroke-width="1.2"/>
     <text x="36" y="280" font-family="Liberation Serif" font-size="26" font-weight="700" fill="#F2E4C6">Why Families Used the Middle Name</text>
     <text x="36" y="330" font-family="Noto Sans" font-size="20" fill="#E2DCD0">•  Disambiguating repeated ancestral first names shared</text>

@@ -100,8 +100,8 @@ test('I1 and sibling I334 resolve curated Johnson ancestor history with zero vis
 test('Johnson history document plates and inset maps load from history/*.json and match I1 headings', () => {
   const plates = getHistoryDocumentPlates();
   const insetMaps = getHistoryInsetMaps();
-  assert.equal(Object.keys(plates).length, 15);
-  assert.equal(Object.keys(insetMaps).length, 13);
+  assert.equal(Object.keys(plates).length, 18);
+  assert.equal(Object.keys(insetMaps).length, 14);
 
   const historyMd = data.people.I1?.ancestorHistory || '';
   const referencedIds = extractReferencedEntityIds(historyMd);
@@ -143,6 +143,10 @@ test('Johnson history document plates and inset maps load from history/*.json an
 test('Johnson migration config and Wikipedia catalog load cleanly from history/*.json', () => {
   assert.equal(resolveRawPlace('France')?.hubId, 'france');
   assert.equal(resolveRawPlace('Nansemond County, Virginia, USA')?.hubId, 'nansemond');
+  assert.equal(resolveRawPlace('Prince George County, Virginia, USA')?.hubId, 'halifax');
+  assert.equal(resolveRawPlace('Brunswick County, Virginia, USA')?.hubId, 'halifax');
+  assert.equal(resolveRawPlace('Iredell County, North Carolina, USA')?.hubId, 'guilford');
+  assert.equal(resolveRawPlace("Prince George's County, Maryland, USA")?.hubId, 'calvert');
   assert.equal(resolveRawPlace('Civil District 6, Decatur County, Tennessee, USA')?.hubId, 'westtn');
   assert.equal(resolveRawPlace('Andersonville, Sumter County, Georgia, USA')?.hubId, 'andersonville');
   assert.equal(resolveRawPlace('Columbus, Ohio, USA')?.hubId, 'ohio');

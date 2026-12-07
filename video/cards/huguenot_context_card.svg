@@ -94,8 +94,8 @@
       
 
         <polygon points="1407.4,594.8 1415.7,603.1 1407.4,611.4 1399.1,603.1" fill="#3B3A37"/>
-        <text x="1395.4" y="595.1" text-anchor="end" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Nantes</text>
-        <text x="1395.4" y="612.1" text-anchor="end" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">1598 Edict</text>
+        <text x="1395.4" y="581.1" text-anchor="end" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Nantes</text>
+        <text x="1395.4" y="598.1" text-anchor="end" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">1598 Edict</text>
       
 
         <circle cx="1527.7" cy="527" r="4.5" fill="#6E6656"/>
@@ -104,8 +104,8 @@
       
 
         <circle cx="1498.4" cy="411.5" r="6.5" fill="#2C5B46"/>
-        <text x="1510.4" y="417.5" text-anchor="start" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Kent, England</text>
-        <text x="1510.4" y="434.5" text-anchor="start" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Isle of Thanet · Brasseuir</text>
+        <text x="1512.4" y="433.5" text-anchor="start" font-family="Liberation Serif" font-size="15.5" font-weight="700" fill="#1A211D" stroke="#EFE7D6" stroke-width="4.5" paint-order="stroke">Kent, England</text>
+        <text x="1512.4" y="450.5" text-anchor="start" font-family="Liberation Serif" font-size="13" font-style="italic" fill="#464035" stroke="#EFE7D6" stroke-width="4" paint-order="stroke">Isle of Thanet · Brasseuir</text>
       
 
         <circle cx="1606.4" cy="364.2" r="4.5" fill="#6E6656"/>

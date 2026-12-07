@@ -6,7 +6,7 @@
   "charset": "UTF-8",
   "sourceSoftware": "RootsMagic",
   "unpackedAt": "2026-11-28T18:58:52.537Z",
-  "updatedAt": "2026-12-06T20:13:58.000Z",
+  "updatedAt": "2026-12-06T21:36:08.188Z",
   "mediaDir": "./media",
   "stats": {
     "peopleCount": 549,
@@ -16,5 +16,5 @@
     "mediaCount": 583,
     "unresolvedMediaRefs": 0
   },
-  "mediaCount": 587
+  "mediaCount": 583
 }

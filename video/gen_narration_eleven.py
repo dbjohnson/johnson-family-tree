@@ -41,8 +41,9 @@ CHAPTER_PARTS = {
     ],
     'ch02_prologue': [
         ('ch02_prologue_p0.mp3', [
-            'Twenty-four years after that afternoon in Henderson, Tennessee, eighty-seven cited source collections, including federal censuses, land patents, pension ledgers, and family Bibles, have answered that question.',
-            "They trace the shared ancestry of Jay and Linda Johnson's family, carried forward by their sons Brent and Bryan and their children, across twelve ancestral generations and more than three hundred and fifty years, documenting one hundred and fifty-eight direct ancestors and five hundred and six relatives.",
+            'Twenty-four years after that afternoon in Henderson, Tennessee, one hundred and eight cited source collections and five hundred and eighty-three digitized records have answered that question, from federal censuses and land patents to wills, pension ledgers, and family Bibles.',
+            "They trace Jay and Linda Johnson's ancestry across eleven ancestral generations and more than three hundred and fifty years, carried forward by their sons Brent and Bryan and their seven grandchildren.",
+            'Together those records document one hundred and sixty-nine direct ancestors above Jay and Linda, and five hundred and forty-nine relatives across the family archive.',
         ]),
         ('ch02_prologue_p1.mp3', [
             'Nearly every branch of the tree eventually converges on four neighboring counties in West Tennessee: Decatur, Henderson, McNairy, and Chester.',
@@ -89,9 +90,11 @@ CHAPTER_PARTS = {
     ],
     'ch04_va_regulators': [
         ('ch04_va_regulators_p0.mp3', [
-            'At the same time, other ancestral branches took root across colonial Virginia, clearing small tobacco and mixed-crop farms along Southside creeks and in the Blue Ridge foothills.',
-            'In an economy where cured tobacco itself served as currency, family lore even remembered one ancestor crossing the Atlantic with her passage paid in tobacco.',
-            'Along Goose Creek in Bedford County, the Creasy and Dowdy families farmed adjoining tracts for three generations, while other Virginia branches worked small yeoman farms from Tidewater Caroline County to Southside Halifax and Pittsylvania before pushing south for fresh backcountry land.',
+            'At the same time, seven more ancestral branches took root across colonial Virginia, clearing small tobacco and mixed-crop farms along Southside creeks and in the Blue Ridge foothills.',
+            'In an economy where cured tobacco itself served as currency, family lore even remembered one ancestor, Mary Collins, crossing the Atlantic with her passage paid in tobacco.',
+            'Along Goose Creek in Bedford County, the Creasy and Dowdy families farmed adjoining tracts for three generations.',
+            "In Southside Brunswick and Dinwiddie Counties, Ambrose Jackson's 1745 will and the 1748 poll list document Ambrose Jackson and his son-in-law Samuel Harwell, nicknamed Little Sam.",
+            'Other Virginia branches worked yeoman farms from Tidewater Caroline County to Halifax and Pittsylvania before pushing south into North Carolina.',
         ]),
         ('ch04_va_regulators_p1.mp3', [
             'By 1746, the Brashears had traveled down the Great Wagon Road to Buffalo Creek in present-day Guilford County, North Carolina, joining the community that founded Buffalo Presbyterian Church in 1756.',
@@ -100,8 +103,10 @@ CHAPTER_PARTS = {
     ],
     'ch05_revolution': [
         ('ch05_revolution_p0.mp3', [
-            "When the American Revolution reached the South, primary pension rolls, military rosters, pay vouchers, and DAR lineage records document six direct ancestors who answered the call: Jesse Hodges, Anthony Rains, Edmond Hays, Samuel Sewell, and the husband-and-wife Patriot pair of Daniel McCollum and Mary Thrasher in Guilford County, North Carolina, where Mary furnished supplies to the American army after British troops destroyed her husband's will.",
-            "Remarkably, two direct ancestors from opposite sides of the family tree fought on the exact same battlefield: the Battle of Guilford Court House on March 15, 1781, the clash that crippled Lord Cornwallis's British army before Yorktown.",
+            'When the American Revolution reached the South, primary pension rolls, military rosters, pay vouchers, and DAR lineage records document seven direct ancestors who served.',
+            'They include Jesse Hodges, Anthony Rains, Edmond Hays, Samuel Sewell, Virginia patriot Samuel Harwell, and Guilford County Patriots Daniel McCollum and Mary Thrasher.',
+            "After British troops destroyed Daniel's will, Mary furnished supplies to the American army.",
+            "Two direct ancestors from opposite sides of the marriage fought on the same battlefield: the Battle of Guilford Court House on March 15, 1781, the clash that crippled Lord Cornwallis's British army before Yorktown.",
         ]),
         ('ch05_revolution_p1.mp3', [
             "In October 1780, twenty-six-year-old Jesse Hodges volunteered in Pittsylvania County, Virginia, marching south to join General Nathanael Greene's army.",
@@ -123,13 +128,18 @@ CHAPTER_PARTS = {
             'Local tradition recalls sixteen-year-old John Bailey walking alone from South Carolina in spring 1817 with a rifle and hunting knife, living a full year with the Chickasaw near Reagan before the treaty was signed.',
             'An older family tradition tells it by water, recalling that he floated down the Tennessee River on a raft and poled up the Beech River into Henderson County.',
             'Isaac and Samuel Brasher crossed the Tennessee River from Roane County, Jesse Hodges arrived via Wilson County, and local church tradition recalls widowed Mary Polly Dowdy Creasy leading her six children by covered wagon from Bedford County, Virginia, in the early 1830s to what was then Perry County, now Decatur County, where her family helped found Corinth Methodist Church.',
+            "On Linda's Goodwin line, Ambrose Harwell's descendants moved from Iredell County, North Carolina through Giles County to Saltillo in Hardin County, Tennessee.",
+            "There, the 1860 census broke open a long-standing brick wall, recording weaver Dosiann Smith and four-year-old Federic L. Smith under her father Federic Harwell's roof.",
+            "After Federic died before January 1871, Nancy Harwell's 1871 widow's dower and the 1873 heirs' deed confirmed that link.",
         ]),
     ],
     'ch07_slavery': [
         ('ch07_slavery_p0.mp3', [
             'Both federal records and family biographies preserve the history of slavery in this lineage.',
-            "On the maternal McCollum line, the 1800 Wake County, North Carolina census lists twelve enslaved people in Isaac McCollum's household before he moved west to Tennessee.",
-            'On the paternal Brashear line, Isaac Brashear appears as a slaveholder in early Roane County court records, and his son Samuel Brasher appears on two Federal Slave Schedules in Decatur County, with five enslaved people in 1850 and eight in 1860, tracing the aging of the same parents and children across a decade.',
+            "Across four generations on Linda's Jackson and Harwell line, wills and tax rolls document slaveholding from Ambrose Jackson's 1745 Brunswick County will through Samuel Harwell in Virginia, Ambrose Harwell in Iredell County, North Carolina, and Samuel Harwell in Giles County, Tennessee.",
+            "In Iredell County, clerks recorded Ambrose Harwell's 1802 will directly above his brother Lemuel's 1805 will, which freed an elderly enslaved woman named Moll so she would be a slave to no person.",
+            "On Linda's McCollum line, the 1800 Wake County, North Carolina census lists twelve enslaved people in Isaac McCollum's household before he moved west to Tennessee.",
+            "On Jay's Brashear line, Isaac Brashear appears as a slaveholder in early Roane County court records, and his son Samuel Brasher appears on two Federal Slave Schedules in Decatur County, with five enslaved people in 1850 and eight in 1860, tracing the aging of the same parents and children across a decade.",
             'Alongside those census counts, the Brasher family biography preserves a vivid story about Samuel and a favored enslaved man named Uncle Bill.',
             'According to that account, Samuel freed Uncle Bill, purchased the wife of his choice so they could be together, gave him a dollar for a marriage license, and insisted the couple legally marry, an event remembered locally as the first Black marriage in West Tennessee.',
             'When the Civil War broke out, Samuel deeded land in neighboring Hardin County to his enslaved families, telling them they were free to settle and farm there or go their own way.',
@@ -147,15 +157,17 @@ CHAPTER_PARTS = {
         ('ch08_civil_war_p0.mp3', [
             "When Tennessee voted on secession in June 1861, West Tennessee as a whole swung sharply Confederate, yet the family's core counties stood out as a Unionist island.",
             'Decatur County voted sixty-four percent against secession, and Henderson County voted nearly fifty-six percent against.',
-            'Third great-grandfather Wiley Evans enlisted for the Union in Company C of the Seventh Tennessee Volunteer Cavalry, was first captured after the Battle of Lexington and paroled to Camp Chase, Ohio, and returned to his regiment in time for the spring of 1864.',
+            "Jay's second great-grandfather Wiley Evans enlisted for the Union in Company C of the Seventh Tennessee Volunteer Cavalry, was first captured after the Battle of Lexington and paroled to Camp Chase, Ohio, and returned to his regiment in time for the spring of 1864.",
             "On March 24, 1864, during Nathan Bedford Forrest's West Tennessee raid, Confederate cavalry bluffed the Union garrison at Union City into surrendering using a fake cannon made from a log mounted on wagon wheels.",
             'Sent south as a Southern Unionist prisoner stripped of coats, shoes, and pay, Wiley Evans reached Andersonville, Georgia on April 21, 1864, died of pneumonia twelve days later on May 3, and rests in Grave 848.',
             'Back home in Henderson County, his widow Sarah Johnson, whose brother Charles James Johnson served beside him, buried two young children that September and raised their surviving family.',
         ]),
         ('ch08_civil_war_p1.mp3', [
             "Yet the war literally divided the family's own ancestral lines.",
-            "On the Union side, maternal third great-grandfather Thomas R. Holley of Henderson County enlisted in Company C of the Sixth Tennessee Cavalry and died in service in 1864, while Decatur County's Stephen Creasy named his daughters Allice Grant and Margarett Sherman in tribute to Union generals.",
-            'Across the same divide, three brothers on the maternal Moss line served in the war, with Joseph Moss dying at the Confederate rail hub of Corinth, Mississippi, just eighteen days before the Battle of Shiloh.',
+            "On the Union side, Linda's second great-grandfather Thomas R. Holley of Henderson County enlisted in Company C of the Sixth Tennessee Cavalry and died in service in 1864.",
+            'In Decatur County, Stephen Creasy named his daughters Alice Grant in February 1865 and Margaret Sherman in September 1867 after the two top Union generals.',
+            'Across the same divide, three brothers on the maternal Moss line served in the war, with Joseph Moss dying at the Confederate rail hub of Corinth, Mississippi, eighteen days before the Battle of Shiloh.',
+            "And on a single page of Chester County's June 1890 Special Schedule, census clerks listed Union widow Sophia Holley five lines below the crossed-out Confederate widow entry for Linda's other second great-grandmother, Mary J. Bishop, wife of William Marshall Bishop of the Twenty-First Tennessee Cavalry.",
             "Families at home farmed beside major battlefields: Shiloh to the south, and Parker's Cross Roads right inside Henderson County.",
             "Union commissioners levied the 1862 Federal Direct Tax on Decatur County farms like Judge Samuel Brasher's five hundred and fifty-five acres, while Confederate partisans, Unionist bands, and deserters from both armies raided farms across this contested borderland for supplies and retaliation until the war's end.",
         ]),
@@ -172,7 +184,7 @@ CHAPTER_PARTS = {
     'ch09b_political_names': [
         ('ch09b_political_names_p0.mp3', [
             "Even children's given names preserve more than a century of shifting political loyalties across both sides of the tree.",
-            'From the early republic through the antebellum decades, families named sons after Washington, Jefferson, and the Marquis de Lafayette; after the Civil War, Unionist households honored Generals Grant and Sherman.',
+            "From Washington, Jefferson, and Lafayette to Decatur County's Byrd Fillmore Creasy in December 1856, postwar sisters Alice Grant and Margaret Sherman, and Chester County's Warren G. Goodwin born eighteen days after Harding won the November 1920 election, family names trace the shift from Whig to Unionist and Republican politics.",
             "And between 1848 and 1856, two separate branches named boys after President Martin Van Buren, including Grandma Maye's own granddaddy, Martin Van Buren Young.",
         ]),
     ],
@@ -191,7 +203,7 @@ CHAPTER_PARTS = {
     ],
     'ch10b_wwi_creasy': [
         ('ch10b_wwi_creasy_p0.mp3', [
-            'A generation later, during World War One, all four great-grandfathers, Floyd Johnson, Clint Evans, Robert Taylor Goodwin, and Hugh Calvin Young, registered for the draft.',
+            "A generation later, during World War One, all four of Jay and Linda's grandfathers, Floyd Johnson, Clint Evans, Robert Taylor Goodwin, and Hugh Calvin Young, registered for the draft.",
             'Near Finger in McNairy County, Hugh Calvin Young farmed the land as a quiet, down-to-earth father, while across in Decatur County, Albert Thomas Creasy and Maggie Austin raised the large family whose memory Mamaw Lucille shared on tape in June 2002.',
         ]),
     ],
@@ -210,7 +222,7 @@ CHAPTER_PARTS = {
             'Later that same year they settled in Columbus, Ohio, where Linda followed her sister Paulette, the first in her family to attend college, by studying at Ohio State University.',
             'Even from Ohio, visits back to West Tennessee kept the generations closely tied, like December 1979, when Brent and Bryan gathered with cousins around their great-grandmother Zada Goodwin, who had been born back in 1895.',
             'In time, Brent and his wife Tori raised Casey, Sarah, Maia, and Jay in Columbus, while Bryan and his wife Susan made their home in Chelsea, Michigan, raising Clara, Lucy, and Jane.',
-            "Today, across Jay and Linda's children and seven grandchildren, a story spanning twelve ancestral generations from seventeenth-century France, Britain, Maryland, and Virginia continues forward.",
+            "Today, across Jay and Linda's children and seven grandchildren, a story spanning eleven ancestral generations from seventeenth-century France, Britain, Maryland, and Virginia continues forward.",
         ]),
     ],
 }
@@ -224,7 +236,11 @@ def apply_tts_pronunciations(text: str) -> str:
     text = re.sub(r"\bmamaw\b", "ma'am-aw", text)
     text = re.sub(r"\bCabo\b", "Kaybo", text)
     text = re.sub(r"\bLouis XIII\b", "Louis the Thirteenth", text)
-    text = re.sub(r"\bAllice\b", "Alice", text)
+    text = re.sub(r"\bFederic\b", "Frederick", text)
+    text = re.sub(r"\bDosiann\b", "Doh-shuh-ann", text)
+    text = re.sub(r"\bIredell\b", "Eye-ur-dell", text)
+    text = re.sub(r"\bDinwiddie\b", "Din-wid-ee", text)
+    text = re.sub(r"\bSaltillo\b", "Sal-till-oh", text)
     return text
 
 

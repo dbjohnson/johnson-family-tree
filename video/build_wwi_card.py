@@ -100,7 +100,7 @@ def build_wwi_draft_cards():
     ctx.select_font_face("Liberation Serif", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
     ctx.set_font_size(46)
     ctx.set_source_rgb(*hex_rgb("#FAF6EE"))
-    draw_centered_text(ctx, "All Four Great-Grandfathers Register for the Draft", W / 2, 152)
+    draw_centered_text(ctx, "World War I Draft Cards Across All Four Branches", W / 2, 152)
 
     ctx.set_source_rgba(*hex_rgb("#C9B382"), 0.36)
     ctx.set_line_width(1.3)

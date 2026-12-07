@@ -349,8 +349,8 @@
     "wwi_draft_cards": {
       "id": "wwi_draft_cards",
       "tag": "WORLD WAR I · 1917 TO 1918 SELECTIVE SERVICE",
-      "title": "All Four Great-Grandfathers' WWI Draft Registration Cards",
-      "caption": "Hand-signed 1917 and 1918 Selective Service registration cards for Floyd Johnson (Decatur County), Clint Columbus Evans (Decatur County), Robert Taylor Goodwin (Chester County), and Hugh Calvin Young (McNairy County).",
+      "title": "World War I Draft Registration Cards Across All Four Branches",
+      "caption": "Hand-signed 1917 and 1918 Selective Service registration cards for Jay's and Linda's four grandfathers: Floyd Johnson (Decatur County), Clint Columbus Evans (Decatur County), Robert Taylor Goodwin (Chester County), and Hugh Calvin Young (McNairy County).",
       "subjectPersonIds": [
         "I6",
         "I8",
@@ -371,9 +371,100 @@
         {
           "file": "./media/history-docs/wwi_draft_cards.jpg",
           "mediaId": "M354",
-          "label": "1917 to 1918 WWI Draft Registration Cards (All Four Grandparent Lines)",
+          "label": "1917 to 1918 WWI Draft Registration Cards (All Four Branches)",
           "alt": "Four World War I Selective Service draft registration cards for Floyd Johnson, Clint Columbus Evans, Robert Taylor Goodwin, and Hugh Calvin Young",
           "layout": "wide"
+        }
+      ]
+    },
+    "harwell_colonial_records": {
+      "id": "harwell_colonial_records",
+      "tag": "PRIMARY SOURCES · 1745 VIRGINIA & 1802 NORTH CAROLINA WILLS",
+      "title": "Ambrose Jackson Sr. (Brunswick Co., 1745) and Ambrose Harwell (Iredell Co., 1802)",
+      "caption": "Brunswick County, Virginia Will Book 2, p. 109 (signed June 14, 1745) naming daughter Anne Harwell alongside Iredell County, North Carolina Will Book I, pp. 112 to 113 (signed June 19, 1802), where her son Ambrose Harwell's will sits directly above brother Lemuel Harwell's 1805 will.",
+      "subjectPersonIds": [
+        "I561",
+        "I560",
+        "I557"
+      ],
+      "requiredAnyIds": [
+        "I561",
+        "I557",
+        "M359",
+        "M358"
+      ],
+      "multiLayout": "pair",
+      "items": [
+        {
+          "file": "./media/sh_ambrose_jackson_1745_will_p1_brunswick_va.jpg",
+          "mediaId": "M359",
+          "label": "1745 Will of Ambrose Jackson Sr., Brunswick County, Virginia (Will Book 2, p. 109)",
+          "alt": "Manuscript page from Brunswick County, Virginia Will Book 2 recording the June 14, 1745 will of Ambrose Jackson naming daughter Anne Harwell"
+        },
+        {
+          "file": "./media/sh_ambrose_harwell_1802_will_iredell_nc.jpg",
+          "mediaId": "M358",
+          "label": "1802 Will of Ambrose Harwell, Iredell County, North Carolina (Will Book I, pp. 112 to 113)",
+          "alt": "Manuscript spread from Iredell County, North Carolina Will Book I showing the June 19, 1802 will of Ambrose Harwell recorded above brother Lemuel Harwell's will"
+        }
+      ]
+    },
+    "harwell_smith_1860": {
+      "id": "harwell_smith_1860",
+      "tag": "PRIMARY SOURCE · 1860 U.S. FEDERAL CENSUS",
+      "title": "Hardin County, Tennessee · Federic Harwell, Dosiann Smith, and Federic L. Smith",
+      "caption": "Civil District 13 (Saltillo), Hardin County, Tennessee enumeration of September 29, 1860 (p. 216, Dwelling 1475), recording Federic and Nancy Harwell with weaver Dosiann Smith (age 33) and her children including Federic L. Smith (age 4) and Martha C. Smith (age 2).",
+      "subjectPersonIds": [
+        "I553",
+        "I551",
+        "I65"
+      ],
+      "requiredAnyIds": [
+        "I553",
+        "I551",
+        "I65",
+        "M355"
+      ],
+      "items": [
+        {
+          "file": "./media/sh_federic_l_smith_1860_census_hardin_tn.jpg",
+          "mediaId": "M355",
+          "label": "1860 U.S. Census, 13th Civil District (Saltillo), Hardin County, Tennessee",
+          "alt": "1860 U.S. Federal Census for Hardin County, Tennessee listing Federic Harwell, Nancy Harwell, Dosiann Smith, and four-year-old Federic L. Smith",
+          "layout": "medium"
+        }
+      ]
+    },
+    "holley_bishop_1890": {
+      "id": "holley_bishop_1890",
+      "tag": "PRIMARY SOURCES · 1866 PENSION INDEX & 1890 SPECIAL SCHEDULE",
+      "title": "A House Divided on One Page · Thomas R. Holley (USA) and William M. Bishop (CSA)",
+      "caption": "On the June 1890 Chester County Special Schedule, Line 8 records Union widow Sophia Holley five lines below Line 3's crossed-out Confederate widow entry for Mary J. Bishop (21st Tennessee Cavalry, CSA). Beside it is Sophia's October 4, 1866 federal widow's pension index card (Co. C, 6th Tennessee Cavalry, Cert. #145088).",
+      "subjectPersonIds": [
+        "I485",
+        "I486",
+        "I122",
+        "I123"
+      ],
+      "requiredAnyIds": [
+        "I485",
+        "I122",
+        "M295",
+        "M296"
+      ],
+      "multiLayout": "pair",
+      "items": [
+        {
+          "file": "./media/sh_sophia_holley_1890_union_vet_widow.jpg",
+          "mediaId": "M296",
+          "label": "June 1890 Special Schedule, Civil District 1, Chester County, Tennessee",
+          "alt": "June 1890 U.S. Special Schedule for Chester County, Tennessee showing crossed-out Confederate widow Mary J. Bishop on line 3 and Union widow Sophia Holley on line 8"
+        },
+        {
+          "file": "./media/sh_thomas_r_holley_1866_cw_pension_index.jpg",
+          "mediaId": "M295",
+          "label": "1866 Federal Widow's Pension Index Card (Thomas R. and Sophia Holley)",
+          "alt": "October 4, 1866 Civil War Pension Index Card for Thomas R. Holley, Company C, 6th Tennessee Cavalry, widow Sophia Holley, Certificate 145088"
         }
       ]
     }
@@ -387,7 +478,14 @@
       ]
     },
     {
-      "pattern": "anthony rains and edmond hays|american revolution",
+      "pattern": "colonial virginia",
+      "flags": "i",
+      "plateIds": [
+        "harwell_colonial_records"
+      ]
+    },
+    {
+      "pattern": "anthony rains and edmond hays",
       "flags": "i",
       "plateIds": [
         "rev_pension_1831",
@@ -402,18 +500,11 @@
       ]
     },
     {
-      "pattern": "chickasaw cession",
+      "pattern": "^the chickasaw cession",
       "flags": "i",
       "plateIds": [
-        "wilson_tax_1807"
-      ]
-    },
-    {
-      "pattern": "westward migration",
-      "flags": "i",
-      "plateIds": [
-        "roane_brashear_graves",
-        "wilson_tax_1807"
+        "wilson_tax_1807",
+        "harwell_smith_1860"
       ]
     },
     {
@@ -431,14 +522,6 @@
       ]
     },
     {
-      "pattern": "\\bslavery:",
-      "flags": "i",
-      "plateIds": [
-        "slavery_schedules",
-        "pittsylvania_1782"
-      ]
-    },
-    {
       "pattern": "union service and andersonville",
       "flags": "i",
       "plateIds": [
@@ -448,19 +531,16 @@
       ]
     },
     {
-      "pattern": "home front.*direct taxes",
+      "pattern": "confederate service on the maternal lines",
       "flags": "i",
       "plateIds": [
-        "direct_tax_1862"
+        "holley_bishop_1890"
       ]
     },
     {
-      "pattern": "the american civil war",
+      "pattern": "home front.*direct taxes",
       "flags": "i",
       "plateIds": [
-        "wiley_portrait_headstone",
-        "wiley_pow_record",
-        "andersonville_register",
         "direct_tax_1862"
       ]
     },

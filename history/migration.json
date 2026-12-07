@@ -86,8 +86,8 @@
     },
     "halifax": {
       "id": "halifax",
-      "name": "Southside Virginia (Halifax, Pittsylvania & Lunenburg Cos.)",
-      "shortLabel": "Halifax/Pittsylvania, VA",
+      "name": "Southside Virginia (Halifax, Pittsylvania, Lunenburg, Brunswick & Dinwiddie Cos.)",
+      "shortLabel": "Southside VA",
       "lon": -79.15,
       "lat": 36.78,
       "region": "va",
@@ -114,8 +114,8 @@
     },
     "guilford": {
       "id": "guilford",
-      "name": "Guilford, Randolph, Rockingham & Wake Counties, North Carolina",
-      "shortLabel": "Guilford & Randolph, NC",
+      "name": "Piedmont North Carolina (Guilford, Randolph, Rockingham, Iredell & Wake Cos.)",
+      "shortLabel": "Piedmont NC",
       "lon": -79.8,
       "lat": 35.92,
       "region": "nc-sc",
@@ -426,8 +426,9 @@
         "maryland",
         "calvert",
         "anne arundel",
-        "prince george"
-      ]
+        "prince george's"
+      ],
+      "excludePattern": "virginia"
     },
     {
       "region": "va",
@@ -485,12 +486,13 @@
       "keywords": [
         "calvert",
         "anne arundel",
-        "prince george",
+        "prince george's",
         "talbot",
         "queen anne",
         "st. mary",
         "brashear"
-      ]
+      ],
+      "excludePattern": "virginia"
     },
     {
       "hubId": "calvert",
@@ -529,8 +531,12 @@
       "keywords": [
         "halifax",
         "pittsylvania",
-        "lunenburg"
-      ]
+        "lunenburg",
+        "brunswick county, virginia",
+        "dinwiddie",
+        "prince george county, virginia"
+      ],
+      "excludePattern": "north carolina"
     },
     {
       "hubId": "guilford",
@@ -539,6 +545,8 @@
         "guilford",
         "randolph",
         "rockingham",
+        "iredell",
+        "orange county, north carolina",
         "wake",
         "buffalo creek",
         "greensboro",

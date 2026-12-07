@@ -640,12 +640,12 @@ def main():
     static_card_clip(CARDS / "nc_regulators_card.png", CLIPS / "b04_3.mp4", b[2])
     c04_dur = join_video_xfade([CLIPS / f"b04_{i}.mp4" for i in range(1, 4)], b, CLIPS / "ch04.mp4")
 
-    # --- Ch 05: American Revolution (highlights Jesse Hodges & Anthony Rains on "Remarkably, two direct ancestors...") ---
+    # --- Ch 05: American Revolution (highlights Jesse Hodges & Anthony Rains on "Two direct ancestors...") ---
     d = meta["ch05_revolution"]["duration"] + SEG_PAD
     c05_pension = cap_start("ch05_revolution", "More than fifty years later")
     c05_widow = cap_chunk_start("ch05_revolution", "and Anthony's widow")
     b = beats_from_cuts(d, [
-        PAD_IN + cap_start("ch05_revolution", "Remarkably, two direct ancestors"),
+        PAD_IN + cap_start("ch05_revolution", "Two direct ancestors"),
         PAD_IN + cap_start("ch05_revolution", "In October 1780"),
         PAD_IN + c05_pension,
         PAD_IN + c05_widow,
@@ -660,7 +660,7 @@ def main():
         b, CLIPS / "ch05.mp4",
     )
 
-    # --- Ch 06: Roane County, War of 1812 & Chickasaw Cession (ch06_frontier_1818) ---
+    # --- Ch 06: Roane County, War of 1812, Chickasaw Cession & Harwell/Smith Breakthrough (ch06_frontier_1818) ---
     d = meta["ch06_frontier_1818"]["duration"] + SEG_PAD
     b = beats_from_cuts(d, [
         PAD_IN + cap_start("ch06_frontier_1818", "His hand-carved headstone"),
@@ -668,6 +668,7 @@ def main():
         PAD_IN + cap_start("ch06_frontier_1818", "Then, on October 19, 1818"),
         PAD_IN + cap_start("ch06_frontier_1818", "Local tradition recalls"),
         PAD_IN + cap_chunk_start("ch06_frontier_1818", "Jesse Hodges arrived"),
+        PAD_IN + cap_start("ch06_frontier_1818", "On Linda's Goodwin line"),
     ])
     cairo_motion_clip(CARDS / "roane_cemetery.png", CLIPS / "b06_1.mp4", b[0], "pan_right")
     cairo_motion_clip(CARDS / "roane_headstone.png", CLIPS / "b06_2.mp4", b[1], "zoom_in")
@@ -683,7 +684,8 @@ def main():
         keep_audio=False, full_bleed=True,
     )
     static_card_clip(CARDS / "wilson_tax_1807.png", CLIPS / "b06_6.mp4", b[5])
-    c06_dur = join_video_xfade([CLIPS / f"b06_{i}.mp4" for i in range(1, 7)], b, CLIPS / "ch06.mp4")
+    static_card_clip(CARDS / "harwell_smith_1860_card.png", CLIPS / "b06_7.mp4", b[6])
+    c06_dur = join_video_xfade([CLIPS / f"b06_{i}.mp4" for i in range(1, 8)], b, CLIPS / "ch06.mp4")
 
     # --- Ch 06B: Grandmother Clip 2, Lucille on North Carolina Covered Wagon Days (0.65s lead-in + 0.85s tail) ---
     c06b_dur = 16.10
@@ -697,29 +699,33 @@ def main():
         keep_audio=True, line_key="evans", fade_in=0.18, lead_in_hold=0.65, tail_hold=0.85,
     )
 
-    # --- Ch 07: Slavery Primary Records vs. Regional Context (dynamic cap_start sync) ---
+    # --- Ch 07: Slavery Primary Records (Jackson/Harwell wills -> Brasher schedules -> Pittsylvania 1782 -> 1860 context) ---
     d = meta["ch07_slavery"]["duration"] + SEG_PAD
     b = beats_from_cuts(d, [
+        PAD_IN + cap_start("ch07_slavery", "On Linda's McCollum line"),
         PAD_IN + cap_start("ch07_slavery", "Other direct ancestors"),
         PAD_IN + cap_start("ch07_slavery", "In 1860, unlike"),
     ])
-    static_card_clip(CARDS / "slavery_schedules.png", CLIPS / "b07_1.mp4", b[0])
-    static_card_clip(CARDS / "pittsylvania_1782.png", CLIPS / "b07_2.mp4", b[1])
-    static_card_clip(CARDS / "regional_slavery_1860_card.png", CLIPS / "b07_3.mp4", b[2])
-    c07_dur = join_video_xfade([CLIPS / f"b07_{i}.mp4" for i in range(1, 4)], b, CLIPS / "ch07.mp4")
+    static_card_clip(CARDS / "harwell_wills_card.png", CLIPS / "b07_0.mp4", b[0])
+    static_card_clip(CARDS / "slavery_schedules.png", CLIPS / "b07_1.mp4", b[1])
+    static_card_clip(CARDS / "pittsylvania_1782.png", CLIPS / "b07_2.mp4", b[2])
+    static_card_clip(CARDS / "regional_slavery_1860_card.png", CLIPS / "b07_3.mp4", b[3])
+    c07_dur = join_video_xfade([CLIPS / f"b07_{i}.mp4" for i in range(0, 4)], b, CLIPS / "ch07.mp4")
 
-    # --- Ch 08: Civil War (dynamic cap_start & chunk sync) ---
+    # --- Ch 08: Civil War (dynamic cap_start & chunk sync, including 1890 Holley/Bishop schedule spread) ---
     d = meta["ch08_civil_war"]["duration"] + SEG_PAD
-    c08_wiley = cap_start("ch08_civil_war", "Third great-grandfather Wiley Evans")
+    c08_wiley = cap_start("ch08_civil_war", "Jay's second great-grandfather Wiley Evans")
     c08_sent_south = cap_start("ch08_civil_war", "Sent south as a Southern Unionist")
     c08_register = cap_chunk_start("ch08_civil_war", "died of pneumonia")
     c08_divided = cap_start("ch08_civil_war", "Yet the war literally divided")
+    c08_holley_bishop = cap_start("ch08_civil_war", "And on a single page")
     c08_tax = cap_start("ch08_civil_war", "Union commissioners levied")
     b = beats_from_cuts(d, [
         PAD_IN + c08_wiley,
         PAD_IN + c08_sent_south,
         PAD_IN + c08_register,
         PAD_IN + c08_divided,
+        PAD_IN + c08_holley_bishop,
         PAD_IN + c08_tax,
     ])
     static_card_clip(CARDS / "secession_homefront_card.png", CLIPS / "b08_1.mp4", b[0])
@@ -727,8 +733,9 @@ def main():
     trim_map_clip(MAPS / "map_04_civil_war.mp4", CLIPS / "b08_3.mp4", b[2])
     static_card_clip(CARDS / "andersonville_register.png", CLIPS / "b08_4.mp4", b[3])
     static_card_clip(CARDS / "divided_lines_card.png", CLIPS / "b08_5.mp4", b[4])
-    static_card_clip(CARDS / "direct_tax_1862.png", CLIPS / "b08_6.mp4", b[5])
-    c08_dur = join_video_xfade([CLIPS / f"b08_{i}.mp4" for i in range(1, 7)], b, CLIPS / "ch08.mp4")
+    static_card_clip(CARDS / "holley_bishop_1890_card.png", CLIPS / "b08_6.mp4", b[5])
+    static_card_clip(CARDS / "direct_tax_1862.png", CLIPS / "b08_7.mp4", b[6])
+    c08_dur = join_video_xfade([CLIPS / f"b08_{i}.mp4" for i in range(1, 8)], b, CLIPS / "ch08.mp4")
 
     # --- Ch 09: Civic Leadership & Six Faiths (community & faith grouped cleanly before naming!) ---
     d = meta["ch09_civic_faith"]["duration"] + SEG_PAD
@@ -871,7 +878,7 @@ def main():
     c12_granny = cap_start("ch12_modern", "Even from Ohio")
     c12_kids = cap_start("ch12_modern", "In time, Brent")
     c12_today = cap_start("ch12_modern", "Today, across Jay")
-    c12_mid_today = cap_chunk_start("ch12_modern", "twelve ancestral generations")
+    c12_mid_today = cap_chunk_start("ch12_modern", "eleven ancestral generations")
     b = beats_from_cuts(d, [
         PAD_IN + c12_move,
         PAD_IN + c12_mid_move,

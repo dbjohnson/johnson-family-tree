@@ -1343,6 +1343,34 @@
       "kind": "location",
       "subtitle": "Grand Division of Tennessee",
       "summary": "The region between the Tennessee and Mississippi Rivers acquired from the Chickasaw Nation in the 1818 Treaty of Tuscaloosa."
+    },
+    "Brunswick_County,_Virginia": {
+      "slug": "Brunswick_County,_Virginia",
+      "title": "Brunswick County, Virginia",
+      "kind": "location",
+      "subtitle": "Southside Virginia · Formed 1720",
+      "summary": "Southside Virginia county along the Meherrin River where Ambrose Jackson Sr. (1745 will), Samuel \"Little Sam\" Harwell, and Ambrose Harwell farmed during the 1700s."
+    },
+    "Dinwiddie_County,_Virginia": {
+      "slug": "Dinwiddie_County,_Virginia",
+      "title": "Dinwiddie County, Virginia",
+      "kind": "location",
+      "subtitle": "Southside Virginia · Formed 1752",
+      "summary": "Southside Virginia county carved from Prince George County in 1752, linked to the Harwell family alongside neighboring Brunswick County."
+    },
+    "Iredell_County,_North_Carolina": {
+      "slug": "Iredell_County,_North_Carolina",
+      "title": "Iredell County, North Carolina",
+      "kind": "location",
+      "subtitle": "Western Piedmont · Formed 1788",
+      "summary": "North Carolina Piedmont county carved from Rowan County in 1788, where Ambrose and Margaret Harwell settled after leaving Brunswick County, Virginia."
+    },
+    "Millard_Fillmore": {
+      "slug": "Millard_Fillmore",
+      "title": "Millard Fillmore",
+      "kind": "figure",
+      "subtitle": "13th U.S. President (1850 to 1853)",
+      "summary": "Whig president who succeeded Zachary Taylor in 1850 and ran again in 1856 as the American Party nominee, carrying Tennessee's Whig strongholds including Decatur County."
     }
   },
   "autoLinkRules": [
@@ -2281,6 +2309,22 @@
     {
       "pattern": "\\bWest Tennessee\\b",
       "slug": "West_Tennessee"
+    },
+    {
+      "pattern": "\\bBrunswick County, Virginia\\b",
+      "slug": "Brunswick_County,_Virginia"
+    },
+    {
+      "pattern": "\\bDinwiddie County, Virginia\\b",
+      "slug": "Dinwiddie_County,_Virginia"
+    },
+    {
+      "pattern": "\\bIredell County, North Carolina\\b",
+      "slug": "Iredell_County,_North_Carolina"
+    },
+    {
+      "pattern": "\\bMillard Fillmore\\b",
+      "slug": "Millard_Fillmore"
     }
   ]
 }
