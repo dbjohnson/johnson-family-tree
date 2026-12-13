@@ -185,7 +185,7 @@ def build_harwell_smith_1860_card():
     ctx.set_font_size(31)
     ctx.set_source_rgb(*hex_rgb("#FAF6EE"))
     ctx.move_to(rx + 36, ry + 132)
-    ctx.show_text("Dwelling 1475: Federic Harwell & Dosiann Smith")
+    ctx.show_text("Frederick Harwell and his grandson Frederick Smith")
 
     ctx.set_source_rgba(*hex_rgb("#C9B382"), 0.30)
     ctx.set_line_width(1.2)
@@ -205,15 +205,15 @@ def build_harwell_smith_1860_card():
         (
             "What Dwelling 1475 Proved on September 29, 1860",
             [
-                "Living under Federic and Nancy Harwell's roof was daughter Theadocia",
-                "Ann \"Dosiann\" Smith (age 33, weaver) with Federic L. Smith (age 4)",
+                "Living under Frederick and Nancy Harwell's roof was daughter Theadocia",
+                "Ann \"Dosiann\" Smith (age 33, weaver) with Frederick L. Smith (age 4)",
                 "and Martha C. Smith (age 2), matching the \"FEDRICK L.\" headstone.",
             ],
         ),
         (
             "Probate & Deed Confirmation (1871 to 1880)",
             [
-                "After Federic died before January 1871, Hardin County set aside",
+                "After Frederick died before January 1871, Hardin County set aside",
                 "Nancy Harwell's 69-acre widow's dower (Feb. 6, 1871); Docia signed",
                 "the April 8, 1873 heirs' deed alone, and Nancy lived with Martha in 1880.",
             ],
@@ -354,7 +354,7 @@ def build_holley_bishop_1890_card():
     ctx.select_font_face("Noto Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
     ctx.set_font_size(16.5)
     ctx.set_source_rgb(*hex_rgb("#E2DCD0"))
-    draw_centered_text(ctx, "Line 3 (crossed out): Mary J. Bishop (CSA)  ·  Line 8: Sophia Holley (USA)", cx_l, ly + 664)
+    draw_centered_text(ctx, "Line 3, Mary Bishop, crossed out. Line 8, Sophia Holley, 7th Cavalry.", cx_l, ly + 664)
 
     # Right top panel: M295 (landscape 1866 pension card)
     rx, ry, rw = 888, 196, 936
@@ -379,7 +379,7 @@ def build_holley_bishop_1890_card():
     ctx.select_font_face("Noto Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
     ctx.set_font_size(16.5)
     ctx.set_source_rgb(*hex_rgb("#E2DCD0"))
-    draw_centered_text(ctx, "Thomas R. Holley (Co. C, 6th TN Cavalry, USA) · Widow Sophia Holley · Cert. #145088", rx + rw / 2, ry + 382)
+    draw_centered_text(ctx, "Pension index, Thomas Holley, Co. C, 6th TN Cavalry. Widow Sophia Holley.", rx + rw / 2, ry + 382)
 
     # Right bottom panel: synthesis of the two lines on one page
     by = ry + top_h + 24
@@ -395,7 +395,7 @@ def build_holley_bishop_1890_card():
     ctx.set_font_size(26)
     ctx.set_source_rgb(*hex_rgb("#F2E4C6"))
     ctx.move_to(rx + 34, by + 48)
-    ctx.show_text("Both Halves of Linda's Civil War Ancestry on One Sheet")
+    ctx.show_text("Two widows in Chester County")
 
     ctx.select_font_face("Noto Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
     ctx.set_font_size(18.5)

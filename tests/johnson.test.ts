@@ -1,3 +1,4 @@
+import { auditHistoryLinks } from '../../family-tree-app/src/lib/historyLinkAudit.ts';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -164,4 +165,10 @@ test('Johnson migration config and Wikipedia catalog load cleanly from history/*
     linkWikipediaTopicsInMarkdown('Fought at the Battle of Shiloh in West Tennessee.'),
     /wikipedia\.org\/wiki\/Battle_of_Shiloh/,
   );
+});
+
+test('history links resolve and full names link to people in the tree', () => {
+  const report = auditHistoryLinks(data, content);
+  assert.deepEqual(report.errors, []);
+  assert.deepEqual(report.unlinkedPersonNames, []);
 });

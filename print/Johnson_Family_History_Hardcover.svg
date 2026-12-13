@@ -30,14 +30,14 @@
 
     <line x1="417.5" y1="523" x2="577.5" y2="523" stroke="#C9B382" stroke-opacity="0.38" stroke-width="1.2"/>
 
-    <text x="497.5" y="583" text-anchor="middle" font-family="Noto Serif" font-size="19.5" fill="#DDD3BE">Twelve ancestral generations traced from seventeenth-century</text>
+    <text x="497.5" y="583" text-anchor="middle" font-family="Noto Serif" font-size="19.5" fill="#DDD3BE">Eleven generations before Jay and Linda, from seventeenth-century</text>
     <text x="497.5" y="617" text-anchor="middle" font-family="Noto Serif" font-size="19.5" fill="#DDD3BE">France and the British Isles across Chesapeake Maryland,</text>
     <text x="497.5" y="651" text-anchor="middle" font-family="Noto Serif" font-size="19.5" fill="#DDD3BE">colonial Virginia, and Piedmont North Carolina into Decatur,</text>
     <text x="497.5" y="685" text-anchor="middle" font-family="Noto Serif" font-size="19.5" fill="#DDD3BE">Henderson, Chester, and McNairy Counties, Tennessee.</text>
 
     <line x1="377.5" y1="751" x2="617.5" y2="751" stroke="#C9B382" stroke-opacity="0.32" stroke-width="1.2"/>
 
-    <text x="497.5" y="803" text-anchor="middle" font-family="Noto Sans" font-size="14.5" font-weight="500" letter-spacing="2.8" fill="#C9B382">160 DIRECT ANCESTORS  ·  508 RELATIVES  ·  352 RECORDS</text>
+    <text x="497.5" y="803" text-anchor="middle" font-family="Noto Sans" font-size="14.5" font-weight="500" letter-spacing="2.8" fill="#C9B382">169 ANCESTORS ABOVE JAY AND LINDA  ·  2026 EDITION</text>
 
     <text x="497.5" y="998" text-anchor="middle" font-family="Noto Serif" font-size="19" font-style="italic" fill="#DFD5C0">For Jay &amp; Linda Johnson and their family</text>
     <text x="497.5" y="1038" text-anchor="middle" font-family="Noto Sans" font-size="14" font-weight="500" letter-spacing="4.5" fill="#A69F90">1620  ·  2026</text>
@@ -49,7 +49,7 @@
     <line x1="957.5" y1="1101" x2="977.5" y2="1101" stroke="#C9B382" stroke-opacity="0.62" stroke-width="1.5"/>
     <text x="967.5" y="630" dy="0.35em" text-anchor="middle"
           transform="rotate(90 967.5 630)"
-          font-family="Noto Serif" font-size="15.5" font-weight="500" letter-spacing="4.2" fill="#FAF6EE">THE JOHNSON FAMILY HISTORY   ·   1620–2026</text>
+          font-family="Noto Serif" font-size="15.5" font-weight="500" letter-spacing="4.2" fill="#FAF6EE">THE JOHNSON FAMILY HISTORY   ·   1620 to 2026</text>
   </g>
 
   <!-- ==================== FRONT COVER (safe center x = 1437.5, y = 630) ==================== -->
@@ -75,7 +75,7 @@
 
     <!-- Subtitle -->
     <line x1="1317.5" y1="523" x2="1557.5" y2="523" stroke="#C9B382" stroke-opacity="0.45" stroke-width="1.4"/>
-    <text x="1437.5" y="579" text-anchor="middle" font-family="Noto Serif" font-size="25" font-style="italic" fill="#DFD5C0">Twelve Generations from France and Britain</text>
+    <text x="1437.5" y="579" text-anchor="middle" font-family="Noto Serif" font-size="25" font-style="italic" fill="#DFD5C0">Eleven Generations from France and Britain</text>
     <text x="1437.5" y="617" text-anchor="middle" font-family="Noto Serif" font-size="25" font-style="italic" fill="#DFD5C0">to West Tennessee</text>
 
     <!-- Engraved 4-branch monogram emblem -->

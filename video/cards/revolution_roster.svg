@@ -3,8 +3,8 @@
   <rect width="1920" height="1080" fill="#241115"/>
   <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.34" stroke-width="1.5"/>
   <text x="960" y="98" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">THE AMERICAN REVOLUTION  |  1775 TO 1783</text>
-  <text x="960" y="152" text-anchor="middle" font-family="Liberation Serif" font-size="45" font-weight="700" fill="#FAF6EE">Seven Documented Direct Ancestors in the Revolution</text>
-  <text x="960" y="190" text-anchor="middle" font-family="Liberation Serif" font-size="22" font-style="italic" fill="#D5C8AE">Two stood together at Guilford Court House · A Guilford husband and wife served on the home front</text>
+  <text x="960" y="152" text-anchor="middle" font-family="Liberation Serif" font-size="45" font-weight="700" fill="#FAF6EE">Seven people in the tree who supported the Revolution</text>
+  <text x="960" y="190" text-anchor="middle" font-family="Liberation Serif" font-size="22" font-style="italic" fill="#D5C8AE">The link to Daniel McCollum and Mary Thrasher through Nancy rests on indirect evidence.</text>
 
   <g transform="translate(110, 218)">
     <!-- Jesse Hodges: Maternal Young -->
@@ -18,7 +18,7 @@
     <text x="292" y="32" font-family="Noto Sans" font-size="13" font-weight="700" letter-spacing="1.6" fill="#D5BA82">LINDA'S 5TH GREAT-GRANDFATHER · DAR #A056171</text>
     <text x="30" y="72" font-family="Liberation Serif" font-size="25.5" font-weight="700" fill="#FAF6EE">Jesse Hodges (1754 to 1842)</text>
     <text x="30" y="104" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Virginia Militia · Gen. Nathanael Greene's Southern Army</text>
-    <text x="30" y="132" font-family="Noto Sans" font-size="16" fill="#C9C3B6">Volunteered in Pittsylvania County, VA (Oct. 1780); fought at Guilford Court House.</text>
+    <text x="30" y="132" font-family="Noto Sans" font-size="16" fill="#C9C3B6">Volunteered in October 1780. Drove a supply wagon during the campaign.</text>
 
     <!-- Anthony Rains: Paternal Evans -->
     <rect x="880" y="0" width="820" height="156" rx="14" fill="#2D1623" stroke="#6CB5DF" stroke-opacity="0.6" stroke-width="1.5"/>
@@ -31,7 +31,7 @@
     <text x="1168" y="32" font-family="Noto Sans" font-size="13" font-weight="700" letter-spacing="1.6" fill="#D5BA82">JAY'S DOUBLE LINE · 1835 NC PENSION ROLL</text>
     <text x="910" y="72" font-family="Liberation Serif" font-size="25.5" font-weight="700" fill="#FAF6EE">Anthony Rains (1757 to 1837)</text>
     <text x="910" y="104" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Private, North Carolina Militia &amp; Continental Line</text>
-    <text x="910" y="132" font-family="Noto Sans" font-size="16" fill="#C9C3B6">Stood on the same Guilford Court House field as Jesse Hodges (March 15, 1781).</text>
+    <text x="910" y="132" font-family="Noto Sans" font-size="16" fill="#C9C3B6">Served in the Guilford Court House campaign in March 1781.</text>
 
     <!-- Edmond Hays: Paternal Evans -->
     <rect x="0" y="172" width="820" height="156" rx="14" fill="#2D1623" stroke="#6CB5DF" stroke-opacity="0.6" stroke-width="1.5"/>

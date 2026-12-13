@@ -75,7 +75,7 @@
       "id": "roane_brashear_graves",
       "tag": "EAST TENNESSEE · AUGUST 11, 1794",
       "title": "Brashear Cemetery and Robert Samuel Brashear Headstone (Roane County)",
-      "caption": "Sugar Grove Valley cemetery along Poplar Creek and the Clinch River, where Robert Samuel Brashear (born August 20, 1731) and his family became the first documented white settlers of Roane County.",
+      "caption": "Sugar Grove Valley cemetery along Poplar Creek and the Clinch River, near the land Robert Samuel Brashear purchased in 1794.",
       "subjectPersonIds": [
         "I118"
       ],
@@ -439,7 +439,7 @@
       "id": "holley_bishop_1890",
       "tag": "PRIMARY SOURCES · 1866 PENSION INDEX & 1890 SPECIAL SCHEDULE",
       "title": "A House Divided on One Page · Thomas R. Holley (USA) and William M. Bishop (CSA)",
-      "caption": "On the June 1890 Chester County Special Schedule, Line 8 records Union widow Sophia Holley five lines below Line 3's crossed-out Confederate widow entry for Mary J. Bishop (21st Tennessee Cavalry, CSA). Beside it is Sophia's October 4, 1866 federal widow's pension index card (Co. C, 6th Tennessee Cavalry, Cert. #145088).",
+      "caption": "On the June 1890 Chester County Special Schedule, Line 8 records Union widow Sophia Holley five lines below Line 3's crossed-out Confederate widow entry for Mary J. Bishop (21st Tennessee Cavalry, CSA). The schedule names the 7th Cavalry for Thomas Holley. Sophia's October 4, 1866 federal pension index card gives a different unit (Co. C, 6th Tennessee Cavalry, Cert. #145088).",
       "subjectPersonIds": [
         "I485",
         "I486",
@@ -493,7 +493,7 @@
       ]
     },
     {
-      "pattern": "first documented white settlers of roane county",
+      "pattern": "land purchase in roane county",
       "flags": "i",
       "plateIds": [
         "roane_brashear_graves"
@@ -515,7 +515,7 @@
       ]
     },
     {
-      "pattern": "documented non-slaveholding",
+      "pattern": "households with no enslaved residents",
       "flags": "i",
       "plateIds": [
         "pittsylvania_1782"
@@ -531,7 +531,7 @@
       ]
     },
     {
-      "pattern": "confederate service on the maternal lines",
+      "pattern": "what the records say about the moss and bishop families",
       "flags": "i",
       "plateIds": [
         "holley_bishop_1890"

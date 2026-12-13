@@ -1463,10 +1463,11 @@
       "I397"
     ],
     "marriage": {
-      "date": "JUN 1992",
+      "date": "6 JUN 1992",
       "place": "Columbus, Ohio, USA"
     },
-    "changedBy": "Bryan Johnson"
+    "changedBy": "Bryan Johnson",
+    "changedDate": "7 DEC 2026"
   },
   "F70": {
     "id": "F70",

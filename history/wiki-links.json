@@ -1,5 +1,12 @@
 {
   "topics": {
+    "Parsons,_Tennessee": {
+      "slug": "Parsons,_Tennessee",
+      "title": "Parsons, Tennessee",
+      "kind": "place",
+      "subtitle": "City in Decatur County, Tennessee",
+      "summary": "A city in Decatur County, West Tennessee, incorporated in 1913 along the Nashville, Chattanooga and St. Louis Railway and host to the Decatur County Fair."
+    },
     "Pedigree_collapse": {
       "slug": "Pedigree_collapse",
       "title": "Pedigree collapse",
@@ -819,13 +826,6 @@
       "subtitle": "Great Valley of Virginia",
       "summary": "Fertile valley between the Blue Ridge and Allegheny Mountains that carried Great Wagon Road traffic south from Pennsylvania and Maryland toward the Carolina Piedmont."
     },
-    "Piedmont_(United_States)": {
-      "slug": "Piedmont_(United_States)",
-      "title": "Piedmont",
-      "kind": "location",
-      "subtitle": "Upland plateau between the Coastal Plain and Blue Ridge",
-      "summary": "Rolling upland region of Virginia and the Carolinas where Tidewater English and Huguenot migrants met incoming Scots-Irish and Welsh backcountry settlers in the mid-18th century."
-    },
     "Baptists": {
       "slug": "Baptists",
       "title": "Baptists",
@@ -1371,72 +1371,89 @@
       "kind": "figure",
       "subtitle": "13th U.S. President (1850 to 1853)",
       "summary": "Whig president who succeeded Zachary Taylor in 1850 and ran again in 1856 as the American Party nominee, carrying Tennessee's Whig strongholds including Decatur County."
+    },
+    "Piedmont_(plateau)": {
+      "slug": "Piedmont_(plateau)",
+      "title": "Piedmont",
+      "kind": "location",
+      "subtitle": "Upland plateau between the Coastal Plain and Blue Ridge",
+      "summary": "Rolling upland region of Virginia and the Carolinas where Tidewater English and Huguenot migrants met incoming Scots-Irish and Welsh backcountry settlers in the mid-18th century."
     }
   },
   "autoLinkRules": [
     {
-      "pattern": "\\bBattle of Guilford Court House\\b",
+      "pattern": "\\bindentured service\\b|\\bindentured servitude\\b|\\bindentured immigrant\\b",
       "flags": "i",
-      "slug": "Battle_of_Guilford_Court_House"
+      "slug": "Indentured_servitude"
     },
     {
-      "pattern": "\\bGuilford Court House\\b",
+      "pattern": "\\b6th Tennessee(?: Volunteer)? Cavalry(?: Regiment)? \\(USA\\)\\b",
       "flags": "i",
-      "slug": "Battle_of_Guilford_Court_House"
+      "slug": "6th_Tennessee_Cavalry_Regiment_(Union)"
     },
     {
-      "pattern": "\\bBattle of Horseshoe Bend\\b",
+      "pattern": "\\b7th Tennessee Volunteer Cavalry(?: Regiment)? \\(USA\\)\\b",
       "flags": "i",
-      "slug": "Battle_of_Horseshoe_Bend_(1814)"
+      "slug": "7th_Tennessee_Cavalry_Regiment_(Union)"
     },
     {
-      "pattern": "\\bBattle of Alamance\\b",
+      "pattern": "\\bQueen Anne's Parish \\(St\\. Barnabas Church\\)\\b",
       "flags": "i",
-      "slug": "Battle_of_Alamance"
+      "slug": "St._Barnabas_Church_(Upper_Marlboro,_Maryland)"
     },
     {
-      "pattern": "\\bBattle of Shiloh\\b",
-      "flags": "i",
-      "slug": "Battle_of_Shiloh"
+      "pattern": "\\bGreensboro, Guilford County, North Carolina\\b",
+      "slug": "Guilford_County,_North_Carolina"
     },
     {
-      "pattern": "\\bShiloh\\b",
-      "slug": "Battle_of_Shiloh"
+      "pattern": "\\b(?:Maj\\. Gen\\. |Gen\\. )?Nathanael Greene\\b",
+      "slug": "Nathanael_Greene"
     },
     {
-      "pattern": "\\bsiege of La Rochelle\\b",
-      "flags": "i",
-      "slug": "Siege_of_La_Rochelle"
+      "pattern": "\\bSt\\. James' Parish \\(Old Herring Creek\\)\\b",
+      "slug": "St._James'_Parish_(Lothian,_Maryland)"
     },
     {
-      "pattern": "\\bEdict of Nantes\\b",
-      "flags": "i",
-      "slug": "Edict_of_Nantes"
+      "pattern": "\\b(?:Brig\\. Gen\\. |Gen\\. )?Edward Stevens\\b",
+      "slug": "Edward_Stevens_(general)"
     },
     {
-      "pattern": "\\bAct of Toleration\\b",
+      "pattern": "\\bAndersonville Prison \\(Camp Sumter\\)\\b",
       "flags": "i",
-      "slug": "Maryland_Toleration_Act"
+      "slug": "Andersonville_Prison"
     },
     {
-      "pattern": "\\bGreat Wagon Road\\b",
+      "pattern": "\\bDaughters of the American Revolution\\b",
       "flags": "i",
-      "slug": "Great_Wagon_Road"
+      "slug": "Daughters_of_the_American_Revolution"
     },
     {
-      "pattern": "\\bWar of the Regulation\\b",
-      "flags": "i",
-      "slug": "Regulator_Movement_in_North_Carolina"
+      "pattern": "\\b(?:Brig\\. Gen\\. |Gen\\. )?John Coffee\\b",
+      "slug": "John_Coffee"
     },
     {
-      "pattern": "\\bRegulator uprising\\b",
-      "flags": "i",
-      "slug": "Regulator_Movement_in_North_Carolina"
+      "pattern": "\\bTennessee in the American Civil War\\b",
+      "slug": "Tennessee_in_the_American_Civil_War"
     },
     {
-      "pattern": "\\bSouthern Campaign\\b",
-      "flags": "i",
-      "slug": "Southern_theater_of_the_American_Revolutionary_War"
+      "pattern": "\\bCol\\. Isaac R(?:oberts)?\\. Hawkins\\b",
+      "slug": "Isaac_Roberts_Hawkins"
+    },
+    {
+      "pattern": "\\bCorinth(?!\\s+(?:Methodist|Church))\\b",
+      "slug": "Corinth,_Mississippi"
+    },
+    {
+      "pattern": "\\b(?:Gen\\. )?Albert Sidney Johnston\\b",
+      "slug": "Albert_Sidney_Johnston"
+    },
+    {
+      "pattern": "\\b(?:President )?Warren G\\. Harding\\b",
+      "slug": "Warren_G._Harding"
+    },
+    {
+      "pattern": "\\bPrince George's County, Maryland\\b",
+      "slug": "Prince_George's_County,_Maryland"
     },
     {
       "pattern": "\\bNorth Carolina Continental Line\\b",
@@ -1449,72 +1466,51 @@
       "slug": "American_Revolutionary_War"
     },
     {
-      "pattern": "\\bRevolutionary War\\b",
-      "flags": "i",
-      "slug": "American_Revolutionary_War"
-    },
-    {
-      "pattern": "\\bYorktown\\b",
-      "slug": "Siege_of_Yorktown"
-    },
-    {
-      "pattern": "\\bFort Southwest Point\\b",
-      "flags": "i",
-      "slug": "Fort_Southwest_Point"
-    },
-    {
-      "pattern": "\\bTreaties of Tellico\\b",
-      "flags": "i",
-      "slug": "Treaty_of_Tellico_(1805)"
-    },
-    {
-      "pattern": "\\bWar of 1812\\b",
-      "flags": "i",
-      "slug": "War_of_1812"
-    },
-    {
-      "pattern": "\\bCreek War\\b",
-      "flags": "i",
-      "slug": "Creek_War"
-    },
-    {
-      "pattern": "\\bTreaty of Tuscaloosa\\b",
-      "flags": "i",
-      "slug": "Jackson_Purchase"
-    },
-    {
-      "pattern": "\\bChickasaw Cession\\b",
-      "flags": "i",
-      "slug": "Jackson_Purchase"
-    },
-    {
-      "pattern": "\\bChickasaw Nation\\b",
-      "flags": "i",
-      "slug": "Chickasaw"
-    },
-    {
-      "pattern": "\\bChickasaws\\b",
-      "flags": "i",
-      "slug": "Chickasaw"
-    },
-    {
-      "pattern": "\\bCherokee\\b",
-      "slug": "Cherokee"
-    },
-    {
-      "pattern": "\\b6th Tennessee(?: Volunteer)? Cavalry(?: Regiment)? \\(USA\\)\\b",
-      "flags": "i",
-      "slug": "6th_Tennessee_Cavalry_Regiment_(Union)"
-    },
-    {
       "pattern": "\\b6th Tennessee Cavalry \\(Union\\)\\b",
       "flags": "i",
       "slug": "6th_Tennessee_Cavalry_Regiment_(Union)"
     },
     {
-      "pattern": "\\b7th Tennessee Volunteer Cavalry(?: Regiment)? \\(USA\\)\\b",
+      "pattern": "\\bAndersonville National Cemetery\\b",
       "flags": "i",
-      "slug": "7th_Tennessee_Cavalry_Regiment_(Union)"
+      "slug": "Andersonville_National_Historic_Site"
+    },
+    {
+      "pattern": "\\b(?:Maj\\. Gen\\. )?Andrew Jackson\\b",
+      "slug": "Andrew_Jackson"
+    },
+    {
+      "pattern": "\\b(?:President )?Martin Van Buren\\b",
+      "slug": "Martin_Van_Buren"
+    },
+    {
+      "pattern": "\\bGuilford County, North Carolina\\b",
+      "slug": "Guilford_County,_North_Carolina"
+    },
+    {
+      "pattern": "\\bRandolph County, North Carolina\\b",
+      "slug": "Randolph_County,_North_Carolina"
+    },
+    {
+      "pattern": "\\bNewberry County, South Carolina\\b",
+      "slug": "Newberry_County,_South_Carolina"
+    },
+    {
+      "pattern": "\\bBattle of Guilford Court House\\b",
+      "flags": "i",
+      "slug": "Battle_of_Guilford_Court_House"
+    },
+    {
+      "pattern": "\\bTishomingo County, Mississippi\\b",
+      "slug": "Tishomingo_County,_Mississippi"
+    },
+    {
+      "pattern": "\\bIredell County, North Carolina\\b",
+      "slug": "Iredell_County,_North_Carolina"
+    },
+    {
+      "pattern": "\\bBattle of Parker's Cross Roads\\b",
+      "slug": "Battle_of_Parker's_Cross_Roads"
     },
     {
       "pattern": "\\b7th Tennessee Cavalry \\(USA\\)\\b",
@@ -1527,593 +1523,15 @@
       "slug": "7th_Tennessee_Cavalry_Regiment_(Confederate)"
     },
     {
-      "pattern": "\\bArmy of the Mississippi\\b",
-      "flags": "i",
-      "slug": "Army_of_Mississippi"
-    },
-    {
-      "pattern": "\\bAndersonville Prison \\(Camp Sumter\\)\\b",
-      "flags": "i",
-      "slug": "Andersonville_Prison"
-    },
-    {
-      "pattern": "\\bAndersonville Prison\\b",
-      "flags": "i",
-      "slug": "Andersonville_Prison"
-    },
-    {
-      "pattern": "\\bAndersonville National Cemetery\\b",
-      "flags": "i",
-      "slug": "Andersonville_National_Historic_Site"
-    },
-    {
-      "pattern": "\\bSouthern Unionists?\\b",
-      "flags": "i",
-      "slug": "Southern_Unionist"
-    },
-    {
-      "pattern": "\\bQuaker gun\\b",
-      "flags": "i",
-      "slug": "Quaker_gun"
-    },
-    {
-      "pattern": "\\bbushwhackers?\\b",
-      "flags": "i",
-      "slug": "Bushwhacker"
-    },
-    {
-      "pattern": "\\bbounty land\\b",
-      "flags": "i",
-      "slug": "Bounty-land_warrant"
-    },
-    {
-      "pattern": "\\bAmerican Civil War\\b",
-      "flags": "i",
-      "slug": "American_Civil_War"
-    },
-    {
-      "pattern": "\\bCivil War\\b",
-      "slug": "American_Civil_War"
-    },
-    {
-      "pattern": "\\bReconstruction\\b",
-      "slug": "Reconstruction_era"
-    },
-    {
-      "pattern": "\\bBuffalo Presbyterian Church\\b",
-      "flags": "i",
-      "slug": "Buffalo_Presbyterian_Church_and_Cemetery"
-    },
-    {
-      "pattern": "\\bQueen Anne's Parish \\(St\\. Barnabas Church\\)\\b",
-      "flags": "i",
-      "slug": "St._Barnabas_Church_(Upper_Marlboro,_Maryland)"
-    },
-    {
-      "pattern": "\\bSt\\. Barnabas Church\\b",
-      "flags": "i",
-      "slug": "St._Barnabas_Church_(Upper_Marlboro,_Maryland)"
-    },
-    {
-      "pattern": "\\bTroublesome Iron Works\\b",
-      "flags": "i",
-      "slug": "Troublesome_Creek_Ironworks"
-    },
-    {
-      "pattern": "\\bPrimitive Baptists?\\b",
-      "flags": "i",
-      "slug": "Primitive_Baptists"
-    },
-    {
-      "pattern": "\\bFrench Huguenots?\\b",
-      "flags": "i",
-      "slug": "Huguenots"
-    },
-    {
-      "pattern": "\\bHuguenots?\\b",
-      "flags": "i",
-      "slug": "Huguenots"
-    },
-    {
-      "pattern": "\\bReformed Protestants?\\b",
-      "flags": "i",
-      "slug": "Reformed_Christianity"
-    },
-    {
-      "pattern": "\\bPuritans\\b",
-      "slug": "Puritans"
-    },
-    {
-      "pattern": "\\bQuakers\\b",
-      "slug": "Quakers"
-    },
-    {
-      "pattern": "\\bPresbyterian(?:ism)?\\b",
-      "slug": "Presbyterianism"
-    },
-    {
-      "pattern": "\\bMethodist|Methodism\\b",
-      "slug": "Methodism"
-    },
-    {
-      "pattern": "\\bAnglican\\b",
-      "slug": "Church_of_England"
-    },
-    {
-      "pattern": "\\bJacksonian Democrats\\b",
-      "flags": "i",
-      "slug": "Jacksonian_democracy"
-    },
-    {
-      "pattern": "\\bFree Soil\\b",
-      "flags": "i",
-      "slug": "Free_Soil_Party"
-    },
-    {
-      "pattern": "\\bTennessee Whigs?\\b",
-      "flags": "i",
-      "slug": "Whig_Party_(United_States)"
-    },
-    {
-      "pattern": "\\bRepublican\\b",
-      "slug": "Republican_Party_(United_States)"
-    },
-    {
-      "pattern": "\\bDaughters of the American Revolution\\b",
-      "flags": "i",
-      "slug": "Daughters_of_the_American_Revolution"
-    },
-    {
-      "pattern": "\\bDAR\\b",
-      "slug": "Daughters_of_the_American_Revolution"
-    },
-    {
-      "pattern": "\\bNational Park Service\\b",
-      "flags": "i",
-      "slug": "National_Park_Service"
-    },
-    {
-      "pattern": "\\bNARA\\b",
-      "slug": "National_Archives_and_Records_Administration"
-    },
-    {
-      "pattern": "\\bMaryland State Archives\\b",
-      "flags": "i",
-      "slug": "Maryland_State_Archives"
-    },
-    {
-      "pattern": "\\bArchives of Maryland\\b",
-      "flags": "i",
-      "slug": "Maryland_State_Archives"
-    },
-    {
-      "pattern": "\\bSelective Service\\b",
-      "flags": "i",
-      "slug": "Selective_Service_Act_of_1917"
-    },
-    {
-      "pattern": "\\bWorld War I\\b",
-      "slug": "World_War_I"
-    },
-    {
-      "pattern": "\\bpedigree collapse\\b",
-      "flags": "i",
-      "slug": "Pedigree_collapse"
-    },
-    {
-      "pattern": "\\bLouis XIII\\b",
-      "slug": "Louis_XIII"
-    },
-    {
-      "pattern": "\\bCardinal Richelieu\\b",
-      "slug": "Cardinal_Richelieu"
-    },
-    {
-      "pattern": "\\bGovernor William Berkeley\\b",
-      "slug": "William_Berkeley_(governor)"
-    },
-    {
-      "pattern": "\\bLord Baltimore\\b",
-      "slug": "Cecil_Calvert,_2nd_Baron_Baltimore"
-    },
-    {
-      "pattern": "\\bCharles Calvert\\b",
-      "slug": "Charles_Calvert,_3rd_Baron_Baltimore"
-    },
-    {
-      "pattern": "\\bGovernor William Tryon\\b",
-      "slug": "William_Tryon"
-    },
-    {
-      "pattern": "\\bLord Cornwallis\\b",
-      "slug": "Charles_Cornwallis,_1st_Marquess_Cornwallis"
-    },
-    {
-      "pattern": "\\bCornwallis\\b",
-      "slug": "Charles_Cornwallis,_1st_Marquess_Cornwallis"
-    },
-    {
-      "pattern": "\\b(?:Brig\\. Gen\\. |Gen\\. )?Edward Stevens\\b",
-      "slug": "Edward_Stevens_(general)"
-    },
-    {
-      "pattern": "\\b(?:Maj\\. Gen\\. |Gen\\. )?Nathanael Greene\\b",
-      "slug": "Nathanael_Greene"
-    },
-    {
-      "pattern": "\\b(?:Brig\\. Gen\\. |Gen\\. )?John Coffee\\b",
-      "slug": "John_Coffee"
-    },
-    {
-      "pattern": "\\b(?:Maj\\. Gen\\. )?Andrew Jackson\\b",
-      "slug": "Andrew_Jackson"
-    },
-    {
-      "pattern": "\\bIsaac Shelby\\b",
-      "slug": "Isaac_Shelby"
-    },
-    {
-      "pattern": "\\bGovernor William Carroll\\b",
-      "slug": "William_Carroll_(Tennessee_politician)"
-    },
-    {
-      "pattern": "\\bCol\\. Isaac R(?:oberts)?\\. Hawkins\\b",
-      "slug": "Isaac_Roberts_Hawkins"
-    },
-    {
-      "pattern": "\\bNathan Bedford Forrest\\b",
-      "slug": "Nathan_Bedford_Forrest"
-    },
-    {
-      "pattern": "\\bUlysses S\\. Grant\\b",
-      "slug": "Ulysses_S._Grant"
-    },
-    {
-      "pattern": "\\bWilliam Tecumseh Sherman\\b",
-      "slug": "William_Tecumseh_Sherman"
-    },
-    {
-      "pattern": "\\b(?:Gen\\. )?Albert Sidney Johnston\\b",
-      "slug": "Albert_Sidney_Johnston"
-    },
-    {
-      "pattern": "\\bGeorge Washington\\b",
-      "slug": "George_Washington"
-    },
-    {
-      "pattern": "\\bThomas Jefferson\\b",
-      "slug": "Thomas_Jefferson"
-    },
-    {
-      "pattern": "\\bBenjamin Franklin\\b",
-      "slug": "Benjamin_Franklin"
-    },
-    {
-      "pattern": "\\bMarquis de Lafayette\\b",
-      "slug": "Gilbert_du_Motier,_Marquis_de_Lafayette"
-    },
-    {
-      "pattern": "\\bHugh Lawson White\\b",
-      "slug": "Hugh_Lawson_White"
-    },
-    {
-      "pattern": "\\b(?:President )?Martin Van Buren\\b",
-      "slug": "Martin_Van_Buren"
-    },
-    {
-      "pattern": "\\b(?:President )?Warren G\\. Harding\\b",
-      "slug": "Warren_G._Harding"
-    },
-    {
-      "pattern": "\\bTidewater Virginia\\b",
-      "slug": "Tidewater_region_of_Virginia"
-    },
-    {
-      "pattern": "\\bTidewater\\b",
-      "slug": "Tidewater_region_of_Virginia"
-    },
-    {
-      "pattern": "\\bChesapeake Bay\\b",
-      "slug": "Chesapeake_Bay"
-    },
-    {
-      "pattern": "\\bChesapeake\\b",
-      "slug": "Chesapeake_Bay"
-    },
-    {
-      "pattern": "\\bPotomac River\\b",
-      "slug": "Potomac_River"
-    },
-    {
-      "pattern": "\\bPotomac\\b",
-      "slug": "Potomac_River"
-    },
-    {
-      "pattern": "\\bBlue Ridge\\b",
-      "slug": "Blue_Ridge_Mountains"
-    },
-    {
-      "pattern": "\\bGoose Creek\\b",
-      "slug": "Goose_Creek_(Roanoke_River_tributary)"
-    },
-    {
-      "pattern": "\\bHalifax Old Court House\\b",
-      "slug": "Halifax,_Virginia"
-    },
-    {
-      "pattern": "\\bTennessee River\\b",
-      "slug": "Tennessee_River"
-    },
-    {
-      "pattern": "\\bClinch River\\b",
-      "slug": "Clinch_River"
-    },
-    {
-      "pattern": "\\bMississippi River\\b",
-      "slug": "Mississippi_River"
-    },
-    {
-      "pattern": "\\bCumberland River\\b",
-      "slug": "Cumberland_River"
-    },
-    {
-      "pattern": "\\bSaluda River\\b",
-      "slug": "Saluda_River"
-    },
-    {
-      "pattern": "\\bDeep River\\b",
-      "slug": "Deep_River_(North_Carolina)"
-    },
-    {
-      "pattern": "\\bHaw River\\b",
-      "slug": "Haw_River"
-    },
-    {
-      "pattern": "\\bPee Dee\\b",
-      "slug": "Pee_Dee_River"
-    },
-    {
-      "pattern": "\\b(?:Old )?Ninety-Six District\\b",
-      "slug": "Ninety-Six_District,_South_Carolina"
-    },
-    {
-      "pattern": "\\bBath Springs\\b",
-      "slug": "Bath_Springs,_Tennessee"
-    },
-    {
-      "pattern": "\\bReagan Community\\b",
-      "slug": "Reagan,_Henderson_County,_Tennessee"
-    },
-    {
-      "pattern": "\\bReagan\\b",
-      "slug": "Reagan,_Henderson_County,_Tennessee"
-    },
-    {
-      "pattern": "\\bDecaturville\\b",
-      "slug": "Decaturville,_Tennessee"
-    },
-    {
-      "pattern": "\\bSweet Lips\\b",
-      "slug": "Sweet_Lips,_Tennessee"
-    },
-    {
-      "pattern": "\\bEnville\\b",
-      "slug": "Enville,_Tennessee"
-    },
-    {
-      "pattern": "\\bJackson, Tennessee\\b",
-      "slug": "Jackson,_Tennessee"
-    },
-    {
-      "pattern": "\\bKingston\\b",
-      "slug": "Kingston,_Tennessee"
-    },
-    {
-      "pattern": "\\bLexington(?!\\s+Progress)\\b",
-      "slug": "Lexington,_Tennessee"
-    },
-    {
-      "pattern": "\\bNansemond County, Virginia\\b",
-      "slug": "Nansemond_County,_Virginia"
-    },
-    {
-      "pattern": "\\bNansemond County\\b",
-      "slug": "Nansemond_County,_Virginia"
-    },
-    {
-      "pattern": "\\bCalvert County, Maryland\\b",
-      "slug": "Calvert_County,_Maryland"
-    },
-    {
-      "pattern": "\\bCalvert County\\b",
-      "slug": "Calvert_County,_Maryland"
-    },
-    {
       "pattern": "\\bAnne Arundel County, Maryland\\b",
       "slug": "Anne_Arundel_County,_Maryland"
-    },
-    {
-      "pattern": "\\bAnne Arundel County\\b",
-      "slug": "Anne_Arundel_County,_Maryland"
-    },
-    {
-      "pattern": "\\bFairfax County, Virginia\\b",
-      "slug": "Fairfax_County,_Virginia"
-    },
-    {
-      "pattern": "\\bFairfax County\\b",
-      "slug": "Fairfax_County,_Virginia"
-    },
-    {
-      "pattern": "\\bBedford County, Virginia\\b",
-      "slug": "Bedford_County,_Virginia"
-    },
-    {
-      "pattern": "\\bBedford County\\b",
-      "slug": "Bedford_County,_Virginia"
-    },
-    {
-      "pattern": "\\bHalifax County, Virginia\\b",
-      "slug": "Halifax_County,_Virginia"
-    },
-    {
-      "pattern": "\\bHalifax County\\b",
-      "slug": "Halifax_County,_Virginia"
     },
     {
       "pattern": "\\bPittsylvania County, Virginia\\b",
       "slug": "Pittsylvania_County,_Virginia"
     },
     {
-      "pattern": "\\bPittsylvania County\\b",
-      "slug": "Pittsylvania_County,_Virginia"
-    },
-    {
-      "pattern": "\\bCaroline County, Virginia\\b",
-      "slug": "Caroline_County,_Virginia"
-    },
-    {
-      "pattern": "\\bCaroline County\\b",
-      "slug": "Caroline_County,_Virginia"
-    },
-    {
-      "pattern": "\\bGreensboro, Guilford County, North Carolina\\b",
-      "slug": "Guilford_County,_North_Carolina"
-    },
-    {
-      "pattern": "\\bGuilford County, North Carolina\\b",
-      "slug": "Guilford_County,_North_Carolina"
-    },
-    {
-      "pattern": "\\bGuilford County\\b",
-      "slug": "Guilford_County,_North_Carolina"
-    },
-    {
-      "pattern": "\\bGreensboro, North Carolina\\b",
-      "slug": "Greensboro,_North_Carolina"
-    },
-    {
-      "pattern": "\\bGreensboro\\b",
-      "slug": "Greensboro,_North_Carolina"
-    },
-    {
-      "pattern": "\\bRandolph County, North Carolina\\b",
-      "slug": "Randolph_County,_North_Carolina"
-    },
-    {
-      "pattern": "\\bRandolph County\\b",
-      "slug": "Randolph_County,_North_Carolina"
-    },
-    {
-      "pattern": "\\bRowan County, North Carolina\\b",
-      "slug": "Rowan_County,_North_Carolina"
-    },
-    {
-      "pattern": "\\bRowan County\\b",
-      "slug": "Rowan_County,_North_Carolina"
-    },
-    {
-      "pattern": "\\bAnson County, North Carolina\\b",
-      "slug": "Anson_County,_North_Carolina"
-    },
-    {
-      "pattern": "\\bAnson County\\b",
-      "slug": "Anson_County,_North_Carolina"
-    },
-    {
-      "pattern": "\\bUnion County, North Carolina\\b",
-      "slug": "Union_County,_North_Carolina"
-    },
-    {
-      "pattern": "\\bUnion County\\b",
-      "slug": "Union_County,_North_Carolina"
-    },
-    {
-      "pattern": "\\bWilliamson County, Tennessee\\b",
-      "slug": "Williamson_County,_Tennessee"
-    },
-    {
-      "pattern": "\\bWilliamson County\\b",
-      "slug": "Williamson_County,_Tennessee"
-    },
-    {
-      "pattern": "\\bMarshall County, Tennessee\\b",
-      "slug": "Marshall_County,_Tennessee"
-    },
-    {
-      "pattern": "\\bMarshall County, Mississippi\\b",
-      "slug": "Marshall_County,_Mississippi"
-    },
-    {
-      "pattern": "\\bGiles County, Tennessee\\b",
-      "slug": "Giles_County,_Tennessee"
-    },
-    {
-      "pattern": "\\bGiles County\\b",
-      "slug": "Giles_County,_Tennessee"
-    },
-    {
-      "pattern": "\\bFayette County, Tennessee\\b",
-      "slug": "Fayette_County,_Tennessee"
-    },
-    {
-      "pattern": "\\bFayette County\\b",
-      "slug": "Fayette_County,_Tennessee"
-    },
-    {
-      "pattern": "\\bCarroll County, Tennessee\\b",
-      "slug": "Carroll_County,_Tennessee"
-    },
-    {
-      "pattern": "\\bCarroll County\\b",
-      "slug": "Carroll_County,_Tennessee"
-    },
-    {
-      "pattern": "\\bTishomingo County, Mississippi\\b",
-      "slug": "Tishomingo_County,_Mississippi"
-    },
-    {
-      "pattern": "\\bTishomingo County\\b",
-      "slug": "Tishomingo_County,_Mississippi"
-    },
-    {
-      "pattern": "\\bPrentiss County, Mississippi\\b",
-      "slug": "Prentiss_County,_Mississippi"
-    },
-    {
-      "pattern": "\\bPrentiss County\\b",
-      "slug": "Prentiss_County,_Mississippi"
-    },
-    {
-      "pattern": "\\bLauderdale County, Alabama\\b",
-      "slug": "Lauderdale_County,_Alabama"
-    },
-    {
-      "pattern": "\\bLauderdale County\\b",
-      "slug": "Lauderdale_County,_Alabama"
-    },
-    {
-      "pattern": "\\bOglethorpe County, Georgia\\b",
-      "slug": "Oglethorpe_County,_Georgia"
-    },
-    {
-      "pattern": "\\bOglethorpe County\\b",
-      "slug": "Oglethorpe_County,_Georgia"
-    },
-    {
-      "pattern": "\\bDenton County, Texas\\b",
-      "slug": "Denton_County,_Texas"
-    },
-    {
-      "pattern": "\\bDenton County\\b",
-      "slug": "Denton_County,_Texas"
-    },
-    {
       "pattern": "\\bDuplin County, North Carolina\\b",
-      "slug": "Duplin_County,_North_Carolina"
-    },
-    {
-      "pattern": "\\bDuplin County\\b",
       "slug": "Duplin_County,_North_Carolina"
     },
     {
@@ -2121,194 +1539,89 @@
       "slug": "Onslow_County,_North_Carolina"
     },
     {
-      "pattern": "\\bOnslow County\\b",
-      "slug": "Onslow_County,_North_Carolina"
-    },
-    {
       "pattern": "\\bCraven County, North Carolina\\b",
       "slug": "Craven_County,_North_Carolina"
     },
     {
-      "pattern": "\\bCraven County\\b",
-      "slug": "Craven_County,_North_Carolina"
+      "pattern": "\\bQueen Anne's County, Maryland\\b",
+      "slug": "Queen_Anne's_County,_Maryland"
     },
     {
-      "pattern": "\\bTalbot County, Maryland\\b",
-      "slug": "Talbot_County,_Maryland"
+      "pattern": "\\b(?:Old )?Ninety-Six District\\b",
+      "slug": "Ninety-Six_District,_South_Carolina"
     },
     {
-      "pattern": "\\bTalbot County\\b",
-      "slug": "Talbot_County,_Maryland"
+      "pattern": "\\bRowan County, North Carolina\\b",
+      "slug": "Rowan_County,_North_Carolina"
     },
     {
-      "pattern": "\\bLunenburg County, Virginia\\b",
-      "slug": "Lunenburg_County,_Virginia"
+      "pattern": "\\bAnson County, North Carolina\\b",
+      "slug": "Anson_County,_North_Carolina"
     },
     {
-      "pattern": "\\bLunenburg County\\b",
-      "slug": "Lunenburg_County,_Virginia"
+      "pattern": "\\bUnion County, North Carolina\\b",
+      "slug": "Union_County,_North_Carolina"
     },
     {
-      "pattern": "\\bFluvanna County, Virginia\\b",
-      "slug": "Fluvanna_County,_Virginia"
+      "pattern": "\\bWilliamson County, Tennessee\\b",
+      "slug": "Williamson_County,_Tennessee"
     },
     {
-      "pattern": "\\bFluvanna County\\b",
-      "slug": "Fluvanna_County,_Virginia"
+      "pattern": "\\bMarshall County, Mississippi\\b",
+      "slug": "Marshall_County,_Mississippi"
     },
     {
-      "pattern": "\\bNewberry County, South Carolina\\b",
-      "slug": "Newberry_County,_South_Carolina"
+      "pattern": "\\bPrentiss County, Mississippi\\b",
+      "slug": "Prentiss_County,_Mississippi"
     },
     {
-      "pattern": "\\bNewberry County\\b",
-      "slug": "Newberry_County,_South_Carolina"
+      "pattern": "\\bUlster Scots \\(Scots-Irish\\)\\b",
+      "slug": "Scotch-Irish_Americans"
     },
     {
-      "pattern": "\\bIsle of Thanet\\b",
-      "slug": "Isle_of_Thanet"
+      "pattern": "\\bSt\\. Mary's County, Maryland\\b",
+      "slug": "St._Mary's_County,_Maryland"
     },
     {
-      "pattern": "\\bindentured service\\b|\\bindentured servitude\\b|\\bindentured immigrant\\b",
+      "pattern": "\\bBuffalo Presbyterian Church\\b",
       "flags": "i",
-      "slug": "Indentured_servitude"
-    },
-    {
-      "pattern": "\\bheadright\\b",
-      "flags": "i",
-      "slug": "Headright"
-    },
-    {
-      "pattern": "\\bSullivan County, Tennessee\\b",
-      "slug": "Sullivan_County,_Tennessee"
-    },
-    {
-      "pattern": "\\bSullivan County\\b",
-      "slug": "Sullivan_County,_Tennessee"
-    },
-    {
-      "pattern": "\\bRoane County, Tennessee\\b",
-      "slug": "Roane_County,_Tennessee"
-    },
-    {
-      "pattern": "\\bRoane County\\b",
-      "slug": "Roane_County,_Tennessee"
-    },
-    {
-      "pattern": "\\bWilson County, Tennessee\\b",
-      "slug": "Wilson_County,_Tennessee"
-    },
-    {
-      "pattern": "\\bWilson County\\b",
-      "slug": "Wilson_County,_Tennessee"
-    },
-    {
-      "pattern": "\\bPerry County, Tennessee\\b",
-      "slug": "Perry_County,_Tennessee"
-    },
-    {
-      "pattern": "\\bPerry County\\b",
-      "slug": "Perry_County,_Tennessee"
-    },
-    {
-      "pattern": "\\bWayne County\\b",
-      "slug": "Wayne_County,_Tennessee"
-    },
-    {
-      "pattern": "\\bLawrence County\\b",
-      "slug": "Lawrence_County,_Tennessee"
-    },
-    {
-      "pattern": "\\bGibson County\\b",
-      "slug": "Gibson_County,_Tennessee"
-    },
-    {
-      "pattern": "\\bMadison County\\b",
-      "slug": "Madison_County,_Tennessee"
-    },
-    {
-      "pattern": "\\bHardeman County\\b",
-      "slug": "Hardeman_County,_Tennessee"
-    },
-    {
-      "pattern": "\\bDecatur County, Tennessee\\b",
-      "slug": "Decatur_County,_Tennessee"
-    },
-    {
-      "pattern": "\\bDecatur County\\b",
-      "slug": "Decatur_County,_Tennessee"
+      "slug": "Buffalo_Presbyterian_Church_and_Cemetery"
     },
     {
       "pattern": "\\bHenderson County, Tennessee\\b",
       "slug": "Henderson_County,_Tennessee"
     },
     {
-      "pattern": "\\bHenderson County\\b",
-      "slug": "Henderson_County,_Tennessee"
+      "pattern": "\\bNansemond County, Virginia\\b",
+      "slug": "Nansemond_County,_Virginia"
     },
     {
-      "pattern": "\\bMcNairy County, Tennessee\\b",
-      "slug": "McNairy_County,_Tennessee"
+      "pattern": "\\bGreensboro, North Carolina\\b",
+      "slug": "Greensboro,_North_Carolina"
     },
     {
-      "pattern": "\\bMcNairy County\\b",
-      "slug": "McNairy_County,_Tennessee"
+      "pattern": "\\bMarshall County, Tennessee\\b",
+      "slug": "Marshall_County,_Tennessee"
     },
     {
-      "pattern": "\\bChester County, Tennessee\\b",
-      "slug": "Chester_County,_Tennessee"
+      "pattern": "\\bLauderdale County, Alabama\\b",
+      "slug": "Lauderdale_County,_Alabama"
     },
     {
-      "pattern": "\\bChester County\\b",
-      "slug": "Chester_County,_Tennessee"
+      "pattern": "\\bOglethorpe County, Georgia\\b",
+      "slug": "Oglethorpe_County,_Georgia"
     },
     {
-      "pattern": "\\bHardin County\\b",
-      "slug": "Hardin_County,_Tennessee"
+      "pattern": "\\bLunenburg County, Virginia\\b",
+      "slug": "Lunenburg_County,_Virginia"
     },
     {
-      "pattern": "\\bUnion City, Tennessee\\b",
-      "slug": "Union_City,_Tennessee"
-    },
-    {
-      "pattern": "\\bUnion City\\b",
-      "slug": "Union_City,_Tennessee"
-    },
-    {
-      "pattern": "\\bCorinth, Mississippi\\b",
-      "slug": "Corinth,_Mississippi"
-    },
-    {
-      "pattern": "\\bCorinth(?!\\s+(?:Methodist|Church))\\b",
-      "slug": "Corinth,_Mississippi"
+      "pattern": "\\bSullivan County, Tennessee\\b",
+      "slug": "Sullivan_County,_Tennessee"
     },
     {
       "pattern": "\\bChampaign County, Illinois\\b",
       "slug": "Champaign_County,_Illinois"
-    },
-    {
-      "pattern": "\\bChampaign County\\b",
-      "slug": "Champaign_County,_Illinois"
-    },
-    {
-      "pattern": "\\bKnoxville, Tennessee\\b",
-      "slug": "Knoxville,_Tennessee"
-    },
-    {
-      "pattern": "\\bColumbus, Ohio\\b",
-      "slug": "Columbus,_Ohio"
-    },
-    {
-      "pattern": "\\bChelsea, Michigan\\b",
-      "slug": "Chelsea,_Michigan"
-    },
-    {
-      "pattern": "\\bSmoky Mountains\\b",
-      "slug": "Great_Smoky_Mountains"
-    },
-    {
-      "pattern": "\\bWest Tennessee\\b",
-      "slug": "West_Tennessee"
     },
     {
       "pattern": "\\bBrunswick County, Virginia\\b",
@@ -2319,12 +1632,846 @@
       "slug": "Dinwiddie_County,_Virginia"
     },
     {
-      "pattern": "\\bIredell County, North Carolina\\b",
-      "slug": "Iredell_County,_North_Carolina"
+      "pattern": "\\bGovernor William Berkeley\\b",
+      "slug": "William_Berkeley_(governor)"
+    },
+    {
+      "pattern": "\\bCaroline County, Virginia\\b",
+      "slug": "Caroline_County,_Virginia"
+    },
+    {
+      "pattern": "\\bFayette County, Tennessee\\b",
+      "slug": "Fayette_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bCarroll County, Tennessee\\b",
+      "slug": "Carroll_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bFluvanna County, Virginia\\b",
+      "slug": "Fluvanna_County,_Virginia"
+    },
+    {
+      "pattern": "\\bDecatur County, Tennessee\\b",
+      "slug": "Decatur_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bMcNairy County, Tennessee\\b",
+      "slug": "McNairy_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bChester County, Tennessee\\b",
+      "slug": "Chester_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bBattle of Horseshoe Bend\\b",
+      "flags": "i",
+      "slug": "Battle_of_Horseshoe_Bend_(1814)"
+    },
+    {
+      "pattern": "\\bGovernor William Carroll\\b",
+      "slug": "William_Carroll_(Tennessee_politician)"
+    },
+    {
+      "pattern": "\\bWilliam Tecumseh Sherman\\b",
+      "slug": "William_Tecumseh_Sherman"
+    },
+    {
+      "pattern": "\\bLexington(?!\\s+Progress)\\b",
+      "slug": "Lexington,_Tennessee"
+    },
+    {
+      "pattern": "\\bCalvert County, Maryland\\b",
+      "slug": "Calvert_County,_Maryland"
+    },
+    {
+      "pattern": "\\bFairfax County, Virginia\\b",
+      "slug": "Fairfax_County,_Virginia"
+    },
+    {
+      "pattern": "\\bBedford County, Virginia\\b",
+      "slug": "Bedford_County,_Virginia"
+    },
+    {
+      "pattern": "\\bHalifax County, Virginia\\b",
+      "slug": "Halifax_County,_Virginia"
+    },
+    {
+      "pattern": "\\bWilson County, Tennessee\\b",
+      "slug": "Wilson_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bBattle of Ramsour's Mill\\b",
+      "slug": "Battle_of_Ramsour's_Mill"
+    },
+    {
+      "pattern": "\\bArmy of the Mississippi\\b",
+      "flags": "i",
+      "slug": "Army_of_Mississippi"
+    },
+    {
+      "pattern": "\\bMaryland State Archives\\b",
+      "flags": "i",
+      "slug": "Maryland_State_Archives"
+    },
+    {
+      "pattern": "\\bHalifax Old Court House\\b",
+      "slug": "Halifax,_Virginia"
+    },
+    {
+      "pattern": "\\bGiles County, Tennessee\\b",
+      "slug": "Giles_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bTalbot County, Maryland\\b",
+      "slug": "Talbot_County,_Maryland"
+    },
+    {
+      "pattern": "\\bRoane County, Tennessee\\b",
+      "slug": "Roane_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bPerry County, Tennessee\\b",
+      "slug": "Perry_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bTroublesome Iron Works\\b",
+      "flags": "i",
+      "slug": "Troublesome_Creek_Ironworks"
+    },
+    {
+      "pattern": "\\bGovernor William Tryon\\b",
+      "slug": "William_Tryon"
+    },
+    {
+      "pattern": "\\bNathan Bedford Forrest\\b",
+      "slug": "Nathan_Bedford_Forrest"
+    },
+    {
+      "pattern": "\\bWar of the Regulation\\b",
+      "flags": "i",
+      "slug": "Regulator_Movement_in_North_Carolina"
+    },
+    {
+      "pattern": "\\bReformed Protestants?\\b",
+      "flags": "i",
+      "slug": "Reformed_Christianity"
+    },
+    {
+      "pattern": "\\bNational Park Service\\b",
+      "flags": "i",
+      "slug": "National_Park_Service"
+    },
+    {
+      "pattern": "\\bUnion City, Tennessee\\b",
+      "slug": "Union_City,_Tennessee"
+    },
+    {
+      "pattern": "\\bGuilford Court House\\b",
+      "flags": "i",
+      "slug": "Battle_of_Guilford_Court_House"
+    },
+    {
+      "pattern": "\\bsiege of La Rochelle\\b",
+      "flags": "i",
+      "slug": "Siege_of_La_Rochelle"
+    },
+    {
+      "pattern": "\\bFort Southwest Point\\b",
+      "flags": "i",
+      "slug": "Fort_Southwest_Point"
+    },
+    {
+      "pattern": "\\bTreaty of Tuscaloosa\\b",
+      "flags": "i",
+      "slug": "Jackson_Purchase"
+    },
+    {
+      "pattern": "\\bAndersonville Prison\\b",
+      "flags": "i",
+      "slug": "Andersonville_Prison"
+    },
+    {
+      "pattern": "\\bSt\\. Barnabas Church\\b",
+      "flags": "i",
+      "slug": "St._Barnabas_Church_(Upper_Marlboro,_Maryland)"
+    },
+    {
+      "pattern": "\\bPresbyterian(?:ism)?\\b",
+      "slug": "Presbyterianism"
+    },
+    {
+      "pattern": "\\bJacksonian Democrats\\b",
+      "flags": "i",
+      "slug": "Jacksonian_democracy"
+    },
+    {
+      "pattern": "\\bArchives of Maryland\\b",
+      "flags": "i",
+      "slug": "Maryland_State_Archives"
+    },
+    {
+      "pattern": "\\bMarquis de Lafayette\\b",
+      "slug": "Gilbert_du_Motier,_Marquis_de_Lafayette"
+    },
+    {
+      "pattern": "\\bDenton County, Texas\\b",
+      "slug": "Denton_County,_Texas"
+    },
+    {
+      "pattern": "\\bCorinth, Mississippi\\b",
+      "slug": "Corinth,_Mississippi"
+    },
+    {
+      "pattern": "\\bKnoxville, Tennessee\\b",
+      "slug": "Knoxville,_Tennessee"
+    },
+    {
+      "pattern": "\\bProvince of Maryland\\b",
+      "slug": "Province_of_Maryland"
+    },
+    {
+      "pattern": "\\bPlantation of Ulster\\b",
+      "slug": "Plantation_of_Ulster"
+    },
+    {
+      "pattern": "\\bTreaties of Tellico\\b",
+      "flags": "i",
+      "slug": "Treaty_of_Tellico_(1805)"
+    },
+    {
+      "pattern": "\\bSouthern Unionists?\\b",
+      "flags": "i",
+      "slug": "Southern_Unionist"
+    },
+    {
+      "pattern": "\\bPrimitive Baptists?\\b",
+      "flags": "i",
+      "slug": "Primitive_Baptists"
+    },
+    {
+      "pattern": "\\bMethodist|Methodism\\b",
+      "slug": "Methodism"
+    },
+    {
+      "pattern": "\\bAnne Arundel County\\b",
+      "slug": "Anne_Arundel_County,_Maryland"
+    },
+    {
+      "pattern": "\\bPittsylvania County\\b",
+      "slug": "Pittsylvania_County,_Virginia"
+    },
+    {
+      "pattern": "\\bChesapeake Colonies\\b",
+      "slug": "Chesapeake_Colonies"
+    },
+    {
+      "pattern": "\\bBattle of Alamance\\b",
+      "flags": "i",
+      "slug": "Battle_of_Alamance"
+    },
+    {
+      "pattern": "\\bRegulator uprising\\b",
+      "flags": "i",
+      "slug": "Regulator_Movement_in_North_Carolina"
+    },
+    {
+      "pattern": "\\bAmerican Civil War\\b",
+      "flags": "i",
+      "slug": "American_Civil_War"
+    },
+    {
+      "pattern": "\\bCardinal Richelieu\\b",
+      "slug": "Cardinal_Richelieu"
+    },
+    {
+      "pattern": "\\bTidewater Virginia\\b",
+      "slug": "Tidewater_region_of_Virginia"
+    },
+    {
+      "pattern": "\\bJackson, Tennessee\\b",
+      "slug": "Jackson,_Tennessee"
+    },
+    {
+      "pattern": "\\bAct of Toleration\\b",
+      "flags": "i",
+      "slug": "Maryland_Toleration_Act"
+    },
+    {
+      "pattern": "\\bSouthern Campaign\\b",
+      "flags": "i",
+      "slug": "Southern_theater_of_the_American_Revolutionary_War"
+    },
+    {
+      "pattern": "\\bRevolutionary War\\b",
+      "flags": "i",
+      "slug": "American_Revolutionary_War"
+    },
+    {
+      "pattern": "\\bChickasaw Cession\\b",
+      "flags": "i",
+      "slug": "Jackson_Purchase"
+    },
+    {
+      "pattern": "\\bFrench Huguenots?\\b",
+      "flags": "i",
+      "slug": "Huguenots"
+    },
+    {
+      "pattern": "\\bSelective Service\\b",
+      "flags": "i",
+      "slug": "Selective_Service_Act_of_1917"
+    },
+    {
+      "pattern": "\\bpedigree collapse\\b",
+      "flags": "i",
+      "slug": "Pedigree_collapse"
+    },
+    {
+      "pattern": "\\bUlysses S\\. Grant\\b",
+      "slug": "Ulysses_S._Grant"
+    },
+    {
+      "pattern": "\\bGeorge Washington\\b",
+      "slug": "George_Washington"
+    },
+    {
+      "pattern": "\\bBenjamin Franklin\\b",
+      "slug": "Benjamin_Franklin"
+    },
+    {
+      "pattern": "\\bHugh Lawson White\\b",
+      "slug": "Hugh_Lawson_White"
+    },
+    {
+      "pattern": "\\bMississippi River\\b",
+      "slug": "Mississippi_River"
+    },
+    {
+      "pattern": "\\bWilliamson County\\b",
+      "slug": "Williamson_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bTishomingo County\\b",
+      "slug": "Tishomingo_County,_Mississippi"
+    },
+    {
+      "pattern": "\\bLauderdale County\\b",
+      "slug": "Lauderdale_County,_Alabama"
+    },
+    {
+      "pattern": "\\bOglethorpe County\\b",
+      "slug": "Oglethorpe_County,_Georgia"
+    },
+    {
+      "pattern": "\\bChelsea, Michigan\\b",
+      "slug": "Chelsea,_Michigan"
+    },
+    {
+      "pattern": "\\bShenandoah Valley\\b",
+      "slug": "Shenandoah_Valley"
+    },
+    {
+      "pattern": "\\bBattle of Shiloh\\b",
+      "flags": "i",
+      "slug": "Battle_of_Shiloh"
+    },
+    {
+      "pattern": "\\bGreat Wagon Road\\b",
+      "flags": "i",
+      "slug": "Great_Wagon_Road"
+    },
+    {
+      "pattern": "\\bChickasaw Nation\\b",
+      "flags": "i",
+      "slug": "Chickasaw"
+    },
+    {
+      "pattern": "\\bTennessee Whigs?\\b",
+      "flags": "i",
+      "slug": "Whig_Party_(United_States)"
+    },
+    {
+      "pattern": "\\bThomas Jefferson\\b",
+      "slug": "Thomas_Jefferson"
+    },
+    {
+      "pattern": "\\bCumberland River\\b",
+      "slug": "Cumberland_River"
+    },
+    {
+      "pattern": "\\bReagan Community\\b",
+      "slug": "Reagan,_Henderson_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bNansemond County\\b",
+      "slug": "Nansemond_County,_Virginia"
+    },
+    {
+      "pattern": "\\bLunenburg County\\b",
+      "slug": "Lunenburg_County,_Virginia"
+    },
+    {
+      "pattern": "\\bHenderson County\\b",
+      "slug": "Henderson_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bChampaign County\\b",
+      "slug": "Champaign_County,_Illinois"
     },
     {
       "pattern": "\\bMillard Fillmore\\b",
       "slug": "Millard_Fillmore"
+    },
+    {
+      "pattern": "\\bEdict of Nantes\\b",
+      "flags": "i",
+      "slug": "Edict_of_Nantes"
+    },
+    {
+      "pattern": "\\bCharles Calvert\\b",
+      "slug": "Charles_Calvert,_3rd_Baron_Baltimore"
+    },
+    {
+      "pattern": "\\bLord Cornwallis\\b",
+      "slug": "Charles_Cornwallis,_1st_Marquess_Cornwallis"
+    },
+    {
+      "pattern": "\\bTennessee River\\b",
+      "slug": "Tennessee_River"
+    },
+    {
+      "pattern": "\\bCaroline County\\b",
+      "slug": "Caroline_County,_Virginia"
+    },
+    {
+      "pattern": "\\bGuilford County\\b",
+      "slug": "Guilford_County,_North_Carolina"
+    },
+    {
+      "pattern": "\\bRandolph County\\b",
+      "slug": "Randolph_County,_North_Carolina"
+    },
+    {
+      "pattern": "\\bPrentiss County\\b",
+      "slug": "Prentiss_County,_Mississippi"
+    },
+    {
+      "pattern": "\\bFluvanna County\\b",
+      "slug": "Fluvanna_County,_Virginia"
+    },
+    {
+      "pattern": "\\bNewberry County\\b",
+      "slug": "Newberry_County,_South_Carolina"
+    },
+    {
+      "pattern": "\\bSullivan County\\b",
+      "slug": "Sullivan_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bLawrence County\\b",
+      "slug": "Lawrence_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bHardeman County\\b",
+      "slug": "Hardeman_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bSmoky Mountains\\b",
+      "slug": "Great_Smoky_Mountains"
+    },
+    {
+      "pattern": "\\bCape Fear River\\b",
+      "slug": "Cape_Fear_River"
+    },
+    {
+      "pattern": "\\bReconstruction\\b",
+      "slug": "Reconstruction_era"
+    },
+    {
+      "pattern": "\\bLord Baltimore\\b",
+      "slug": "Cecil_Calvert,_2nd_Baron_Baltimore"
+    },
+    {
+      "pattern": "\\bChesapeake Bay\\b",
+      "slug": "Chesapeake_Bay"
+    },
+    {
+      "pattern": "\\bCalvert County\\b",
+      "slug": "Calvert_County,_Maryland"
+    },
+    {
+      "pattern": "\\bFairfax County\\b",
+      "slug": "Fairfax_County,_Virginia"
+    },
+    {
+      "pattern": "\\bBedford County\\b",
+      "slug": "Bedford_County,_Virginia"
+    },
+    {
+      "pattern": "\\bHalifax County\\b",
+      "slug": "Halifax_County,_Virginia"
+    },
+    {
+      "pattern": "\\bFayette County\\b",
+      "slug": "Fayette_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bCarroll County\\b",
+      "slug": "Carroll_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bIsle of Thanet\\b",
+      "slug": "Isle_of_Thanet"
+    },
+    {
+      "pattern": "\\bMadison County\\b",
+      "slug": "Madison_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bDecatur County\\b",
+      "slug": "Decatur_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bMcNairy County\\b",
+      "slug": "McNairy_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bChester County\\b",
+      "slug": "Chester_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bColumbus, Ohio\\b",
+      "slug": "Columbus,_Ohio"
+    },
+    {
+      "pattern": "\\bWest Tennessee\\b",
+      "slug": "West_Tennessee"
+    },
+    {
+      "pattern": "\\bNorth Carolina\\b",
+      "slug": "North_Carolina"
+    },
+    {
+      "pattern": "\\bSouth Carolina\\b",
+      "slug": "South_Carolina"
+    },
+    {
+      "pattern": "\\bDutch Republic\\b",
+      "slug": "Dutch_Republic"
+    },
+    {
+      "pattern": "\\bbushwhackers?\\b",
+      "flags": "i",
+      "slug": "Bushwhacker"
+    },
+    {
+      "pattern": "\\bPotomac River\\b",
+      "slug": "Potomac_River"
+    },
+    {
+      "pattern": "\\bDenton County\\b",
+      "slug": "Denton_County,_Texas"
+    },
+    {
+      "pattern": "\\bDuplin County\\b",
+      "slug": "Duplin_County,_North_Carolina"
+    },
+    {
+      "pattern": "\\bOnslow County\\b",
+      "slug": "Onslow_County,_North_Carolina"
+    },
+    {
+      "pattern": "\\bCraven County\\b",
+      "slug": "Craven_County,_North_Carolina"
+    },
+    {
+      "pattern": "\\bTalbot County\\b",
+      "slug": "Talbot_County,_Maryland"
+    },
+    {
+      "pattern": "\\bWilson County\\b",
+      "slug": "Wilson_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bGibson County\\b",
+      "slug": "Gibson_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bHardin County\\b",
+      "slug": "Hardin_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bBritish Isles\\b",
+      "slug": "British_Isles"
+    },
+    {
+      "pattern": "\\bIsaac Shelby\\b",
+      "slug": "Isaac_Shelby"
+    },
+    {
+      "pattern": "\\bClinch River\\b",
+      "slug": "Clinch_River"
+    },
+    {
+      "pattern": "\\bSaluda River\\b",
+      "slug": "Saluda_River"
+    },
+    {
+      "pattern": "\\bBath Springs\\b",
+      "slug": "Bath_Springs,_Tennessee"
+    },
+    {
+      "pattern": "\\bDecaturville\\b",
+      "slug": "Decaturville,_Tennessee"
+    },
+    {
+      "pattern": "\\bRowan County\\b",
+      "slug": "Rowan_County,_North_Carolina"
+    },
+    {
+      "pattern": "\\bAnson County\\b",
+      "slug": "Anson_County,_North_Carolina"
+    },
+    {
+      "pattern": "\\bUnion County\\b",
+      "slug": "Union_County,_North_Carolina"
+    },
+    {
+      "pattern": "\\bGiles County\\b",
+      "slug": "Giles_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bRoane County\\b",
+      "slug": "Roane_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bPerry County\\b",
+      "slug": "Perry_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bWayne County\\b",
+      "slug": "Wayne_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bWar of 1812\\b",
+      "flags": "i",
+      "slug": "War_of_1812"
+    },
+    {
+      "pattern": "\\bbounty land\\b",
+      "flags": "i",
+      "slug": "Bounty-land_warrant"
+    },
+    {
+      "pattern": "\\bWorld War I\\b",
+      "slug": "World_War_I"
+    },
+    {
+      "pattern": "\\bGoose Creek\\b",
+      "slug": "Goose_Creek_(Roanoke_River_tributary)"
+    },
+    {
+      "pattern": "\\bMississippi\\b",
+      "slug": "Mississippi"
+    },
+    {
+      "pattern": "\\bWelsh Tract\\b",
+      "slug": "Welsh_Tract"
+    },
+    {
+      "pattern": "\\bChickasaws\\b",
+      "flags": "i",
+      "slug": "Chickasaw"
+    },
+    {
+      "pattern": "\\bQuaker gun\\b",
+      "flags": "i",
+      "slug": "Quaker_gun"
+    },
+    {
+      "pattern": "\\bHuguenots?\\b",
+      "flags": "i",
+      "slug": "Huguenots"
+    },
+    {
+      "pattern": "\\bRepublican\\b",
+      "slug": "Republican_Party_(United_States)"
+    },
+    {
+      "pattern": "\\bLouis XIII\\b",
+      "slug": "Louis_XIII"
+    },
+    {
+      "pattern": "\\bCornwallis\\b",
+      "slug": "Charles_Cornwallis,_1st_Marquess_Cornwallis"
+    },
+    {
+      "pattern": "\\bChesapeake\\b",
+      "slug": "Chesapeake_Bay"
+    },
+    {
+      "pattern": "\\bBlue Ridge\\b",
+      "slug": "Blue_Ridge_Mountains"
+    },
+    {
+      "pattern": "\\bDeep River\\b",
+      "slug": "Deep_River_(North_Carolina)"
+    },
+    {
+      "pattern": "\\bSweet Lips\\b",
+      "slug": "Sweet_Lips,_Tennessee"
+    },
+    {
+      "pattern": "\\bGreensboro\\b",
+      "slug": "Greensboro,_North_Carolina"
+    },
+    {
+      "pattern": "\\bUnion City\\b",
+      "slug": "Union_City,_Tennessee"
+    },
+    {
+      "pattern": "\\bCreek War\\b",
+      "flags": "i",
+      "slug": "Creek_War"
+    },
+    {
+      "pattern": "\\bCivil War\\b",
+      "slug": "American_Civil_War"
+    },
+    {
+      "pattern": "\\bFree Soil\\b",
+      "flags": "i",
+      "slug": "Free_Soil_Party"
+    },
+    {
+      "pattern": "\\bTidewater\\b",
+      "slug": "Tidewater_region_of_Virginia"
+    },
+    {
+      "pattern": "\\bHaw River\\b",
+      "slug": "Haw_River"
+    },
+    {
+      "pattern": "\\bheadright\\b",
+      "flags": "i",
+      "slug": "Headright"
+    },
+    {
+      "pattern": "\\bTennessee\\b",
+      "slug": "Tennessee"
+    },
+    {
+      "pattern": "\\bYorktown\\b",
+      "slug": "Siege_of_Yorktown"
+    },
+    {
+      "pattern": "\\bCherokee\\b",
+      "slug": "Cherokee"
+    },
+    {
+      "pattern": "\\bPuritans\\b",
+      "slug": "Puritans"
+    },
+    {
+      "pattern": "\\bAnglican\\b",
+      "slug": "Church_of_England"
+    },
+    {
+      "pattern": "\\bKingston\\b",
+      "slug": "Kingston,_Tennessee"
+    },
+    {
+      "pattern": "\\bMaryland\\b",
+      "slug": "Maryland"
+    },
+    {
+      "pattern": "\\bVirginia\\b",
+      "slug": "Virginia"
+    },
+    {
+      "pattern": "\\bKentucky\\b",
+      "slug": "Kentucky"
+    },
+    {
+      "pattern": "\\bIllinois\\b",
+      "slug": "Illinois"
+    },
+    {
+      "pattern": "\\bScotland\\b",
+      "slug": "Scotland"
+    },
+    {
+      "pattern": "\\bBaptists\\b",
+      "slug": "Baptists"
+    },
+    {
+      "pattern": "\\bPiedmont\\b",
+      "slug": "Piedmont_(plateau)"
+    },
+    {
+      "pattern": "\\bQuakers\\b",
+      "slug": "Quakers"
+    },
+    {
+      "pattern": "\\bPotomac\\b",
+      "slug": "Potomac_River"
+    },
+    {
+      "pattern": "\\bPee Dee\\b",
+      "slug": "Pee_Dee_River"
+    },
+    {
+      "pattern": "\\bEnville\\b",
+      "slug": "Enville,_Tennessee"
+    },
+    {
+      "pattern": "\\bEngland\\b",
+      "slug": "England"
+    },
+    {
+      "pattern": "\\bAlabama\\b",
+      "slug": "Alabama"
+    },
+    {
+      "pattern": "\\bGeorgia\\b",
+      "slug": "Georgia_(U.S._state)"
+    },
+    {
+      "pattern": "\\bShiloh\\b",
+      "slug": "Battle_of_Shiloh"
+    },
+    {
+      "pattern": "\\bParsons, Tennessee\\b",
+      "slug": "Parsons,_Tennessee"
+    },
+    {
+      "pattern": "\\bParsons\\b",
+      "slug": "Parsons,_Tennessee"
+    },
+    {
+      "pattern": "\\bReagan\\b",
+      "slug": "Reagan,_Henderson_County,_Tennessee"
+    },
+    {
+      "pattern": "\\bFrance\\b",
+      "slug": "France"
+    },
+    {
+      "pattern": "\\bUlster\\b",
+      "slug": "Ulster"
+    },
+    {
+      "pattern": "\\bWales\\b",
+      "slug": "Wales"
+    },
+    {
+      "pattern": "\\bNARA\\b",
+      "slug": "National_Archives_and_Records_Administration"
+    },
+    {
+      "pattern": "\\bDAR\\b",
+      "slug": "Daughters_of_the_American_Revolution"
     }
   ]
 }

@@ -1,39 +1,39 @@
 {
   "ch01b_overview": {
-    "duration": 34.48,
+    "duration": 31.713,
     "parts": [
       "ch01b_overview_p0.mp3"
     ],
     "captions": [
       {
         "start": 0.0,
-        "end": 7.997,
-        "text": "Across four acts, this documentary traces that story from seventeenth-century Europe to the living voices of today."
+        "end": 8.946,
+        "text": "In June 2002, Bryan asked his two grandmothers, Maye Goodwin and Lucille Johnson, how far back they could remember."
       },
       {
-        "start": 7.997,
-        "end": 15.315,
-        "text": "First, from French Huguenot and Chesapeake pioneers through colonial Virginia and the American Revolution."
+        "start": 8.946,
+        "end": 16.854,
+        "text": "Maye wanted to get her paper. To follow both of their families further back, we turned to the records that survive."
       },
       {
-        "start": 15.315,
-        "end": 22.256,
-        "text": "Second, across the Smoky Mountains and the 1818 Chickasaw Cession into West Tennessee."
+        "start": 16.854,
+        "end": 21.186,
+        "text": "There are Maryland land grants and Tennessee census pages."
       },
       {
-        "start": 22.256,
-        "end": 28.135,
-        "text": "Third, through the primary records of slavery, the Civil War, and Andersonville."
+        "start": 21.186,
+        "end": 27.241,
+        "text": "There are wills that name people held in slavery, and pension records from the Civil War."
       },
       {
-        "start": 28.135,
-        "end": 34.48,
-        "text": "And finally, into the civic life, family traditions, and living memories of the twentieth century."
+        "start": 27.241,
+        "end": 31.713,
+        "text": "And there are some things only Maye and Lucille could tell us."
       }
     ]
   },
   "ch02_prologue": {
-    "duration": 73.73,
+    "duration": 46.796,
     "parts": [
       "ch02_prologue_p0.mp3",
       "ch02_prologue_p1.mp3"
@@ -41,33 +41,33 @@
     "captions": [
       {
         "start": 0.0,
-        "end": 18.17,
-        "text": "Twenty-four years after that afternoon in Henderson, Tennessee, one hundred and eight cited source collections and five hundred and eighty-three digitized records have answered that question, from federal censuses and land patents to wills, pension ledgers, and family Bibles."
+        "end": 3.653,
+        "text": "The two women were the mothers of Linda and Jay Johnson."
       },
       {
-        "start": 18.17,
-        "end": 31.468,
-        "text": "They trace Jay and Linda Johnson's ancestry across eleven ancestral generations and more than three hundred and fifty years, carried forward by their sons Brent and Bryan and their seven grandchildren."
+        "start": 3.653,
+        "end": 10.703,
+        "text": "Maye married Paul Goodwin in 1941. Lucille married O.C. Johnson the year before."
       },
       {
-        "start": 31.468,
-        "end": 42.32,
-        "text": "Together those records document one hundred and sixty-nine direct ancestors above Jay and Linda, and five hundred and forty-nine relatives across the family archive."
+        "start": 10.703,
+        "end": 15.386,
+        "text": "Their stories kept leading us back to the same small corner of Tennessee."
       },
       {
-        "start": 43.17,
-        "end": 53.531,
+        "start": 16.236,
+        "end": 26.597,
         "text": "Nearly every branch of the tree eventually converges on four neighboring counties in West Tennessee: Decatur, Henderson, McNairy, and Chester."
       },
       {
-        "start": 53.531,
-        "end": 73.73,
+        "start": 26.597,
+        "end": 46.796,
         "text": "Those frontier communities grew so closely knit that the tree shows two cases of pedigree collapse, where related branches intermarried, linking the family twice to seventeenth-century Huguenot immigrant Benois Brasseuir, and twice to Revolutionary War veterans Anthony Rains and Edmond Hays."
       }
     ]
   },
   "ch03_colonial_md": {
-    "duration": 347.96,
+    "duration": 214.94,
     "parts": [
       "ch03_colonial_md_p0.mp3",
       "ch03_colonial_md_pbritish.mp3",
@@ -78,133 +78,128 @@
     "captions": [
       {
         "start": 0.0,
-        "end": 3.902,
+        "end": 4.074,
         "text": "The documented journey begins in seventeenth-century France."
       },
       {
-        "start": 3.902,
-        "end": 10.657,
+        "start": 4.074,
+        "end": 10.855,
         "text": "Around 1620, Benois Brasseuir was born into the French Huguenot Protestant minority."
       },
       {
-        "start": 10.657,
-        "end": 22.991,
+        "start": 10.855,
+        "end": 23.218,
         "text": "For generations, French Protestants had lived uneasily inside a Catholic kingdom, protected only by the 1598 Edict of Nantes and a handful of fortified refuge towns."
       },
       {
-        "start": 22.991,
-        "end": 39.229,
+        "start": 23.218,
+        "end": 39.363,
         "text": "In the 1620s, King Louis XIII and Cardinal Richelieu moved to crush those Protestant strongholds, starving out the coastal port of La Rochelle in a brutal fourteen-month siege that stripped Huguenots of their political protections."
       },
       {
-        "start": 39.229,
-        "end": 53.391,
+        "start": 39.363,
+        "end": 53.596,
         "text": "As royal pressure, restrictions on worship, and fears of forced conversion closed in across France, thousands of Huguenots fled abroad to England, the Dutch Republic, and the English colonies in North America."
       },
       {
-        "start": 53.391,
-        "end": 62.498,
-        "text": "Huguenot genealogies place Benois and his wife Mary Richford in Kent, England, on the Isle of Thanet, before their Atlantic crossing."
+        "start": 53.596,
+        "end": 61.567,
+        "text": "Huguenot genealogies place Benois and his wife Mary on the Isle of Thanet in Kent, England, before the crossing."
       },
       {
-        "start": 62.498,
-        "end": 70.644,
+        "start": 61.567,
+        "end": 73.875,
+        "text": "A colonial land record says a Brasseuir paid for the passage of a woman named Mary Richford. She may have been Benois's wife, though no record yet confirms it."
+      },
+      {
+        "start": 73.875,
+        "end": 80.252,
         "text": "By the 1640s, they had settled in Nansemond County, Virginia, where their son Robert was born about 1646."
       },
       {
-        "start": 70.644,
-        "end": 82.982,
+        "start": 80.252,
+        "end": 92.57,
         "text": "Around 1658, they moved north across the Potomac to Calvert County, Maryland, joining religious dissenters seeking shelter under Maryland's 1649 Act of Toleration."
       },
       {
-        "start": 82.982,
-        "end": 96.96,
-        "text": "In December 1662, Governor Charles Calvert issued a proclamation of denization making the French-born family free citizens of Maryland, where Benois served as a county commissioner and justice of the peace."
+        "start": 92.57,
+        "end": 103.628,
+        "text": "In December 1662, Maryland granted Benois and his family the status of free denizens. Benois served as a county commissioner and justice of the peace."
       },
       {
-        "start": 97.81,
-        "end": 109.657,
-        "text": "Yet Benois Brasseuir is only one thread of the family's European roots, because most lines in this tree came from the British Isles: England, Wales, Scotland, and Ulster."
+        "start": 104.478,
+        "end": 109.979,
+        "text": "For most of the families who came from the British Isles, the crossing is harder to trace."
       },
       {
-        "start": 109.657,
-        "end": 126.294,
-        "text": "Benois left a paper trail back to France precisely because a French-born colonist needed formal Crown denization to hold Maryland land, whereas British subjects needed no naturalization papers, and few early ship lists survived."
+        "start": 109.979,
+        "end": 115.554,
+        "text": "A surname may suggest where to look, but it can't tell us where someone was born."
       },
       {
-        "start": 126.294,
-        "end": 154.896,
-        "text": "Even so, primary records and family narratives preserve direct Atlantic ties: Richard Tydings's 1659 Maryland indenture headright, Mary Richford's passage from England, Scottish-born Daniel McCollum's settlement in Guilford County, North Carolina, early Chesapeake planters like Price, Nicks, Jones, Meade, and Jarman, and Virginia traditions for John Echols and Mary Collins."
+        "start": 116.404,
+        "end": 118.867,
+        "text": "What brought people across the Atlantic?"
       },
       {
-        "start": 154.896,
-        "end": 172.61,
-        "text": "Across all four grandparent lines, English colonists formed the largest group, alongside Welsh families like Evans, Jones, Price, and Morgan, and Scottish and Ulster Scots families including McCollum, Graham, Hays, Stewart, Ross, Bailey, Burns, Young, and Orr."
+        "start": 118.867,
+        "end": 124.634,
+        "text": "Some English workers agreed to years of labor in exchange for the cost of the voyage."
       },
       {
-        "start": 173.46,
-        "end": 178.348,
-        "text": "Each of these British Isles migrations was driven by distinct pressures at home."
+        "start": 124.634,
+        "end": 128.24,
+        "text": "For others, the chance to worship freely mattered."
       },
       {
-        "start": 178.348,
-        "end": 194.606,
-        "text": "In seventeenth-century England, population growth, enclosure of common farmland, stagnant wages, and the turmoil of the English Civil Wars pushed rural workers and younger sons to seek work and land overseas."
+        "start": 128.24,
+        "end": 139.574,
+        "text": "Family accounts place Daniel McCollum's birth in Scotland. Land records put him on Hogan's Creek in North Carolina. We know more about his farm than why he left home."
       },
       {
-        "start": 194.606,
-        "end": 209.788,
-        "text": "In Wales, Anglican tithes and Restoration laws targeting Quakers and Baptists, paired with the shift toward primogeniture on small hill farms, prompted entire congregations and rural artisans to seek land and religious freedom overseas."
+        "start": 140.424,
+        "end": 143.438,
+        "text": "The rivers help us follow the settlers inland."
       },
       {
-        "start": 209.788,
-        "end": 233.22,
-        "text": "And across Ulster and Scotland after 1717, expiring Plantation leases and sharp rent hikes, British restrictions on Irish wool exports, legal exclusion of Presbyterians under the 1704 Test Act, recurring crop failures, and the breakup of Highland clan lands after 1745 drove a massive wave of departure."
+        "start": 143.438,
+        "end": 150.835,
+        "text": "English ships carried tobacco out of the Chesapeake, and workers arrived to tend the crop along its tidal creeks."
       },
       {
-        "start": 234.07,
-        "end": 240.419,
-        "text": "Each European group arrived in its own wave and settled different terrain across the colonial South."
+        "start": 150.835,
+        "end": 154.959,
+        "text": "Other newcomers made their way south through the Shenandoah Valley."
       },
       {
-        "start": 240.419,
-        "end": 253.945,
-        "text": "In the seventeenth century, roughly half to two-thirds of English immigrants to the Chesapeake arrived as indentured servants working four to seven years before turning to export tobacco along tidal rivers."
+        "start": 154.959,
+        "end": 162.099,
+        "text": "In the Carolina interior, their farms bordered streams that turn up again and again in deeds."
       },
       {
-        "start": 253.945,
-        "end": 268.955,
-        "text": "Small French Huguenot communities anglicized their names and intermarried within two or three generations, while Welsh settlers spread across Maryland, Pennsylvania's Welsh Tract, and the Carolina river valleys."
+        "start": 162.099,
+        "end": 169.655,
+        "text": "Before we follow them south, we go back to Maryland, where one ancestor arrived as a servant and built an estate."
       },
       {
-        "start": 268.955,
-        "end": 289.258,
-        "text": "Then, through the mid-eighteenth century, more than two hundred thousand Scottish and Ulster Scots newcomers landed at Philadelphia and Charleston, bypassing the crowded Tidewater coast and moving down the Great Wagon Road into the Carolina Piedmont for mixed grain and livestock farms."
-      },
-      {
-        "start": 289.258,
-        "end": 300.63,
-        "text": "By the 1750s, all four European waves met and blended in the Carolina interior, though in this family archive the colonial story begins first along the tidal creeks of Maryland."
-      },
-      {
-        "start": 301.48,
-        "end": 313.59,
+        "start": 170.505,
+        "end": 182.761,
         "text": "Beside the Brashears along the Chesapeake Bay lived several more ancestral families, rooted in Maryland for nearly ninety years, from the late 1650s into the 1740s."
       },
       {
-        "start": 313.59,
-        "end": 324.287,
+        "start": 182.761,
+        "end": 194.084,
         "text": "For three generations, these tidewater planters raised tobacco for export to England across Calvert, Anne Arundel, Prince George's, and Talbot Counties."
       },
       {
-        "start": 324.287,
-        "end": 337.712,
+        "start": 194.084,
+        "end": 207.949,
         "text": "One of them, Richard Tydings, arrived as an indentured servant, claimed fifty acres in 1659 after earning his freedom, and went on to build a five-hundred-acre estate on the Gunpowder River."
       },
       {
-        "start": 337.712,
-        "end": 347.96,
-        "text": "Eventually, as repeated tobacco crops exhausted the coastal soil, younger generations packed up and moved southwest toward Virginia and Carolina."
+        "start": 207.949,
+        "end": 214.939,
+        "text": "Over the next few generations, some of these families moved southwest into Virginia and the Carolinas."
       }
     ]
   },
@@ -253,7 +248,7 @@
     ]
   },
   "ch05_revolution": {
-    "duration": 99.57,
+    "duration": 88.595,
     "parts": [
       "ch05_revolution_p0.mp3",
       "ch05_revolution_p1.mp3"
@@ -261,48 +256,48 @@
     "captions": [
       {
         "start": 0.0,
-        "end": 12.218,
-        "text": "When the American Revolution reached the South, primary pension rolls, military rosters, pay vouchers, and DAR lineage records document seven direct ancestors who served."
+        "end": 3.779,
+        "text": "Seven people in the tree supported the American Revolution."
       },
       {
-        "start": 12.218,
-        "end": 25.029,
-        "text": "They include Jesse Hodges, Anthony Rains, Edmond Hays, Samuel Sewell, Virginia patriot Samuel Harwell, and Guilford County Patriots Daniel McCollum and Mary Thrasher."
+        "start": 3.779,
+        "end": 11.896,
+        "text": "Five of them were Jesse Hodges, Anthony Rains, Edmond Hays, Samuel Sewell and Samuel Harwell."
       },
       {
-        "start": 25.029,
-        "end": 31.316,
-        "text": "After British troops destroyed Daniel's will, Mary furnished supplies to the American army."
+        "start": 11.896,
+        "end": 27.645,
+        "text": "The other two, Daniel McCollum and Mary Thrasher, were husband and wife. The records describe their service, but their tie to Linda is less certain. It runs through Nancy McCollum, and that link rests on indirect evidence."
       },
       {
-        "start": 31.316,
-        "end": 46.88,
-        "text": "Two direct ancestors from opposite sides of the marriage fought on the same battlefield: the Battle of Guilford Court House on March 15, 1781, the clash that crippled Lord Cornwallis's British army before Yorktown."
+        "start": 27.645,
+        "end": 37.799,
+        "text": "Two men in Jay and Linda's families, one on each side, took part in the Guilford Court House campaign in North Carolina. One drove a supply wagon."
       },
       {
-        "start": 47.73,
-        "end": 58.624,
+        "start": 38.649,
+        "end": 49.448,
         "text": "In October 1780, twenty-six-year-old Jesse Hodges volunteered in Pittsylvania County, Virginia, marching south to join General Nathanael Greene's army."
       },
       {
-        "start": 58.624,
-        "end": 73.462,
+        "start": 49.448,
+        "end": 64.213,
         "text": "When Greene ran short of transport in February 1781, commanders sent Jesse home with three guards to fetch his own wagon and team, which he drove through the Guilford Court House campaign and on to Troublesome Iron Works."
       },
       {
-        "start": 73.462,
-        "end": 79.0,
-        "text": "Across the same field stood Anthony Rains of the North Carolina Continental Line."
+        "start": 64.213,
+        "end": 69.767,
+        "text": "Anthony Rains of the North Carolina Continental Line also served in that campaign."
       },
       {
-        "start": 79.0,
-        "end": 99.57,
-        "text": "More than fifty years later, on the 1835 North Carolina Revolutionary Pension Roll, South Carolina Militia veteran Edmond Hays appeared seven lines above Anthony Rains in Randolph County, separated by six names, and Anthony's widow Nancy later collected her pension at Jackson, Tennessee."
+        "start": 69.767,
+        "end": 88.595,
+        "text": "More than fifty years later, on the 1835 North Carolina Revolutionary Pension Roll, South Carolina Militia veteran Edmond Hays appeared just seven lines above Anthony Rains in Randolph County, and Anthony's widow Nancy later collected her pension at Jackson, Tennessee."
       }
     ]
   },
   "ch06_frontier_1818": {
-    "duration": 170.13,
+    "duration": 179.893,
     "parts": [
       "ch06_frontier_1818_p0.mp3",
       "ch06_frontier_1818_p1.mp3"
@@ -310,68 +305,73 @@
     "captions": [
       {
         "start": 0.0,
-        "end": 4.206,
+        "end": 4.302,
         "text": "After independence, the family pushed across the Appalachians."
       },
       {
-        "start": 4.206,
-        "end": 23.938,
-        "text": "In August 1794, sixty-two-year-old Robert Samuel Brashear bought six hundred and forty acres on Poplar Creek and the Clinch River, making his family the first documented white settlers of present-day Roane County, Tennessee, five miles from federal troops at Fort Southwest Point."
+        "start": 4.302,
+        "end": 20.066,
+        "text": "In August 1794, Robert Samuel Brashear bought six hundred and forty acres on Poplar Creek and the Clinch River in what is now Roane County, Tennessee. Settlement there encroached on contested Cherokee land."
       },
       {
-        "start": 23.938,
-        "end": 43.383,
+        "start": 20.066,
+        "end": 40.111,
         "text": "In December 1815, Robert sent his twenty-one-year-old grandson across the Smoky Mountains with two horses on a thirty-six-day winter journey to bring his wife Phoebe Nicks's remains from North Carolina so she could rest beside him in Sugar Grove Valley."
       },
       {
-        "start": 43.383,
-        "end": 49.76,
+        "start": 40.111,
+        "end": 46.602,
         "text": "His hand-carved headstone, marked born August 20, 1731, still stands in Roane County today."
       },
       {
-        "start": 50.61,
-        "end": 72.476,
+        "start": 47.452,
+        "end": 68.288,
         "text": "Twenty years after the Brashears settled Roane County, during the War of 1812, Sergeant Joseph Adkisson rode out of Roane County with the Second East Tennessee Volunteer Mounted Gunmen under Andrew Jackson, marching into Alabama for the Creek War campaign that culminated at Horseshoe Bend in March 1814."
       },
       {
-        "start": 72.476,
-        "end": 84.872,
+        "start": 68.288,
+        "end": 81.497,
         "text": "Then, on October 19, 1818, the Chickasaw Cession opened West Tennessee to settlement, and nearly every line in this archive converged on the same stretch of timber and bottomland."
       },
       {
-        "start": 84.872,
-        "end": 100.022,
+        "start": 81.497,
+        "end": 94.578,
         "text": "Local tradition recalls sixteen-year-old John Bailey walking alone from South Carolina in spring 1817 with a rifle and hunting knife, living a full year with the Chickasaw near Reagan before the treaty was signed."
       },
       {
-        "start": 100.022,
-        "end": 110.103,
+        "start": 94.578,
+        "end": 106.567,
         "text": "An older family tradition tells it by water, recalling that he floated down the Tennessee River on a raft and poled up the Beech River into Henderson County."
       },
       {
-        "start": 110.103,
-        "end": 137.522,
+        "start": 106.567,
+        "end": 132.304,
         "text": "Isaac and Samuel Brasher crossed the Tennessee River from Roane County, Jesse Hodges arrived via Wilson County, and local church tradition recalls widowed Mary Polly Dowdy Creasy leading her six children by covered wagon from Bedford County, Virginia, in the early 1830s to what was then Perry County, now Decatur County, where her family helped found Corinth Methodist Church."
       },
       {
-        "start": 137.522,
-        "end": 149.592,
+        "start": 132.304,
+        "end": 143.278,
         "text": "On Linda's Goodwin line, Ambrose Harwell's descendants moved from Iredell County, North Carolina through Giles County to Saltillo in Hardin County, Tennessee."
       },
       {
-        "start": 149.592,
-        "end": 162.8,
-        "text": "There, the 1860 census broke open a long-standing brick wall, recording weaver Dosiann Smith and four-year-old Federic L. Smith under her father Federic Harwell's roof."
+        "start": 143.278,
+        "end": 152.507,
+        "text": "The 1860 census lists a weaver named Dosiann Smith and her four-year-old son, Frederick Smith, in the household of her father, Frederick Harwell."
       },
       {
-        "start": 162.8,
-        "end": 170.13,
-        "text": "After Federic died before January 1871, Nancy Harwell's 1871 widow's dower and the 1873 heirs' deed confirmed that link."
+        "start": 152.507,
+        "end": 165.259,
+        "text": "The census taker misspelled the name of both Fredericks. The dower set aside for Frederick Harwell's widow, Nancy, and a later heirs' deed help confirm the relationship."
+      },
+      {
+        "start": 165.259,
+        "end": 179.893,
+        "text": "On Jay's side, Lucille remembered her family coming from North Carolina. Her parents, Clint Evans and Lina Hays, were both born in Tennessee, but Lina's father and several of their grandparents were North Carolina natives."
       }
     ]
   },
   "ch07_slavery": {
-    "duration": 193.97,
+    "duration": 131.227,
     "parts": [
       "ch07_slavery_p0.mp3",
       "ch07_slavery_p1.mp3"
@@ -379,78 +379,63 @@
     "captions": [
       {
         "start": 0.0,
-        "end": 6.034,
+        "end": 6.108,
         "text": "Both federal records and family biographies preserve the history of slavery in this lineage."
       },
       {
-        "start": 6.034,
-        "end": 26.613,
-        "text": "Across four generations on Linda's Jackson and Harwell line, wills and tax rolls document slaveholding from Ambrose Jackson's 1745 Brunswick County will through Samuel Harwell in Virginia, Ambrose Harwell in Iredell County, North Carolina, and Samuel Harwell in Giles County, Tennessee."
+        "start": 6.108,
+        "end": 22.792,
+        "text": "In Virginia in 1745, Ambrose Jackson's will named two people he enslaved, Bango and Beck. Wills and tax rolls document slavery across four generations of the Jackson and Harwell families on Linda's side."
       },
       {
-        "start": 26.613,
-        "end": 41.549,
+        "start": 22.792,
+        "end": 34.901,
         "text": "In Iredell County, clerks recorded Ambrose Harwell's 1802 will directly above his brother Lemuel's 1805 will, which freed an elderly enslaved woman named Moll so she would be a slave to no person."
       },
       {
-        "start": 41.549,
-        "end": 50.624,
-        "text": "On Linda's McCollum line, the 1800 Wake County, North Carolina census lists twelve enslaved people in Isaac McCollum's household before he moved west to Tennessee."
+        "start": 34.901,
+        "end": 46.72,
+        "text": "On the McCollum line, whose link to Linda is indirect, the 1800 census lists twelve enslaved people in Isaac McCollum's household in Wake County, North Carolina."
       },
       {
-        "start": 50.624,
-        "end": 72.817,
-        "text": "On Jay's Brashear line, Isaac Brashear appears as a slaveholder in early Roane County court records, and his son Samuel Brasher appears on two Federal Slave Schedules in Decatur County, with five enslaved people in 1850 and eight in 1860, tracing the aging of the same parents and children across a decade."
+        "start": 46.72,
+        "end": 55.4,
+        "text": "On Jay's side, Samuel Brasher enslaved five people in Decatur County in 1850. In 1860, the census listed eight."
       },
       {
-        "start": 72.817,
-        "end": 81.899,
-        "text": "Alongside those census counts, the Brasher family biography preserves a vivid story about Samuel and a favored enslaved man named Uncle Bill."
+        "start": 55.4,
+        "end": 66.87,
+        "text": "The schedules leave their names blank, so they can't tell us who was related, or whether the same people were counted in both years."
       },
       {
-        "start": 81.899,
-        "end": 101.956,
-        "text": "According to that account, Samuel freed Uncle Bill, purchased the wife of his choice so they could be together, gave him a dollar for a marriage license, and insisted the couple legally marry, an event remembered locally as the first Black marriage in West Tennessee."
+        "start": 66.87,
+        "end": 81.868,
+        "text": "A family biography remembers one man as Uncle Bill. It tells the story of his marriage and says Samuel offered land to the families he had enslaved, but we have yet to find a marriage record or deed that confirms either account."
       },
       {
-        "start": 101.956,
-        "end": 113.169,
-        "text": "When the Civil War broke out, Samuel deeded land in neighboring Hardin County to his enslaved families, telling them they were free to settle and farm there or go their own way."
+        "start": 82.718,
+        "end": 90.52,
+        "text": "Other census pages give us a narrower view. They show households that held no enslaved people in the years they were counted."
       },
       {
-        "start": 113.169,
-        "end": 124.707,
-        "text": "And in one family account of the wartime violence in Decatur County, when Civil War fugitives attempted to hang Samuel, it was Uncle Bill who stepped in and foiled the attack."
-      },
-      {
-        "start": 124.707,
-        "end": 146.96,
-        "text": "Antebellum Tennessee law restricted private emancipation and did not formally recognize formerly enslaved marriages until 1866, so the family account likely remembers events that unfolded informally or across the war years, alongside the smaller household counts captured on the 1850 and 1860 censuses."
-      },
-      {
-        "start": 147.81,
-        "end": 152.708,
-        "text": "Other direct ancestors were documented non-slaveholding yeoman farmers."
-      },
-      {
-        "start": 152.708,
-        "end": 165.282,
+        "start": 90.52,
+        "end": 102.871,
         "text": "The 1782 Pittsylvania County, Virginia enumeration lists Jesse Hodges with five white residents and zero enslaved people, directly beside neighbors holding up to thirty-seven."
       },
       {
-        "start": 165.282,
-        "end": 170.171,
+        "start": 102.871,
+        "end": 110.785,
         "text": "Joseph Adkisson's 1820 and 1830 Tennessee censuses likewise record zero enslaved residents."
       },
       {
-        "start": 170.171,
-        "end": 193.97,
+        "start": 110.785,
+        "end": 131.227,
         "text": "In 1860, unlike Mississippi River plantation counties where enslaved people exceeded sixty percent of the population, upland Decatur and McNairy Counties in the Tennessee River valley stood near thirteen percent, and Henderson County near twenty-three percent, a divide that soon shaped how this region reacted to secession."
       }
     ]
   },
   "ch08_civil_war": {
-    "duration": 179.57,
+    "duration": 160.081,
     "parts": [
       "ch08_civil_war_p0.mp3",
       "ch08_civil_war_p1.mp3"
@@ -488,43 +473,38 @@
       },
       {
         "start": 86.05,
-        "end": 90.955,
-        "text": "Yet the war literally divided the family's own ancestral lines."
+        "end": 89.557,
+        "text": "The war also divided families in West Tennessee."
       },
       {
-        "start": 90.955,
-        "end": 103.713,
-        "text": "On the Union side, Linda's second great-grandfather Thomas R. Holley of Henderson County enlisted in Company C of the Sixth Tennessee Cavalry and died in service in 1864."
+        "start": 89.557,
+        "end": 99.776,
+        "text": "Linda's great-great-grandfather Thomas Holley died in Union cavalry service in 1864, though two records disagree about his regiment."
       },
       {
-        "start": 103.713,
-        "end": 113.81,
-        "text": "In Decatur County, Stephen Creasy named his daughters Alice Grant in February 1865 and Margaret Sherman in September 1867 after the two top Union generals."
+        "start": 99.776,
+        "end": 113.001,
+        "text": "Joseph Moss, a brother of another of her great-great-grandfathers, died at Corinth, Mississippi, eighteen days before the Battle of Shiloh. The place where he died doesn't tell us which side he served on."
       },
       {
-        "start": 113.81,
-        "end": 126.299,
-        "text": "Across the same divide, three brothers on the maternal Moss line served in the war, with Joseph Moss dying at the Confederate rail hub of Corinth, Mississippi, eighteen days before the Battle of Shiloh."
+        "start": 113.001,
+        "end": 128.787,
+        "text": "In 1890, a census taker in Chester County listed Thomas's widow, Sophia Holley, five lines below Mary Bishop, also one of Linda's great-great-grandmothers. Mary's entry, marked Confederate, was crossed out."
       },
       {
-        "start": 126.299,
-        "end": 149.452,
-        "text": "And on a single page of Chester County's June 1890 Special Schedule, census clerks listed Union widow Sophia Holley five lines below the crossed-out Confederate widow entry for Linda's other second great-grandmother, Mary J. Bishop, wife of William Marshall Bishop of the Twenty-First Tennessee Cavalry."
-      },
-      {
-        "start": 149.452,
-        "end": 158.365,
+        "start": 128.787,
+        "end": 137.881,
         "text": "Families at home farmed beside major battlefields: Shiloh to the south, and Parker's Cross Roads right inside Henderson County."
       },
       {
-        "start": 158.365,
-        "end": 179.57,
+        "start": 137.881,
+        "end": 160.081,
         "text": "Union commissioners levied the 1862 Federal Direct Tax on Decatur County farms like Judge Samuel Brasher's five hundred and fifty-five acres, while Confederate partisans, Unionist bands, and deserters from both armies raided farms across this contested borderland for supplies and retaliation until the war's end."
       }
     ]
   },
   "ch09_civic_faith": {
-    "duration": 54.93,
+    "duration": 51.611,
     "parts": [
       "ch09_civic_faith_p0.mp3",
       "ch09_six_faiths_p0.mp3"
@@ -532,41 +512,41 @@
     "captions": [
       {
         "start": 0.0,
-        "end": 8.982,
-        "text": "Across three centuries, these families were not passive bystanders; they built the counties, schools, and churches around them."
+        "end": 5.741,
+        "text": "Some of the names we find on farms also appear in courthouse records and church histories."
       },
       {
-        "start": 8.982,
-        "end": 32.08,
+        "start": 5.741,
+        "end": 28.761,
         "text": "From Justice of the Peace Benois Brasseuir in 1660s Maryland, to the petitioners who created Roane County in 1801, to Samuel Brasher serving as Decatur County's founding commissioner and first County Judge in 1846, to William Hardy Moss deeding land for Cabo School, civic service ran through every generation."
       },
       {
-        "start": 32.93,
-        "end": 54.93,
+        "start": 29.611,
+        "end": 51.611,
         "text": "Across those same communities, the family's spiritual life spanned six distinct traditions: French Huguenots, colonial Maryland Anglicans, Presbyterians at Buffalo Creek, eight generations of Creasy Methodists at Corinth Church, Primitive Baptists, and Robert and Parthenia Bailey's independent universal faith."
       }
     ]
   },
   "ch09b_political_names": {
-    "duration": 44.16,
+    "duration": 35.082,
     "parts": [
       "ch09b_political_names_p0.mp3"
     ],
     "captions": [
       {
         "start": 0.0,
-        "end": 7.605,
-        "text": "Even children's given names preserve more than a century of shifting political loyalties across both sides of the tree."
+        "end": 5.273,
+        "text": "Who chose a child's name, and why? The records rarely tell us."
       },
       {
-        "start": 7.605,
-        "end": 31.67,
-        "text": "From Washington, Jefferson, and Lafayette to Decatur County's Byrd Fillmore Creasy in December 1856, postwar sisters Alice Grant and Margaret Sherman, and Chester County's Warren G. Goodwin born eighteen days after Harding won the November 1920 election, family names trace the shift from Whig to Unionist and Republican politics."
+        "start": 5.273,
+        "end": 28.392,
+        "text": "Byrd Fillmore Creasy was born in December 1856, weeks after Millard Fillmore's last run for president. His sisters followed, Alice Grant in February 1865, before the war had ended, and Margaret Sherman in 1867. The names suggest possible namesakes, but they can't tell us how a family voted."
       },
       {
-        "start": 31.67,
-        "end": 44.16,
-        "text": "And between 1848 and 1856, two separate branches named boys after President Martin Van Buren, including Grandma Maye's own granddaddy, Martin Van Buren Young."
+        "start": 28.392,
+        "end": 35.082,
+        "text": "Two branches of the family used the name Martin Van Buren. For Maye, the name was personal."
       }
     ]
   },
@@ -594,104 +574,114 @@
     ]
   },
   "ch10a_chester_bailey": {
-    "duration": 36.8,
+    "duration": 39.967,
     "parts": [
       "ch10a_chester_bailey_p0.mp3"
     ],
     "captions": [
       {
         "start": 0.0,
-        "end": 16.793,
+        "end": 14.656,
         "text": "Between 1879 and 1882, Tennessee carved Chester County out of Henderson, McNairy, and neighboring counties, shifting Goodwin, Young, Moss, and Bailey farms onto a new county map without anyone moving an inch."
       },
       {
-        "start": 16.793,
-        "end": 36.8,
-        "text": "Near Reagan, Robert Tillman Bailey and Parthenia Stewart stayed married sixty-one years, with Uncle Robert living in the same house for seventy years, remembered as avid readers of newspapers, history, and the Bible who belonged to no church yet earned the respect of everyone around them."
+        "start": 14.656,
+        "end": 26.964,
+        "text": "Near Reagan, Robert Tillman Bailey and Parthenia Stewart were married for sixty-one years, and Uncle Robert lived in the same house for seventy."
+      },
+      {
+        "start": 26.964,
+        "end": 36.919,
+        "text": "They were remembered as avid readers of newspapers, history and the Bible, who belonged to no church yet earned the respect of everyone around them."
+      },
+      {
+        "start": 36.919,
+        "end": 39.967,
+        "text": "Their son Edgar was Maye's grandfather."
       }
     ]
   },
   "ch10b_wwi_creasy": {
-    "duration": 32.16,
+    "duration": 18.364,
     "parts": [
       "ch10b_wwi_creasy_p0.mp3"
     ],
     "captions": [
       {
         "start": 0.0,
-        "end": 13.435,
-        "text": "A generation later, during World War One, all four of Jay and Linda's grandfathers, Floyd Johnson, Clint Evans, Robert Taylor Goodwin, and Hugh Calvin Young, registered for the draft."
+        "end": 10.559,
+        "text": "All four of Jay and Linda's grandfathers registered for the First World War draft: Hugh Young, Floyd Johnson, Clint Evans and Robert Taylor Goodwin."
       },
       {
-        "start": 13.435,
-        "end": 32.16,
-        "text": "Near Finger in McNairy County, Hugh Calvin Young farmed the land as a quiet, down-to-earth father, while across in Decatur County, Albert Thomas Creasy and Maggie Austin raised the large family whose memory Mamaw Lucille shared on tape in June 2002."
+        "start": 10.559,
+        "end": 18.364,
+        "text": "Floyd married Elvie Maynard Creasy of Decatur County. She was O.C.'s mother, and Lucille called her Mam."
       }
     ]
   },
   "ch11_crossroads": {
-    "duration": 28.88,
+    "duration": 25.234,
     "parts": [
       "ch11_crossroads_p0.mp3"
     ],
     "captions": [
       {
         "start": 0.0,
-        "end": 6.213,
-        "text": "In the twentieth century, the long migration narrowed to two rural West Tennessee households."
+        "end": 5.595,
+        "text": "With his grandmother's help, Floyd grew up to be the man the family called Pap Johnson."
       },
       {
-        "start": 6.213,
-        "end": 19.764,
-        "text": "Floyd, known to the family as Pap Johnson, and Maynard Creasy raised their son O. C. in Decatur County, where he married Wiley Evans's great-granddaughter Lucille in January 1940."
+        "start": 5.595,
+        "end": 16.012,
+        "text": "He and Maynard Creasy raised their son O.C. in Decatur County, where he married Wiley Evans's great-granddaughter Lucille in January 1940."
       },
       {
-        "start": 19.764,
-        "end": 28.88,
+        "start": 16.012,
+        "end": 25.234,
         "text": "Just west in Chester County, Malcolm Paul Goodwin married Ruby Maye Young, whose mother Luvenia carried forward the Bailey line."
       }
     ]
   },
   "ch12_modern": {
-    "duration": 91.12,
+    "duration": 77.479,
     "parts": [
       "ch12_modern_p0.mp3"
     ],
     "captions": [
       {
         "start": 0.0,
-        "end": 9.027,
-        "text": "On October 15, 1964, O. C. and Lucille's son Jay married Paul and Maye's daughter Linda in Henderson County."
+        "end": 9.172,
+        "text": "On October 15, 1964, O.C. and Lucille's son Jay married Paul and Maye's daughter Linda in Henderson County."
       },
       {
-        "start": 9.027,
-        "end": 18.16,
-        "text": "After more than a century in West Tennessee, they left to pursue college education, with Jay becoming the first in his family to attend."
+        "start": 9.172,
+        "end": 18.646,
+        "text": "After more than a century in West Tennessee, the family was on the move again. Jay would be the first in his family to attend college."
       },
       {
-        "start": 18.16,
-        "end": 34.974,
-        "text": "They headed first to Knoxville for Jay's studies at the University of Tennessee, where Brent was born in 1969, and then north to Champaign County, Illinois, where Jay continued at the University of Illinois and Bryan was born in 1974."
+        "start": 18.646,
+        "end": 26.722,
+        "text": "He and Linda went first to Knoxville, where Jay studied at the University of Tennessee and Brent was born in 1969."
       },
       {
-        "start": 34.974,
-        "end": 48.208,
+        "start": 26.722,
+        "end": 36.288,
+        "text": "Then they moved north to Champaign County, Illinois, where Jay continued at the University of Illinois and Bryan was born in 1974."
+      },
+      {
+        "start": 36.288,
+        "end": 47.664,
         "text": "Later that same year they settled in Columbus, Ohio, where Linda followed her sister Paulette, the first in her family to attend college, by studying at Ohio State University."
       },
       {
-        "start": 48.208,
-        "end": 64.163,
+        "start": 47.664,
+        "end": 63.858,
         "text": "Even from Ohio, visits back to West Tennessee kept the generations closely tied, like December 1979, when Brent and Bryan gathered with cousins around their great-grandmother Zada Goodwin, who had been born back in 1895."
       },
       {
-        "start": 64.163,
-        "end": 76.862,
+        "start": 63.858,
+        "end": 77.479,
         "text": "In time, Brent and his wife Tori raised Casey, Sarah, Maia, and Jay in Columbus, while Bryan and his wife Susan made their home in Chelsea, Michigan, raising Clara, Lucy, and Jane."
-      },
-      {
-        "start": 76.862,
-        "end": 91.12,
-        "text": "Today, across Jay and Linda's children and seven grandchildren, a story spanning eleven ancestral generations from seventeenth-century France, Britain, Maryland, and Virginia continues forward."
       }
     ]
   }

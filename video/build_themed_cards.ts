@@ -546,6 +546,25 @@ function multiAccentBar(x: number, y: number, h: number, keys: LineKey[], clipId
 }
 
 const ALL_CARDS: Array<{ name: string; svg: string }> = [
+  {
+    name: 'title_card',
+    svg: `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <rect width="1920" height="1080" fill="#241115"/>
+  <rect x="44" y="44" width="1832" height="992" fill="none" stroke="#C9B382" stroke-opacity="0.42" stroke-width="2"/>
+  <rect x="58" y="58" width="1804" height="964" fill="none" stroke="#C9B382" stroke-opacity="0.22"/>
+  <image x="138" y="125" width="578" height="790" xlink:href="data:image/jpeg;base64,${fs.readFileSync(path.join(CARDS, '../../media/Brashear Family Bible.jpg')).toString('base64')}"/>
+  <text x="427" y="957" text-anchor="middle" font-family="Noto Sans" font-size="25" fill="#DFD5C0">Births in the Brashear family Bible</text>
+  <g text-anchor="middle">
+    <text x="1280" y="322" font-family="Noto Sans" font-size="21" letter-spacing="5" fill="#D5BA82">FROM THE JOHNSON FAMILY ARCHIVE</text>
+    <line x1="1060" y1="365" x2="1500" y2="365" stroke="#C9B382" stroke-opacity="0.55"/>
+    <text x="1280" y="500" font-family="Liberation Serif" font-size="101" font-weight="700" fill="#FAF6EE">The Johnson</text>
+    <text x="1280" y="610" font-family="Liberation Serif" font-size="101" font-weight="700" fill="#FAF6EE">Family History</text>
+    <text x="1280" y="702" font-family="Liberation Serif" font-size="39" font-style="italic" fill="#DFD5C0">Eleven generations before Jay and Linda</text>
+    <text x="1280" y="787" font-family="Noto Sans" font-size="23" letter-spacing="5" fill="#C9B382">1620  ·  2026</text>
+  </g>
+</svg>`,
+  },
   // ==========================================================================
   // 0. OVERVIEW CARD (introduces the 4-line color legend right at the start!)
   // ==========================================================================
@@ -556,35 +575,35 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
   <rect width="1920" height="1080" fill="#241115"/>
   <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.32" stroke-width="1.5"/>
   <text x="960" y="108" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">DOCUMENTARY OVERVIEW  |  FOUR ACTS ACROSS 350 YEARS</text>
-  <text x="960" y="166" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">What Follows: Eleven Ancestral Generations in Records &amp; Voices</text>
+  <text x="960" y="166" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">Eleven generations before Jay and Linda Johnson</text>
   <line x1="560" y1="196" x2="1360" y2="196" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.4"/>
 
   <g transform="translate(120, 224)">
     <rect x="0" y="0" width="800" height="270" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
     <text x="36" y="50" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="3" fill="#D5BA82">ACT I  ·  1620 TO 1783</text>
     <text x="36" y="94" font-family="Liberation Serif" font-size="31" font-weight="700" fill="#FAF6EE">European Roots, Colonies &amp; Revolution</text>
-    <text x="36" y="142" font-family="Noto Sans" font-size="20" fill="#E2DCD0">French Huguenots &amp; British Isles roots across all four</text>
-    <text x="36" y="174" font-family="Noto Sans" font-size="20" fill="#E2DCD0">main lines, Chesapeake planters, colonial Virginia, NC</text>
-    <text x="36" y="206" font-family="Noto Sans" font-size="20" fill="#C9C3B6">Regulators, and seven ancestors in the American Revolution.</text>
+    <text x="36" y="142" font-family="Noto Sans" font-size="20" fill="#E2DCD0">Maryland land grants and Virginia wills</text>
+    <text x="36" y="174" font-family="Noto Sans" font-size="20" fill="#E2DCD0">help trace the early families. Seven people in the tree</text>
+    <text x="36" y="206" font-family="Noto Sans" font-size="20" fill="#C9C3B6">supported the Revolution at home or in the field.</text>
 
     <rect x="880" y="0" width="800" height="270" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
     <text x="916" y="50" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="3" fill="#D5BA82">ACT II  ·  1794 TO 1850</text>
     <text x="916" y="94" font-family="Liberation Serif" font-size="31" font-weight="700" fill="#FAF6EE">Across the Mountains to West Tennessee</text>
-    <text x="916" y="142" font-family="Noto Sans" font-size="20" fill="#E2DCD0">Roane County pioneers, Horseshoe Bend in the War of 1812,</text>
-    <text x="916" y="174" font-family="Noto Sans" font-size="20" fill="#E2DCD0">and the 1818 Chickasaw Cession drawing every ancestral</text>
-    <text x="916" y="206" font-family="Noto Sans" font-size="20" fill="#C9C3B6">branch onto Decatur, Henderson, McNairy &amp; Chester Counties.</text>
+    <text x="916" y="142" font-family="Noto Sans" font-size="20" fill="#E2DCD0">After the 1818 Chickasaw cession, families moved west</text>
+    <text x="916" y="174" font-family="Noto Sans" font-size="20" fill="#E2DCD0">to farms near the Tennessee River. Their descendants</text>
+    <text x="916" y="206" font-family="Noto Sans" font-size="20" fill="#C9C3B6">lived in Decatur, Henderson, McNairy and Chester counties.</text>
 
     <rect x="0" y="300" width="800" height="270" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
     <text x="36" y="350" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="3" fill="#D5BA82">ACT III  ·  1850 TO 1865</text>
     <text x="36" y="394" font-family="Liberation Serif" font-size="31" font-weight="700" fill="#FAF6EE">Slavery, Secession &amp; Civil War</text>
-    <text x="36" y="442" font-family="Noto Sans" font-size="20" fill="#E2DCD0">Federal Slave Schedules vs. yeoman censuses, West</text>
-    <text x="36" y="474" font-family="Noto Sans" font-size="20" fill="#E2DCD0">Tennessee's Unionist pocket, Wiley Evans at Andersonville,</text>
-    <text x="36" y="506" font-family="Noto Sans" font-size="20" fill="#C9C3B6">and family branches divided across both sides of the war.</text>
+    <text x="36" y="442" font-family="Noto Sans" font-size="20" fill="#E2DCD0">Wills name Bango, Beck and Moll. A family biography</text>
+    <text x="36" y="474" font-family="Noto Sans" font-size="20" fill="#E2DCD0">recalls Bill. During the Civil War, Union soldier Wiley</text>
+    <text x="36" y="506" font-family="Noto Sans" font-size="20" fill="#C9C3B6">Evans became a prisoner at Andersonville.</text>
 
     <rect x="880" y="300" width="800" height="270" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
     <text x="916" y="350" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="3" fill="#D5BA82">ACT IV  ·  1865 TO 2026</text>
     <text x="916" y="394" font-family="Liberation Serif" font-size="31" font-weight="700" fill="#FAF6EE">Civic Life, Naming Customs &amp; Living Voices</text>
-    <text x="916" y="442" font-family="Noto Sans" font-size="20" fill="#E2DCD0">County founders, 130 years of political given names,</text>
+    <text x="916" y="442" font-family="Noto Sans" font-size="20" fill="#E2DCD0">County founders, possible presidential namesakes,</text>
     <text x="916" y="474" font-family="Noto Sans" font-size="20" fill="#E2DCD0">middle-name traditions, six faiths, and the June 2002</text>
     <text x="916" y="506" font-family="Noto Sans" font-size="20" fill="#C9C3B6">recorded memories of Mamaw Lucille and Grandma Maye.</text>
   </g>
@@ -674,7 +693,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
         ${accentBar(0, 402, 218, 'johnson')}
         <text x="34" y="434" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.5" fill="${LINES.johnson.pillText}">ATLANTIC SANCTUARY</text>
         <text x="34" y="476" font-family="Liberation Serif" font-size="28" font-weight="700" fill="#FAF6EE">Benois Brasseuir (about 1620 to 1663)</text>
-        <text x="34" y="524" font-family="Noto Sans" font-size="19.5" fill="#E2DCD0">•  Born in France about 1620; Huguenot lore places him &amp; Mary Richford in Kent.</text>
+        <text x="34" y="524" font-family="Noto Sans" font-size="19.5" fill="#E2DCD0">•  Born in France about 1620; genealogies place him and Mary in Kent.</text>
         <text x="34" y="562" font-family="Noto Sans" font-size="19.5" fill="#E2DCD0">•  Crossed to Nansemond County, Virginia (1640s); moved to Calvert County, MD (1658).</text>
         <text x="34" y="600" font-family="Liberation Serif" font-size="20" font-style="italic" fill="#F2E4C6">Granted denization by Governor Charles Calvert in 1662; served as county magistrate.</text>
       </g>`,
@@ -718,7 +737,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
         <text x="34" y="122" font-family="Noto Sans" font-size="18.5" fill="#E2DCD0">British subjects needed no Crown naturalization decree like French-born colonists,</text>
         <text x="34" y="148" font-family="Noto Sans" font-size="18.5" fill="#C9C3B6">and few early ship lists survived. Records begin at colonial ports:</text>
         <text x="34" y="188" font-family="Noto Sans" font-size="18" fill="#E2DCD0">•  <tspan font-weight="700" fill="#F2E4C6">1659 Maryland Indenture:</tspan> Richard Tydings claimed 50 acres after servitude.</text>
-        <text x="34" y="218" font-family="Noto Sans" font-size="18" fill="#E2DCD0">•  <tspan font-weight="700" fill="#F2E4C6">Direct Origins:</tspan> Mary Richford (England), Daniel McCollum (Scotland to NC).</text>
+        <text x="34" y="218" font-family="Noto Sans" font-size="18" fill="#E2DCD0">•  <tspan font-weight="700" fill="#F2E4C6">Clues:</tspan> Mary Richford may be Benois's wife. Daniel McCollum came from Scotland.</text>
         <text x="34" y="248" font-family="Noto Sans" font-size="18" fill="#E2DCD0">•  <tspan font-weight="700" fill="#F2E4C6">Early Chesapeake Parishes:</tspan> Jarman, Jones, Meade, Nicks &amp; Price in 1600s MD.</text>
 
         <rect x="0" y="292" width="980" height="342" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.42" stroke-width="1.3"/>
@@ -1165,8 +1184,8 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
   <rect width="1920" height="1080" fill="#241115"/>
   <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.34" stroke-width="1.5"/>
   <text x="960" y="98" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">THE AMERICAN REVOLUTION  |  1775 TO 1783</text>
-  <text x="960" y="152" text-anchor="middle" font-family="Liberation Serif" font-size="45" font-weight="700" fill="#FAF6EE">Seven Documented Direct Ancestors in the Revolution</text>
-  <text x="960" y="190" text-anchor="middle" font-family="Liberation Serif" font-size="22" font-style="italic" fill="#D5C8AE">Two stood together at Guilford Court House · A Guilford husband and wife served on the home front</text>
+  <text x="960" y="152" text-anchor="middle" font-family="Liberation Serif" font-size="45" font-weight="700" fill="#FAF6EE">Seven people in the tree who supported the Revolution</text>
+  <text x="960" y="190" text-anchor="middle" font-family="Liberation Serif" font-size="22" font-style="italic" fill="#D5C8AE">The link to Daniel McCollum and Mary Thrasher through Nancy rests on indirect evidence.</text>
 
   <g transform="translate(110, 218)">
     <!-- Jesse Hodges: Maternal Young -->
@@ -1176,7 +1195,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
     <text x="292" y="32" font-family="Noto Sans" font-size="13" font-weight="700" letter-spacing="1.6" fill="#D5BA82">LINDA'S 5TH GREAT-GRANDFATHER · DAR #A056171</text>
     <text x="30" y="72" font-family="Liberation Serif" font-size="25.5" font-weight="700" fill="#FAF6EE">Jesse Hodges (1754 to 1842)</text>
     <text x="30" y="104" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Virginia Militia · Gen. Nathanael Greene's Southern Army</text>
-    <text x="30" y="132" font-family="Noto Sans" font-size="16" fill="#C9C3B6">Volunteered in Pittsylvania County, VA (Oct. 1780); fought at Guilford Court House.</text>
+    <text x="30" y="132" font-family="Noto Sans" font-size="16" fill="#C9C3B6">Volunteered in October 1780. Drove a supply wagon during the campaign.</text>
 
     <!-- Anthony Rains: Paternal Evans -->
     <rect x="880" y="0" width="820" height="156" rx="14" fill="${LINES.evans.cardTint}" stroke="${LINES.evans.pillBorder}" stroke-opacity="0.6" stroke-width="1.5"/>
@@ -1185,7 +1204,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
     <text x="1168" y="32" font-family="Noto Sans" font-size="13" font-weight="700" letter-spacing="1.6" fill="#D5BA82">JAY'S DOUBLE LINE · 1835 NC PENSION ROLL</text>
     <text x="910" y="72" font-family="Liberation Serif" font-size="25.5" font-weight="700" fill="#FAF6EE">Anthony Rains (1757 to 1837)</text>
     <text x="910" y="104" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Private, North Carolina Militia &amp; Continental Line</text>
-    <text x="910" y="132" font-family="Noto Sans" font-size="16" fill="#C9C3B6">Stood on the same Guilford Court House field as Jesse Hodges (March 15, 1781).</text>
+    <text x="910" y="132" font-family="Noto Sans" font-size="16" fill="#C9C3B6">Served in the Guilford Court House campaign in March 1781.</text>
 
     <!-- Edmond Hays: Paternal Evans -->
     <rect x="0" y="172" width="820" height="156" rx="14" fill="${LINES.evans.cardTint}" stroke="${LINES.evans.pillBorder}" stroke-opacity="0.6" stroke-width="1.5"/>
@@ -1242,8 +1261,8 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
   <rect width="1920" height="1080" fill="#241115"/>
   <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.34" stroke-width="1.5"/>
   <text x="960" y="98" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">THE AMERICAN REVOLUTION  |  1775 TO 1783</text>
-  <text x="960" y="152" text-anchor="middle" font-family="Liberation Serif" font-size="45" font-weight="700" fill="#FAF6EE">Seven Documented Direct Ancestors in the Revolution</text>
-  <text x="960" y="190" text-anchor="middle" font-family="Liberation Serif" font-size="22" font-style="italic" fill="#F2D086">Two from opposite sides of the marriage stood together at Guilford Court House · March 15, 1781</text>
+  <text x="960" y="152" text-anchor="middle" font-family="Liberation Serif" font-size="45" font-weight="700" fill="#FAF6EE">Seven people in the tree who supported the Revolution</text>
+  <text x="960" y="190" text-anchor="middle" font-family="Liberation Serif" font-size="22" font-style="italic" fill="#F2D086">Jesse Hodges and Anthony Rains served in the Guilford Court House campaign.</text>
 
   <g transform="translate(110, 218)">
     <!-- Jesse Hodges: Maternal Young (HIGHLIGHTED) -->
@@ -1340,7 +1359,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
         <text x="292" y="368" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.2" fill="#D5BA82">NORTH CAROLINA CONTINENTAL LINE</text>
         <text x="34" y="416" font-family="Liberation Serif" font-size="28" font-weight="700" fill="#FAF6EE">Anthony Rains Across the Same Field</text>
         <text x="34" y="464" font-family="Noto Sans" font-size="19" fill="#E2DCD0">•  Born 1757 in Caroline Co., VA; served in the NC Continental Line.</text>
-        <text x="34" y="502" font-family="Noto Sans" font-size="19" fill="#E2DCD0">•  Fought on the same Guilford Court House battlefield as Jesse Hodges.</text>
+        <text x="34" y="502" font-family="Noto Sans" font-size="19" fill="#E2DCD0">•  Served in the Guilford Court House campaign.</text>
         <text x="34" y="540" font-family="Noto Sans" font-size="19" fill="#E2DCD0">•  Cornwallis lost a quarter of his force, leading to Yorktown 7 months later.</text>
         <text x="34" y="592" font-family="Liberation Serif" font-size="20" font-style="italic" fill="#F2E4C6">183 years later, descendants of both soldiers married in Henderson County (1964).</text>
       </g>`,
@@ -1569,19 +1588,19 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
         <text x="34" y="118" font-family="Noto Sans" font-size="18" fill="#E2DCD0">•  Wiley Evans &amp; brother-in-law Charles James Johnson (Co. C, 7th TN Cavalry</text>
         <text x="34" y="144" font-family="Noto Sans" font-size="18" fill="#C9C3B6">   USA, Henderson County); Wiley died at Andersonville Prison on May 3, 1864.</text>
         <text x="34" y="182" font-family="Noto Sans" font-size="18" fill="#E2DCD0">•  Thomas R. Holley (Maternal Young line, Henderson County) served for the Union</text>
-        <text x="34" y="208" font-family="Noto Sans" font-size="18" fill="#C9C3B6">   in Co. C, 6th TN Cavalry (USA) and died in service in 1864.</text>
+        <text x="34" y="208" font-family="Noto Sans" font-size="18" fill="#C9C3B6">   and died in 1864. Records disagree on the cavalry regiment.</text>
         <text x="34" y="246" font-family="Noto Sans" font-size="18" fill="#E2DCD0">•  Stephen Creasy (Decatur County) named his daughters Alice Grant (Feb. 1865)</text>
-        <text x="34" y="272" font-family="Noto Sans" font-size="18" fill="#C9C3B6">   and Margaret Sherman (Sept. 1867) for the two top Union generals.</text>
+        <text x="34" y="272" font-family="Noto Sans" font-size="18" fill="#C9C3B6">   and Margaret Sherman (Sept. 1867). The generals are possible namesakes.</text>
 
         <rect x="0" y="310" width="980" height="190" rx="14" fill="${LINES.young.cardTint}" stroke="${LINES.young.pillBorder}" stroke-opacity="0.55" stroke-width="1.4"/>
         ${multiAccentBar(0, 322, 166, ['young', 'goodwin'], 'bar_csa_2')}
-        <text x="34" y="348" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#E0A88A">CONFEDERATE SERVICE · MATERNAL LINES</text>
+        <text x="34" y="348" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#E0A88A">MOSS AND BISHOP FAMILY RECORDS</text>
         ${linePill('young', 540, 326, 'MATERNAL · YOUNG', true)}
         ${linePill('goodwin', 746, 326, 'MATERNAL · GOODWIN', true)}
         <text x="34" y="388" font-family="Liberation Serif" font-size="26" font-weight="700" fill="#FAF6EE">Moss Brothers &amp; William Marshall Bishop</text>
-        <text x="34" y="424" font-family="Noto Sans" font-size="17.5" fill="#E2DCD0">•  Joseph Moss died at Confederate Corinth, MS on March 19, 1862, 18 days before Shiloh</text>
-        <text x="34" y="448" font-family="Noto Sans" font-size="17.5" fill="#C9C3B6">   (brothers Thompson &amp; Edward also served; their allegiance remains unverified).</text>
-        <text x="34" y="480" font-family="Noto Sans" font-size="17.5" fill="#E2DCD0">•  William M. Bishop (21st TN Cav., CSA) sits 5 lines above Union widow Sophia Holley (1890).</text>
+        <text x="34" y="424" font-family="Noto Sans" font-size="17.5" fill="#E2DCD0">•  Joseph Moss died in Corinth, MS on March 19, 1862, 18 days before Shiloh.</text>
+        <text x="34" y="448" font-family="Noto Sans" font-size="17.5" fill="#C9C3B6">   The place of death alone cannot establish his allegiance.</text>
+        <text x="34" y="480" font-family="Noto Sans" font-size="17.5" fill="#E2DCD0">•  The 1890 schedule lists Mary Bishop five lines above Sophia Holley.</text>
 
         <rect x="0" y="516" width="980" height="118" rx="14" fill="#211B1A" stroke="#C9B382" stroke-opacity="0.38" stroke-width="1.3"/>
         <text x="34" y="554" font-family="Liberation Serif" font-size="24" font-weight="700" fill="#F2E4C6">Farming Beside Active Battlefields</text>
@@ -1816,7 +1835,7 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
           pills: [{ key: 'johnson', label: 'PATERNAL · JOHNSON', x: xLine }],
           relative: 'Alice Grant & Margaret Sherman',
           alignment: ALIGN_STYLES.proUnion,
-          context: 'Ulysses S. Grant & William T. Sherman · Civil War Unionists',
+          context: 'Ulysses S. Grant & William T. Sherman · Union generals',
         },
         {
           year: '1920',
@@ -1859,14 +1878,14 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
   <rect width="1920" height="1080" fill="#241115"/>
   <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.32" stroke-width="1.5"/>
   <text x="960" y="106" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">ACT IV  |  POLITICAL MEMORY IN GIVEN NAMES</text>
-  <text x="960" y="164" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">130 Years of Politics Preserved in Family Names</text>
+  <text x="960" y="164" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">Possible namesakes in the Johnson and Goodwin families</text>
   <g transform="translate(100, 210)">
     <rect x="0" y="0" width="1720" height="${tableHeight}" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.35" stroke-width="1.3"/>
     <text x="${xYear}" y="46" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">YEAR</text>
     <text x="${xLine}" y="46" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">LINE</text>
     <text x="${xRelative}" y="46" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">RELATIVE</text>
-    <text x="${xAlign}" y="46" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">ALIGNMENT</text>
-    <text x="${xContext}" y="46" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">NAMED AFTER &amp; CONTEXT</text>
+    <text x="${xAlign}" y="46" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">NAMESAKE</text>
+    <text x="${xContext}" y="46" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">POSSIBLE NAMESAKE AND CONTEXT</text>
     <line x1="30" y1="${headerBottom}" x2="1690" y2="${headerBottom}" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.2"/>
 
 ${renderedRows}
@@ -2024,7 +2043,7 @@ const ACT_INTRO_CARDS: Array<{ name: string; svg: string }> = [
     svg: buildActIntroCardSvg({
       actLabel: 'ACT I',
       title: 'European Roots, Colonies & Revolution',
-      subtitle: 'French Huguenots, British Isles immigrants, colonial waves & the Revolutionary War',
+      subtitle: 'Maryland land grants, Virginia wills and the Revolutionary War',
       years: '1620  ·  1783',
     }),
   },
@@ -2051,7 +2070,7 @@ const ACT_INTRO_CARDS: Array<{ name: string; svg: string }> = [
     svg: buildActIntroCardSvg({
       actLabel: 'ACT IV',
       title: 'Civic Life, Naming Customs & Living Voices',
-      subtitle: 'County founders, political given names, six faiths & the June 2002 family recordings',
+      subtitle: 'Possible namesakes, six faiths and the June 2002 family recordings',
       years: '1865  ·  2026',
     }),
   },

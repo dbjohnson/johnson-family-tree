@@ -540,7 +540,10 @@ def ensure_shenandoah_score() -> Path:
 
 
 def main():
+    from gen_narration_eleven import require_current_narration
+
     meta = json.loads((NARR / "meta.json").read_text(encoding="utf-8"))
+    require_current_narration(meta)
     for seg_key, info in meta.items():
         ensure_chapter_wav(seg_key, info)
     run(
@@ -605,9 +608,9 @@ def main():
     # -> British Isles origins -> British Isles push forces -> Colonial settlement trends -> 1650s-1740s Chesapeake tobacco planters
     d = meta["ch03_colonial_md"]["duration"] + SEG_PAD
     c03_bible = cap_start("ch03_colonial_md", "In December 1662")
-    c03_british = cap_start("ch03_colonial_md", "Yet Benois Brasseuir")
-    c03_push = cap_start("ch03_colonial_md", "Each of these British Isles")
-    c03_trends = cap_start("ch03_colonial_md", "Each European group")
+    c03_british = cap_start("ch03_colonial_md", "For most of the families")
+    c03_push = cap_start("ch03_colonial_md", "What brought people across the")
+    c03_trends = cap_start("ch03_colonial_md", "The rivers help us follow")
     c03_md4 = cap_start("ch03_colonial_md", "Beside the Brashears")
     b = beats_from_cuts(d, [
         PAD_IN + cap_start("ch03_colonial_md", "By the 1640s"),
@@ -645,7 +648,7 @@ def main():
     c05_pension = cap_start("ch05_revolution", "More than fifty years later")
     c05_widow = cap_chunk_start("ch05_revolution", "and Anthony's widow")
     b = beats_from_cuts(d, [
-        PAD_IN + cap_start("ch05_revolution", "Two direct ancestors"),
+        PAD_IN + cap_start("ch05_revolution", "Two men in Jay and"),
         PAD_IN + cap_start("ch05_revolution", "In October 1780"),
         PAD_IN + c05_pension,
         PAD_IN + c05_widow,
@@ -669,6 +672,7 @@ def main():
         PAD_IN + cap_start("ch06_frontier_1818", "Local tradition recalls"),
         PAD_IN + cap_chunk_start("ch06_frontier_1818", "Jesse Hodges arrived"),
         PAD_IN + cap_start("ch06_frontier_1818", "On Linda's Goodwin line"),
+        PAD_IN + cap_start("ch06_frontier_1818", "On Jay's side, Lucille"),
     ])
     cairo_motion_clip(CARDS / "roane_cemetery.png", CLIPS / "b06_1.mp4", b[0], "pan_right")
     cairo_motion_clip(CARDS / "roane_headstone.png", CLIPS / "b06_2.mp4", b[1], "zoom_in")
@@ -685,7 +689,8 @@ def main():
     )
     static_card_clip(CARDS / "wilson_tax_1807.png", CLIPS / "b06_6.mp4", b[5])
     static_card_clip(CARDS / "harwell_smith_1860_card.png", CLIPS / "b06_7.mp4", b[6])
-    c06_dur = join_video_xfade([CLIPS / f"b06_{i}.mp4" for i in range(1, 8)], b, CLIPS / "ch06.mp4")
+    static_card_clip(CARDS / "oc_lucille_diptych.png", CLIPS / "b06_8.mp4", b[7])
+    c06_dur = join_video_xfade([CLIPS / f"b06_{i}.mp4" for i in range(1, 9)], b, CLIPS / "ch06.mp4")
 
     # --- Ch 06B: Grandmother Clip 2, Lucille on North Carolina Covered Wagon Days (0.65s lead-in + 0.85s tail) ---
     c06b_dur = 16.10
@@ -695,15 +700,15 @@ def main():
         ss=250.7, dur=14.6,
         tag="DECATUR COUNTY, TENNESSEE  |  JUNE 2002",
         title="Lucille Evans Johnson",
-        subtitle="Remembering her family's move from North Carolina in covered wagon days",
+        subtitle="Remembering the family's journey from North Carolina",
         keep_audio=True, line_key="evans", fade_in=0.18, lead_in_hold=0.65, tail_hold=0.85,
     )
 
     # --- Ch 07: Slavery Primary Records (Jackson/Harwell wills -> Brasher schedules -> Pittsylvania 1782 -> 1860 context) ---
     d = meta["ch07_slavery"]["duration"] + SEG_PAD
     b = beats_from_cuts(d, [
-        PAD_IN + cap_start("ch07_slavery", "On Linda's McCollum line"),
-        PAD_IN + cap_start("ch07_slavery", "Other direct ancestors"),
+        PAD_IN + cap_start("ch07_slavery", "On the McCollum line,"),
+        PAD_IN + cap_start("ch07_slavery", "Other census pages give us"),
         PAD_IN + cap_start("ch07_slavery", "In 1860, unlike"),
     ])
     static_card_clip(CARDS / "harwell_wills_card.png", CLIPS / "b07_0.mp4", b[0])
@@ -717,8 +722,8 @@ def main():
     c08_wiley = cap_start("ch08_civil_war", "Jay's second great-grandfather Wiley Evans")
     c08_sent_south = cap_start("ch08_civil_war", "Sent south as a Southern Unionist")
     c08_register = cap_chunk_start("ch08_civil_war", "died of pneumonia")
-    c08_divided = cap_start("ch08_civil_war", "Yet the war literally divided")
-    c08_holley_bishop = cap_start("ch08_civil_war", "And on a single page")
+    c08_divided = cap_start("ch08_civil_war", "The war also divided families")
+    c08_holley_bishop = cap_start("ch08_civil_war", "In 1890, a census taker")
     c08_tax = cap_start("ch08_civil_war", "Union commissioners levied")
     b = beats_from_cuts(d, [
         PAD_IN + c08_wiley,
@@ -779,7 +784,7 @@ def main():
         ss=738.0, dur=44.8,
         tag="HENDERSON, TENNESSEE  |  JUNE 2002",
         title="Ruby Maye Young Goodwin",
-        subtitle="Remembering mother Luvenia Bailey & Granddaddy Edgar Bailey (1857 to 1945)",
+        subtitle="Edgar Bailey was Luvenia's father and Maye's grandfather",
         keep_audio=True, line_key="young", fade_in=0.5, tail_hold=1.2,
     )
 
@@ -871,22 +876,22 @@ def main():
     )
 
     # --- Ch 12B: Modern Era — Jay & Linda's Family Through Historical Photos (ch12_modern) ---
-    d = meta["ch12_modern"]["duration"] + SEG_PAD + 1.4
+    d = meta["ch12_modern"]["duration"] + SEG_PAD + 5.0
     c12_move = cap_start("ch12_modern", "After more than a century")
-    c12_mid_move = cap_chunk_start("ch12_modern", "where Jay continued")
+    c12_mid_move = cap_start("ch12_modern", "Then they moved north")
     c12_columbus = cap_start("ch12_modern", "Later that same year")
     c12_granny = cap_start("ch12_modern", "Even from Ohio")
     c12_kids = cap_start("ch12_modern", "In time, Brent")
-    c12_today = cap_start("ch12_modern", "Today, across Jay")
-    c12_mid_today = cap_chunk_start("ch12_modern", "eleven ancestral generations")
+    c12_bench = cap_chunk_start("ch12_modern", "while Bryan and his wife")
+    c12_gallery = meta["ch12_modern"]["duration"] + 0.4
     b = beats_from_cuts(d, [
         PAD_IN + c12_move,
         PAD_IN + c12_mid_move,
         PAD_IN + c12_columbus,
         PAD_IN + c12_granny,
         PAD_IN + c12_kids,
-        PAD_IN + c12_today,
-        PAD_IN + c12_mid_today,
+        PAD_IN + c12_bench,
+        PAD_IN + c12_gallery,
     ])
     static_card_clip(CARDS / "jay_linda_wedding_1964.png", CLIPS / "b12_1.mp4", b[0])
     trim_map_clip(MAPS / "map_05_illinois.mp4", CLIPS / "b12_2.mp4", b[1], speed_fit=True)
@@ -1019,7 +1024,7 @@ def main():
         f"[1:a]adelay={music_delay_ms}|{music_delay_ms},atrim=0:{total_video_dur:.3f},asetpts=PTS-STARTPTS,"
         f"afade=t=in:st={music_start:.2f}:d=1.0,"
         f"afade=t=out:st={total_video_dur - 4.2:.3f}:d=4.0,"
-        f"volume=0.33[music_base];"
+        f"volume=0.33,volume=0.40:enable='between(t,{starts['ch11b']:.3f},{starts['ch11c']:.3f})'[music_base];"
         f"[0:a]asplit=2[v_main][v_sc];"
         f"[music_base][v_sc]sidechaincompress=threshold=0.016:ratio=3.2:attack=80:release=650:makeup=1[music_ducked];"
         f"[v_main][music_ducked]amix=inputs=2:duration=first:normalize=0,"
@@ -1092,9 +1097,13 @@ def main():
     ])
     add_quotes("ch11b", [
         (0.95, 2.20, 'Bryan (2002): "How\'d you and O.C. meet?"'),
-        (3.85, 11.30, 'Lucille Johnson: "You\'ll be surprised! We was at the county fair at Parsons, and I\'d never seen him before."'),
-        (13.70, 19.80, '"Me and my cousin Dorothy Hill was going down through there, and I said, \'I wonder what time it is?\'"'),
-        (20.55, 29.50, '"And O.C. was behind us. He had a little pocket watch, got him in trouble! He said, \'It\'s seven o\'clock!\'"'),
+        (3.85, 7.60, 'Lucille Johnson: "You\'d be surprised! We was at the county fair at Parsons."'),
+        (7.65, 13.40, '"And I\'d never seen or heard tell of him before. And he hadn\'t me."'),
+        (13.70, 17.65, '"And me and Dorothy Hill, a cousin of mine, was going down through there."'),
+        (17.70, 19.95, '"I said, \'I wonder what time it is?\'"'),
+        (20.55, 24.10, '"And O.C. and [name unclear] was behind us. I didn\'t know him."'),
+        (24.15, 27.55, '"He had a little pocket watch, got him in trouble."'),
+        (27.60, 29.50, '"He said, \'It\'s seven o\'clock!\'"'),
         (29.70, 34.70, '"And then he come on up and went to talking to us, and that\'s how we got together."'),
         (35.25, 42.60, '"That was on Saturday, and the next Sunday he come down to see me."'),
         (43.40, 48.20, '"We didn\'t know each other over three or four months."'),
@@ -1192,7 +1201,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             pad_x, alpha_hex = 26.0, "4A"
         else:
             w, lh = measure_ass_lines(lines, "Liberation Serif", 38, italic=True, spacing=0.4)
-            pad_x, alpha_hex = 30.0, "42"
+            pad_x, alpha_hex = 30.0, "00"
         text_h = len(lines) * lh
         pad_y_top, pad_y_bot = 12.0, 12.0
         box_w = min(1760.0, w + 2.0 * pad_x)
@@ -1216,7 +1225,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         "ffmpeg", "-y",
         "-i", str(master_vid),
         "-i", str(master_audio),
-        "-vf", f"ass={ass_esc}",
+        "-vf", f"fps={FPS},ass={ass_esc}",
         "-map", "0:v:0", "-map", "1:a:0",
         "-c:v", "libx264", "-preset", "fast", "-crf", "18",
         "-c:a", "copy",

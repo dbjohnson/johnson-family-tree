@@ -15761,5 +15761,84 @@
         "after": "Adjusted crop on Maye Young Goodwin Obituary Photo Gallery (28 of 59)"
       }
     ]
+  },
+  {
+    "id": "chg-20261207163038889-0-uqovr",
+    "timestamp": "2026-12-07T16:30:38.889Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "family",
+    "entityId": "F69",
+    "personId": "I334",
+    "title": "Brent Paul Johnson & Tori Sateren",
+    "summary": "Updated marriage date",
+    "changes": [
+      {
+        "field": "Marriage date",
+        "kind": "changed",
+        "before": "JUN 1992",
+        "after": "6 JUN 1992"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261207163346871-0-x1e6j",
+    "timestamp": "2026-12-07T16:33:46.871Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I393",
+    "personId": "I393",
+    "title": "Tori Sateren",
+    "summary": "Removed portrait",
+    "changes": [
+      {
+        "field": "Portrait",
+        "kind": "removed",
+        "before": "Tori Sateren (Portrait)"
+      },
+      {
+        "field": "Portrait",
+        "kind": "added",
+        "after": "IMG_6997"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261207163400953-0-kypx0",
+    "timestamp": "2026-12-07T16:34:00.953Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I393",
+    "personId": "I393",
+    "title": "Tori Sateren",
+    "summary": "Updated portrait framing",
+    "changes": [
+      {
+        "field": "Portrait framing",
+        "kind": "changed",
+        "before": "Default framing",
+        "after": "Adjusted crop on IMG_6997"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261207171559731-0-o93xk",
+    "timestamp": "2026-12-07T17:15:59.731Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I40",
+    "personId": "I40",
+    "title": "Marcus L Goodwin",
+    "summary": "Removed portrait",
+    "changes": [
+      {
+        "field": "Portrait",
+        "kind": "removed",
+        "before": "goodwin, ml 1850"
+      }
+    ]
   }
 ]
