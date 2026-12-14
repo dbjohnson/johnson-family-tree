@@ -1,6 +1,8 @@
 import json
 import math
+import shutil
 import subprocess
+import sys
 from pathlib import Path
 import cairo
 
@@ -13,6 +15,8 @@ NARR = VIDEO_DIR / "narration"
 SCRATCH = ROOT / ".cache" / "video_build"
 CLIPS = SCRATCH / "clips_v3"
 NARR_WAV = SCRATCH / "narration_wav"
+LIBRARY_MUSIC_MP3 = VIDEO_DIR / "johnson_library_score.mp3"
+SCORE_BUILDER = VIDEO_DIR / "build_johnson_library_score.py"
 MUSIC_MP3 = VIDEO_DIR / "shenandoah.mp3"
 OUT_VIDEO = ROOT / "Johnson_Family_History.mp4"
 PARA_PAUSE = 0.85
@@ -182,13 +186,16 @@ def static_card_clip(src_png: Path, out_mp4: Path, dur: float):
     _write_cache(out_mp4, cache_key)
 
 
-def cairo_motion_clip(src_png: Path, out_mp4: Path, dur: float, mode="zoom_in"):
-    """Silky subpixel-interpolated Ken Burns motion via pycairo FILTER_BILINEAR -> ffmpeg stdin."""
+def cairo_motion_clip(src_png: Path, out_mp4: Path, dur: float, mode="zoom_in", lineage_overlay: Path = None):
+    """Silky subpixel-interpolated Ken Burns motion via pycairo FILTER_BILINEAR -> ffmpeg stdin.
+    Optionally composites a timed upper-right Option A lineage path overlay (fades in ~0.5s, holds ~6s, fades out).
+    """
     overlay_path = src_png.with_name(f"{src_png.stem}_overlay.png")
     cache_key = {
         "fn": "cairo_motion_clip",
         "src": _file_sig(src_png),
         "overlay": _file_sig(overlay_path) if overlay_path.exists() else None,
+        "lineage_overlay": _file_sig(lineage_overlay) if (lineage_overlay and lineage_overlay.exists()) else None,
         "dur": round(dur, 3),
         "mode": mode,
     }
@@ -198,6 +205,11 @@ def cairo_motion_clip(src_png: Path, out_mp4: Path, dur: float, mode="zoom_in"):
     img_surf = cairo.ImageSurface.create_from_png(str(src_png))
     iw, ih = img_surf.get_width(), img_surf.get_height()
     ov_surf = cairo.ImageSurface.create_from_png(str(overlay_path)) if overlay_path.exists() else None
+    lin_surf = (
+        cairo.ImageSurface.create_from_png(str(lineage_overlay))
+        if (lineage_overlay and lineage_overlay.exists())
+        else None
+    )
 
     out_surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W_OUT, H_OUT)
     ctx = cairo.Context(out_surf)
@@ -259,6 +271,24 @@ def cairo_motion_clip(src_png: Path, out_mp4: Path, dur: float, mode="zoom_in"):
         if ov_surf is not None:
             ctx.set_source_surface(ov_surf, 0, 0)
             ctx.paint()
+
+        if lin_surf is not None:
+            sec = f / float(FPS)
+            fade_in_start, fade_in_end = 0.45, 0.95
+            fade_out_end = min(dur - 0.35, 7.20)
+            fade_out_start = max(fade_in_end + 1.5, fade_out_end - 0.55)
+            alpha = 0.0
+            if fade_in_start <= sec < fade_in_end:
+                u = (sec - fade_in_start) / (fade_in_end - fade_in_start)
+                alpha = 0.5 - 0.5 * math.cos(math.pi * u)
+            elif fade_in_end <= sec <= fade_out_start:
+                alpha = 1.0
+            elif fade_out_start < sec <= fade_out_end:
+                u = (sec - fade_out_start) / (fade_out_end - fade_out_start)
+                alpha = 0.5 + 0.5 * math.cos(math.pi * u)
+            if alpha > 0.005:
+                ctx.set_source_surface(lin_surf, 0, 0)
+                ctx.paint_with_alpha(alpha)
 
         proc.stdin.write(out_surf.get_data())
 
@@ -539,7 +569,95 @@ def ensure_shenandoah_score() -> Path:
     return out_wav
 
 
+def ensure_johnson_score(total_video_dur: float) -> tuple[Path, bool]:
+    """Ensure the chapter-anchored Johnson library score matches v3_chapter_starts.json,
+    decode to stereo 44.1 kHz PCM WAV, or fall back to looped shenandoah.mp3.
+    """
+    if SCORE_BUILDER.exists() and (VIDEO_DIR / "v3_chapter_starts.json").exists():
+        try:
+            run(
+                [sys.executable, str(SCORE_BUILDER), "--duration", f"{total_video_dur:.3f}"],
+                "Sync chapter-anchored Johnson library score",
+            )
+        except Exception as e:
+            print(f"WARNING: Could not refresh library score ({e}); using cached/fallback score.", flush=True)
+
+    use_library = LIBRARY_MUSIC_MP3.exists() and LIBRARY_MUSIC_MP3.stat().st_size > 1_000_000
+    if use_library:
+        out_wav = SCRATCH / "score_johnson_library_v1.wav"
+        cache_key = {"fn": "ensure_johnson_score_lib", "src": _file_sig(LIBRARY_MUSIC_MP3)}
+        if _cache_hit(out_wav, cache_key, min_size=100_000_000):
+            return out_wav, True
+        run([
+            "ffmpeg", "-y", "-i", str(LIBRARY_MUSIC_MP3),
+            "-map", "0:a:0", "-ar", "44100", "-ac", "2", "-c:a", "pcm_s16le",
+            str(out_wav),
+        ], f"Decode {LIBRARY_MUSIC_MP3.name} to PCM WAV")
+        _write_cache(out_wav, cache_key)
+        return out_wav, True
+    return ensure_shenandoah_score(), False
+
+
+def mix_master_audio(voice_bus: Path, total_video_dur: float, starts: dict, master_audio: Path) -> bool:
+    """Mix ElevenLabs narration + 10 grandmother interviews with sidechain-ducked score."""
+    score_wav, use_library_score = ensure_johnson_score(total_video_dur)
+    music_start = round(starts["ch01b"] - 1.0, 2)
+    music_delay_ms = int(round(music_start * 1000))
+    if use_library_score:
+        vol_expr = f"volume=0.40,volume=1.12:enable='between(t,{starts['ch11b']:.3f},{starts['ch11c']:.3f})'"
+        sc_params = "threshold=0.016:ratio=3.6:attack=60:release=700:makeup=1"
+    else:
+        vol_expr = f"volume=0.33,volume=0.40:enable='between(t,{starts['ch11b']:.3f},{starts['ch11c']:.3f})'"
+        sc_params = "threshold=0.016:ratio=3.2:attack=80:release=650:makeup=1"
+    score_fc = (
+        f"[1:a]adelay={music_delay_ms}|{music_delay_ms},atrim=0:{total_video_dur:.3f},asetpts=PTS-STARTPTS,"
+        f"afade=t=in:st={music_start:.2f}:d=1.0,"
+        f"afade=t=out:st={total_video_dur - 4.2:.3f}:d=4.0,"
+        f"{vol_expr}[music_base];"
+        f"[0:a]asplit=2[v_main][v_sc];"
+        f"[music_base][v_sc]sidechaincompress={sc_params}[music_ducked];"
+        f"[v_main][music_ducked]amix=inputs=2:duration=first:normalize=0,"
+        f"alimiter=limit=0.92[aout]"
+    )
+    run([
+        "ffmpeg", "-y",
+        "-i", str(voice_bus),
+        "-i", str(score_wav),
+        "-filter_complex", score_fc,
+        "-map", "[aout]",
+        "-c:a", "aac", "-ar", "44100", "-ac", "2", "-b:a", "192k",
+        str(master_audio),
+    ], f"Mix ElevenLabs narration + 10 interviews + ducked {'NAS library' if use_library_score else 'shenandoah.mp3'} score")
+    return use_library_score
+
+
 def main():
+    if "--audio-only" in sys.argv:
+        voice_bus = SCRATCH / "voice_bus_v3.wav"
+        starts_path = VIDEO_DIR / "v3_chapter_starts.json"
+        if not voice_bus.exists() or not OUT_VIDEO.exists() or not starts_path.exists():
+            raise RuntimeError("--audio-only requires existing voice_bus_v3.wav, v3_chapter_starts.json, and Johnson_Family_History.mp4")
+        starts = json.loads(starts_path.read_text(encoding="utf-8"))
+        total_video_dur = probe_duration(OUT_VIDEO)
+        master_audio = SCRATCH / "master_audio_v3.m4a"
+        mix_master_audio(voice_bus, total_video_dur, starts, master_audio)
+        backup_video = SCRATCH / "Johnson_Family_History.prev.mp4"
+        shutil.copy2(OUT_VIDEO, backup_video)
+        print(f"-> Preserved previous edition at {backup_video}", flush=True)
+        tmp_out = SCRATCH / "Johnson_Family_History.remux.mp4"
+        run([
+            "ffmpeg", "-y",
+            "-i", str(backup_video),
+            "-i", str(master_audio),
+            "-map", "0:v:0", "-map", "1:a:0",
+            "-c:v", "copy", "-c:a", "copy",
+            "-movflags", "+faststart",
+            str(tmp_out),
+        ], f"Remux existing video + new score -> {OUT_VIDEO.name}")
+        tmp_out.replace(OUT_VIDEO)
+        print("SUCCESS (audio-only remux):", OUT_VIDEO, flush=True)
+        return
+
     from gen_narration_eleven import require_current_narration
 
     meta = json.loads((NARR / "meta.json").read_text(encoding="utf-8"))
@@ -551,7 +669,8 @@ def main():
         "Align narration captions with faster-whisper",
     )
     aligned = json.loads((SCRATCH / "aligned_captions.json").read_text(encoding="utf-8"))["chapters"]
-    print("=== Rendering precision-synced v3 chapters (flat slides + 10 grandmother clips) ===", flush=True)
+    word_cache = json.loads((SCRATCH / "word_align_cache.json").read_text(encoding="utf-8"))
+    print("=== Rendering precision-synced v3 chapters (hybrid tree viz + 10 grandmother clips) ===", flush=True)
 
     def cap_start(seg_key: str, prefix: str) -> float:
         return next(c["start"] for c in aligned[seg_key]["sentences"] if c["text"].startswith(prefix))
@@ -562,10 +681,24 @@ def main():
                 return c["start"]
         raise KeyError(f"Chunk substring {substr!r} not found in {seg_key}")
 
+    def cap_word_start(seg_key: str, phrase: str) -> float:
+        import re as _re
+        wav_key = str((NARR_WAV / f"{seg_key}.wav").resolve())
+        words = word_cache.get(wav_key, {}).get("words") or []
+        aliases = {"brian": "bryan", "maya": "maia", "zeta": "zada"}
+        norm = lambda s: aliases.get(_re.sub(r"[^a-z0-9]", "", s.lower()), _re.sub(r"[^a-z0-9]", "", s.lower()))
+        target = [norm(w) for w in phrase.split() if norm(w)]
+        wnorms = [norm(w["w"]) for w in words]
+        for i in range(len(wnorms) - len(target) + 1):
+            if wnorms[i : i + len(target)] == target:
+                return float(words[i]["s"])
+        return cap_chunk_start(seg_key, phrase)
+
     PAD_IN = 1.5
     TAIL_PAD = 2.1
     SEG_PAD = PAD_IN + TAIL_PAD  # 3.6s total per narrated chapter -> ~2.85s calm breath between chapters
     ACT_DUR = 5.0
+    SPOT_DUR = 3.5
     PAUSE_DUR = 1.8
 
     static_card_clip(CARDS / "act1_intro_card.png", CLIPS / "act1_intro.mp4", ACT_DUR)
@@ -573,6 +706,14 @@ def main():
     static_card_clip(CARDS / "act3_intro_card.png", CLIPS / "act3_intro.mp4", ACT_DUR)
     static_card_clip(CARDS / "act4_intro_card.png", CLIPS / "act4_intro.mp4", ACT_DUR)
     static_card_clip(CARDS / "pause_card.png", CLIPS / "pause_breath.mp4", PAUSE_DUR)
+
+    # Option B: 6 full-screen 4-generation 'Where We Are on the Tree' pedigree spotlight chapter openers
+    static_card_clip(CARDS / "tree_spot_ch03_johnson.png", CLIPS / "spot_ch03.mp4", SPOT_DUR)
+    static_card_clip(CARDS / "tree_spot_ch04_all_lines.png", CLIPS / "spot_ch04.mp4", SPOT_DUR)
+    static_card_clip(CARDS / "tree_spot_ch06_frontier.png", CLIPS / "spot_ch06.mp4", SPOT_DUR)
+    static_card_clip(CARDS / "tree_spot_ch08_evans_divided.png", CLIPS / "spot_ch08.mp4", SPOT_DUR)
+    static_card_clip(CARDS / "tree_spot_ch10a_goodwin_young.png", CLIPS / "spot_ch10a.mp4", SPOT_DUR)
+    static_card_clip(CARDS / "tree_spot_ch11_crossroads.png", CLIPS / "spot_ch11.mp4", SPOT_DUR)
 
     # --- Ch 01: June 2002 Opening Hook (Maye, 23.8s + 1.2s tail hold after "Okay.") ---
     c01_dur = 25.0
@@ -586,13 +727,15 @@ def main():
         keep_audio=True, line_key=None, tail_hold=1.2,
     )
 
-    # --- Ch 01B: Title Card (5.4s) + Short Overview Roadmap (synced to ch01b_overview) ---
+    # --- Ch 01B: Title Card (5.4s) + Short Overview Roadmap + Bryan with Both Grandmothers (1992) ---
     ov_pad = 6.0
     ov_total = ov_pad + meta["ch01b_overview"]["duration"] + TAIL_PAD
-    b = beats_from_cuts(ov_total, [5.4])
+    c01b_grandmothers = cap_start("ch01b_overview", "And there are some things only Maye and Lucille")
+    b = beats_from_cuts(ov_total, [5.4, ov_pad + c01b_grandmothers])
     static_card_clip(CARDS / "title_card.png", CLIPS / "b01b_1.mp4", b[0])
     static_card_clip(CARDS / "overview_card.png", CLIPS / "b01b_2.mp4", b[1])
-    c01b_dur = join_video_xfade([CLIPS / "b01b_1.mp4", CLIPS / "b01b_2.mp4"], b, CLIPS / "ch01b.mp4")
+    cairo_motion_clip(CARDS / "family_bryan_grandmothers_1992.png", CLIPS / "b01b_3.mp4", b[2], "zoom_in")
+    c01b_dur = join_video_xfade([CLIPS / "b01b_1.mp4", CLIPS / "b01b_2.mp4", CLIPS / "b01b_3.mp4"], b, CLIPS / "ch01b.mp4")
 
     # --- Ch 02: Prologue & Reach of All Four Lines (four_lines_mosaic -> west_tn_pedigree) ---
     d = meta["ch02_prologue"]["duration"] + SEG_PAD
@@ -605,13 +748,15 @@ def main():
 
     # --- Ch 03: European Origins (French Huguenots & British Isles), Push Forces, Settlement Trends & Colonial Maryland ---
     # 1620s France -> 1640s-1658 Atlantic/VA/MD map -> 1662 Calvert Denization & Bible
-    # -> British Isles origins -> British Isles push forces -> Colonial settlement trends -> 1650s-1740s Chesapeake tobacco planters
+    # -> British Isles origins -> British Isles push forces -> Colonial settlement trends
+    # -> 1650s-1740s Chesapeake tobacco planters -> St. James' Parish (Old Herring Creek Church, MD)
     d = meta["ch03_colonial_md"]["duration"] + SEG_PAD
     c03_bible = cap_start("ch03_colonial_md", "In December 1662")
     c03_british = cap_start("ch03_colonial_md", "For most of the families")
     c03_push = cap_start("ch03_colonial_md", "What brought people across the")
     c03_trends = cap_start("ch03_colonial_md", "The rivers help us follow")
     c03_md4 = cap_start("ch03_colonial_md", "Beside the Brashears")
+    c03_tydings = cap_start("ch03_colonial_md", "One of them, Richard Tydings")
     b = beats_from_cuts(d, [
         PAD_IN + cap_start("ch03_colonial_md", "By the 1640s"),
         PAD_IN + c03_bible,
@@ -619,6 +764,7 @@ def main():
         PAD_IN + c03_push,
         PAD_IN + c03_trends,
         PAD_IN + c03_md4,
+        PAD_IN + c03_tydings,
     ])
     static_card_clip(CARDS / "huguenot_context_card.png", CLIPS / "b03_0.mp4", b[0])
     trim_map_clip(MAPS / "map_01_chesapeake.mp4", CLIPS / "b03_1.mp4", b[1])
@@ -626,22 +772,40 @@ def main():
     static_card_clip(CARDS / "british_origins_card.png", CLIPS / "b03_3.mp4", b[3])
     static_card_clip(CARDS / "british_push_factors_card.png", CLIPS / "b03_4.mp4", b[4])
     static_card_clip(CARDS / "settlement_trends_card.png", CLIPS / "b03_5.mp4", b[5])
-    static_card_clip(CARDS / "md_planters_card.png", CLIPS / "b03_6.mp4", b[6])
+    cairo_motion_clip(
+        CARDS / "hist_md_st_james_church_1936.png",
+        CLIPS / "b03_6.mp4",
+        b[6],
+        "zoom_in",
+        lineage_overlay=CARDS / "overlay_lineage_ch03_tydings.png",
+    )
+    static_card_clip(CARDS / "md_planters_card.png", CLIPS / "b03_7.mp4", b[7])
     c03_dur = join_video_xfade(
-        [CLIPS / f"b03_{i}.mp4" for i in range(7)],
+        [CLIPS / f"b03_{i}.mp4" for i in range(8)],
         b, CLIPS / "ch03.mp4",
     )
 
-    # --- Ch 04: Colonial Virginia & NC Regulators (ch04_va_regulators) ---
+    # --- Ch 04: Colonial Virginia & NC Regulators (open on Belvoir tobacco warehouse, cut once to virginia_roots_card) ---
     d = meta["ch04_va_regulators"]["duration"] + SEG_PAD
     b = beats_from_cuts(d, [
+        PAD_IN + cap_start("ch04_va_regulators", "Along Goose Creek in Bedford County"),
         PAD_IN + cap_start("ch04_va_regulators", "By 1746"),
         PAD_IN + cap_start("ch04_va_regulators", "Soon several more branches"),
     ])
-    static_card_clip(CARDS / "virginia_roots_card.png", CLIPS / "b04_1.mp4", b[0])
-    trim_map_clip(MAPS / "map_02_carolina_roane.mp4", CLIPS / "b04_2.mp4", b[1])
-    static_card_clip(CARDS / "nc_regulators_card.png", CLIPS / "b04_3.mp4", b[2])
-    c04_dur = join_video_xfade([CLIPS / f"b04_{i}.mp4" for i in range(1, 4)], b, CLIPS / "ch04.mp4")
+    cairo_motion_clip(
+        CARDS / "hist_va_belvoir_tobacco_warehouse.png",
+        CLIPS / "b04_1.mp4",
+        b[0],
+        "pan_right",
+        lineage_overlay=CARDS / "overlay_lineage_ch04_hodges.png",
+    )
+    static_card_clip(CARDS / "virginia_roots_card.png", CLIPS / "b04_1c.mp4", b[1])
+    trim_map_clip(MAPS / "map_02_carolina_roane.mp4", CLIPS / "b04_2.mp4", b[2])
+    static_card_clip(CARDS / "nc_regulators_card.png", CLIPS / "b04_3.mp4", b[3])
+    c04_dur = join_video_xfade(
+        [CLIPS / "b04_1.mp4", CLIPS / "b04_1c.mp4", CLIPS / "b04_2.mp4", CLIPS / "b04_3.mp4"],
+        b, CLIPS / "ch04.mp4",
+    )
 
     # --- Ch 05: American Revolution (highlights Jesse Hodges & Anthony Rains on "Two direct ancestors...") ---
     d = meta["ch05_revolution"]["duration"] + SEG_PAD
@@ -670,7 +834,8 @@ def main():
         PAD_IN + cap_start("ch06_frontier_1818", "Twenty years after"),
         PAD_IN + cap_start("ch06_frontier_1818", "Then, on October 19, 1818"),
         PAD_IN + cap_start("ch06_frontier_1818", "Local tradition recalls"),
-        PAD_IN + cap_chunk_start("ch06_frontier_1818", "Jesse Hodges arrived"),
+        PAD_IN + cap_start("ch06_frontier_1818", "An older family tradition tells it by water"),
+        PAD_IN + cap_word_start("ch06_frontier_1818", "Jesse Hodges arrived"),
         PAD_IN + cap_start("ch06_frontier_1818", "On Linda's Goodwin line"),
         PAD_IN + cap_start("ch06_frontier_1818", "On Jay's side, Lucille"),
     ])
@@ -687,10 +852,23 @@ def main():
         subtitle="Settled by all four main ancestral lines after the 1818 Chickasaw Cession",
         keep_audio=False, full_bleed=True,
     )
-    static_card_clip(CARDS / "wilson_tax_1807.png", CLIPS / "b06_6.mp4", b[5])
-    static_card_clip(CARDS / "harwell_smith_1860_card.png", CLIPS / "b06_7.mp4", b[6])
-    static_card_clip(CARDS / "oc_lucille_diptych.png", CLIPS / "b06_8.mp4", b[7])
-    c06_dur = join_video_xfade([CLIPS / f"b06_{i}.mp4" for i in range(1, 9)], b, CLIPS / "ch06.mp4")
+    cairo_motion_clip(
+        CARDS / "hist_tn_roane_ferry_1940.png",
+        CLIPS / "b06_5b.mp4",
+        b[5],
+        "pan_right",
+        lineage_overlay=CARDS / "overlay_lineage_ch06_brasher.png",
+    )
+    static_card_clip(CARDS / "wilson_tax_1807.png", CLIPS / "b06_6.mp4", b[6])
+    static_card_clip(CARDS / "harwell_smith_1860_card.png", CLIPS / "b06_7.mp4", b[7])
+    static_card_clip(CARDS / "evans_hays_nc_tn_card.png", CLIPS / "b06_8.mp4", b[8])
+    c06_dur = join_video_xfade(
+        [
+            CLIPS / "b06_1.mp4", CLIPS / "b06_2.mp4", CLIPS / "b06_3.mp4", CLIPS / "b06_4.mp4",
+            CLIPS / "b06_5.mp4", CLIPS / "b06_5b.mp4", CLIPS / "b06_6.mp4", CLIPS / "b06_7.mp4", CLIPS / "b06_8.mp4",
+        ],
+        b, CLIPS / "ch06.mp4",
+    )
 
     # --- Ch 06B: Grandmother Clip 2, Lucille on North Carolina Covered Wagon Days (0.65s lead-in + 0.85s tail) ---
     c06b_dur = 16.10
@@ -707,7 +885,7 @@ def main():
     # --- Ch 07: Slavery Primary Records (Jackson/Harwell wills -> Brasher schedules -> Pittsylvania 1782 -> 1860 context) ---
     d = meta["ch07_slavery"]["duration"] + SEG_PAD
     b = beats_from_cuts(d, [
-        PAD_IN + cap_start("ch07_slavery", "On the McCollum line,"),
+        PAD_IN + cap_start("ch07_slavery", "On Jay's side, Samuel Brasher"),
         PAD_IN + cap_start("ch07_slavery", "Other census pages give us"),
         PAD_IN + cap_start("ch07_slavery", "In 1860, unlike"),
     ])
@@ -717,37 +895,80 @@ def main():
     static_card_clip(CARDS / "regional_slavery_1860_card.png", CLIPS / "b07_3.mp4", b[3])
     c07_dur = join_video_xfade([CLIPS / f"b07_{i}.mp4" for i in range(0, 4)], b, CLIPS / "ch07.mp4")
 
-    # --- Ch 08: Civil War (dynamic cap_start & chunk sync, including 1890 Holley/Bishop schedule spread) ---
+    # --- Ch 08: Civil War (exact Grave 848 sync: map on raid -> stockade on reaching Andersonville -> register on Grave 848) ---
     d = meta["ch08_civil_war"]["duration"] + SEG_PAD
     c08_wiley = cap_start("ch08_civil_war", "Jay's second great-grandfather Wiley Evans")
+    c08_raid_map = cap_start("ch08_civil_war", "On March 24, 1864")
     c08_sent_south = cap_start("ch08_civil_war", "Sent south as a Southern Unionist")
-    c08_register = cap_chunk_start("ch08_civil_war", "died of pneumonia")
+    c08_register = cap_word_start("ch08_civil_war", "died of pneumonia")
     c08_divided = cap_start("ch08_civil_war", "The war also divided families")
+    c08_corinth = cap_start("ch08_civil_war", "Joseph Moss, a brother")
     c08_holley_bishop = cap_start("ch08_civil_war", "In 1890, a census taker")
+    c08_shiloh = cap_start("ch08_civil_war", "Families at home farmed beside")
     c08_tax = cap_start("ch08_civil_war", "Union commissioners levied")
     b = beats_from_cuts(d, [
         PAD_IN + c08_wiley,
+        PAD_IN + c08_raid_map,
         PAD_IN + c08_sent_south,
         PAD_IN + c08_register,
         PAD_IN + c08_divided,
+        PAD_IN + c08_corinth,
         PAD_IN + c08_holley_bishop,
+        PAD_IN + c08_shiloh,
         PAD_IN + c08_tax,
     ])
     static_card_clip(CARDS / "secession_homefront_card.png", CLIPS / "b08_1.mp4", b[0])
     static_card_clip(CARDS / "wiley_andersonville_card.png", CLIPS / "b08_2.mp4", b[1])
     trim_map_clip(MAPS / "map_04_civil_war.mp4", CLIPS / "b08_3.mp4", b[2])
-    static_card_clip(CARDS / "andersonville_register.png", CLIPS / "b08_4.mp4", b[3])
-    static_card_clip(CARDS / "divided_lines_card.png", CLIPS / "b08_5.mp4", b[4])
-    static_card_clip(CARDS / "holley_bishop_1890_card.png", CLIPS / "b08_6.mp4", b[5])
-    static_card_clip(CARDS / "direct_tax_1862.png", CLIPS / "b08_7.mp4", b[6])
-    c08_dur = join_video_xfade([CLIPS / f"b08_{i}.mp4" for i in range(1, 8)], b, CLIPS / "ch08.mp4")
+    cairo_motion_clip(
+        CARDS / "hist_andersonville_prison_1864.png",
+        CLIPS / "b08_3b.mp4",
+        b[3],
+        "zoom_in",
+        lineage_overlay=CARDS / "overlay_lineage_ch08_wiley_evans.png",
+    )
+    static_card_clip(CARDS / "andersonville_register.png", CLIPS / "b08_4.mp4", b[4])
+    static_card_clip(CARDS / "divided_lines_card.png", CLIPS / "b08_5.mp4", b[5])
+    cairo_motion_clip(
+        CARDS / "hist_corinth_depot_1862.png",
+        CLIPS / "b08_5b.mp4",
+        b[6],
+        "zoom_in",
+        lineage_overlay=CARDS / "overlay_lineage_ch08_moss.png",
+    )
+    static_card_clip(CARDS / "holley_bishop_1890_card.png", CLIPS / "b08_6.mp4", b[7])
+    cairo_motion_clip(CARDS / "hist_pittsburg_landing_1862.png", CLIPS / "b08_6b.mp4", b[8], "pan_right")
+    static_card_clip(CARDS / "direct_tax_1862.png", CLIPS / "b08_7.mp4", b[9])
+    c08_dur = join_video_xfade(
+        [
+            CLIPS / "b08_1.mp4", CLIPS / "b08_2.mp4", CLIPS / "b08_3.mp4", CLIPS / "b08_3b.mp4",
+            CLIPS / "b08_4.mp4", CLIPS / "b08_5.mp4", CLIPS / "b08_5b.mp4", CLIPS / "b08_6.mp4",
+            CLIPS / "b08_6b.mp4", CLIPS / "b08_7.mp4",
+        ],
+        b, CLIPS / "ch08.mp4",
+    )
 
-    # --- Ch 09: Civic Leadership & Six Faiths (community & faith grouped cleanly before naming!) ---
+    # --- Ch 09: Civic Leadership & Six Faiths (farms -> courthouse/civic -> six faiths -> rural TN church) ---
     d = meta["ch09_civic_faith"]["duration"] + SEG_PAD
-    b = beats_from_cuts(d, [PAD_IN + cap_start("ch09_civic_faith", "Across those same communities")])
-    static_card_clip(CARDS / "civic_leadership_card.png", CLIPS / "b09_1.mp4", b[0])
-    static_card_clip(CARDS / "six_faiths_card.png", CLIPS / "b09_2.mp4", b[1])
-    c09_dur = join_video_xfade([CLIPS / "b09_1.mp4", CLIPS / "b09_2.mp4"], b, CLIPS / "ch09.mp4")
+    b = beats_from_cuts(d, [
+        PAD_IN + cap_start("ch09_civic_faith", "From Justice of the Peace"),
+        PAD_IN + cap_start("ch09_civic_faith", "Across those same communities"),
+        PAD_IN + cap_word_start("ch09_civic_faith", "eight generations"),
+    ])
+    cairo_motion_clip(CARDS / "hist_tn_valley_cotton_1937.png", CLIPS / "b09_0.mp4", b[0], "pan_right")
+    static_card_clip(CARDS / "civic_leadership_card.png", CLIPS / "b09_1.mp4", b[1])
+    static_card_clip(CARDS / "six_faiths_card.png", CLIPS / "b09_2.mp4", b[2])
+    cairo_motion_clip(
+        CARDS / "hist_tn_methodist_church_1933.png",
+        CLIPS / "b09_3.mp4",
+        b[3],
+        "zoom_in",
+        lineage_overlay=CARDS / "overlay_lineage_ch09_creasy.png",
+    )
+    c09_dur = join_video_xfade(
+        [CLIPS / "b09_0.mp4", CLIPS / "b09_1.mp4", CLIPS / "b09_2.mp4", CLIPS / "b09_3.mp4"],
+        b, CLIPS / "ch09.mp4",
+    )
 
     # --- Ch 09A: 130 Years of Politics in Family Names (leads DIRECTLY into Maye on Martin Van Buren Young!) ---
     c09a_dur = round(meta["ch09b_political_names"]["duration"] + SEG_PAD, 2)
@@ -771,10 +992,14 @@ def main():
 
     # --- Ch 10A: Chester County (1879 to 1882) & Robert & Parthenia Bailey (leads directly into Maye on Baileys!) ---
     d = meta["ch10a_chester_bailey"]["duration"] + SEG_PAD
-    b = beats_from_cuts(d, [PAD_IN + cap_start("ch10a_chester_bailey", "Near Reagan")])
-    static_card_clip(CARDS / "goodwin_census_1920.png", CLIPS / "b10_1.mp4", b[0])
-    static_card_clip(CARDS / "bailey_obits.png", CLIPS / "b10_2.mp4", b[1])
-    c10a_dur = join_video_xfade([CLIPS / "b10_1.mp4", CLIPS / "b10_2.mp4"], b, CLIPS / "ch10a.mp4")
+    b = beats_from_cuts(d, [
+        PAD_IN + cap_word_start("ch10a_chester_bailey", "shifting Goodwin"),
+        PAD_IN + cap_start("ch10a_chester_bailey", "Near Reagan"),
+    ])
+    cairo_motion_clip(CARDS / "hist_tn_johnsonville_depot_1939.png", CLIPS / "b10_0.mp4", b[0], "zoom_in")
+    static_card_clip(CARDS / "goodwin_census_1920.png", CLIPS / "b10_1.mp4", b[1])
+    static_card_clip(CARDS / "bailey_obits.png", CLIPS / "b10_2.mp4", b[2])
+    c10a_dur = join_video_xfade([CLIPS / "b10_0.mp4", CLIPS / "b10_1.mp4", CLIPS / "b10_2.mp4"], b, CLIPS / "ch10a.mp4")
 
     # --- Ch 10B: Grandmother Clip 4A, Maye on Luvenia Bailey & Edgar Bailey Going Barefoot (1.45s lead-in + 1.2s tail) ---
     c10b_dur = 46.0
@@ -788,9 +1013,20 @@ def main():
         keep_audio=True, line_key="young", fade_in=0.5, tail_hold=1.2,
     )
 
-    # --- Ch 10B2: WWI Draft (All Four Great-Grandfathers) & Decatur County Creasys ---
-    c10b2_dur = round(meta["ch10b_wwi_creasy"]["duration"] + SEG_PAD, 2)
-    static_card_clip(CARDS / "wwi_draft_cards.png", CLIPS / "ch10b2.mp4", c10b2_dur)
+    # --- Ch 10B2: WWI Draft (All Four Great-Grandfathers) & Decatur County Creasys (Parsons, TN 1940) ---
+    d = meta["ch10b_wwi_creasy"]["duration"] + SEG_PAD
+    b = beats_from_cuts(d, [
+        PAD_IN + cap_start("ch10b_wwi_creasy", "Floyd married Elvie Maynard Creasy"),
+    ])
+    static_card_clip(CARDS / "wwi_draft_cards.png", CLIPS / "b10b2_1.mp4", b[0])
+    cairo_motion_clip(
+        CARDS / "hist_parsons_tn_rolling_store_1940.png",
+        CLIPS / "b10b2_2.mp4",
+        b[1],
+        "zoom_in",
+        lineage_overlay=CARDS / "overlay_lineage_ch10b2_floyd_maynard.png",
+    )
+    c10b2_dur = join_video_xfade([CLIPS / "b10b2_1.mp4", CLIPS / "b10b2_2.mp4"], b, CLIPS / "ch10b2.mp4")
 
     # --- Ch 10C: Grandmother Clip 4B, Maye on Her Daddy Hugh Calvin Young (1.50s live room-tone lead-in + 0.85s tail) ---
     c10c_dur = 47.65
@@ -882,7 +1118,7 @@ def main():
     c12_columbus = cap_start("ch12_modern", "Later that same year")
     c12_granny = cap_start("ch12_modern", "Even from Ohio")
     c12_kids = cap_start("ch12_modern", "In time, Brent")
-    c12_bench = cap_chunk_start("ch12_modern", "while Bryan and his wife")
+    c12_bench = cap_word_start("ch12_modern", "while Bryan and his wife")
     c12_gallery = meta["ch12_modern"]["duration"] + 0.4
     b = beats_from_cuts(d, [
         PAD_IN + c12_move,
@@ -908,40 +1144,46 @@ def main():
     static_card_clip(CARDS / "closing_card.png", CLIPS / "ch13.mp4", c13_dur)
 
     chapters = [
-        ("ch01",    CLIPS / "ch01_open.mp4",          c01_dur,   "video_audio", None),
-        ("ch01b",   CLIPS / "ch01b.mp4",              c01b_dur,  "narr",        ("ch01b_overview", ov_pad)),
-        ("ch02",    CLIPS / "ch02.mp4",               c02_dur,   "narr",        ("ch02_prologue", PAD_IN)),
-        ("act1",    CLIPS / "act1_intro.mp4",         ACT_DUR,   "none",        None),
-        ("ch03",    CLIPS / "ch03.mp4",               c03_dur,   "narr",        ("ch03_colonial_md", PAD_IN)),
-        ("ch04",    CLIPS / "ch04.mp4",               c04_dur,   "narr",        ("ch04_va_regulators", PAD_IN)),
-        ("ch05",    CLIPS / "ch05.mp4",               c05_dur,   "narr",        ("ch05_revolution", PAD_IN)),
-        ("act2",    CLIPS / "act2_intro.mp4",         ACT_DUR,   "none",        None),
-        ("ch06",    CLIPS / "ch06.mp4",               c06_dur,   "narr",        ("ch06_frontier_1818", PAD_IN)),
-        ("ch06b",   CLIPS / "ch06b_lucille_nc.mp4",   c06b_dur,  "video_audio", None),
-        ("act3",    CLIPS / "act3_intro.mp4",         ACT_DUR,   "none",        None),
-        ("ch07",    CLIPS / "ch07.mp4",               c07_dur,   "narr",        ("ch07_slavery", PAD_IN)),
-        ("ch08",    CLIPS / "ch08.mp4",               c08_dur,   "narr",        ("ch08_civil_war", PAD_IN)),
-        ("act4",    CLIPS / "act4_intro.mp4",         ACT_DUR,   "none",        None),
-        ("ch09",    CLIPS / "ch09.mp4",               c09_dur,   "narr",        ("ch09_civic_faith", PAD_IN)),
-        ("ch09a",   CLIPS / "ch09a_pol.mp4",          c09a_dur,  "narr",        ("ch09b_political_names", PAD_IN)),
-        ("ch09b",   CLIPS / "ch09b_maye_mvb.mp4",     c09b_dur,  "video_audio", None),
-        ("ch09c",   CLIPS / "ch09c.mp4",              c09c_dur,  "narr",        ("ch09c_middle_names", PAD_IN)),
-        ("ch10a",   CLIPS / "ch10a.mp4",              c10a_dur,  "narr",        ("ch10a_chester_bailey", PAD_IN)),
-        ("ch10b",   CLIPS / "ch10b_maye_bailey.mp4",  c10b_dur,  "video_audio", None),
-        ("p_10bc",  CLIPS / "pause_breath.mp4",       PAUSE_DUR, "none",        None),
-        ("ch10c",   CLIPS / "ch10c_maye_hugh.mp4",    c10c_dur,  "video_audio", None),
-        ("ch10b2",  CLIPS / "ch10b2.mp4",             c10b2_dur, "narr",        ("ch10b_wwi_creasy", PAD_IN)),
-        ("ch10d",   CLIPS / "ch10d_lucille_mam.mp4",  c10d_dur,  "video_audio", None),
-        ("p_10de",  CLIPS / "pause_breath.mp4",       PAUSE_DUR, "none",        None),
-        ("ch10e",   CLIPS / "ch10e_lucille_pap.mp4",  c10e_dur,  "video_audio", None),
-        ("ch11",    CLIPS / "ch11.mp4",               c11_dur,   "narr",        ("ch11_crossroads", PAD_IN)),
-        ("ch11b",   CLIPS / "ch11b_lucille_fair.mp4", c11b_dur,  "video_audio", None),
-        ("p_11bc",  CLIPS / "pause_breath.mp4",       PAUSE_DUR, "none",        None),
-        ("ch11c",   CLIPS / "ch11c_maye_paul.mp4",    c11c_dur,  "video_audio", None),
-        ("p_11c12a",CLIPS / "pause_breath.mp4",       PAUSE_DUR, "none",        None),
-        ("ch12a",   CLIPS / "ch12a_maye_jaylinda.mp4",c12a_dur,  "video_audio", None),
-        ("ch12b",   CLIPS / "ch12b.mp4",              c12b_dur,  "narr",        ("ch12_modern", PAD_IN)),
-        ("ch13",    CLIPS / "ch13.mp4",               c13_dur,   "none",        None),
+        ("ch01",     CLIPS / "ch01_open.mp4",          c01_dur,   "video_audio", None),
+        ("ch01b",    CLIPS / "ch01b.mp4",              c01b_dur,  "narr",        ("ch01b_overview", ov_pad)),
+        ("ch02",     CLIPS / "ch02.mp4",               c02_dur,   "narr",        ("ch02_prologue", PAD_IN)),
+        ("act1",     CLIPS / "act1_intro.mp4",         ACT_DUR,   "none",        None),
+        ("spot03",   CLIPS / "spot_ch03.mp4",          SPOT_DUR,  "none",        None),
+        ("ch03",     CLIPS / "ch03.mp4",               c03_dur,   "narr",        ("ch03_colonial_md", PAD_IN)),
+        ("spot04",   CLIPS / "spot_ch04.mp4",          SPOT_DUR,  "none",        None),
+        ("ch04",     CLIPS / "ch04.mp4",               c04_dur,   "narr",        ("ch04_va_regulators", PAD_IN)),
+        ("ch05",     CLIPS / "ch05.mp4",               c05_dur,   "narr",        ("ch05_revolution", PAD_IN)),
+        ("act2",     CLIPS / "act2_intro.mp4",         ACT_DUR,   "none",        None),
+        ("spot06",   CLIPS / "spot_ch06.mp4",          SPOT_DUR,  "none",        None),
+        ("ch06",     CLIPS / "ch06.mp4",               c06_dur,   "narr",        ("ch06_frontier_1818", PAD_IN)),
+        ("ch06b",    CLIPS / "ch06b_lucille_nc.mp4",   c06b_dur,  "video_audio", None),
+        ("act3",     CLIPS / "act3_intro.mp4",         ACT_DUR,   "none",        None),
+        ("ch07",     CLIPS / "ch07.mp4",               c07_dur,   "narr",        ("ch07_slavery", PAD_IN)),
+        ("spot08",   CLIPS / "spot_ch08.mp4",          SPOT_DUR,  "none",        None),
+        ("ch08",     CLIPS / "ch08.mp4",               c08_dur,   "narr",        ("ch08_civil_war", PAD_IN)),
+        ("act4",     CLIPS / "act4_intro.mp4",         ACT_DUR,   "none",        None),
+        ("ch09",     CLIPS / "ch09.mp4",               c09_dur,   "narr",        ("ch09_civic_faith", PAD_IN)),
+        ("ch09a",    CLIPS / "ch09a_pol.mp4",          c09a_dur,  "narr",        ("ch09b_political_names", PAD_IN)),
+        ("ch09b",    CLIPS / "ch09b_maye_mvb.mp4",     c09b_dur,  "video_audio", None),
+        ("ch09c",    CLIPS / "ch09c.mp4",              c09c_dur,  "narr",        ("ch09c_middle_names", PAD_IN)),
+        ("spot10a",  CLIPS / "spot_ch10a.mp4",         SPOT_DUR,  "none",        None),
+        ("ch10a",    CLIPS / "ch10a.mp4",              c10a_dur,  "narr",        ("ch10a_chester_bailey", PAD_IN)),
+        ("ch10b",    CLIPS / "ch10b_maye_bailey.mp4",  c10b_dur,  "video_audio", None),
+        ("p_10bc",   CLIPS / "pause_breath.mp4",       PAUSE_DUR, "none",        None),
+        ("ch10c",    CLIPS / "ch10c_maye_hugh.mp4",    c10c_dur,  "video_audio", None),
+        ("ch10b2",   CLIPS / "ch10b2.mp4",             c10b2_dur, "narr",        ("ch10b_wwi_creasy", PAD_IN)),
+        ("ch10d",    CLIPS / "ch10d_lucille_mam.mp4",  c10d_dur,  "video_audio", None),
+        ("p_10de",   CLIPS / "pause_breath.mp4",       PAUSE_DUR, "none",        None),
+        ("ch10e",    CLIPS / "ch10e_lucille_pap.mp4",  c10e_dur,  "video_audio", None),
+        ("spot11",   CLIPS / "spot_ch11.mp4",          SPOT_DUR,  "none",        None),
+        ("ch11",     CLIPS / "ch11.mp4",               c11_dur,   "narr",        ("ch11_crossroads", PAD_IN)),
+        ("ch11b",    CLIPS / "ch11b_lucille_fair.mp4", c11b_dur,  "video_audio", None),
+        ("p_11bc",   CLIPS / "pause_breath.mp4",       PAUSE_DUR, "none",        None),
+        ("ch11c",    CLIPS / "ch11c_maye_paul.mp4",    c11c_dur,  "video_audio", None),
+        ("p_11c12a", CLIPS / "pause_breath.mp4",       PAUSE_DUR, "none",        None),
+        ("ch12a",    CLIPS / "ch12a_maye_jaylinda.mp4",c12a_dur,  "video_audio", None),
+        ("ch12b",    CLIPS / "ch12b.mp4",              c12b_dur,  "narr",        ("ch12_modern", PAD_IN)),
+        ("ch13",     CLIPS / "ch13.mp4",               c13_dur,   "none",        None),
     ]
 
     # Replace requested durations with exact ffprobe durations of every rendered chapter clip
@@ -1015,30 +1257,9 @@ def main():
     cmd_v += ["-filter_complex", ";".join(v_fc), "-map", "[vbus]", "-ar", "44100", "-ac", "2", str(voice_bus)]
     run(cmd_v, "Build master ElevenLabs + 10-interview voice bus")
 
-    # 3) Mix User's "shenandoah.mp3" Track (Looped Cleanly) + Gentle Sidechain Ducking
-    # Start "Oh Shenandoah" gently right after Maye/Bryan's opening "Okay." into the Title Card
-    music_start = round(starts["ch01b"] - 1.0, 2)
-    music_delay_ms = int(round(music_start * 1000))
+    # 3) Mix chapter-anchored Johnson library score (or fallback shenandoah.mp3) + Sidechain Ducking
     master_audio = SCRATCH / "master_audio_v3.m4a"
-    score_fc = (
-        f"[1:a]adelay={music_delay_ms}|{music_delay_ms},atrim=0:{total_video_dur:.3f},asetpts=PTS-STARTPTS,"
-        f"afade=t=in:st={music_start:.2f}:d=1.0,"
-        f"afade=t=out:st={total_video_dur - 4.2:.3f}:d=4.0,"
-        f"volume=0.33,volume=0.40:enable='between(t,{starts['ch11b']:.3f},{starts['ch11c']:.3f})'[music_base];"
-        f"[0:a]asplit=2[v_main][v_sc];"
-        f"[music_base][v_sc]sidechaincompress=threshold=0.016:ratio=3.2:attack=80:release=650:makeup=1[music_ducked];"
-        f"[v_main][music_ducked]amix=inputs=2:duration=first:normalize=0,"
-        f"alimiter=limit=0.92[aout]"
-    )
-    run([
-        "ffmpeg", "-y",
-        "-i", str(voice_bus),
-        "-i", str(ensure_shenandoah_score()),
-        "-filter_complex", score_fc,
-        "-map", "[aout]",
-        "-c:a", "aac", "-ar", "44100", "-ac", "2", "-b:a", "192k",
-        str(master_audio),
-    ], "Mix ElevenLabs narration + 10 interviews + ducked shenandoah.mp3")
+    mix_master_audio(voice_bus, total_video_dur, starts, master_audio)
 
     # 4) Exact per-sentence .ass subtitles for all narration & all 10 grandmother interview clips
     sub_events = []

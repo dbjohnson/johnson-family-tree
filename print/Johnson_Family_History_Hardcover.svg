@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg"
-     width="1393.2pt" height="907.2pt"
-     viewBox="0 0 1935 1260">
+     width="1395.36pt" height="907.2pt"
+     viewBox="0 0 1938 1260">
 
-  <!-- Full-bleed Tudor oxblood cloth ground for Mixam 8.5x11 Hardcover Photo Quality Book
-       Canvas: 19.350" x 12.600" (1393.20 x 907.20 pt) = 17.750" x 11.000" flat + 0.800" bleed all 4 sides
-       Back panel: x = 80..950 (8.70", hinge 930..950), safe x = 105..890 (center 497.5)
-       Spine:      x = 950..985 (0.350", center 967.5)
-       Front panel: x = 985..1855 (8.70", hinge 985..1005), safe x = 1045..1830 (center 1437.5)
+  <!-- Full-bleed Tudor oxblood cloth ground for Mixam 8.5x11 Hardcover Photo Quality Book (94-page interior)
+       Canvas: 19.380" x 12.600" (1395.36 x 907.20 pt) = 17.780" x 11.000" flat + 0.800" bleed all 4 sides
+       Back panel:  x = 80..950 (8.70", hinge 930..950), safe x = 105..890 (center 497.5)
+       Spine:       x = 950..988 (0.380" for 94 pages / 47 leaves, center 969.0)
+       Front panel: x = 988..1858 (8.70", hinge 988..1008), safe x = 1048..1833 (center 1440.5)
        Vertical safe area: y = 105..1155 (10.50", center 630.0) -->
-  <rect x="0" y="0" width="1935" height="1260" fill="#3B1219"/>
+  <rect x="0" y="0" width="1938" height="1260" fill="#3B1219"/>
 
   <!-- ==================== BACK COVER (safe center x = 497.5, y = 630) ==================== -->
   <g id="back-cover">
@@ -43,17 +43,17 @@
     <text x="497.5" y="1038" text-anchor="middle" font-family="Noto Sans" font-size="14" font-weight="500" letter-spacing="4.5" fill="#A69F90">1620  ·  2026</text>
   </g>
 
-  <!-- ==================== SPINE (x = 950..985, width = 0.350", center = 967.5) ==================== -->
+  <!-- ==================== SPINE (x = 950..988, width = 0.380", center = 969.0) ==================== -->
   <g id="spine">
-    <line x1="957.5" y1="159" x2="977.5" y2="159" stroke="#C9B382" stroke-opacity="0.62" stroke-width="1.5"/>
-    <line x1="957.5" y1="1101" x2="977.5" y2="1101" stroke="#C9B382" stroke-opacity="0.62" stroke-width="1.5"/>
-    <text x="967.5" y="630" dy="0.35em" text-anchor="middle"
-          transform="rotate(90 967.5 630)"
+    <line x1="959" y1="159" x2="979" y2="159" stroke="#C9B382" stroke-opacity="0.62" stroke-width="1.5"/>
+    <line x1="959" y1="1101" x2="979" y2="1101" stroke="#C9B382" stroke-opacity="0.62" stroke-width="1.5"/>
+    <text x="969" y="630" dy="0.35em" text-anchor="middle"
+          transform="rotate(90 969 630)"
           font-family="Noto Serif" font-size="15.5" font-weight="500" letter-spacing="4.2" fill="#FAF6EE">THE JOHNSON FAMILY HISTORY   ·   1620 to 2026</text>
   </g>
 
-  <!-- ==================== FRONT COVER (safe center x = 1437.5, y = 630) ==================== -->
-  <g id="front-cover">
+  <!-- ==================== FRONT COVER (safe center x = 1440.5, y = 630) ==================== -->
+  <g id="front-cover" transform="translate(3, 0)">
     <!-- Double gold border well inside Mixam front quiet zone (x: 1045..1830, y: 105..1155) -->
     <rect x="1090" y="145" width="695" height="970" fill="none" stroke="#C9B382" stroke-opacity="0.64" stroke-width="2.5"/>
     <rect x="1104" y="159" width="667" height="942" fill="none" stroke="#C9B382" stroke-opacity="0.28" stroke-width="1.3"/>

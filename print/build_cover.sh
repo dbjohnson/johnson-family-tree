@@ -16,7 +16,7 @@ gs -q -o "$CMYK" \
   -dProcessColorModel=/DeviceCMYK \
   "$RAW"
 
-# Stamp exact Mixam BleedBox (19.35" x 12.60") and TrimBox (17.75" x 11.00" inside 0.80" bleed)
+# Stamp exact Mixam BleedBox (19.38" x 12.60" for 0.38" 94-page spine) and TrimBox (17.78" x 11.00" inside 0.80" bleed)
 python3 - "$CMYK" "$OUT" <<'PY'
 import json, os, subprocess, sys, tempfile
 
@@ -24,8 +24,8 @@ src, dst = sys.argv[1], sys.argv[2]
 raw = subprocess.check_output(["qpdf", "--json=2", "--json-key=pages", "--json-key=qpdf", src], text=True)
 data = json.loads(raw)
 objs = data["qpdf"][1]
-bleed_box = [0, 0, 1393.2, 907.2]
-trim_box = [57.6, 57.6, 1335.6, 849.6]
+bleed_box = [0, 0, 1395.36, 907.2]
+trim_box = [57.6, 57.6, 1337.76, 849.6]
 
 updated = {}
 for p in data["pages"]:

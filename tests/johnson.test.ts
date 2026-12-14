@@ -101,7 +101,7 @@ test('I1 and sibling I334 resolve curated Johnson ancestor history with zero vis
 test('Johnson history document plates and inset maps load from history/*.json and match I1 headings', () => {
   const plates = getHistoryDocumentPlates();
   const insetMaps = getHistoryInsetMaps();
-  assert.equal(Object.keys(plates).length, 18);
+  assert.equal(Object.keys(plates).length, 29);
   assert.equal(Object.keys(insetMaps).length, 14);
 
   const historyMd = data.people.I1?.ancestorHistory || '';

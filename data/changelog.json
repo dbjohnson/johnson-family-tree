@@ -15840,5 +15840,226 @@
         "before": "goodwin, ml 1850"
       }
     ]
+  },
+  {
+    "id": "chg-20261213195111326-0-cm54r",
+    "timestamp": "2026-12-13T19:51:11.326Z",
+    "author": "Bryan Johnson",
+    "action": "uploaded",
+    "entityKind": "media",
+    "entityId": "M596",
+    "title": "johnson",
+    "summary": "Uploaded photo (johnson.jpg)"
+  },
+  {
+    "id": "chg-20261213195113597-0-re4mq",
+    "timestamp": "2026-12-13T19:51:13.597Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I4",
+    "personId": "I4",
+    "title": "OC Johnson",
+    "summary": "Added media",
+    "changes": [
+      {
+        "field": "Media",
+        "kind": "added",
+        "after": "johnson"
+      },
+      {
+        "field": "Media",
+        "kind": "added",
+        "after": "OC_scan"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261213195123932-0-jwgmo",
+    "timestamp": "2026-12-13T19:51:23.932Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "media",
+    "entityId": "M596",
+    "title": "johnson",
+    "summary": "Added photo tag",
+    "changes": [
+      {
+        "field": "Photo tag",
+        "kind": "added",
+        "after": "OC Johnson"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261213195128398-0-eoz4o",
+    "timestamp": "2026-12-13T19:51:28.398Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I5",
+    "personId": "I5",
+    "title": "Lucille Evans",
+    "summary": "Added media",
+    "changes": [
+      {
+        "field": "Media",
+        "kind": "added",
+        "after": "johnson"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261213195128398-1-uloe6",
+    "timestamp": "2026-12-13T19:51:28.398Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "media",
+    "entityId": "M596",
+    "title": "johnson",
+    "summary": "Added photo tag",
+    "changes": [
+      {
+        "field": "Photo tag",
+        "kind": "added",
+        "after": "Lucille Evans"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261213195140014-0-adyx3",
+    "timestamp": "2026-12-13T19:51:40.014Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "media",
+    "entityId": "M597",
+    "title": "OC_scan",
+    "summary": "Added photo tag",
+    "changes": [
+      {
+        "field": "Photo tag",
+        "kind": "added",
+        "after": "OC Johnson"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261213195144932-0-ex9xv",
+    "timestamp": "2026-12-13T19:51:44.932Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I5",
+    "personId": "I5",
+    "title": "Lucille Evans",
+    "summary": "Added media",
+    "changes": [
+      {
+        "field": "Media",
+        "kind": "added",
+        "after": "OC_scan"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261213195144932-1-d8g4s",
+    "timestamp": "2026-12-13T19:51:44.932Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "media",
+    "entityId": "M597",
+    "title": "OC_scan",
+    "summary": "Added photo tag",
+    "changes": [
+      {
+        "field": "Photo tag",
+        "kind": "added",
+        "after": "Lucille Evans"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261213200519929-0-jgdkp",
+    "timestamp": "2026-12-13T20:05:19.929Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I9",
+    "personId": "I9",
+    "title": "Malcolm Paul Goodwin",
+    "summary": "Removed portrait",
+    "changes": [
+      {
+        "field": "Portrait",
+        "kind": "removed",
+        "before": "IMG_6996"
+      },
+      {
+        "field": "Portrait",
+        "kind": "added",
+        "after": "Maye Young Goodwin Obituary Photo Gallery (12 of 59)"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261213200532178-0-it2us",
+    "timestamp": "2026-12-13T20:05:32.178Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I9",
+    "personId": "I9",
+    "title": "Malcolm Paul Goodwin",
+    "summary": "Updated portrait framing",
+    "changes": [
+      {
+        "field": "Portrait framing",
+        "kind": "changed",
+        "before": "Default framing",
+        "after": "Adjusted crop on Maye Young Goodwin Obituary Photo Gallery (12 of 59)"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261213200620260-0-bb52y",
+    "timestamp": "2026-12-13T20:06:20.260Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I10",
+    "personId": "I10",
+    "title": "Ruby Maye Young",
+    "summary": "Removed portrait",
+    "changes": [
+      {
+        "field": "Portrait",
+        "kind": "removed",
+        "before": "Ruby Maye Young (Portrait)"
+      },
+      {
+        "field": "Portrait",
+        "kind": "added",
+        "after": "Maye Young Goodwin Obituary Photo Gallery (12 of 59)"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261213200638893-0-7o4n0",
+    "timestamp": "2026-12-13T20:06:38.893Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I10",
+    "personId": "I10",
+    "title": "Ruby Maye Young",
+    "summary": "Updated portrait framing",
+    "changes": [
+      {
+        "field": "Portrait framing",
+        "kind": "changed",
+        "before": "Default framing",
+        "after": "Adjusted crop on Maye Young Goodwin Obituary Photo Gallery (12 of 59)"
+      }
+    ]
   }
 ]

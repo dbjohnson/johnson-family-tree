@@ -2,7 +2,7 @@
   "plates": {
     "brashear_bible": {
       "id": "brashear_bible",
-      "tag": "FAMILY HEIRLOOM · HANDWRITTEN RECORD",
+      "tag": "FAMILY HEIRLOOM \u00b7 HANDWRITTEN RECORD",
       "title": "The Brashear Family Bible",
       "caption": "Handwritten Brashear family record preserving eighteenth- and early nineteenth-century births across Maryland, North Carolina, and Tennessee.",
       "subjectPersonIds": [
@@ -26,7 +26,7 @@
     },
     "rev_pension_1831": {
       "id": "rev_pension_1831",
-      "tag": "PRIMARY SOURCE · 1835 NORTH CAROLINA PENSION ROLL",
+      "tag": "PRIMARY SOURCE \u00b7 1835 NORTH CAROLINA PENSION ROLL",
       "title": "Edmond Hays and Anthony Rains (Randolph County, Page 453)",
       "caption": "Separated by six names on the 1835 North Carolina Revolutionary Pension Roll (pensions commencing March 4, 1831): Edmond Hays (South Carolina Militia, $75.00) appears seven lines above Anthony Rains (North Carolina Continental Line, $79.98).",
       "subjectPersonIds": [
@@ -50,8 +50,8 @@
     },
     "widow_pension_jackson": {
       "id": "widow_pension_jackson",
-      "tag": "PRIMARY SOURCE · FEDERAL PENSION AGENCY LEDGER",
-      "title": "Nancy Graham Rains · Jackson, Tennessee",
+      "tag": "PRIMARY SOURCE \u00b7 FEDERAL PENSION AGENCY LEDGER",
+      "title": "Nancy Graham Rains \u00b7 Jackson, Tennessee",
       "caption": "Federal pension agency ledger at Jackson, Tennessee logging Nancy Rains's $19.33 half-yearly Revolutionary War widow's pension through September 1848.",
       "subjectPersonIds": [
         "I196",
@@ -73,7 +73,7 @@
     },
     "roane_brashear_graves": {
       "id": "roane_brashear_graves",
-      "tag": "EAST TENNESSEE · AUGUST 11, 1794",
+      "tag": "EAST TENNESSEE \u00b7 AUGUST 11, 1794",
       "title": "Brashear Cemetery and Robert Samuel Brashear Headstone (Roane County)",
       "caption": "Sugar Grove Valley cemetery along Poplar Creek and the Clinch River, near the land Robert Samuel Brashear purchased in 1794.",
       "subjectPersonIds": [
@@ -102,7 +102,7 @@
     },
     "wilson_tax_1807": {
       "id": "wilson_tax_1807",
-      "tag": "PRIMARY SOURCE · 1807 WILSON COUNTY TAX LIST",
+      "tag": "PRIMARY SOURCE \u00b7 1807 WILSON COUNTY TAX LIST",
       "title": "Jesse Hodges Sr. (160 Acres) and Josiah Hodges (120 Acres)",
       "caption": "Capt. John Moore's Militia District tax roll on Smith's Fork in Middle Tennessee, recording Jesse Hodges Sr. and son Josiah en route from Virginia to McNairy County.",
       "subjectPersonIds": [
@@ -126,8 +126,8 @@
     },
     "slavery_schedules": {
       "id": "slavery_schedules",
-      "tag": "PRIMARY SOURCES · 1850 & 1860 U.S. FEDERAL SLAVE SCHEDULES",
-      "title": "Samuel Brasher Household · Decatur County, Tennessee",
+      "tag": "PRIMARY SOURCES \u00b7 1850 & 1860 U.S. FEDERAL SLAVE SCHEDULES",
+      "title": "Samuel Brasher Household \u00b7 Decatur County, Tennessee",
       "caption": "Original handwritten NARA microfilm schedules (M432 Roll 902, p. 2 and M653 Roll 1281, pp. 141 to 142) documenting 5 enslaved people in 1850 and 8 enslaved people in 1 slave house in 1860, establishing contemporary primary counts alongside later family lore.",
       "subjectPersonIds": [
         "I110"
@@ -155,7 +155,7 @@
     },
     "pittsylvania_1782": {
       "id": "pittsylvania_1782",
-      "tag": "PRIMARY SOURCE · 1782 PITTSYLVANIA COUNTY, VIRGINIA",
+      "tag": "PRIMARY SOURCE \u00b7 1782 PITTSYLVANIA COUNTY, VIRGINIA",
       "title": "Jesse Hodges Household: 5 White, 0 Enslaved",
       "caption": "1782 Virginia state enumeration recording Jesse Hodges with 5 white residents and 0 enslaved residents directly beside neighbors holding up to 37 enslaved people.",
       "subjectPersonIds": [
@@ -177,7 +177,7 @@
     },
     "wiley_portrait_headstone": {
       "id": "wiley_portrait_headstone",
-      "tag": "PORTRAIT & ANDERSONVILLE NATIONAL CEMETERY · GRAVE 848",
+      "tag": "PORTRAIT & ANDERSONVILLE NATIONAL CEMETERY \u00b7 GRAVE 848",
       "title": "Sergeant Wiley Evans (about 1830 to May 3, 1864)",
       "caption": "Antique about 1860s cased portrait of Sergeant Wiley Evans (Company C, 7th Tennessee Volunteer Cavalry, USA) beside his marble headstone at Andersonville National Cemetery, Sumter County, Georgia.",
       "subjectPersonIds": [
@@ -206,8 +206,8 @@
     },
     "wiley_pow_record": {
       "id": "wiley_pow_record",
-      "tag": "PRIMARY SOURCE · NARA M395 WAR DEPARTMENT & POW CARDS",
-      "title": "Wiley Evans · Co. C, 7th Tennessee Volunteer Cavalry (USA)",
+      "tag": "PRIMARY SOURCE \u00b7 NARA M395 WAR DEPARTMENT & POW CARDS",
+      "title": "Wiley Evans \u00b7 Co. C, 7th Tennessee Volunteer Cavalry (USA)",
       "caption": "Original handwritten War Department cards (NARA M395, Roll 65, images 290, 291, and 294) documenting Wiley Evans captured at Union City on March 24, 1864, admitted to Andersonville Hospital and dead of pneumonia on May 3, 1864, buried in Grave 848.",
       "subjectPersonIds": [
         "I87"
@@ -228,7 +228,7 @@
     },
     "andersonville_register": {
       "id": "andersonville_register",
-      "tag": "NATIONAL PARK SERVICE ARCHIVE · CAMP SUMTER, GEORGIA",
+      "tag": "NATIONAL PARK SERVICE ARCHIVE \u00b7 CAMP SUMTER, GEORGIA",
       "title": "Andersonville National Cemetery Register (Tennessee Roll, Page 62)",
       "caption": "Published cemetery register highlighting Grave 848: \"848, Evans, W, 7, Co C, died May 3, pneumonia\" among Tennessee Union prisoners who died in spring 1864.",
       "subjectPersonIds": [
@@ -251,7 +251,7 @@
     },
     "direct_tax_1862": {
       "id": "direct_tax_1862",
-      "tag": "PRIMARY SOURCE · 1862 U.S. DIRECT TAX COMMISSION",
+      "tag": "PRIMARY SOURCE \u00b7 1862 U.S. DIRECT TAX COMMISSION",
       "title": "District 1, Decatur County, Tennessee Wartime Assessment",
       "caption": "Federal wartime assessment highlighting Absalom Adkisson (200 acres, $800 valuation) and Samuel Brasher Sr. (555 acres, $1,200 valuation, $4.20 tax plus $2.10 penalty).",
       "subjectPersonIds": [
@@ -274,7 +274,7 @@
     },
     "bailey_obits": {
       "id": "bailey_obits",
-      "tag": "HENDERSON COUNTY, TENNESSEE · 1918 & 1928",
+      "tag": "HENDERSON COUNTY, TENNESSEE \u00b7 1918 & 1928",
       "title": "Parthenia Dorothea Stewart and Robert Tillman Bailey Obituaries",
       "caption": "The Lexington Progress obituaries recording their 61-year marriage near Reagan (recalled as 62 in his obituary), Robert's 70 years in the same home, and their non-sectarian \"universal faith.\"",
       "subjectPersonIds": [
@@ -298,8 +298,8 @@
     },
     "goodwin_census_1920": {
       "id": "goodwin_census_1920",
-      "tag": "PRIMARY SOURCE · 1920 U.S. FEDERAL CENSUS",
-      "title": "Chester County, Tennessee · Robert T. and Zada Goodwin",
+      "tag": "PRIMARY SOURCE \u00b7 1920 U.S. FEDERAL CENSUS",
+      "title": "Chester County, Tennessee \u00b7 Robert T. and Zada Goodwin",
       "caption": "Civil District 11, Chester County enumeration highlighting Robert T. and Zada Goodwin (with sons Malcolm and Robert L.) just above parents Marcus L. and Mary Goodwin.",
       "subjectPersonIds": [
         "I11",
@@ -322,8 +322,8 @@
     },
     "decatur_album": {
       "id": "decatur_album",
-      "tag": "DECATUR COUNTY, TENNESSEE · FAMILY ARCHIVE",
-      "title": "O.C. Johnson and Lucille Evans · 1939 to 1940 Courtship Album",
+      "tag": "DECATUR COUNTY, TENNESSEE \u00b7 FAMILY ARCHIVE",
+      "title": "O.C. Johnson and Lucille Evans \u00b7 1939 to 1940 Courtship Album",
       "caption": "Courtship and newlywed photographs of O.C. Johnson and Lucille Evans (1939 to 1940, married January 3, 1940) alongside the handwritten birth and marriage record of Floyd Johnson and Maynard Creasy.",
       "subjectPersonIds": [
         "I4",
@@ -348,7 +348,7 @@
     },
     "wwi_draft_cards": {
       "id": "wwi_draft_cards",
-      "tag": "WORLD WAR I · 1917 TO 1918 SELECTIVE SERVICE",
+      "tag": "WORLD WAR I \u00b7 1917 TO 1918 SELECTIVE SERVICE",
       "title": "World War I Draft Registration Cards Across All Four Branches",
       "caption": "Hand-signed 1917 and 1918 Selective Service registration cards for Jay's and Linda's four grandfathers: Floyd Johnson (Decatur County), Clint Columbus Evans (Decatur County), Robert Taylor Goodwin (Chester County), and Hugh Calvin Young (McNairy County).",
       "subjectPersonIds": [
@@ -379,7 +379,7 @@
     },
     "harwell_colonial_records": {
       "id": "harwell_colonial_records",
-      "tag": "PRIMARY SOURCES · 1745 VIRGINIA & 1802 NORTH CAROLINA WILLS",
+      "tag": "PRIMARY SOURCES \u00b7 1745 VIRGINIA & 1802 NORTH CAROLINA WILLS",
       "title": "Ambrose Jackson Sr. (Brunswick Co., 1745) and Ambrose Harwell (Iredell Co., 1802)",
       "caption": "Brunswick County, Virginia Will Book 2, p. 109 (signed June 14, 1745) naming daughter Anne Harwell alongside Iredell County, North Carolina Will Book I, pp. 112 to 113 (signed June 19, 1802), where her son Ambrose Harwell's will sits directly above brother Lemuel Harwell's 1805 will.",
       "subjectPersonIds": [
@@ -411,8 +411,8 @@
     },
     "harwell_smith_1860": {
       "id": "harwell_smith_1860",
-      "tag": "PRIMARY SOURCE · 1860 U.S. FEDERAL CENSUS",
-      "title": "Hardin County, Tennessee · Federic Harwell, Dosiann Smith, and Federic L. Smith",
+      "tag": "PRIMARY SOURCE \u00b7 1860 U.S. FEDERAL CENSUS",
+      "title": "Hardin County, Tennessee \u00b7 Federic Harwell, Dosiann Smith, and Federic L. Smith",
       "caption": "Civil District 13 (Saltillo), Hardin County, Tennessee enumeration of September 29, 1860 (p. 216, Dwelling 1475), recording Federic and Nancy Harwell with weaver Dosiann Smith (age 33) and her children including Federic L. Smith (age 4) and Martha C. Smith (age 2).",
       "subjectPersonIds": [
         "I553",
@@ -437,8 +437,8 @@
     },
     "holley_bishop_1890": {
       "id": "holley_bishop_1890",
-      "tag": "PRIMARY SOURCES · 1866 PENSION INDEX & 1890 SPECIAL SCHEDULE",
-      "title": "A House Divided on One Page · Thomas R. Holley (USA) and William M. Bishop (CSA)",
+      "tag": "PRIMARY SOURCES \u00b7 1866 PENSION INDEX & 1890 SPECIAL SCHEDULE",
+      "title": "A House Divided on One Page \u00b7 Thomas R. Holley (USA) and William M. Bishop (CSA)",
       "caption": "On the June 1890 Chester County Special Schedule, Line 8 records Union widow Sophia Holley five lines below Line 3's crossed-out Confederate widow entry for Mary J. Bishop (21st Tennessee Cavalry, CSA). The schedule names the 7th Cavalry for Thomas Holley. Sophia's October 4, 1866 federal pension index card gives a different unit (Co. C, 6th Tennessee Cavalry, Cert. #145088).",
       "subjectPersonIds": [
         "I485",
@@ -467,6 +467,332 @@
           "alt": "October 4, 1866 Civil War Pension Index Card for Thomas R. Holley, Company C, 6th Tennessee Cavalry, widow Sophia Holley, Certificate 145088"
         }
       ]
+    },
+    "colonial_maryland_church": {
+      "id": "colonial_maryland_church",
+      "tag": "HISTORICAL PHOTOGRAPH \u00b7 ANNE ARUNDEL COUNTY, MARYLAND (1936)",
+      "title": "St. James' Parish (Old Herring Creek Church), Lothian, Maryland",
+      "caption": "Historic American Buildings Survey photograph (November 1936, E. H. Pickering) of the 1765 brick sanctuary and churchyard of St. James' Parish (Old Herring Creek), where Philip Dowell and Mary Tydings married on June 11, 1702.",
+      "subjectPersonIds": [
+        "I438",
+        "I439",
+        "I440"
+      ],
+      "requiredAnyIds": [
+        "I438",
+        "I439",
+        "I440",
+        "M586"
+      ],
+      "items": [
+        {
+          "file": "./media/hist_md_st_james_church_1936.jpg",
+          "mediaId": "M586",
+          "label": "St. James' Parish (Old Herring Creek Church), Anne Arundel County, MD (1936)",
+          "alt": "Historic 1936 HABS photograph of ivy-covered brick St. James' Parish Episcopal Church and graveyard in Anne Arundel County, Maryland",
+          "layout": "wide"
+        }
+      ]
+    },
+    "colonial_virginia_tobacco": {
+      "id": "colonial_virginia_tobacco",
+      "tag": "HISTORICAL PHOTOGRAPH \u00b7 FAIRFAX COUNTY, VIRGINIA (C. 1910 TO 1930)",
+      "title": "Colonial Tidewater Tobacco Warehouse at Belvoir on the Potomac",
+      "caption": "Library of Congress glass negative showing the historic wood-shingle tobacco warehouse along the Potomac River at Belvoir, Fairfax County, Virginia, reflecting the Tidewater export-tobacco economy that shaped early Virginia and Maryland branches.",
+      "subjectPersonIds": [
+        "I245",
+        "I269",
+        "I270"
+      ],
+      "requiredAnyIds": [
+        "I245",
+        "I269",
+        "I561",
+        "M587"
+      ],
+      "items": [
+        {
+          "file": "./media/hist_va_belvoir_tobacco_warehouse.jpg",
+          "mediaId": "M587",
+          "label": "Tidewater Tobacco Warehouse, Belvoir, Fairfax County, Virginia",
+          "alt": "Historical photograph of a timber-framed, shingle-roofed colonial tobacco warehouse beside the Potomac River at Belvoir, Fairfax County, Virginia",
+          "layout": "wide"
+        }
+      ]
+    },
+    "tennessee_river_ferry": {
+      "id": "tennessee_river_ferry",
+      "tag": "HISTORICAL PHOTOGRAPH \u00b7 ROANE COUNTY, TENNESSEE (1940)",
+      "title": "Rockwood Landing Ferry on the Tennessee River",
+      "caption": "Tennessee Valley Authority photograph (1940) of a wooden flatboat ferry crossing the Tennessee River in Roane County, where Robert Samuel Brashear settled in 1794 and from which Isaac and Samuel Brasher crossed west into the Chickasaw Cession.",
+      "subjectPersonIds": [
+        "I117",
+        "I110",
+        "I144"
+      ],
+      "requiredAnyIds": [
+        "I117",
+        "I110",
+        "I144",
+        "M588"
+      ],
+      "items": [
+        {
+          "file": "./media/hist_tn_roane_ferry_1940.jpg",
+          "mediaId": "M588",
+          "label": "Rockwood Landing Ferry, Tennessee River, Roane County, Tennessee (1940)",
+          "alt": "1940 TVA photograph of a wooden flatboat ferry crossing the wide Tennessee River at Rockwood Landing in Roane County, Tennessee",
+          "layout": "wide"
+        }
+      ]
+    },
+    "andersonville_stockade_1864": {
+      "id": "andersonville_stockade_1864",
+      "tag": "HISTORICAL PHOTOGRAPH \u00b7 CAMP SUMTER, GEORGIA (AUGUST 17, 1864)",
+      "title": "Andersonville Prison Stockade During Ration Issue",
+      "caption": "Photographed from the main gate by A. J. Riddle on August 17, 1864, three months after Sergeant Wiley Evans (Company C, 7th Tennessee Volunteer Cavalry, USA) died of pneumonia inside the stockade on May 3, 1864.",
+      "subjectPersonIds": [
+        "I87",
+        "I511"
+      ],
+      "requiredAnyIds": [
+        "I87",
+        "M589"
+      ],
+      "items": [
+        {
+          "file": "./media/hist_andersonville_prison_1864.jpg",
+          "mediaId": "M589",
+          "label": "Andersonville Prison, Sumter County, Georgia (August 17, 1864, A. J. Riddle)",
+          "alt": "August 17, 1864 photograph by A. J. Riddle of crowded Union prisoners and makeshift blanket tents inside the stockade at Andersonville Prison, Georgia",
+          "layout": "wide"
+        }
+      ]
+    },
+    "civil_war_corinth_shiloh_1862": {
+      "id": "civil_war_corinth_shiloh_1862",
+      "tag": "HISTORICAL PHOTOGRAPHS \u00b7 CORINTH & PITTSBURG LANDING (1862)",
+      "title": "The 1862 Shiloh and Corinth Corridor Along the Tennessee River",
+      "caption": "Civil War photographs of the Corinth, Mississippi railroad depot and Tishomingo Hotel (where Joseph Moss died March 19, 1862) beside Union steamboats Tigress, Universe, and USS Tyler moored at Pittsburg Landing on the Tennessee River in April 1862.",
+      "subjectPersonIds": [
+        "I311",
+        "I110",
+        "I87"
+      ],
+      "requiredAnyIds": [
+        "I311",
+        "I110",
+        "I87",
+        "M590",
+        "M591"
+      ],
+      "multiLayout": "pair",
+      "items": [
+        {
+          "file": "./media/hist_corinth_depot_1862.jpg",
+          "mediaId": "M590",
+          "label": "Railroad Depot and Tishomingo Hotel, Corinth, Mississippi (Summer 1862)",
+          "alt": "1862 Civil War photograph of the Corinth, Mississippi railroad depot, locomotive, military tents, and Tishomingo Hotel"
+        },
+        {
+          "file": "./media/hist_pittsburg_landing_1862.jpg",
+          "mediaId": "M591",
+          "label": "Steamboats at Pittsburg Landing, Tennessee River (April 1862)",
+          "alt": "April 1862 photograph of steamboats Tigress, Universe, and gunboat USS Tyler moored along the riverbank at Pittsburg Landing, Tennessee"
+        }
+      ]
+    },
+    "tennessee_country_church_1933": {
+      "id": "tennessee_country_church_1933",
+      "tag": "HISTORICAL PHOTOGRAPH \u00b7 RURAL TENNESSEE METHODIST CHURCH (1933)",
+      "title": "Sharps Station Methodist Episcopal Church, near Loyston, Tennessee",
+      "caption": "Lewis W. Hine's October 29, 1933 TVA photograph of a rural Tennessee Methodist congregation leaving Sunday service, reflecting the country-church tradition central to Corinth Methodist Church in Decatur County and generations of West Tennessee families.",
+      "subjectPersonIds": [
+        "I54",
+        "I43",
+        "I130"
+      ],
+      "requiredAnyIds": [
+        "I54",
+        "I130",
+        "M592"
+      ],
+      "items": [
+        {
+          "file": "./media/hist_tn_methodist_church_1933.jpg",
+          "mediaId": "M592",
+          "label": "Sharps Station M.E. Church, near Loyston, Tennessee (October 29, 1933, Lewis Hine)",
+          "alt": "1933 Lewis Hine photograph of congregants gathering outside white clapboard Sharps Station Methodist Episcopal Church along a rural Tennessee dirt road",
+          "layout": "wide"
+        }
+      ]
+    },
+    "tennessee_river_rail_depot": {
+      "id": "tennessee_river_rail_depot",
+      "tag": "HISTORICAL PHOTOGRAPH \u00b7 HUMPHREYS COUNTY, TENNESSEE (1939)",
+      "title": "Railroad Depot and Tracks, Johnsonville, Tennessee",
+      "caption": "Tennessee Valley Authority photograph (1939) of the Nashville, Chattanooga and St. Louis Railway depot, water tower, and river-town storefronts at Johnsonville on the Tennessee River, directly north of Decatur and Benton Counties.",
+      "subjectPersonIds": [
+        "I40",
+        "I11",
+        "I60",
+        "I13"
+      ],
+      "requiredAnyIds": [
+        "I40",
+        "I11",
+        "I60",
+        "M593"
+      ],
+      "items": [
+        {
+          "file": "./media/hist_tn_johnsonville_depot_1939.jpg",
+          "mediaId": "M593",
+          "label": "Railroad Depot and Tracks, Johnsonville, Humphreys County, TN (1939)",
+          "alt": "1939 TVA photograph of railroad tracks curving past timber stores toward the wooden depot and water tower at Johnsonville, Tennessee",
+          "layout": "wide"
+        }
+      ]
+    },
+    "midcentury_west_tn_life": {
+      "id": "midcentury_west_tn_life",
+      "tag": "HISTORICAL PHOTOGRAPHS \u00b7 TENNESSEE RIVER VALLEY & PARSONS (1937 TO 1940)",
+      "title": "Cotton Harvest and a Parsons Rolling Store in Mid-Century Rural Life",
+      "caption": "Tennessee Valley Authority photographs of cotton harvest in Colbert County, Alabama (November 3, 1937, across the valley border from Hardin and McNairy Counties) and the A. L. Jennings and Son rolling store in Parsons, Decatur County, Tennessee (1940), capturing the rural cotton-field and country-road world Jay and Linda remembered.",
+      "subjectPersonIds": [
+        "I2",
+        "I3",
+        "I4",
+        "I5"
+      ],
+      "requiredAnyIds": [
+        "I2",
+        "I3",
+        "I4",
+        "I5",
+        "M594",
+        "M595"
+      ],
+      "multiLayout": "pair",
+      "items": [
+        {
+          "file": "./media/hist_tn_valley_cotton_1937.jpg",
+          "mediaId": "M594",
+          "label": "Tennessee River Valley Cotton Harvest, Colbert County, AL (Nov. 3, 1937)",
+          "alt": "November 1937 TVA photograph of farm workers picking cotton across a broad field in the Tennessee River valley of Colbert County, Alabama"
+        },
+        {
+          "file": "./media/hist_parsons_tn_rolling_store_1940.jpg",
+          "mediaId": "M595",
+          "label": "A. L. Jennings and Son Rolling Store, Parsons, Decatur County, TN (1940)",
+          "alt": "1940 TVA photograph of the A. L. Jennings and Son Rolling Store truck from Parsons, Tennessee parked beside a rural Decatur County mailbox"
+        }
+      ]
+    },
+    "paul_maye_goodwin_family": {
+      "id": "paul_maye_goodwin_family",
+      "tag": "CHESTER COUNTY, TENNESSEE \u00b7 FAMILY ARCHIVE",
+      "title": "Malcolm Paul Goodwin and Ruby Maye Young Goodwin",
+      "caption": "Studio couple portrait of Malcolm Paul Goodwin (1915 to 1986) and Ruby Maye Young Goodwin (1923 to 2022) beside a January 1983 photograph of Paul Goodwin with young Bryan Johnson and a puppy.",
+      "subjectPersonIds": [
+        "I9",
+        "I10",
+        "I1"
+      ],
+      "requiredAnyIds": [
+        "I9",
+        "I10",
+        "M386",
+        "M338"
+      ],
+      "multiLayout": "pair",
+      "items": [
+        {
+          "file": "./media/Maye Goodwin Obituary Gallery 12.jpg",
+          "mediaId": "M386",
+          "label": "Malcolm Paul and Ruby Maye Young Goodwin",
+          "alt": "Studio couple portrait of Malcolm Paul Goodwin and Ruby Maye Young Goodwin"
+        },
+        {
+          "file": "./media/Paul Goodwin and Bryan Johnson with Puppy - Save0003.jpg",
+          "mediaId": "M338",
+          "label": "Paul Goodwin and Bryan Johnson (January 1983)",
+          "alt": "January 1983 family photograph of Malcolm Paul Goodwin in overalls sitting with young Bryan Johnson holding a puppy"
+        }
+      ]
+    },
+    "jay_linda_granny_zada": {
+      "id": "jay_linda_granny_zada",
+      "tag": "WEST TENNESSEE TO OHIO \u00b7 1964 & 1979",
+      "title": "Jay and Linda's 1964 Wedding and Granny Zada's 1979 Christmas Visit",
+      "caption": "Jay Wolbert Johnson and Linda Evonne Goodwin on their October 15, 1964 wedding day in Henderson County, Tennessee, alongside a December 1979 visit around great-grandmother Zada Smith Goodwin's stove in Chester County with Kevin and Loretta Watson and Brent and Bryan Johnson.",
+      "subjectPersonIds": [
+        "I2",
+        "I3",
+        "I12",
+        "I334",
+        "I1"
+      ],
+      "requiredAnyIds": [
+        "I2",
+        "I3",
+        "I12",
+        "M331",
+        "M330"
+      ],
+      "multiLayout": "pair",
+      "items": [
+        {
+          "file": "./media/Jay and Linda Johnson Wedding - Save0019.jpg",
+          "mediaId": "M331",
+          "label": "Jay Johnson and Linda Goodwin Wedding (October 15, 1964)",
+          "alt": "Black and white wedding photograph of Jay Johnson and Linda Goodwin cutting their wedding cake on October 15, 1964"
+        },
+        {
+          "file": "./media/granny.png",
+          "mediaId": "M330",
+          "label": "Zada Smith Goodwin with Great-Grandchildren (December 1979)",
+          "alt": "December 1979 photograph of Zada Smith Goodwin seated beside her stove with great-grandchildren Kevin and Loretta Watson and Brent and Bryan Johnson"
+        }
+      ]
+    },
+    "three_generations_1992": {
+      "id": "three_generations_1992",
+      "tag": "FAMILY MILESTONES \u00b7 JUNE 1992",
+      "title": "Both Grandmothers Together: June 1992 Wedding and Graduation",
+      "caption": "June 1992 family gatherings uniting both sides of the tree: Brent and Tori Johnson's June 6 wedding portrait with grandmothers Lucille Johnson and Maye Goodwin, Jay, Linda, Bryan, and Lou Nell Johnson, beside Bryan's June 7 graduation with both grandmothers.",
+      "subjectPersonIds": [
+        "I5",
+        "I10",
+        "I2",
+        "I3",
+        "I334",
+        "I393",
+        "I1"
+      ],
+      "requiredAnyIds": [
+        "I5",
+        "I10",
+        "I334",
+        "I1",
+        "M346",
+        "M345"
+      ],
+      "multiLayout": "pair",
+      "items": [
+        {
+          "file": "./media/Brent and Tori Johnson Wedding Family - Save0036.jpg",
+          "mediaId": "M346",
+          "label": "Brent and Tori Johnson Wedding Family Group (June 6, 1992)",
+          "alt": "June 6, 1992 wedding family portrait of Brent and Tori Johnson with Lou Nell Johnson, Linda, Lucille, Jay, Maye, and Bryan Johnson"
+        },
+        {
+          "file": "./media/Maye, Bryan, and Lucille Graduation - Save0035.jpg",
+          "mediaId": "M345",
+          "label": "Maye Goodwin, Bryan Johnson, and Lucille Johnson (June 7, 1992)",
+          "alt": "June 7, 1992 graduation photograph of Bryan Johnson standing between his two grandmothers, Ruby Maye Young Goodwin and Lucille Evans Johnson"
+        }
+      ]
     }
   },
   "headingRules": [
@@ -478,10 +804,18 @@
       ]
     },
     {
+      "pattern": "colonial maryland planters",
+      "flags": "i",
+      "plateIds": [
+        "colonial_maryland_church"
+      ]
+    },
+    {
       "pattern": "colonial virginia",
       "flags": "i",
       "plateIds": [
-        "harwell_colonial_records"
+        "harwell_colonial_records",
+        "colonial_virginia_tobacco"
       ]
     },
     {
@@ -504,7 +838,8 @@
       "flags": "i",
       "plateIds": [
         "wilson_tax_1807",
-        "harwell_smith_1860"
+        "harwell_smith_1860",
+        "tennessee_river_ferry"
       ]
     },
     {
@@ -526,6 +861,7 @@
       "flags": "i",
       "plateIds": [
         "wiley_portrait_headstone",
+        "andersonville_stockade_1864",
         "wiley_pow_record",
         "andersonville_register"
       ]
@@ -541,6 +877,7 @@
       "pattern": "home front.*direct taxes",
       "flags": "i",
       "plateIds": [
+        "civil_war_corinth_shiloh_1862",
         "direct_tax_1862"
       ]
     },
@@ -548,6 +885,7 @@
       "pattern": "religious traditions",
       "flags": "i",
       "plateIds": [
+        "tennessee_country_church_1933",
         "bailey_obits"
       ]
     },
@@ -555,6 +893,7 @@
       "pattern": "late-nineteenth-century west tennessee",
       "flags": "i",
       "plateIds": [
+        "tennessee_river_rail_depot",
         "goodwin_census_1920"
       ]
     },
@@ -569,7 +908,11 @@
       "pattern": "mid-century west tennessee",
       "flags": "i",
       "plateIds": [
-        "decatur_album"
+        "decatur_album",
+        "paul_maye_goodwin_family",
+        "midcentury_west_tn_life",
+        "jay_linda_granny_zada",
+        "three_generations_1992"
       ]
     }
   ]

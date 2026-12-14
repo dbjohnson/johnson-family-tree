@@ -1,10 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
+import { projectLonLat } from '../../family-tree-app/src/lib/migration.ts';
 import {
-  US_STATES_GEO,
-  projectLonLat,
-} from '../../family-tree-app/src/lib/migration.ts';
+  loadNaAdmin1,
+  loadNaLakes,
+  loadNaRivers,
+  polygonGeometryToSvgPath,
+  lineGeometryToSvgPath,
+} from '../../family-tree-app/scripts/geo/index.ts';
 
 const MAPS_DIR = path.join(import.meta.dirname, 'maps');
 fs.mkdirSync(MAPS_DIR, { recursive: true });
@@ -67,32 +71,53 @@ function quadCurvePartial(
   };
 }
 
-// Precompute static state polygons (clean GeoJSON borders, no jagged polyline river artifacts)
-const statePathsSvg = US_STATES_GEO.map((st) => {
-  const d = st.rings
-    .map((ring) =>
-      ring
-        .map(([lon, lat], idx) => {
-          const [x, y] = proj1080(lon, lat);
-          return `${idx === 0 ? 'M' : 'L'}${x},${y}`;
-        })
-        .join(' ') + ' Z',
-    )
-    .join(' ');
-  const isFocal = ['MD', 'VA', 'NC', 'SC', 'TN', 'GA', 'IL', 'OH', 'MI'].includes(st.abbr);
-  const fill = isFocal ? '#EFE7D6' : '#E3DAC7';
-  return `<path d="${d}" fill="${fill}" stroke="#A59A84" stroke-width="1.6" stroke-linejoin="round"/>`;
-}).join('\n');
+// Precompute static NE 1:10m North America admin-1 polygons (Lower-48 US + Canada), rivers, and lakes
+const NA_ADMIN1 = loadNaAdmin1();
+const NA_RIVERS = loadNaRivers();
+const NA_LAKES = loadNaLakes();
+const FOCAL_STATES = new Set(['MD', 'VA', 'NC', 'SC', 'TN', 'GA', 'IL', 'OH', 'MI']);
 
-const STATE_LABEL_ABBRS = ['MD', 'VA', 'NC', 'SC', 'TN', 'GA', 'KY', 'IL', 'AL', 'MS', 'PA', 'OH', 'IN', 'MO', 'AR'];
+const statePathsSvg = NA_ADMIN1.features
+  .map((feat) => {
+    const d = polygonGeometryToSvgPath(feat.geometry, proj1080);
+    if (!d) return '';
+    const abbr = feat.properties.abbr || feat.properties.postal || feat.properties.id;
+    const isFocal = FOCAL_STATES.has(abbr);
+    const fill = isFocal ? '#EFE7D6' : feat.properties.country === 'CA' ? '#DDD4C2' : '#E3DAC7';
+    return `<path d="${d}" fill="${fill}" stroke="#A59A84" stroke-width="1.3" stroke-linejoin="round" fill-rule="evenodd"/>`;
+  })
+  .join('\n');
+
+const riversPathsSvg = NA_RIVERS.features
+  .map((feat) => {
+    const d = lineGeometryToSvgPath(feat.geometry, proj1080);
+    if (!d) return '';
+    const sw = (feat.properties.scalerank ?? 9) <= 3 ? '1.6' : '1.15';
+    return `<path d="${d}" fill="none" stroke="#9AB5AA" stroke-width="${sw}" stroke-opacity="0.78" stroke-linecap="round" stroke-linejoin="round"/>`;
+  })
+  .join('\n');
+
+const lakesPathsSvg = NA_LAKES.features
+  .map((feat) => {
+    const d = polygonGeometryToSvgPath(feat.geometry, proj1080);
+    if (!d) return '';
+    return `<path d="${d}" fill="#C4D6CE" stroke="#96ABA2" stroke-width="0.95" stroke-linejoin="round" fill-rule="evenodd"/>`;
+  })
+  .join('\n');
+
+const STATE_LABEL_ABBRS = ['MD', 'VA', 'NC', 'SC', 'TN', 'GA', 'KY', 'IL', 'AL', 'MS', 'PA', 'OH', 'IN', 'MO', 'AR', 'ON'];
 
 function buildStateLabelsSvg(hideAbbrs: string[]): string {
-  return US_STATES_GEO.filter(
-    (s) => s.label && STATE_LABEL_ABBRS.includes(s.abbr) && !hideAbbrs.includes(s.abbr),
-  )
-    .map((st) => {
-      const [x, y] = proj1080(st.label![0], st.label![1]);
-      return `<text x="${x}" y="${y}" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="600" letter-spacing="2" fill="#7C725E" opacity="0.58">${st.abbr}</text>`;
+  return NA_ADMIN1.features
+    .filter((f) => {
+      const abbr = f.properties.abbr || f.properties.postal || f.properties.id;
+      return f.properties.label && STATE_LABEL_ABBRS.includes(abbr) && !hideAbbrs.includes(abbr);
+    })
+    .map((f) => {
+      const abbr = f.properties.abbr || f.properties.postal || f.properties.id;
+      const [lon, lat] = f.properties.label!;
+      const [x, y] = proj1080(lon, lat);
+      return `<text x="${x}" y="${y}" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="600" letter-spacing="2" fill="#7C725E" opacity="0.58">${abbr}</text>`;
     })
     .join('\n');
 }
@@ -268,15 +293,15 @@ const ACTS: MapAct[] = [
     yearStart: 1967,
     yearEnd: 2026,
     cameraStart: { cx: 880, cy: 525, zoom: 1.18 },
-    cameraEnd: { cx: 920, cy: 400, zoom: 1.30 },
-    hideStateLabels: ['IL', 'OH', 'MI'],
+    cameraEnd: { cx: 920, cy: 385, zoom: 1.24 },
+    hideStateLabels: ['IL', 'OH', 'MI', 'ON'],
     staticHubs: ['westtn'],
     staticDots: ['calvert', 'tidewater', 'guilford', 'duplin', 'roane'],
     revealHubs: [
-      { id: 'knoxville', atFrac: 0.16 },
-      { id: 'champaign', atFrac: 0.40 },
-      { id: 'columbus', atFrac: 0.64 },
-      { id: 'chelsea', atFrac: 0.84 },
+      { id: 'knoxville', atFrac: 0.14 },
+      { id: 'champaign', atFrac: 0.34 },
+      { id: 'columbus', atFrac: 0.56 },
+      { id: 'chelsea', atFrac: 0.76 },
     ],
     staticArcs: [
       { from: 'calvert', to: 'guilford', color: COL_JOHNSON, curve: 0.16 },
@@ -288,10 +313,10 @@ const ACTS: MapAct[] = [
       { from: 'duplin', to: 'westtn', color: COL_GOODWIN, curve: -0.10 },
     ],
     animateArcs: [
-      { from: 'westtn', to: 'knoxville', color: COL_JOHNSON, curve: -0.14, startFrac: 0.04, endFrac: 0.24 },
-      { from: 'knoxville', to: 'champaign', color: COL_JOHNSON, curve: -0.14, startFrac: 0.26, endFrac: 0.48 },
-      { from: 'champaign', to: 'columbus', color: COL_JOHNSON, curve: -0.12, startFrac: 0.50, endFrac: 0.70 },
-      { from: 'columbus', to: 'chelsea', color: COL_JOHNSON, curve: -0.16, startFrac: 0.72, endFrac: 0.90 },
+      { from: 'westtn', to: 'knoxville', color: COL_JOHNSON, curve: -0.14, startFrac: 0.04, endFrac: 0.22 },
+      { from: 'knoxville', to: 'champaign', color: COL_JOHNSON, curve: -0.14, startFrac: 0.24, endFrac: 0.44 },
+      { from: 'champaign', to: 'columbus', color: COL_JOHNSON, curve: -0.12, startFrac: 0.46, endFrac: 0.66 },
+      { from: 'columbus', to: 'chelsea', color: COL_JOHNSON, curve: -0.16, startFrac: 0.68, endFrac: 0.86 },
     ],
   },
 ];
@@ -416,6 +441,8 @@ function renderSvgFrame(act: MapAct, frac: number): string {
 
   <g transform="translate(${tx.toFixed(1)}, ${ty.toFixed(1)}) scale(${zoom.toFixed(4)})">
     ${statePathsSvg}
+    ${riversPathsSvg}
+    ${lakesPathsSvg}
     ${stateLabelsSvg}
     ${staticArcsSvg}
     ${staticDotsSvg}

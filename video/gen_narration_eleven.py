@@ -63,7 +63,7 @@ CHAPTER_PARTS = {
             "A colonial land record says a Brasseuir paid for the passage of a woman named Mary Richford. She may have been Benois's wife, though no record yet confirms it.",
             "By the 1640s, they had settled in Nansemond County, Virginia, where their son Robert was born about 1646.",
             "Around 1658, they moved north across the Potomac to Calvert County, Maryland, joining religious dissenters seeking shelter under Maryland's 1649 Act of Toleration.",
-            "In December 1662, Maryland granted Benois and his family the status of free denizens. Benois served as a county commissioner and justice of the peace.",
+            "In December 1662, Maryland granted Benois and his family the status of free denizens, giving foreign-born settlers legal rights to own land and hold office. Benois served as a county commissioner and justice of the peace.",
         ]),
         ("ch03_colonial_md_pbritish.mp3", [
             "For most of the families who came from the British Isles, the crossing is harder to trace.",
@@ -86,7 +86,7 @@ CHAPTER_PARTS = {
             "Beside the Brashears along the Chesapeake Bay lived several more ancestral families, rooted in Maryland for nearly ninety years, from the late 1650s into the 1740s.",
             "For three generations, these tidewater planters raised tobacco for export to England across Calvert, Anne Arundel, Prince George's, and Talbot Counties.",
             "One of them, Richard Tydings, arrived as an indentured servant, claimed fifty acres in 1659 after earning his freedom, and went on to build a five-hundred-acre estate on the Gunpowder River.",
-            "Over the next few generations, some of these families moved southwest into Virginia and the Carolinas.",
+            "As intensive tobacco farming exhausted coastal soils and crowded tidewater land, younger generations moved southwest toward cheaper farms in Virginia and the Carolinas.",
         ]),
     ],
     "ch04_va_regulators": [
@@ -125,7 +125,7 @@ CHAPTER_PARTS = {
         ]),
         ("ch06_frontier_1818_p1.mp3", [
             "Twenty years after the Brashears settled Roane County, during the War of 1812, Sergeant Joseph Adkisson rode out of Roane County with the Second East Tennessee Volunteer Mounted Gunmen under Andrew Jackson, marching into Alabama for the Creek War campaign that culminated at Horseshoe Bend in March 1814.",
-            "Then, on October 19, 1818, the Chickasaw Cession opened West Tennessee to settlement, and nearly every line in this archive converged on the same stretch of timber and bottomland.",
+            "Then, on October 19, 1818, the Chickasaw Cession, a federal treaty transferring Chickasaw lands between the Tennessee and Mississippi Rivers, opened West Tennessee to land warrants and cheap frontier acreage, and nearly every line in this archive converged on the same stretch of timber and bottomland.",
             "Local tradition recalls sixteen-year-old John Bailey walking alone from South Carolina in spring 1817 with a rifle and hunting knife, living a full year with the Chickasaw near Reagan before the treaty was signed.",
             "An older family tradition tells it by water, recalling that he floated down the Tennessee River on a raft and poled up the Beech River into Henderson County.",
             "Isaac and Samuel Brasher crossed the Tennessee River from Roane County, Jesse Hodges arrived via Wilson County, and local church tradition recalls widowed Mary Polly Dowdy Creasy leading her six children by covered wagon from Bedford County, Virginia, in the early 1830s to what was then Perry County, now Decatur County, where her family helped found Corinth Methodist Church.",
@@ -182,7 +182,7 @@ CHAPTER_PARTS = {
     "ch09b_political_names": [
         ("ch09b_political_names_p0.mp3", [
             "Who chose a child's name, and why? The records rarely tell us.",
-            "Byrd Fillmore Creasy was born in December 1856, weeks after Millard Fillmore's last run for president. His sisters followed, Alice Grant in February 1865, before the war had ended, and Margaret Sherman in 1867. The names suggest possible namesakes, but they can't tell us how a family voted.",
+            "Byrd Fillmore Creasy was born in December 1856, weeks after former Whig president Millard Fillmore's last run for president. His sisters followed, named for Union generals: Alice Grant in February 1865, before the war had ended, and Margaret Sherman in 1867. The names suggest possible namesakes, but they can't tell us how a family voted.",
             "Two branches of the family used the name Martin Van Buren. For Maye, the name was personal.",
         ]),
     ],
@@ -217,7 +217,7 @@ CHAPTER_PARTS = {
     "ch12_modern": [
         ("ch12_modern_p0.mp3", [
             "On October 15, 1964, O.C. and Lucille's son Jay married Paul and Maye's daughter Linda in Henderson County.",
-            "After more than a century in West Tennessee, the family was on the move again. Jay would be the first in his family to attend college.",
+            "After more than a century of small cotton and family farms in West Tennessee, postwar farm mechanization and expanding state universities opened a different path. Jay would be the first in his family to attend college.",
             "He and Linda went first to Knoxville, where Jay studied at the University of Tennessee and Brent was born in 1969.",
             "Then they moved north to Champaign County, Illinois, where Jay continued at the University of Illinois and Bryan was born in 1974.",
             "Later that same year they settled in Columbus, Ohio, where Linda followed her sister Paulette, the first in her family to attend college, by studying at Ohio State University.",
