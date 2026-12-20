@@ -12,6 +12,7 @@
     "pack": "FAMILY_DIR=\"$PWD\" node ../family-tree-app/scripts/pack-gedcom.ts",
     "cleanup": "FAMILY_DIR=\"$PWD\" node ../family-tree-app/scripts/cleanup-data.ts",
     "publish:r2": "FAMILY_DIR=\"$PWD\" node --experimental-strip-types ../family-tree-app/.agents/skills/publish-cloudflare/scripts/publish-r2.ts",
-    "test": "node --test tests/*.test.ts"
+    "test": "node --test tests/*.test.ts",
+    "archive:research": "FAMILY_DIR=\"$PWD\" node --experimental-strip-types ../family-tree-app/scripts/archive-research-links.ts"
   }
 }
