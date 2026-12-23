@@ -172,7 +172,9 @@ CHAPTER_PARTS = {
     ],
     "ch09_civic_faith": [
         ("ch09_civic_faith_p0.mp3", [
-            "Some of the names we find on farms also appear in courthouse records and church histories.",
+            "Across the hill counties along the Tennessee River, small family farms raised and hand-picked cotton alongside corn, livestock, and timber as their main cash crop from the 1800s well into the mid-twentieth century.",
+            "Unlike the sprawling plantations along the Mississippi, these were family-worked smallholdings where every season's harvest paid taxes, store accounts, and land debts.",
+            "Some of the names we find on those farms also appear in courthouse records and church histories.",
             "From Justice of the Peace Benois Brasseuir in 1660s Maryland, to the petitioners who created Roane County in 1801, to Samuel Brasher serving as Decatur County's founding commissioner and first County Judge in 1846, to William Hardy Moss deeding land for Cabo School, civic service ran through every generation.",
         ]),
         ("ch09_six_faiths_p0.mp3", [
@@ -181,16 +183,27 @@ CHAPTER_PARTS = {
     ],
     "ch09b_political_names": [
         ("ch09b_political_names_p0.mp3", [
-            "Who chose a child's name, and why? The records rarely tell us.",
-            "Byrd Fillmore Creasy was born in December 1856, weeks after former Whig president Millard Fillmore's last run for president. His sisters followed, named for Union generals: Alice Grant in February 1865, before the war had ended, and Margaret Sherman in 1867. The names suggest possible namesakes, but they can't tell us how a family voted.",
-            "Two branches of the family used the name Martin Van Buren. For Maye, the name was personal.",
+            "Across more than a century, given names in both the Johnson and Goodwin families trace a vivid arc of political allegiances.",
+            "Around 1793, German Washington Sewell carried the Early Republic patriotism of George Washington's presidency.",
+            "In 1828, Marguis D. L. Hodges honored Revolutionary hero the Marquis de Lafayette right after his triumphant 1824 and 1825 American farewell tour.",
+            "In the 1830s, Hugh L. W. Bishop took the name of Hugh Lawson White, the Tennessee Whig senator who broke with Andrew Jackson and carried Tennessee in the 1836 presidential race.",
+            "In the 1840s, Judge Samuel Brasher named his sons Jefferson and Benjamin for Thomas Jefferson and Benjamin Franklin, honoring Founding Era ideals.",
+            "In 1845, Jesse Goodwin and Sarah Bailey echoed that same Founding tradition on the maternal line with their son Thomas Jefferson Goodwin.",
+        ]),
+        ("ch09b_political_names_p1.mp3", [
+            "In 1848 and 1856, both sides of the tree turned to Martin Van Buren, the eighth President and 1848 anti-slavery Free Soil nominee, in Martin V. Brasher and Martin Van Buren Young.",
+            "Between 1850 and 1856, Marcus L. Goodwin and Frederick L. Smith carried the West Tennessee tribute to the Marquis de Lafayette forward a generation later.",
+            "In December 1856, Byrd Fillmore Creasy was born weeks after former Whig president Millard Fillmore's final run for the White House.",
+            "Then came the Creasy family's unmistakable pro-Union loyalty during the war and Reconstruction: Alice Grant in February 1865, before the Civil War had even ended, and Margaret Sherman in 1867, named for Union generals Ulysses S. Grant and William T. Sherman.",
+            "And in November 1920, Warren G. Goodwin was born eighteen days after Warren G. Harding's Republican landslide, echoing the hill counties' lasting shift from Unionist Whig to Republican.",
+            "And for Maye, the Martin Van Buren name was personal.",
         ]),
     ],
     "ch09c_middle_names": [
         ("ch09c_middle_names_p0.mp3", [
             "Another unmistakable Southern custom runs across both sides of the tree: giving a child two names and calling them by the middle name.",
             "In colonial America, fewer than five percent of people had a middle name at all, but across Virginia, the Carolinas, and Tennessee, families recycling a small pool of ancestral first names began using the middle name every day to tell relatives apart.",
-            "In this family, that meant E. Maynard Creasy went by Maynard, Malcolm Paul Goodwin by Paul, and Ruby Maye Young by Maye, a habit that still lives on with David Bryan Johnson and Eliza Jane Johnson.",
+            "In this family, that meant Elvie Maynard Creasy went by Maynard, Malcolm Paul Goodwin by Paul, and Ruby Maye Young by Maye, a habit that still lives on with David Bryan Johnson and Eliza Jane Johnson.",
         ]),
     ],
     "ch10a_chester_bailey": [

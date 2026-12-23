@@ -272,8 +272,8 @@ let extraDocsLinked = 0;
 
 // 1. Merge 25 verified split/orphan marriage families into their real shared families
 const orphanFamilyMerges: [string, string][] = [
-  ['F93', 'F4'],  // Floyd Johnson (18 DEC 1917) -> F4 w/ E. Maynard Creasy
-  ['F94', 'F4'],  // E. Maynard Creasy (18 DEC 1917) -> F4
+  ['F93', 'F4'],  // Floyd Johnson (18 DEC 1917) -> F4 w/ Elvie Maynard Creasy
+  ['F94', 'F4'],  // Elvie Maynard Creasy (18 DEC 1917) -> F4
   ['F95', 'F5'],  // Clint Columbus Evans (5 NOV 1901) -> F5 w/ Lina Frances Hays
   ['F100', 'F5'], // Lina Frances Hays (5 NOV 1901) -> F5
   ['F96', 'F8'],  // Hugh Calvin Young (30 DEC 1908) -> F8 w/ Matilda Luvenia Bailey
@@ -347,7 +347,7 @@ const duplicatePersonMerges: [string, string][] = [
   ['I156', 'I98'],  // Kinner Cracy -> Kennie Creasy
   ['I157', 'I99'],  // Gilbert Cracy -> Gilbert Creasy
   ['I158', 'I100'], // Pirlie Cracy -> Pearlie Creasy
-  ['I160', 'I7'],   // Elmer M Cracy -> E. Maynard Creasy
+  ['I160', 'I7'],   // Elmer M Cracy -> Elvie Maynard Creasy
   // Robert T. Bailey & Parthenia Stewart (F36)
   ['I141', 'I134'], // Haritt Bailey -> Harriet Bailey
   // Bishop family (F65)

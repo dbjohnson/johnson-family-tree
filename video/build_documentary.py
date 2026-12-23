@@ -299,6 +299,131 @@ def cairo_motion_clip(src_png: Path, out_mp4: Path, dur: float, mode="zoom_in", 
     _write_cache(out_mp4, cache_key)
 
 
+def _rounded_rect_path(ctx, x: float, y: float, w: float, h: float, r: float):
+    r = min(r, w / 2.0, h / 2.0)
+    ctx.new_sub_path()
+    ctx.arc(x + w - r, y + r, r, -math.pi / 2.0, 0.0)
+    ctx.arc(x + w - r, y + h - r, r, 0.0, math.pi / 2.0)
+    ctx.arc(x + r, y + h - r, r, math.pi / 2.0, math.pi)
+    ctx.arc(x + r, y + r, r, math.pi, 1.5 * math.pi)
+    ctx.close_path()
+
+
+def highlighted_table_rows_clip(
+    src_png: Path,
+    out_mp4: Path,
+    dur: float,
+    row_boxes: list[tuple[int, int, int, int]],
+    schedule: list[tuple[float, int | None]],
+    trans_sec: float = 0.28,
+):
+    """Render a 1920x1080 static table card with smooth row-by-row gold highlight + inactive-row dimming synced to narration."""
+    cache_key = {
+        "fn": "highlighted_table_rows_clip",
+        "src": _file_sig(src_png),
+        "dur": round(dur, 3),
+        "row_boxes": row_boxes,
+        "schedule": [(round(t, 3), r) for t, r in schedule],
+        "trans_sec": round(trans_sec, 3),
+    }
+    if _cache_hit(out_mp4, cache_key, min_size=100_000, expected_dur=dur, tol=0.04):
+        return
+    print(f"-> Highlighted rows {out_mp4.name} ({dur:.2f}s, {len(schedule)} cues)", flush=True)
+    img_surf = cairo.ImageSurface.create_from_png(str(src_png))
+    out_surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W_OUT, H_OUT)
+    ctx = cairo.Context(out_surf)
+    total_frames = max(2, int(round(dur * FPS)))
+
+    proc = subprocess.Popen(
+        [
+            "ffmpeg", "-y",
+            "-f", "rawvideo", "-pix_fmt", "bgra",
+            "-s", f"{W_OUT}x{H_OUT}", "-r", str(FPS),
+            "-i", "-",
+            "-c:v", "libx264", "-preset", "fast", "-crf", "17",
+            "-pix_fmt", "yuv420p", "-an",
+            str(out_mp4),
+        ],
+        stdin=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+
+    n_rows = len(row_boxes)
+    sched = sorted(schedule, key=lambda x: x[0])
+
+    def row_weights(sec: float) -> tuple[float, list[float]]:
+        """Return (dim_strength, [highlight_weight per row]) with smooth cosine transitions."""
+        cur_idx = 0
+        for idx, (st, _) in enumerate(sched):
+            if sec >= st:
+                cur_idx = idx
+            else:
+                break
+        st_cur, row_cur = sched[cur_idx]
+        w_cur = [0.0] * n_rows
+        dim_cur = 0.0
+        if row_cur is not None:
+            w_cur[row_cur] = 1.0
+            dim_cur = 1.0
+        if cur_idx > 0 and (sec - st_cur) < trans_sec:
+            _, row_prev = sched[cur_idx - 1]
+            w_prev = [0.0] * n_rows
+            dim_prev = 0.0
+            if row_prev is not None:
+                w_prev[row_prev] = 1.0
+                dim_prev = 1.0
+            u = max(0.0, min(1.0, (sec - st_cur) / trans_sec))
+            e = 0.5 - 0.5 * math.cos(math.pi * u)
+            dim = dim_prev * (1.0 - e) + dim_cur * e
+            ws = [w_prev[i] * (1.0 - e) + w_cur[i] * e for i in range(n_rows)]
+            return dim, ws
+        return dim_cur, w_cur
+
+    for f in range(total_frames):
+        sec = f / float(FPS)
+        ctx.set_source_surface(img_surf, 0, 0)
+        ctx.paint()
+
+        dim_strength, weights = row_weights(sec)
+        if dim_strength > 0.005:
+            for i, (rx, ry, rw, rh) in enumerate(row_boxes):
+                w = weights[i]
+                inactive = max(0.0, dim_strength * (1.0 - w))
+                if inactive > 0.005:
+                    ctx.set_source_rgba(0.095, 0.035, 0.050, 0.56 * inactive)
+                    ctx.rectangle(rx, ry, rw, rh)
+                    ctx.fill()
+            for i, (rx, ry, rw, rh) in enumerate(row_boxes):
+                w = weights[i]
+                if w > 0.005:
+                    # Subtle warm gold highlight fill
+                    _rounded_rect_path(ctx, rx + 2, ry + 2, rw - 4, rh - 4, 8.0)
+                    ctx.set_source_rgba(0.84, 0.73, 0.51, 0.11 * w)
+                    ctx.fill()
+                    # Outer soft glow
+                    _rounded_rect_path(ctx, rx + 1, ry + 1, rw - 2, rh - 2, 9.0)
+                    ctx.set_source_rgba(0.90, 0.80, 0.56, 0.25 * w)
+                    ctx.set_line_width(6.0)
+                    ctx.stroke()
+                    # Crisp gold border
+                    _rounded_rect_path(ctx, rx + 2, ry + 2, rw - 4, rh - 4, 8.0)
+                    ctx.set_source_rgba(0.90, 0.80, 0.56, 0.96 * w)
+                    ctx.set_line_width(2.5)
+                    ctx.stroke()
+                    # Left gold accent bar
+                    _rounded_rect_path(ctx, rx + 2, ry + 8, 5.5, rh - 16, 2.5)
+                    ctx.set_source_rgba(0.92, 0.82, 0.58, 0.98 * w)
+                    ctx.fill()
+
+        proc.stdin.write(out_surf.get_data())
+
+    proc.stdin.close()
+    _, err = proc.communicate()
+    if proc.returncode != 0:
+        raise RuntimeError(f"Highlighted rows ffmpeg failed for {out_mp4.name}: {err.decode()[-1500:]}")
+    _write_cache(out_mp4, cache_key)
+
+
 def frame_2002_video(src_mp4: Path, out_mp4: Path, ss: float, dur: float, tag: str, title: str, subtitle: str, keep_audio=True, full_bleed=False, denoise_nf=-24, line_key=None, fade_in=0.35, lead_in_hold=0.0, tail_hold=0.0):
     total_dur = dur + lead_in_hold + tail_hold
     cache_key = {
@@ -948,10 +1073,10 @@ def main():
         b, CLIPS / "ch08.mp4",
     )
 
-    # --- Ch 09: Civic Leadership & Six Faiths (farms -> courthouse/civic -> six faiths -> rural TN church) ---
+    # --- Ch 09: Cotton Economy, Civic Leadership & Six Faiths ---
     d = meta["ch09_civic_faith"]["duration"] + SEG_PAD
     b = beats_from_cuts(d, [
-        PAD_IN + cap_start("ch09_civic_faith", "From Justice of the Peace"),
+        PAD_IN + cap_start("ch09_civic_faith", "Some of the names we find on those farms"),
         PAD_IN + cap_start("ch09_civic_faith", "Across those same communities"),
         PAD_IN + cap_word_start("ch09_civic_faith", "eight generations"),
     ])
@@ -970,9 +1095,30 @@ def main():
         b, CLIPS / "ch09.mp4",
     )
 
-    # --- Ch 09A: 130 Years of Politics in Family Names (leads DIRECTLY into Maye on Martin Van Buren Young!) ---
+    # --- Ch 09A: 130 Years of Political Allegiances in Family Names (row-by-row synced highlight!) ---
     c09a_dur = round(meta["ch09b_political_names"]["duration"] + SEG_PAD, 2)
-    static_card_clip(CARDS / "political_naming_card.png", CLIPS / "ch09a_pol.mp4", c09a_dur)
+    pol_row_boxes = [(114, 270 + idx * 60, 1692, 60) for idx in range(10)]
+    pol_schedule = [
+        (0.0, None),
+        (PAD_IN + cap_start("ch09b_political_names", "Around 1793"), 0),
+        (PAD_IN + cap_start("ch09b_political_names", "In 1828"), 1),
+        (PAD_IN + cap_start("ch09b_political_names", "In the 1830s"), 2),
+        (PAD_IN + cap_start("ch09b_political_names", "In the 1840s"), 3),
+        (PAD_IN + cap_start("ch09b_political_names", "In 1845"), 4),
+        (PAD_IN + cap_start("ch09b_political_names", "In 1848 and 1856"), 5),
+        (PAD_IN + cap_start("ch09b_political_names", "Between 1850 and 1856"), 6),
+        (PAD_IN + cap_start("ch09b_political_names", "In December 1856"), 7),
+        (PAD_IN + cap_start("ch09b_political_names", "Then came the Creasy"), 8),
+        (PAD_IN + cap_start("ch09b_political_names", "And in November 1920"), 9),
+        (PAD_IN + cap_start("ch09b_political_names", "And for Maye"), 5),
+    ]
+    highlighted_table_rows_clip(
+        CARDS / "political_naming_card.png",
+        CLIPS / "ch09a_pol.mp4",
+        c09a_dur,
+        pol_row_boxes,
+        pol_schedule,
+    )
 
     # --- Ch 09B: Grandmother Clip 3, Maye on Granddaddy Martin Van Buren Young (0.60s lead-in + 1.0s tail) ---
     c09b_dur = 47.8

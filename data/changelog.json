@@ -16061,5 +16061,174 @@
         "after": "Adjusted crop on Maye Young Goodwin Obituary Photo Gallery (12 of 59)"
       }
     ]
+  },
+  {
+    "id": "chg-20261214011146040-0-0rcx9",
+    "timestamp": "2026-12-14T01:11:46.040Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I4",
+    "personId": "I4",
+    "title": "OC Johnson",
+    "summary": "Removed portrait",
+    "changes": [
+      {
+        "field": "Portrait",
+        "kind": "removed",
+        "before": "IMG_6983"
+      },
+      {
+        "field": "Portrait",
+        "kind": "added",
+        "after": "johnson"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261214011159053-0-6pn8c",
+    "timestamp": "2026-12-14T01:11:59.053Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I4",
+    "personId": "I4",
+    "title": "OC Johnson",
+    "summary": "Updated portrait framing",
+    "changes": [
+      {
+        "field": "Portrait framing",
+        "kind": "changed",
+        "before": "Default framing",
+        "after": "Adjusted crop on johnson"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261214011234687-0-t1lz1",
+    "timestamp": "2026-12-14T01:12:34.687Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I9",
+    "personId": "I9",
+    "title": "Malcolm Paul Goodwin",
+    "summary": "Added portrait",
+    "changes": [
+      {
+        "field": "Portrait",
+        "kind": "added",
+        "after": "Malcolm Paul Goodwin and Bryan Johnson (Jan 1983)"
+      },
+      {
+        "field": "Portrait",
+        "kind": "removed",
+        "before": "Malcolm Paul Goodwin and Ruby Maye Young Goodwin (Studio Portrait)"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261214011250520-0-80bmw",
+    "timestamp": "2026-12-14T01:12:50.520Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I9",
+    "personId": "I9",
+    "title": "Malcolm Paul Goodwin",
+    "summary": "Updated portrait framing",
+    "changes": [
+      {
+        "field": "Portrait framing",
+        "kind": "changed",
+        "before": "Default framing",
+        "after": "Adjusted crop on Malcolm Paul Goodwin and Bryan Johnson (Jan 1983)"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261214011359615-0-nh11z",
+    "timestamp": "2026-12-14T01:13:59.615Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I10",
+    "personId": "I10",
+    "title": "Ruby Maye Young",
+    "summary": "Removed portrait",
+    "changes": [
+      {
+        "field": "Portrait",
+        "kind": "removed",
+        "before": "Malcolm Paul Goodwin and Ruby Maye Young Goodwin (Studio Portrait)"
+      },
+      {
+        "field": "Portrait",
+        "kind": "added",
+        "after": "Maye Young Goodwin Obituary Photo Gallery (31 of 59)"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261214011409870-0-p2a09",
+    "timestamp": "2026-12-14T01:14:09.870Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I10",
+    "personId": "I10",
+    "title": "Ruby Maye Young",
+    "summary": "Updated portrait framing",
+    "changes": [
+      {
+        "field": "Portrait framing",
+        "kind": "changed",
+        "before": "Default framing",
+        "after": "Adjusted crop on Maye Young Goodwin Obituary Photo Gallery (31 of 59)"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261214011712935-0-tdv4i",
+    "timestamp": "2026-12-14T01:17:12.935Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I374",
+    "personId": "I374",
+    "title": "Lou Nell Johnson",
+    "summary": "Updated portrait framing",
+    "changes": [
+      {
+        "field": "Portrait framing",
+        "kind": "changed",
+        "before": "Previous crop",
+        "after": "Adjusted crop on IMG_6982"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261222033300000-0-i96cl",
+    "timestamp": "2026-12-22T03:33:00.000Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I96",
+    "personId": "I96",
+    "title": "Myrtle B. Creasy",
+    "summary": "Removed erroneous 1901 burial date and updated summary note",
+    "changes": [
+      {
+        "field": "Burial date",
+        "kind": "removed",
+        "before": "1901"
+      },
+      {
+        "field": "Note",
+        "kind": "changed",
+        "before": "Summary: Mertie Creasy was born in January 1886 in Tennessee, the daughter of Albert Thomas Creasy and Margarete \"Maggie\" Austin. She lived in Civil District 11, Decatur County, Tennessee (1900, 1910). She is buried at Corinth Cemetery, Decatur County, Tennessee (1901). Documented in 1900 and 1910 U.S. Census records.",
+        "after": "Summary: Myrtle B. \"Mertie\" Creasy was born on January 31, 1888 in Decatur County, Tennessee, the daughter of Albert Thomas Creasy and Margarete \"Maggie\" Austin. She lived in Civil District 11, Decatur County, Tennessee in 1900 and 1910. She died on November 16, 1947 in Gibson County, Tennessee, and is buried at Corinth Cemetery, Decatur County, Tennessee. Documented in the 1900 and 1910 U.S. Census records, where her birth is listed as January 1886 and about 1888, and Find a Grave Memorial #20687619."
+      }
+    ]
   }
 ]

@@ -1878,14 +1878,14 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
   <rect width="1920" height="1080" fill="#241115"/>
   <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.32" stroke-width="1.5"/>
   <text x="960" y="106" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">ACT IV  |  POLITICAL MEMORY IN GIVEN NAMES</text>
-  <text x="960" y="164" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">Possible namesakes in the Johnson and Goodwin families</text>
+  <text x="960" y="164" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">Political Allegiances in Given Names</text>
   <g transform="translate(100, 210)">
     <rect x="0" y="0" width="1720" height="${tableHeight}" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.35" stroke-width="1.3"/>
     <text x="${xYear}" y="46" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">YEAR</text>
     <text x="${xLine}" y="46" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">LINE</text>
     <text x="${xRelative}" y="46" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">RELATIVE</text>
-    <text x="${xAlign}" y="46" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">NAMESAKE</text>
-    <text x="${xContext}" y="46" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">POSSIBLE NAMESAKE AND CONTEXT</text>
+    <text x="${xAlign}" y="46" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">ALLEGIANCE</text>
+    <text x="${xContext}" y="46" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D5BA82">NAMESAKE AND POLITICAL CONTEXT</text>
     <line x1="30" y1="${headerBottom}" x2="1690" y2="${headerBottom}" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.2"/>
 
 ${renderedRows}
@@ -1996,7 +1996,7 @@ ${renderedRows}
     ${accentBar(860, 128, 108, 'johnson')}
     ${linePill('johnson', 880, 128, 'PATERNAL · JOHNSON', true)}
     <text x="880" y="182" font-family="Noto Sans" font-size="19.5" fill="#E2DCD0">Vernon Byrd "Bird" Creasy (1766)  ·  Mary "Polly" Dowdy (1780)</text>
-    <text x="880" y="216" font-family="Noto Sans" font-size="19.5" fill="#E2DCD0">Albert "Thomas" Creasy (1863)  ·  E. "Maynard" Creasy (1899)</text>
+    <text x="880" y="216" font-family="Noto Sans" font-size="19.5" fill="#E2DCD0">Albert "Thomas" Creasy (1863)  ·  Elvie "Maynard" Creasy (1899)</text>
 
     <line x1="876" y1="254" x2="1664" y2="254" stroke="#C9B382" stroke-opacity="0.28" stroke-width="1.1"/>
     ${accentBar(860, 276, 108, 'young')}
