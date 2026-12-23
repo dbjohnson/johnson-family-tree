@@ -504,90 +504,6 @@
       "subtitle": "Coastal plain of eastern Virginia",
       "summary": "Lowland tobacco-planting region of colonial Virginia east of the Fall Line encompassing Nansemond and Caroline Counties."
     },
-    "France": {
-      "slug": "France",
-      "title": "France",
-      "kind": "location",
-      "subtitle": "Western Europe",
-      "summary": "Homeland of French Huguenot immigrant Benois Brasseuir (born about 1620) before his migration to Virginia and Maryland."
-    },
-    "England": {
-      "slug": "England",
-      "title": "England",
-      "kind": "location",
-      "subtitle": "Great Britain",
-      "summary": "Waystation for Huguenot refugees and origin of many colonial settlers of Maryland, Virginia, and the Carolinas."
-    },
-    "Maryland": {
-      "slug": "Maryland",
-      "title": "Maryland",
-      "kind": "location",
-      "subtitle": "Mid-Atlantic U.S. state (founded 1634)",
-      "summary": "Chesapeake colony settled by the Brashear, Jones, Dowell, and Tydings ancestors from the 1650s through the 1740s."
-    },
-    "Virginia": {
-      "slug": "Virginia",
-      "title": "Virginia",
-      "kind": "location",
-      "subtitle": "Southern U.S. state (founded 1607)",
-      "summary": "Colonial Tidewater and Piedmont home of the Brashear, Creasy, Dowdy, Hodges, Collins, Moss, Puckett, Rains, Adkisson, and Bishop lines."
-    },
-    "North_Carolina": {
-      "slug": "North_Carolina",
-      "title": "North Carolina",
-      "kind": "location",
-      "subtitle": "Southeastern U.S. state",
-      "summary": "Piedmont and Coastal Plain home of the Brashears, Nicks, Hays, Rains, Graham, Evans, Austin, Stewart, and Sewell families prior to West Tennessee settlement."
-    },
-    "South_Carolina": {
-      "slug": "South_Carolina",
-      "title": "South Carolina",
-      "kind": "location",
-      "subtitle": "Southeastern U.S. state",
-      "summary": "Home of the Old Ninety-Six District where Edmond Hays served in the Revolutionary militia, Robert Samuel Brashear patented land, and John Bailey was born in 1800."
-    },
-    "Tennessee": {
-      "slug": "Tennessee",
-      "title": "Tennessee",
-      "kind": "location",
-      "subtitle": "Admitted to the Union June 1, 1796",
-      "summary": "Known as the Volunteer State; home to generations of the family from Roane County (1794) and Wilson County (1797) to West Tennessee after 1818."
-    },
-    "Kentucky": {
-      "slug": "Kentucky",
-      "title": "Kentucky",
-      "kind": "location",
-      "subtitle": "Admitted to the Union June 1, 1792",
-      "summary": "Birthplace of Jemima W. Burns (1799) and Belinda Ivy (about 1812), and staging region along the frontier migration routes into West Tennessee."
-    },
-    "Alabama": {
-      "slug": "Alabama",
-      "title": "Alabama",
-      "kind": "location",
-      "subtitle": "Southeastern U.S. state",
-      "summary": "Birthplace of Matilda J. Dancer (1829) and theater of the 1813 to 1814 Creek War campaign culminating at Horseshoe Bend."
-    },
-    "Georgia_(U.S._state)": {
-      "slug": "Georgia_(U.S._state)",
-      "title": "Georgia",
-      "kind": "location",
-      "subtitle": "Southeastern U.S. state",
-      "summary": "Site of Andersonville Prison (Camp Sumter) in Sumter County, where Union cavalryman Wiley Evans died on May 3, 1864."
-    },
-    "Mississippi": {
-      "slug": "Mississippi",
-      "title": "Mississippi",
-      "kind": "location",
-      "subtitle": "Southern U.S. state",
-      "summary": "Border state directly south of McNairy County, Tennessee; home to Corinth, where Joseph G. Moss died in March 1862 before Shiloh."
-    },
-    "Illinois": {
-      "slug": "Illinois",
-      "title": "Illinois",
-      "kind": "location",
-      "subtitle": "Midwestern U.S. state",
-      "summary": "Home to Champaign County, where David Bryan Johnson was born on March 15, 1974."
-    },
     "Louis_XIII": {
       "slug": "Louis_XIII",
       "title": "Louis XIII of France",
@@ -762,20 +678,6 @@
       "kind": "location",
       "subtitle": "Great Britain and Ireland",
       "summary": "Origin of the English, Scottish, Welsh, and Ulster Scots colonists who settled colonial Maryland, Virginia, and the Carolinas."
-    },
-    "Wales": {
-      "slug": "Wales",
-      "title": "Wales",
-      "kind": "location",
-      "subtitle": "Western Great Britain",
-      "summary": "Homeland of Welsh colonists who migrated to Maryland, Virginia, Pennsylvania, and the Carolinas in the 17th and 18th centuries, bringing patronymic surnames such as Evans, Jones, Price, Edwards, and Morgan."
-    },
-    "Scotland": {
-      "slug": "Scotland",
-      "title": "Scotland",
-      "kind": "location",
-      "subtitle": "Northern Great Britain",
-      "summary": "Origin of Lowland and Highland Scottish emigrants who moved to Ulster and directly to the North American colonies, settling heavily in the Carolina Piedmont and Cape Fear valley."
     },
     "Ulster": {
       "slug": "Ulster",
@@ -2149,14 +2051,6 @@
       "slug": "West_Tennessee"
     },
     {
-      "pattern": "\\bNorth Carolina\\b",
-      "slug": "North_Carolina"
-    },
-    {
-      "pattern": "\\bSouth Carolina\\b",
-      "slug": "South_Carolina"
-    },
-    {
       "pattern": "\\bDutch Republic\\b",
       "slug": "Dutch_Republic"
     },
@@ -2272,10 +2166,6 @@
       "slug": "Goose_Creek_(Roanoke_River_tributary)"
     },
     {
-      "pattern": "\\bMississippi\\b",
-      "slug": "Mississippi"
-    },
-    {
       "pattern": "\\bWelsh Tract\\b",
       "slug": "Welsh_Tract"
     },
@@ -2358,10 +2248,6 @@
       "slug": "Headright"
     },
     {
-      "pattern": "\\bTennessee\\b",
-      "slug": "Tennessee"
-    },
-    {
       "pattern": "\\bYorktown\\b",
       "slug": "Siege_of_Yorktown"
     },
@@ -2380,26 +2266,6 @@
     {
       "pattern": "\\bKingston\\b",
       "slug": "Kingston,_Tennessee"
-    },
-    {
-      "pattern": "\\bMaryland\\b",
-      "slug": "Maryland"
-    },
-    {
-      "pattern": "\\bVirginia\\b",
-      "slug": "Virginia"
-    },
-    {
-      "pattern": "\\bKentucky\\b",
-      "slug": "Kentucky"
-    },
-    {
-      "pattern": "\\bIllinois\\b",
-      "slug": "Illinois"
-    },
-    {
-      "pattern": "\\bScotland\\b",
-      "slug": "Scotland"
     },
     {
       "pattern": "\\bBaptists\\b",
@@ -2426,18 +2292,6 @@
       "slug": "Enville,_Tennessee"
     },
     {
-      "pattern": "\\bEngland\\b",
-      "slug": "England"
-    },
-    {
-      "pattern": "\\bAlabama\\b",
-      "slug": "Alabama"
-    },
-    {
-      "pattern": "\\bGeorgia\\b",
-      "slug": "Georgia_(U.S._state)"
-    },
-    {
       "pattern": "\\bShiloh\\b",
       "slug": "Battle_of_Shiloh"
     },
@@ -2454,16 +2308,8 @@
       "slug": "Reagan,_Henderson_County,_Tennessee"
     },
     {
-      "pattern": "\\bFrance\\b",
-      "slug": "France"
-    },
-    {
       "pattern": "\\bUlster\\b",
       "slug": "Ulster"
-    },
-    {
-      "pattern": "\\bWales\\b",
-      "slug": "Wales"
     },
     {
       "pattern": "\\bNARA\\b",
