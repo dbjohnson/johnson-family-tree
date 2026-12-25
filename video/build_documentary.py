@@ -2,6 +2,52 @@ import json
 import math
 import shutil
 import subprocess
+
+from concurrent.futures import ThreadPoolExecutor
+import os as _os
+import threading as _threading
+
+VIDEO_WORKERS = max(1, int(_os.environ.get("VIDEO_WORKERS") or min(4, max(1, (_os.cpu_count() or 4) // 2))))
+CLIP_PRESET = _os.environ.get("CLIP_PRESET", "superfast")
+CLIP_FFMPEG_THREADS = max(1, int(_os.environ.get("CLIP_FFMPEG_THREADS", "2")))
+_CLIP_POOL: ThreadPoolExecutor | None = None
+_PENDING_CLIPS: list = []
+
+
+def _get_clip_pool() -> ThreadPoolExecutor:
+    global _CLIP_POOL
+    if _CLIP_POOL is None:
+        _CLIP_POOL = ThreadPoolExecutor(max_workers=VIDEO_WORKERS)
+    return _CLIP_POOL
+
+
+def _submit_clip(fn, *args, **kwargs):
+    if VIDEO_WORKERS <= 1:
+        fn(*args, **kwargs)
+        return
+    _PENDING_CLIPS.append(_get_clip_pool().submit(fn, *args, **kwargs))
+
+
+def flush_pending_clips():
+    if not _PENDING_CLIPS:
+        return
+    pending = list(_PENDING_CLIPS)
+    _PENDING_CLIPS.clear()
+    for fut in pending:
+        fut.result()
+
+
+def _captions_up_to_date(aligned_path: Path, wav_dir: Path, script_path: Path) -> bool:
+    if not aligned_path.exists() or aligned_path.stat().st_size < 100:
+        return False
+    target_mtime = aligned_path.stat().st_mtime_ns
+    if script_path.exists() and script_path.stat().st_mtime_ns > target_mtime:
+        return False
+    wavs = list(wav_dir.glob("*.wav"))
+    if not wavs:
+        return False
+    return all(w.stat().st_mtime_ns <= target_mtime for w in wavs)
+
 import sys
 from pathlib import Path
 import cairo
@@ -41,6 +87,8 @@ def run(cmd, desc=""):
 
 
 def probe_duration(path: Path) -> float:
+    if _PENDING_CLIPS and _threading.current_thread() is _threading.main_thread():
+        flush_pending_clips()
     """Return exact video stream duration (falling back to format duration) via ffprobe."""
     out = subprocess.check_output([
         "ffprobe", "-v", "error", "-select_streams", "v:0",
@@ -148,7 +196,7 @@ def _write_cache(out_path: Path, key_obj: dict) -> None:
     key_path.write_text(json.dumps(key_obj, sort_keys=True), encoding="utf-8")
 
 
-def static_card_clip(src_png: Path, out_mp4: Path, dur: float):
+def _static_card_clip_impl(src_png: Path, out_mp4: Path, dur: float):
     """Rock-steady 1920x1080 static card or framed document image (composites *_overlay.png if present)."""
     overlay_path = src_png.with_name(f"{src_png.stem}_overlay.png")
     cache_key = {
@@ -170,7 +218,7 @@ def static_card_clip(src_png: Path, out_mp4: Path, dur: float):
             f"[1:v]scale={W_OUT}:{H_OUT}:flags=lanczos[ov];"
             f"[bg][ov]overlay=0:0,fps={FPS},format=yuv420p[v]",
             "-map", "[v]",
-            "-c:v", "libx264", "-preset", "fast", "-crf", "17",
+            "-c:v", "libx264", "-preset", CLIP_PRESET, "-crf", "17", "-threads", str(CLIP_FFMPEG_THREADS),
             "-pix_fmt", "yuv420p", "-an",
             str(out_mp4),
         ], f"Static doc {out_mp4.name} ({dur:.2f}s)")
@@ -179,14 +227,18 @@ def static_card_clip(src_png: Path, out_mp4: Path, dur: float):
             "ffmpeg", "-y", "-loop", "1", "-i", str(src_png),
             "-t", f"{dur:.3f}",
             "-vf", f"scale={W_OUT}:{H_OUT}:flags=lanczos,fps={FPS},format=yuv420p",
-            "-c:v", "libx264", "-preset", "fast", "-crf", "17",
+            "-c:v", "libx264", "-preset", CLIP_PRESET, "-crf", "17", "-threads", str(CLIP_FFMPEG_THREADS),
             "-pix_fmt", "yuv420p", "-an",
             str(out_mp4),
         ], f"Static card {out_mp4.name} ({dur:.2f}s)")
     _write_cache(out_mp4, cache_key)
 
 
-def cairo_motion_clip(src_png: Path, out_mp4: Path, dur: float, mode="zoom_in", lineage_overlay: Path = None):
+def static_card_clip(*args, **kwargs):
+    _submit_clip(_static_card_clip_impl, *args, **kwargs)
+
+
+def _cairo_motion_clip_impl(src_png: Path, out_mp4: Path, dur: float, mode="zoom_in", lineage_overlay: Path = None):
     """Silky subpixel-interpolated Ken Burns motion via pycairo FILTER_BILINEAR -> ffmpeg stdin.
     Optionally composites a timed upper-right Option A lineage path overlay (fades in ~0.5s, holds ~6s, fades out).
     """
@@ -223,7 +275,7 @@ def cairo_motion_clip(src_png: Path, out_mp4: Path, dur: float, mode="zoom_in", 
             "-f", "rawvideo", "-pix_fmt", "bgra",
             "-s", f"{W_OUT}x{H_OUT}", "-r", str(FPS),
             "-i", "-",
-            "-c:v", "libx264", "-preset", "fast", "-crf", "18",
+            "-c:v", "libx264", "-preset", CLIP_PRESET, "-crf", "18", "-threads", str(CLIP_FFMPEG_THREADS),
             "-pix_fmt", "yuv420p", "-an",
             str(out_mp4),
         ],
@@ -299,6 +351,10 @@ def cairo_motion_clip(src_png: Path, out_mp4: Path, dur: float, mode="zoom_in", 
     _write_cache(out_mp4, cache_key)
 
 
+
+def cairo_motion_clip(*args, **kwargs):
+    _submit_clip(_cairo_motion_clip_impl, *args, **kwargs)
+
 def _rounded_rect_path(ctx, x: float, y: float, w: float, h: float, r: float):
     r = min(r, w / 2.0, h / 2.0)
     ctx.new_sub_path()
@@ -340,7 +396,7 @@ def highlighted_table_rows_clip(
             "-f", "rawvideo", "-pix_fmt", "bgra",
             "-s", f"{W_OUT}x{H_OUT}", "-r", str(FPS),
             "-i", "-",
-            "-c:v", "libx264", "-preset", "fast", "-crf", "17",
+            "-c:v", "libx264", "-preset", CLIP_PRESET, "-crf", "17", "-threads", str(CLIP_FFMPEG_THREADS),
             "-pix_fmt", "yuv420p", "-an",
             str(out_mp4),
         ],
@@ -511,7 +567,7 @@ def frame_2002_video(src_mp4: Path, out_mp4: Path, ss: float, dur: float, tag: s
 
     cmd += [
         "-t", f"{total_dur:.3f}",
-        "-c:v", "libx264", "-preset", "fast", "-crf", "18",
+        "-c:v", "libx264", "-preset", CLIP_PRESET, "-crf", "18", "-threads", str(CLIP_FFMPEG_THREADS),
         "-pix_fmt", "yuv420p",
         str(out_mp4),
     ]
@@ -544,7 +600,7 @@ def trim_map_clip(src_mp4: Path, out_mp4: Path, dur: float, speed_fit: bool = Fa
     run([
         "ffmpeg", "-y", "-i", str(src_mp4),
         "-t", f"{dur:.3f}", "-vf", vf,
-        "-c:v", "libx264", "-preset", "fast", "-crf", "18",
+        "-c:v", "libx264", "-preset", CLIP_PRESET, "-crf", "18", "-threads", str(CLIP_FFMPEG_THREADS),
         "-pix_fmt", "yuv420p", "-an",
         str(out_mp4),
     ], f"Map clip {out_mp4.name} ({dur:.2f}s)")
@@ -552,6 +608,7 @@ def trim_map_clip(src_mp4: Path, out_mp4: Path, dur: float, speed_fit: bool = Fa
 
 
 def join_video_xfade(clip_paths, clip_durs, out_mp4: Path, fade=0.7):
+    flush_pending_clips()
     actual_durs = [probe_duration(p) for p in clip_paths]
     expected_dur = sum(actual_durs) - fade * max(0, len(clip_paths) - 1)
     cache_key = {
@@ -582,7 +639,7 @@ def join_video_xfade(clip_paths, clip_durs, out_mp4: Path, fade=0.7):
     cmd += [
         "-filter_complex", ";".join(filters),
         "-map", "[vout]",
-        "-c:v", "libx264", "-preset", "fast", "-crf", "18",
+        "-c:v", "libx264", "-preset", CLIP_PRESET, "-crf", "18", "-threads", str(CLIP_FFMPEG_THREADS),
         "-pix_fmt", "yuv420p", "-an",
         str(out_mp4),
     ]
@@ -787,12 +844,13 @@ def main():
 
     meta = json.loads((NARR / "meta.json").read_text(encoding="utf-8"))
     require_current_narration(meta)
-    for seg_key, info in meta.items():
-        ensure_chapter_wav(seg_key, info)
-    run(
-        ["uv", "run", "--with", "faster-whisper", "--with", "numpy", "python3", str(VIDEO_DIR / "align_captions.py")],
-        "Align narration captions with faster-whisper",
-    )
+    with ThreadPoolExecutor(max_workers=VIDEO_WORKERS) as _wav_pool:
+        list(_wav_pool.map(lambda kv: ensure_chapter_wav(kv[0], kv[1]), meta.items()))
+    if not _captions_up_to_date(SCRATCH / "aligned_captions.json", NARR_WAV, VIDEO_DIR / "align_captions.py"):
+        run(
+            ["uv", "run", "--with", "faster-whisper", "--with", "numpy", "python3", str(VIDEO_DIR / "align_captions.py")],
+            "Align narration captions with faster-whisper",
+        )
     aligned = json.loads((SCRATCH / "aligned_captions.json").read_text(encoding="utf-8"))["chapters"]
     word_cache = json.loads((SCRATCH / "word_align_cache.json").read_text(encoding="utf-8"))
     print("=== Rendering precision-synced v3 chapters (hybrid tree viz + 10 grandmother clips) ===", flush=True)
@@ -1357,6 +1415,7 @@ def main():
         t_cur += dur_v - XFADE if idx < len(chapters[mid:]) - 1 else dur_v
 
     est_total_dur = h1_offset + h2_dur
+    flush_pending_clips()
     master_vid = SCRATCH / "master_v3_nosub.mp4"
     run([
         "ffmpeg", "-y",
@@ -1366,7 +1425,7 @@ def main():
             f"fade=t=in:st=0:d=0.8,fade=t=out:st={est_total_dur - 1.8:.3f}:d=1.8,format=yuv420p[vout]"
         ),
         "-map", "[vout]",
-        "-c:v", "libx264", "-preset", "fast", "-crf", "18",
+        "-c:v", "libx264", "-preset", CLIP_PRESET, "-crf", "18", "-threads", str(CLIP_FFMPEG_THREADS),
         "-pix_fmt", "yuv420p", "-an",
         str(master_vid),
     ], "Assemble master v3 video timeline")
