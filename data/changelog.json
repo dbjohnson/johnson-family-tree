@@ -16230,5 +16230,300 @@
         "after": "Summary: Myrtle B. \"Mertie\" Creasy was born on January 31, 1888 in Decatur County, Tennessee, the daughter of Albert Thomas Creasy and Margarete \"Maggie\" Austin. She lived in Civil District 11, Decatur County, Tennessee in 1900 and 1910. She died on November 16, 1947 in Gibson County, Tennessee, and is buried at Corinth Cemetery, Decatur County, Tennessee. Documented in the 1900 and 1910 U.S. Census records, where her birth is listed as January 1886 and about 1888, and Find a Grave Memorial #20687619."
       }
     ]
+  },
+  {
+    "id": "chg-20261223213229947-0-wzcz8",
+    "timestamp": "2026-12-23T21:32:29.947Z",
+    "author": "Bryan Johnson",
+    "action": "uploaded",
+    "entityKind": "media",
+    "entityId": "M598",
+    "title": "casey_and_fam_2026",
+    "summary": "Uploaded photo (casey_and_fam_2026.png)"
+  },
+  {
+    "id": "chg-20261223213230602-0-snpmy",
+    "timestamp": "2026-12-23T21:32:30.602Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I426",
+    "personId": "I426",
+    "title": "Phoebe Johnson",
+    "summary": "Added media",
+    "changes": [
+      {
+        "field": "Media",
+        "kind": "added",
+        "after": "casey_and_fam_2026"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261223213233219-0-s0384",
+    "timestamp": "2026-12-23T21:32:33.219Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I426",
+    "personId": "I426",
+    "title": "Phoebe Johnson",
+    "summary": "Added portrait",
+    "changes": [
+      {
+        "field": "Portrait",
+        "kind": "added",
+        "after": "casey_and_fam_2026"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261223213246386-0-lnejk",
+    "timestamp": "2026-12-23T21:32:46.386Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I426",
+    "personId": "I426",
+    "title": "Phoebe Johnson",
+    "summary": "Updated portrait framing",
+    "changes": [
+      {
+        "field": "Portrait framing",
+        "kind": "changed",
+        "before": "Default framing",
+        "after": "Adjusted crop on casey_and_fam_2026"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261223213303802-0-old6b",
+    "timestamp": "2026-12-23T21:33:03.802Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I428",
+    "personId": "I428",
+    "title": "Parker Johnson",
+    "summary": "Added media",
+    "changes": [
+      {
+        "field": "Media",
+        "kind": "added",
+        "after": "casey_and_fam_2026"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261223213306536-0-opo1x",
+    "timestamp": "2026-12-23T21:33:06.536Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I428",
+    "personId": "I428",
+    "title": "Parker Johnson",
+    "summary": "Added portrait",
+    "changes": [
+      {
+        "field": "Portrait",
+        "kind": "added",
+        "after": "casey_and_fam_2026"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261223213315453-0-2h8t8",
+    "timestamp": "2026-12-23T21:33:15.453Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I428",
+    "personId": "I428",
+    "title": "Parker Johnson",
+    "summary": "Updated portrait framing",
+    "changes": [
+      {
+        "field": "Portrait framing",
+        "kind": "changed",
+        "before": "Default framing",
+        "after": "Adjusted crop on casey_and_fam_2026"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261223213328536-0-tcgyu",
+    "timestamp": "2026-12-23T21:33:28.536Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I427",
+    "personId": "I427",
+    "title": "Peyton Johnson",
+    "summary": "Added media",
+    "changes": [
+      {
+        "field": "Media",
+        "kind": "added",
+        "after": "casey_and_fam_2026"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261223213329669-0-nlxz6",
+    "timestamp": "2026-12-23T21:33:29.669Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I427",
+    "personId": "I427",
+    "title": "Peyton Johnson",
+    "summary": "Added portrait",
+    "changes": [
+      {
+        "field": "Portrait",
+        "kind": "added",
+        "after": "casey_and_fam_2026"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261223213340819-0-zvths",
+    "timestamp": "2026-12-23T21:33:40.819Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I427",
+    "personId": "I427",
+    "title": "Peyton Johnson",
+    "summary": "Updated portrait framing",
+    "changes": [
+      {
+        "field": "Portrait framing",
+        "kind": "changed",
+        "before": "Default framing",
+        "after": "Adjusted crop on casey_and_fam_2026"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261223213358752-0-c5k3x",
+    "timestamp": "2026-12-23T21:33:58.752Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I425",
+    "personId": "I425",
+    "title": "Joy Ren Johnson",
+    "summary": "Added media",
+    "changes": [
+      {
+        "field": "Media",
+        "kind": "added",
+        "after": "casey_and_fam_2026"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261223213400686-0-mci1r",
+    "timestamp": "2026-12-23T21:34:00.686Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I425",
+    "personId": "I425",
+    "title": "Joy Ren Johnson",
+    "summary": "Removed portrait",
+    "changes": [
+      {
+        "field": "Portrait",
+        "kind": "removed",
+        "before": "IMG_2967"
+      },
+      {
+        "field": "Portrait",
+        "kind": "added",
+        "after": "casey_and_fam_2026"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261223213412935-0-2uq75",
+    "timestamp": "2026-12-23T21:34:12.935Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I425",
+    "personId": "I425",
+    "title": "Joy Ren Johnson",
+    "summary": "Updated portrait framing",
+    "changes": [
+      {
+        "field": "Portrait framing",
+        "kind": "changed",
+        "before": "Default framing",
+        "after": "Adjusted crop on casey_and_fam_2026"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261223213425453-0-gwbhd",
+    "timestamp": "2026-12-23T21:34:25.453Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I394",
+    "personId": "I394",
+    "title": "Casey Allen Johnson",
+    "summary": "Added media",
+    "changes": [
+      {
+        "field": "Media",
+        "kind": "added",
+        "after": "casey_and_fam_2026"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261223213428352-0-e6346",
+    "timestamp": "2026-12-23T21:34:28.352Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I394",
+    "personId": "I394",
+    "title": "Casey Allen Johnson",
+    "summary": "Removed portrait",
+    "changes": [
+      {
+        "field": "Portrait",
+        "kind": "removed",
+        "before": "Casey Allen Johnson (Portrait)"
+      },
+      {
+        "field": "Portrait",
+        "kind": "added",
+        "after": "casey_and_fam_2026"
+      }
+    ]
+  },
+  {
+    "id": "chg-20261223213443952-0-qnzwl",
+    "timestamp": "2026-12-23T21:34:43.952Z",
+    "author": "Bryan Johnson",
+    "action": "edited",
+    "entityKind": "person",
+    "entityId": "I394",
+    "personId": "I394",
+    "title": "Casey Allen Johnson",
+    "summary": "Updated portrait framing",
+    "changes": [
+      {
+        "field": "Portrait framing",
+        "kind": "changed",
+        "before": "Default framing",
+        "after": "Adjusted crop on casey_and_fam_2026"
+      }
+    ]
   }
 ]

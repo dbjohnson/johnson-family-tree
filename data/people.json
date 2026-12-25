@@ -53669,18 +53669,31 @@
         "mediaId": "M201",
         "title": "Casey Allen Johnson (Portrait)",
         "date": "APR 2017",
-        "isPrimary": true
+        "isPrimary": false
       },
       {
-        "mediaId": "M226"
+        "mediaId": "M226",
+        "isPrimary": false
       },
       {
-        "mediaId": "M329"
+        "mediaId": "M329",
+        "isPrimary": false
       },
       {
         "mediaId": "M336",
         "title": "Jay Johnson with Grandchildren Sarah and Casey",
-        "date": "ABT 1996"
+        "date": "ABT 1996",
+        "isPrimary": false
+      },
+      {
+        "mediaId": "M598",
+        "isPrimary": true,
+        "crop": {
+          "x": 35.46,
+          "y": 17.25,
+          "zoom": 6,
+          "aspect": 0.8716
+        }
       }
     ],
     "familyAsSpouseIds": [
@@ -53691,7 +53704,7 @@
     ],
     "uid": "6E0463285AEBF1119E1B3166C7D811A8EC21",
     "amtid": "592805628:1030:14678351",
-    "changedDate": "2 DEC 2026",
+    "changedDate": "23 DEC 2026",
     "changedBy": "Bryan Johnson"
   },
   "I395": {
@@ -55525,12 +55538,22 @@
     "media": [
       {
         "mediaId": "M225",
-        "isPrimary": true,
+        "isPrimary": false,
         "crop": {
           "x": 44.88,
           "y": 33.56,
           "zoom": 3,
           "aspect": 1.3333
+        }
+      },
+      {
+        "mediaId": "M598",
+        "isPrimary": true,
+        "crop": {
+          "x": 59.09,
+          "y": 24.33,
+          "zoom": 6.75,
+          "aspect": 0.8716
         }
       }
     ],
@@ -55538,7 +55561,7 @@
       "F127"
     ],
     "familyAsChildIds": [],
-    "changedDate": "29 NOV 2026",
+    "changedDate": "23 DEC 2026",
     "addedBy": "Bryan Johnson",
     "changedBy": "Bryan Johnson"
   },
@@ -55561,12 +55584,23 @@
     ],
     "nameCitations": [],
     "citations": [],
-    "media": [],
+    "media": [
+      {
+        "mediaId": "M598",
+        "isPrimary": true,
+        "crop": {
+          "x": 71.42,
+          "y": 36.3,
+          "zoom": 7,
+          "aspect": 0.8716
+        }
+      }
+    ],
     "familyAsSpouseIds": [],
     "familyAsChildIds": [
       "F127"
     ],
-    "changedDate": "28 NOV 2026",
+    "changedDate": "23 DEC 2026",
     "addedBy": "Bryan Johnson",
     "changedBy": "Bryan Johnson"
   },
@@ -55589,12 +55623,23 @@
     ],
     "nameCitations": [],
     "citations": [],
-    "media": [],
+    "media": [
+      {
+        "mediaId": "M598",
+        "isPrimary": true,
+        "crop": {
+          "x": 22.63,
+          "y": 22.58,
+          "zoom": 7.25,
+          "aspect": 0.8716
+        }
+      }
+    ],
     "familyAsSpouseIds": [],
     "familyAsChildIds": [
       "F127"
     ],
-    "changedDate": "28 NOV 2026",
+    "changedDate": "23 DEC 2026",
     "addedBy": "Bryan Johnson",
     "changedBy": "Bryan Johnson"
   },
@@ -55617,12 +55662,23 @@
     ],
     "nameCitations": [],
     "citations": [],
-    "media": [],
+    "media": [
+      {
+        "mediaId": "M598",
+        "isPrimary": true,
+        "crop": {
+          "x": 56.92,
+          "y": 43.59,
+          "zoom": 7,
+          "aspect": 0.8716
+        }
+      }
+    ],
     "familyAsSpouseIds": [],
     "familyAsChildIds": [
       "F127"
     ],
-    "changedDate": "28 NOV 2026",
+    "changedDate": "23 DEC 2026",
     "addedBy": "Bryan Johnson",
     "changedBy": "Bryan Johnson"
   },

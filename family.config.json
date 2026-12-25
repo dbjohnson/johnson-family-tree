@@ -5,6 +5,7 @@
   "r2Bucket": "johnson-family-tree",
   "r2Worker": "johnson-family-tree",
   "defaultSeedFile": "seeds/Johnson.ged",
+  "defaultRootPersonId": "I1",
   "historyTracks": [
     {
       "id": "all",

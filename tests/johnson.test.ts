@@ -39,6 +39,8 @@ test('seed GEDCOM is preserved in seeds/ and unpacked data/ matches media/', () 
   assert.ok(fs.existsSync(path.join(ROOT, 'seeds', 'Johnson.ged')));
   assert.equal(content.config.title, 'Johnson Family Tree');
   assert.equal(content.config.r2Bucket, 'johnson-family-tree');
+  assert.equal(content.config.defaultRootPersonId, 'I1');
+  assert.equal(data.meta.rootPersonId, 'I1');
   assert.ok(Object.keys(data.people).length >= 485);
   assert.ok(Object.keys(data.families).length >= 120);
 

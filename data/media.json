@@ -12340,7 +12340,7 @@
     "title": "Johnson Family History Documentary (28 min)",
     "date": "2026",
     "note": "Bryan's June 2002 interviews with Lucille Johnson and Maye Goodwin introduce eleven generations before Jay and Linda Johnson. Family photographs, maps and original records trace their families to four neighboring counties in West Tennessee.",
-    "sizeBytes": 487980902,
+    "sizeBytes": 487203221,
     "missing": false
   },
   "M354": {
@@ -16897,5 +16897,16 @@
       }
     ],
     "changedBy": "Bryan Johnson"
+  },
+  "M598": {
+    "id": "M598",
+    "file": "./media/casey_and_fam_2026.png",
+    "filename": "casey_and_fam_2026.png",
+    "format": "png",
+    "type": "PHOTO",
+    "title": "casey_and_fam_2026",
+    "uploadedBy": "Bryan Johnson",
+    "uploadedAt": "2026-12-23T21:32:29.947Z",
+    "sizeBytes": 1910866
   }
 }

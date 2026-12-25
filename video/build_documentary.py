@@ -881,7 +881,7 @@ def main():
     TAIL_PAD = 2.1
     SEG_PAD = PAD_IN + TAIL_PAD  # 3.6s total per narrated chapter -> ~2.85s calm breath between chapters
     ACT_DUR = 5.0
-    SPOT_DUR = 3.5
+    SPOT_DUR = 7.0  # 5.5s full-opacity hold + 0.75s fade-in/out (6.25s cut-to-cut)
     PAUSE_DUR = 1.8
 
     static_card_clip(CARDS / "act1_intro_card.png", CLIPS / "act1_intro.mp4", ACT_DUR)
