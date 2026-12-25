@@ -1,9 +1,7 @@
 import type {
   Citation,
   EventDetail,
-  Family,
   FamilyTreeData,
-  Person,
   WebTag,
 } from '../../family-tree-app/src/types/familyTree.ts';
 import { createPerson, addChildToFamily, addSpouseToPerson, mergeDuplicateFamilies } from '../../family-tree-app/src/lib/treeOps.ts';
@@ -257,10 +255,6 @@ function attachMediaByFilename(data: FamilyTreeData, personId: string, filename:
   person.media.push({ mediaId: mediaItem.id, title: mediaItem.title });
   return true;
 }
-
-// ============================================================================
-// Execute Reconciliation & Government Source Upgrade
-// ============================================================================
 
 let data = loadTreeFromDisk(rootDir);
 

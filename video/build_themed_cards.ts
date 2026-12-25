@@ -1,39 +1,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { US_STATES_GEO } from '../../family-tree-app/src/lib/migration.ts';
-import { EUROPE_COUNTRIES_GEO } from './europeGeo.ts';
+import { EUROPE_COUNTRIES_GEO } from '../../family-tree-app/src/lib/europeGeo.ts';
+import {
+  createCardKit,
+  createCardWriter,
+  esc,
+  type LineStyle,
+} from '../../family-tree-app/video_kit/card_helpers.ts';
 
 const CARDS = path.join(import.meta.dirname, 'cards');
+const writeCard = createCardWriter(CARDS, { logPrefix: 'Rendered' });
 
-function esc(s: string): string {
-  return s
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
-// ============================================================================
-// COHESIVE 4-LINE COLOR PALETTE (used consistently on pills, card accents, maps)
-// ============================================================================
 export type LineKey = 'johnson' | 'evans' | 'goodwin' | 'young';
 
 export const EVENT_MARKER_COLOR = '#3B3A37';
 
-export const LINES: Record<
-  LineKey,
-  {
-    label: string;
-    short: string;
-    pillBg: string;
-    pillBorder: string;
-    pillText: string;
-    accent: string;
-    mapColor: string;
-    cardTint: string;
-  }
-> = {
+export const LINES: Record<LineKey, LineStyle> = {
   johnson: {
     label: 'PATERNAL · JOHNSON',
     short: 'Paternal Johnson',
@@ -76,6 +59,20 @@ export const LINES: Record<
   },
 };
 
+const {
+  accentBar,
+  lineLegendStrip: _lineLegendStrip,
+  linePill: _linePill,
+  multiAccentBar,
+} = createCardKit(LINES, {
+  bgColor: '#241115',
+  outerBorderColor: '#C9B382',
+  outerBorderOpacity: '0.34',
+  innerBorderOpacity: '0.16',
+  legendFillOpacity: '0.88',
+  legendStrokeOpacity: '0.6',
+});
+
 function linePill(
   key: LineKey,
   x: number,
@@ -84,47 +81,20 @@ function linePill(
   compact = false,
   width?: number,
 ): string {
-  const L = LINES[key];
-  const txt = customText ?? L.label;
-  const fsSize = compact ? 11.0 : 12.0;
-  const h = compact ? 24 : 26;
-  const charW = compact ? 9.0 : 9.8;
-  const w = width ?? Math.round(txt.length * charW + 34);
-  const dotR = compact ? 3.5 : 4;
-  return `<g transform="translate(${x}, ${y})">
-    <rect x="0" y="0" width="${w}" height="${h}" rx="${h / 2}" fill="${L.pillBg}" stroke="${L.pillBorder}" stroke-width="1.2"/>
-    <circle cx="12" cy="${h / 2}" r="${dotR}" fill="${L.pillBorder}"/>
-    <text x="22" y="${h / 2 + (compact ? 4 : 4.5)}" font-family="Noto Sans" font-size="${fsSize}" font-weight="700" letter-spacing="1.0" fill="${L.pillText}">${esc(txt)}</text>
-  </g>`;
+  return _linePill(key, x, y, { customText, compact, width });
 }
 
 function lineLegendStrip(y = 874): string {
-  const items: Array<{ key: LineKey; x: number; w: number }> = [
-    { key: 'johnson', x: 256, w: 328 },
-    { key: 'evans', x: 604, w: 328 },
-    { key: 'goodwin', x: 952, w: 344 },
-    { key: 'young', x: 1316, w: 348 },
-  ];
-  const subs: Record<LineKey, string> = {
-    johnson: 'Johnson · Brashear · Creasy · Adkisson',
-    evans: 'Evans · Rains · Hays · York',
-    goodwin: 'Goodwin · Harwell · Jarman · Sewell · Bishop',
-    young: 'Young · Bailey · Hodges · Echols · Moss',
-  };
-  return `<g transform="translate(0, ${y})">
-    ${items
-      .map(({ key, x, w }) => {
-        const L = LINES[key];
-        return `<rect x="${x}" y="0" width="${w}" height="46" rx="10" fill="${L.pillBg}" fill-opacity="0.88" stroke="${L.pillBorder}" stroke-opacity="0.6" stroke-width="1.2"/>
-        <circle cx="${x + 18}" cy="17" r="4.5" fill="${L.pillBorder}"/>
-        <text x="${x + 30}" y="21" font-family="Noto Sans" font-size="12" font-weight="700" letter-spacing="1.4" fill="${L.pillText}">${L.label}</text>
-        <text x="${x + 18}" y="38" font-family="Noto Sans" font-size="11.5" fill="#D5D0C5">${esc(subs[key])}</text>`;
-      })
-      .join('\n')}
-  </g>`;
+  return _lineLegendStrip(
+    [
+      { key: 'johnson', x: 256, w: 328, sub: 'Johnson · Brashear · Creasy · Adkisson' },
+      { key: 'evans', x: 604, w: 328, sub: 'Evans · Rains · Hays · York' },
+      { key: 'goodwin', x: 952, w: 344, sub: 'Goodwin · Harwell · Jarman · Sewell · Bishop' },
+      { key: 'young', x: 1316, w: 348, sub: 'Young · Bailey · Hodges · Echols · Moss' },
+    ],
+    { y, height: 46, dotY: 17, labelY: 21, subY: 38 },
+  );
 }
-
-// Western Europe & British Isles polygons live in ./europeGeo.ts (Natural Earth 1:50m)
 
 interface MapPin {
   lon: number;
@@ -138,7 +108,6 @@ interface MapPin {
   color2?: string;
   colors?: string[];
   r?: number;
-  ring?: boolean;
   muted?: boolean;
   shape?: 'circle' | 'diamond';
 }
@@ -210,23 +179,26 @@ function renderInsetMap(spec: InsetMapSpec): string {
     return [Number(px.toFixed(1)), Number(py.toFixed(1))];
   };
 
-  let polySvg = '';
-  let stateLabelSvg = '';
-
-  if (spec.mode === 'europe' || spec.mode === 'europe_uk') {
-    polySvg = EUROPE_COUNTRIES_GEO.map((p) => {
-      const d = p.rings
-        .map((ring) =>
+  const ringsToPath = (rings: Array<Array<[number, number]>>): string =>
+    rings
+      .map(
+        (ring) =>
           ring
             .map(([lo, la], idx) => {
               const [px, py] = proj(lo, la);
               return `${idx === 0 ? 'M' : 'L'}${px},${py}`;
             })
             .join(' ') + ' Z',
-        )
-        .join(' ');
+      )
+      .join(' ');
+
+  let polySvg = '';
+  let stateLabelSvg = '';
+
+  if (spec.mode === 'europe' || spec.mode === 'europe_uk') {
+    polySvg = EUROPE_COUNTRIES_GEO.map((p) => {
       const fill = p.focal ? '#EFE7D6' : '#E0D7C5';
-      return `<path d="${d}" fill="${fill}" stroke="#9E937D" stroke-width="1.3" stroke-linejoin="round"/>`;
+      return `<path d="${ringsToPath(p.rings)}" fill="${fill}" stroke="#9E937D" stroke-width="1.3" stroke-linejoin="round"/>`;
     }).join('\n');
 
     stateLabelSvg = EUROPE_COUNTRIES_GEO.filter(
@@ -249,18 +221,8 @@ function renderInsetMap(spec: InsetMapSpec): string {
     const focal = new Set(spec.focalStates ?? []);
     const showLabels = new Set(spec.stateLabels ?? []);
     polySvg = US_STATES_GEO.map((st) => {
-      const d = st.rings
-        .map((ring) =>
-          ring
-            .map(([lo, la], idx) => {
-              const [px, py] = proj(lo, la);
-              return `${idx === 0 ? 'M' : 'L'}${px},${py}`;
-            })
-            .join(' ') + ' Z',
-        )
-        .join(' ');
       const fill = focal.has(st.abbr) ? '#EFE7D6' : '#E0D7C5';
-      return `<path d="${d}" fill="${fill}" stroke="#9E937D" stroke-width="1.5" stroke-linejoin="round"/>`;
+      return `<path d="${ringsToPath(st.rings)}" fill="${fill}" stroke="#9E937D" stroke-width="1.5" stroke-linejoin="round"/>`;
     }).join('\n');
 
     stateLabelSvg = US_STATES_GEO.filter((st) => st.label && showLabels.has(st.abbr))
@@ -530,19 +492,125 @@ function buildSplitCardSvg(opts: {
 </svg>`;
 }
 
-// Left-accent stripe helper for cards
-function accentBar(x: number, y: number, h: number, key: LineKey): string {
-  return `<rect x="${x}" y="${y}" width="6" height="${h}" rx="3" fill="${LINES[key].pillBorder}"/>`;
+interface RevolutionPatriot {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  line: LineKey;
+  badgeX: number;
+  meta: string;
+  name: string;
+  role: string;
+  detail: string;
+  guilfordBg?: string;
 }
 
-function multiAccentBar(x: number, y: number, h: number, keys: LineKey[], clipId: string): string {
-  const segH = h / keys.length;
-  return `<defs><clipPath id="${clipId}"><rect x="${x}" y="${y}" width="6" height="${h}" rx="3"/></clipPath></defs><g clip-path="url(#${clipId})">${keys
-    .map(
-      (k, i) =>
-        `<rect x="${x}" y="${(y + i * segH).toFixed(1)}" width="6" height="${(segH + 0.5).toFixed(1)}" fill="${LINES[k].pillBorder}"/>`,
-    )
-    .join('')}</g>`;
+const REVOLUTION_PATRIOTS: RevolutionPatriot[] = [
+  {
+    x: 0, y: 0, w: 820, h: 156, line: 'young', badgeX: 292,
+    meta: "LINDA'S 5TH GREAT-GRANDFATHER · DAR #A056171",
+    name: 'Jesse Hodges (1754 to 1842)',
+    role: "Virginia Militia · Gen. Nathanael Greene's Southern Army",
+    detail: 'Volunteered in October 1780. Drove a supply wagon during the campaign.',
+    guilfordBg: '#341F1C',
+  },
+  {
+    x: 880, y: 0, w: 820, h: 156, line: 'evans', badgeX: 1168,
+    meta: "JAY'S DOUBLE LINE · 1835 NC PENSION ROLL",
+    name: 'Anthony Rains (1757 to 1837)',
+    role: 'Private, North Carolina Militia & Continental Line',
+    detail: 'Served in the Guilford Court House campaign in March 1781.',
+    guilfordBg: '#3F1924',
+  },
+  {
+    x: 0, y: 172, w: 820, h: 156, line: 'evans', badgeX: 288,
+    meta: "JAY'S DOUBLE LINE · 1835 NC PENSION ROLL",
+    name: 'Edmond Hays (1760 to 1856)',
+    role: 'Private, South Carolina Militia (Old Ninety-Six District)',
+    detail: 'Later settled beside Anthony Rains in Randolph County, NC.',
+  },
+  {
+    x: 880, y: 172, w: 820, h: 156, line: 'goodwin', badgeX: 1188,
+    meta: "LINDA'S 4TH GREAT-GRANDFATHER · DAR #A207211",
+    name: 'Samuel Sewell (about 1755 to 1809)',
+    role: 'North Carolina Revolutionary Patriot · Duplin & Onslow Counties',
+    detail: 'Recognized DAR Patriot; estate probated in Onslow County (1809).',
+  },
+  {
+    x: 0, y: 344, w: 820, h: 156, line: 'goodwin', badgeX: 308,
+    meta: "LINDA'S 5TH GREAT-GRANDFATHER · DAR #A213524",
+    name: 'Daniel McCollum (about 1729 to 1779)',
+    role: "North Carolina Patriot · Hogan's Creek, Guilford County (born Scotland)",
+    detail: 'Oath of Allegiance & 1779 land entry; original will destroyed by British troops.',
+  },
+  {
+    x: 880, y: 344, w: 820, h: 156, line: 'goodwin', badgeX: 1188,
+    meta: "LINDA'S 5TH GREAT-GRANDMOTHER · DAR #A075396",
+    name: 'Mary Thrasher McCollum (about 1743 to 1783)',
+    role: 'North Carolina Woman Patriot · Guilford County (wife of Daniel McCollum)',
+    detail: 'Furnished supplies to the American Army (NC Revolutionary War Pay Voucher #814).',
+  },
+  {
+    x: 0, y: 516, w: 1700, h: 122, line: 'goodwin', badgeX: 308,
+    meta: "LINDA'S 6TH GREAT-GRANDFATHER · DAR #A052251",
+    name: 'Samuel "Little Sam" Harwell (about 1710 to about 1794)',
+    role: 'Virginia Patriotic Service (Brunswick & Dinwiddie Counties)  ·  Documented on 1748 Brunswick Poll List & March 1792 Deed of Gift.',
+    detail: '',
+  },
+];
+
+function buildRevolutionRosterSvg(highlightGuilford: boolean): string {
+  const renderCard = (p: RevolutionPatriot, highlighted: boolean): string => {
+    const L = LINES[p.line];
+    const tx = p.x + 30;
+    const glow = highlighted
+      ? `<rect x="${p.x - 4}" y="${p.y - 4}" width="${p.w + 8}" height="${p.h + 8}" rx="17" fill="none" stroke="#F2D086" stroke-opacity="0.28" stroke-width="8"/>\n`
+      : '';
+    const fill = highlighted && p.guilfordBg ? p.guilfordBg : L.cardTint;
+    const stroke = highlighted ? '#F2D086' : L.pillBorder;
+    const strokeOp = highlighted ? '0.95' : '0.6';
+    const strokeW = highlighted ? '3.2' : '1.5';
+    const metaFill = highlighted ? '#F2D086' : '#D5BA82';
+    const nameFill = highlighted ? '#FFFFFF' : '#FAF6EE';
+    const roleFill = highlighted ? '#F2ECE0' : '#E2DCD0';
+    const nameY = highlighted ? p.y + 70 : p.y + 72;
+    const roleY = highlighted ? p.y + 98 : p.h === 122 ? p.y + 102 : p.y + 104;
+    const bottomSvg = highlighted
+      ? `<rect x="${tx}" y="${p.y + 114}" width="440" height="28" rx="14" fill="#3B2E18" stroke="#F2D086" stroke-opacity="0.85" stroke-width="1.4"/>
+    <text x="${tx + 20}" y="${p.y + 133}" font-family="Noto Sans" font-size="12.5" font-weight="700" letter-spacing="1.8" fill="#F6DC9E">GUILFORD COURT HOUSE · MARCH 15, 1781</text>`
+      : p.detail
+        ? `<text x="${tx}" y="${p.y + 132}" font-family="Noto Sans" font-size="16" fill="#C9C3B6">${esc(p.detail)}</text>`
+        : '';
+    return `${glow}    <rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="14" fill="${fill}" stroke="${stroke}" stroke-opacity="${strokeOp}" stroke-width="${strokeW}"/>
+    ${accentBar(p.x, p.y + 10, p.h - 20, p.line)}
+    ${linePill(p.line, tx, p.y + 14)}
+    <text x="${p.badgeX}" y="${p.y + 32}" font-family="Noto Sans" font-size="13" font-weight="700" letter-spacing="1.6" fill="${metaFill}">${esc(p.meta)}</text>
+    <text x="${tx}" y="${nameY}" font-family="Liberation Serif" font-size="25.5" font-weight="700" fill="${nameFill}">${esc(p.name)}</text>
+    <text x="${tx}" y="${roleY}" font-family="Noto Sans" font-size="17" fill="${roleFill}">${esc(p.role)}</text>
+    ${bottomSvg}`;
+  };
+
+  const subtitle = highlightGuilford
+    ? 'Jesse Hodges and Anthony Rains served in the Guilford Court House campaign.'
+    : 'The link to Daniel McCollum and Mary Thrasher through Nancy rests on indirect evidence.';
+  const subtitleFill = highlightGuilford ? '#F2D086' : '#D5C8AE';
+  const cardsBody = highlightGuilford
+    ? `${REVOLUTION_PATRIOTS.slice(0, 2).map((p) => renderCard(p, true)).join('\n\n')}\n    <g opacity="0.34">\n${REVOLUTION_PATRIOTS.slice(2).map((p) => renderCard(p, false)).join('\n\n')}\n    </g>`
+    : REVOLUTION_PATRIOTS.map((p) => renderCard(p, false)).join('\n\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <rect width="1920" height="1080" fill="#241115"/>
+  <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.34" stroke-width="1.5"/>
+  <text x="960" y="98" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">THE AMERICAN REVOLUTION  |  1775 TO 1783</text>
+  <text x="960" y="152" text-anchor="middle" font-family="Liberation Serif" font-size="45" font-weight="700" fill="#FAF6EE">Seven people in the tree who supported the Revolution</text>
+  <text x="960" y="190" text-anchor="middle" font-family="Liberation Serif" font-size="22" font-style="italic" fill="${subtitleFill}">${esc(subtitle)}</text>
+
+  <g transform="translate(110, 218)">
+${cardsBody}
+  </g>
+</svg>`;
 }
 
 const ALL_CARDS: Array<{ name: string; svg: string }> = [
@@ -565,9 +633,6 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
   </g>
 </svg>`,
   },
-  // ==========================================================================
-  // 0. OVERVIEW CARD (introduces the 4-line color legend right at the start!)
-  // ==========================================================================
   {
     name: 'overview_card',
     svg: `<?xml version="1.0" encoding="UTF-8"?>
@@ -579,33 +644,41 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
   <line x1="560" y1="196" x2="1360" y2="196" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.4"/>
 
   <g transform="translate(120, 224)">
-    <rect x="0" y="0" width="800" height="270" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
-    <text x="36" y="50" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="3" fill="#D5BA82">ACT I  ·  1620 TO 1783</text>
-    <text x="36" y="94" font-family="Liberation Serif" font-size="31" font-weight="700" fill="#FAF6EE">European Roots, Colonies &amp; Revolution</text>
-    <text x="36" y="142" font-family="Noto Sans" font-size="20" fill="#E2DCD0">Maryland land grants and Virginia wills</text>
-    <text x="36" y="174" font-family="Noto Sans" font-size="20" fill="#E2DCD0">help trace the early families. Seven people in the tree</text>
-    <text x="36" y="206" font-family="Noto Sans" font-size="20" fill="#C9C3B6">supported the Revolution at home or in the field.</text>
-
-    <rect x="880" y="0" width="800" height="270" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
-    <text x="916" y="50" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="3" fill="#D5BA82">ACT II  ·  1794 TO 1850</text>
-    <text x="916" y="94" font-family="Liberation Serif" font-size="31" font-weight="700" fill="#FAF6EE">Across the Mountains to West Tennessee</text>
-    <text x="916" y="142" font-family="Noto Sans" font-size="20" fill="#E2DCD0">After the 1818 Chickasaw cession, families moved west</text>
-    <text x="916" y="174" font-family="Noto Sans" font-size="20" fill="#E2DCD0">to farms near the Tennessee River. Their descendants</text>
-    <text x="916" y="206" font-family="Noto Sans" font-size="20" fill="#C9C3B6">lived in Decatur, Henderson, McNairy and Chester counties.</text>
-
-    <rect x="0" y="300" width="800" height="270" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
-    <text x="36" y="350" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="3" fill="#D5BA82">ACT III  ·  1850 TO 1865</text>
-    <text x="36" y="394" font-family="Liberation Serif" font-size="31" font-weight="700" fill="#FAF6EE">Slavery, Secession &amp; Civil War</text>
-    <text x="36" y="442" font-family="Noto Sans" font-size="20" fill="#E2DCD0">Wills name Bango, Beck and Moll. A family biography</text>
-    <text x="36" y="474" font-family="Noto Sans" font-size="20" fill="#E2DCD0">recalls Bill. During the Civil War, Union soldier Wiley</text>
-    <text x="36" y="506" font-family="Noto Sans" font-size="20" fill="#C9C3B6">Evans became a prisoner at Andersonville.</text>
-
-    <rect x="880" y="300" width="800" height="270" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
-    <text x="916" y="350" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="3" fill="#D5BA82">ACT IV  ·  1865 TO 2026</text>
-    <text x="916" y="394" font-family="Liberation Serif" font-size="31" font-weight="700" fill="#FAF6EE">Civic Life, Naming Customs &amp; Living Voices</text>
-    <text x="916" y="442" font-family="Noto Sans" font-size="20" fill="#E2DCD0">County founders, possible presidential namesakes,</text>
-    <text x="916" y="474" font-family="Noto Sans" font-size="20" fill="#E2DCD0">middle-name traditions, six faiths, and the June 2002</text>
-    <text x="916" y="506" font-family="Noto Sans" font-size="20" fill="#C9C3B6">recorded memories of Mamaw Lucille and Grandma Maye.</text>
+    ${[
+      {
+        x: 0, y: 0, tag: 'ACT I  ·  1620 TO 1783', title: 'European Roots, Colonies & Revolution',
+        l1: 'Maryland land grants and Virginia wills',
+        l2: 'help trace the early families. Seven people in the tree',
+        l3: 'supported the Revolution at home or in the field.',
+      },
+      {
+        x: 880, y: 0, tag: 'ACT II  ·  1794 TO 1850', title: 'Across the Mountains to West Tennessee',
+        l1: 'After the 1818 Chickasaw cession, families moved west',
+        l2: 'to farms near the Tennessee River. Their descendants',
+        l3: 'lived in Decatur, Henderson, McNairy and Chester counties.',
+      },
+      {
+        x: 0, y: 300, tag: 'ACT III  ·  1850 TO 1865', title: 'Slavery, Secession & Civil War',
+        l1: 'Wills name Bango, Beck and Moll. A family biography',
+        l2: 'recalls Bill. During the Civil War, Union soldier Wiley',
+        l3: 'Evans became a prisoner at Andersonville.',
+      },
+      {
+        x: 880, y: 300, tag: 'ACT IV  ·  1865 TO 2026', title: 'Civic Life, Naming Customs & Living Voices',
+        l1: 'County founders, possible presidential namesakes,',
+        l2: 'middle-name traditions, six faiths, and the June 2002',
+        l3: 'recorded memories of Mamaw Lucille and Grandma Maye.',
+      },
+    ]
+      .map(
+        (act) => `<rect x="${act.x}" y="${act.y}" width="800" height="270" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.4" stroke-width="1.3"/>
+    <text x="${act.x + 36}" y="${act.y + 50}" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="3" fill="#D5BA82">${esc(act.tag)}</text>
+    <text x="${act.x + 36}" y="${act.y + 94}" font-family="Liberation Serif" font-size="31" font-weight="700" fill="#FAF6EE">${esc(act.title)}</text>
+    <text x="${act.x + 36}" y="${act.y + 142}" font-family="Noto Sans" font-size="20" fill="#E2DCD0">${esc(act.l1)}</text>
+    <text x="${act.x + 36}" y="${act.y + 174}" font-family="Noto Sans" font-size="20" fill="#E2DCD0">${esc(act.l2)}</text>
+    <text x="${act.x + 36}" y="${act.y + 206}" font-family="Noto Sans" font-size="20" fill="#C9C3B6">${esc(act.l3)}</text>`,
+      )
+      .join('\n\n    ')}
   </g>
 
   <text x="960" y="838" text-anchor="middle" font-family="Noto Sans" font-size="13" font-weight="700" letter-spacing="3" fill="#D5BA82">COLOR KEY  ·  FOUR MAIN GRANDPARENT LINES FOLLOWED THROUGHOUT</text>
@@ -613,9 +686,6 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
 </svg>`,
   },
 
-  // ==========================================================================
-  // 1. WEST TENNESSEE CROSSROADS & PEDIGREE COLLAPSE (with inset map + pills)
-  // ==========================================================================
   {
     name: 'west_tn_pedigree_card',
     svg: buildSplitCardSvg({
@@ -667,9 +737,6 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
     }),
   },
 
-  // ==========================================================================
-  // 2. HUGUENOT CONTEXT CARD (Paternal Johnson Sage-Green Accented!)
-  // ==========================================================================
   {
     name: 'huguenot_context_card',
     svg: buildSplitCardSvg({
@@ -713,17 +780,14 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
           { lon: -1.15, lat: 46.16, label: 'La Rochelle', sub: 'Siege 1627 to 1628', dx: 12, dy: 6, anchor: 'start', color: EVENT_MARKER_COLOR, r: 7.5, shape: 'diamond' },
           { lon: -1.55, lat: 47.22, label: 'Nantes', sub: '1598 Edict', dx: -12, dy: -22, anchor: 'end', color: EVENT_MARKER_COLOR, shape: 'diamond' },
           { lon: 2.35, lat: 48.86, label: 'Paris', dx: 10, dy: 4, anchor: 'start', color: '#6E6656', muted: true },
-          { lon: 1.4, lat: 51.35, label: 'Kent, England', sub: 'Isle of Thanet · Brasseuir', dx: 14, dy: 22, anchor: 'start', color: LINES.johnson.mapColor, ring: true },
+          { lon: 1.4, lat: 51.35, label: 'Kent, England', sub: 'Isle of Thanet · Brasseuir', dx: 14, dy: 22, anchor: 'start', color: LINES.johnson.mapColor },
           { lon: 4.9, lat: 52.37, label: 'Dutch Republic', dx: 10, dy: -4, anchor: 'start', color: '#6E6656', muted: true },
-          { lon: -7.4, lat: 49.3, label: 'To Virginia & Maryland', sub: 'Brasseuir (Johnson)', dx: 6, dy: 24, anchor: 'start', color: LINES.johnson.mapColor, ring: true },
+          { lon: -7.4, lat: 49.3, label: 'To Virginia & Maryland', sub: 'Brasseuir (Johnson)', dx: 6, dy: 24, anchor: 'start', color: LINES.johnson.mapColor },
         ],
       },
     }),
   },
 
-  // ==========================================================================
-  // 2C. BRITISH ISLES ORIGINS (English, Welsh, Scottish & Ulster Scots)
-  // ==========================================================================
   {
     name: 'british_origins_card',
     svg: buildSplitCardSvg({
@@ -837,9 +901,6 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
     }),
   },
 
-  // ==========================================================================
-  // 2C-B. HISTORICAL FORCES DRIVING BRITISH ISLES MIGRATIONS
-  // ==========================================================================
   {
     name: 'british_push_factors_card',
     svg: `<?xml version="1.0" encoding="UTF-8"?>
@@ -849,106 +910,136 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
   <text x="960" y="106" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">ACT I  |  HISTORICAL PUSH FORCES (1620s TO 1775)</text>
   <text x="960" y="164" text-anchor="middle" font-family="Liberation Serif" font-size="48" font-weight="700" fill="#FAF6EE">Why Families Left England, Wales, Scotland &amp; Ulster</text>
 
-  <!-- Column 1: England -->
-  <g transform="translate(96, 214)">
+  ${[
+    {
+      x: 96, clipId: 'top_eng_4', keys: ['johnson', 'evans', 'goodwin', 'young'] as LineKey[],
+      tag: '1620s TO 1730s  ·  ALL FOUR LINES', title: 'England',
+      sections: [
+        {
+          h: 'Enclosure & Stagnant Wages',
+          lines: [
+            'Population growth outpaced rural work as landlords',
+            'enclosed common pastures for commercial grazing,',
+            'displacing cottagers and younger sons.',
+          ],
+        },
+        {
+          h: 'Tobacco & Indentured Passage',
+          lines: [
+            'Chesapeake labor shortages and 50-acre headrights',
+            'financed passage for workers trading 4 to 7 years',
+            'of labor for land (as Richard Tydings did in 1659).',
+          ],
+        },
+        {
+          h: 'Civil War & Restoration',
+          lines: [
+            'The English Civil Wars (1642 to 1651) and 1660',
+            'Restoration displaced Royalists and dissenters alike,',
+            'driving minorities toward Maryland toleration.',
+          ],
+        },
+      ],
+    },
+    {
+      x: 682, clipId: 'top_wal_3', keys: ['evans', 'goodwin', 'johnson'] as LineKey[],
+      tag: '1660s TO 1760s  ·  EVANS, GOODWIN & JOHNSON', title: 'Wales',
+      sections: [
+        {
+          h: 'Anglican Penal Laws',
+          lines: [
+            'Post-1660 laws fined, jailed, and barred Quakers',
+            'and Baptists from public life while forcing tithes',
+            'to the Church of England, spurring group exits.',
+          ],
+        },
+        {
+          h: 'Primogeniture & Hill Farms',
+          lines: [
+            'Shifting from divided inheritances to English',
+            'primogeniture concentrated steep Welsh estates,',
+            'leaving younger sons and artisans without land.',
+          ],
+        },
+        {
+          h: "Penn's 1682 Welsh Tract",
+          lines: [
+            'A 40,000-acre Pennsylvania grant drew Welsh',
+            'congregations who later expanded south through',
+            'Delaware into Maryland and the Carolina valleys.',
+          ],
+        },
+      ],
+    },
+    {
+      x: 1268, clipId: 'top_sco_4', keys: ['johnson', 'evans', 'goodwin', 'young'] as LineKey[],
+      tag: '1717 TO 1775  ·  ALL FOUR LINES', title: 'Scotland & Ulster',
+      sections: [
+        {
+          h: 'Expiring Leases & Rack-Rents',
+          lines: [
+            'When 1600s Ulster Plantation leases expired after',
+            '1717, landlords doubled and tripled rents, pushing',
+            'Scottish Presbyterian tenants off their farms.',
+          ],
+        },
+        {
+          h: 'Woolens Act & Famines',
+          lines: [
+            "Britain's 1699 Woolens Act banned Irish wool",
+            'exports, while severe droughts and crop failures',
+            'in 1717, 1727, and 1740 sparked mass exits.',
+          ],
+        },
+        {
+          h: '1704 Test Act & Clearances',
+          lines: [
+            'Ulster laws barred Presbyterians from office and',
+            'levied Anglican tithes, while Lowland consolidation',
+            'and breakup of Highland clan lands after 1745.',
+          ],
+        },
+      ],
+    },
+  ]
+    .map((col) => {
+      const segW = 520 / col.keys.length;
+      const topBar = col.keys
+        .map(
+          (k, i) =>
+            `<rect x="${(18 + i * segW).toFixed(0)}" y="0" width="${Math.ceil(segW) + 1}" height="6" fill="${LINES[k].pillBorder}"/>`,
+        )
+        .join('\n      ');
+      const secSvg = col.sections
+        .map((s, idx) => {
+          const baseY = 150 + idx * 148;
+          const div =
+            idx > 0
+              ? `<line x1="32" y1="${baseY - 40}" x2="524" y2="${baseY - 40}" stroke="#C9B382" stroke-opacity="0.20" stroke-width="1"/>\n    `
+              : '';
+          return `${div}<text x="32" y="${baseY}" font-family="Liberation Serif" font-size="22" font-weight="700" fill="#F2E4C6">${esc(s.h)}</text>
+    <text x="32" y="${baseY + 30}" font-family="Noto Sans" font-size="17" fill="#E2DCD0">${esc(s.lines[0])}</text>
+    <text x="32" y="${baseY + 55}" font-family="Noto Sans" font-size="17" fill="#E2DCD0">${esc(s.lines[1])}</text>
+    <text x="32" y="${baseY + 80}" font-family="Noto Sans" font-size="17" fill="#C9C3B6">${esc(s.lines[2])}</text>`;
+        })
+        .join('\n\n    ');
+      return `<g transform="translate(${col.x}, 214)">
     <rect x="0" y="0" width="556" height="634" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.45" stroke-width="1.4"/>
-    <defs><clipPath id="top_eng_4"><rect x="18" y="0" width="520" height="6" rx="3"/></clipPath></defs>
-    <g clip-path="url(#top_eng_4)">
-      <rect x="18" y="0" width="131" height="6" fill="${LINES.johnson.pillBorder}"/>
-      <rect x="148" y="0" width="131" height="6" fill="${LINES.evans.pillBorder}"/>
-      <rect x="278" y="0" width="131" height="6" fill="${LINES.goodwin.pillBorder}"/>
-      <rect x="408" y="0" width="131" height="6" fill="${LINES.young.pillBorder}"/>
+    <defs><clipPath id="${col.clipId}"><rect x="18" y="0" width="520" height="6" rx="3"/></clipPath></defs>
+    <g clip-path="url(#${col.clipId})">
+      ${topBar}
     </g>
-    <text x="32" y="46" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#D5BA82">1620s TO 1730s  ·  ALL FOUR LINES</text>
-    <text x="32" y="88" font-family="Liberation Serif" font-size="32" font-weight="700" fill="#FAF6EE">England</text>
+    <text x="32" y="46" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#D5BA82">${esc(col.tag)}</text>
+    <text x="32" y="88" font-family="Liberation Serif" font-size="32" font-weight="700" fill="#FAF6EE">${esc(col.title)}</text>
     <line x1="32" y1="108" x2="524" y2="108" stroke="#C9B382" stroke-opacity="0.28" stroke-width="1.1"/>
 
-    <text x="32" y="150" font-family="Liberation Serif" font-size="22" font-weight="700" fill="#F2E4C6">Enclosure &amp; Stagnant Wages</text>
-    <text x="32" y="180" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Population growth outpaced rural work as landlords</text>
-    <text x="32" y="205" font-family="Noto Sans" font-size="17" fill="#E2DCD0">enclosed common pastures for commercial grazing,</text>
-    <text x="32" y="230" font-family="Noto Sans" font-size="17" fill="#C9C3B6">displacing cottagers and younger sons.</text>
-
-    <line x1="32" y1="258" x2="524" y2="258" stroke="#C9B382" stroke-opacity="0.20" stroke-width="1"/>
-    <text x="32" y="298" font-family="Liberation Serif" font-size="22" font-weight="700" fill="#F2E4C6">Tobacco &amp; Indentured Passage</text>
-    <text x="32" y="328" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Chesapeake labor shortages and 50-acre headrights</text>
-    <text x="32" y="353" font-family="Noto Sans" font-size="17" fill="#E2DCD0">financed passage for workers trading 4 to 7 years</text>
-    <text x="32" y="378" font-family="Noto Sans" font-size="17" fill="#C9C3B6">of labor for land (as Richard Tydings did in 1659).</text>
-
-    <line x1="32" y1="406" x2="524" y2="406" stroke="#C9B382" stroke-opacity="0.20" stroke-width="1"/>
-    <text x="32" y="446" font-family="Liberation Serif" font-size="22" font-weight="700" fill="#F2E4C6">Civil War &amp; Restoration</text>
-    <text x="32" y="476" font-family="Noto Sans" font-size="17" fill="#E2DCD0">The English Civil Wars (1642 to 1651) and 1660</text>
-    <text x="32" y="501" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Restoration displaced Royalists and dissenters alike,</text>
-    <text x="32" y="526" font-family="Noto Sans" font-size="17" fill="#C9C3B6">driving minorities toward Maryland toleration.</text>
-  </g>
-
-  <!-- Column 2: Wales -->
-  <g transform="translate(682, 214)">
-    <rect x="0" y="0" width="556" height="634" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.45" stroke-width="1.4"/>
-    <defs><clipPath id="top_wal_3"><rect x="18" y="0" width="520" height="6" rx="3"/></clipPath></defs>
-    <g clip-path="url(#top_wal_3)">
-      <rect x="18" y="0" width="174" height="6" fill="${LINES.evans.pillBorder}"/>
-      <rect x="191" y="0" width="174" height="6" fill="${LINES.goodwin.pillBorder}"/>
-      <rect x="364" y="0" width="175" height="6" fill="${LINES.johnson.pillBorder}"/>
-    </g>
-    <text x="32" y="46" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#D5BA82">1660s TO 1760s  ·  EVANS, GOODWIN &amp; JOHNSON</text>
-    <text x="32" y="88" font-family="Liberation Serif" font-size="32" font-weight="700" fill="#FAF6EE">Wales</text>
-    <line x1="32" y1="108" x2="524" y2="108" stroke="#C9B382" stroke-opacity="0.28" stroke-width="1.1"/>
-
-    <text x="32" y="150" font-family="Liberation Serif" font-size="22" font-weight="700" fill="#F2E4C6">Anglican Penal Laws</text>
-    <text x="32" y="180" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Post-1660 laws fined, jailed, and barred Quakers</text>
-    <text x="32" y="205" font-family="Noto Sans" font-size="17" fill="#E2DCD0">and Baptists from public life while forcing tithes</text>
-    <text x="32" y="230" font-family="Noto Sans" font-size="17" fill="#C9C3B6">to the Church of England, spurring group exits.</text>
-
-    <line x1="32" y1="258" x2="524" y2="258" stroke="#C9B382" stroke-opacity="0.20" stroke-width="1"/>
-    <text x="32" y="298" font-family="Liberation Serif" font-size="22" font-weight="700" fill="#F2E4C6">Primogeniture &amp; Hill Farms</text>
-    <text x="32" y="328" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Shifting from divided inheritances to English</text>
-    <text x="32" y="353" font-family="Noto Sans" font-size="17" fill="#E2DCD0">primogeniture concentrated steep Welsh estates,</text>
-    <text x="32" y="378" font-family="Noto Sans" font-size="17" fill="#C9C3B6">leaving younger sons and artisans without land.</text>
-
-    <line x1="32" y1="406" x2="524" y2="406" stroke="#C9B382" stroke-opacity="0.20" stroke-width="1"/>
-    <text x="32" y="446" font-family="Liberation Serif" font-size="22" font-weight="700" fill="#F2E4C6">Penn's 1682 Welsh Tract</text>
-    <text x="32" y="476" font-family="Noto Sans" font-size="17" fill="#E2DCD0">A 40,000-acre Pennsylvania grant drew Welsh</text>
-    <text x="32" y="501" font-family="Noto Sans" font-size="17" fill="#E2DCD0">congregations who later expanded south through</text>
-    <text x="32" y="526" font-family="Noto Sans" font-size="17" fill="#C9C3B6">Delaware into Maryland and the Carolina valleys.</text>
-  </g>
-
-  <!-- Column 3: Scotland & Ulster -->
-  <g transform="translate(1268, 214)">
-    <rect x="0" y="0" width="556" height="634" rx="14" fill="#31171D" stroke="#C9B382" stroke-opacity="0.45" stroke-width="1.4"/>
-    <defs><clipPath id="top_sco_4"><rect x="18" y="0" width="520" height="6" rx="3"/></clipPath></defs>
-    <g clip-path="url(#top_sco_4)">
-      <rect x="18" y="0" width="131" height="6" fill="${LINES.johnson.pillBorder}"/>
-      <rect x="148" y="0" width="131" height="6" fill="${LINES.evans.pillBorder}"/>
-      <rect x="278" y="0" width="131" height="6" fill="${LINES.goodwin.pillBorder}"/>
-      <rect x="408" y="0" width="131" height="6" fill="${LINES.young.pillBorder}"/>
-    </g>
-    <text x="32" y="46" font-family="Noto Sans" font-size="14" font-weight="700" letter-spacing="2.4" fill="#D5BA82">1717 TO 1775  ·  ALL FOUR LINES</text>
-    <text x="32" y="88" font-family="Liberation Serif" font-size="32" font-weight="700" fill="#FAF6EE">Scotland &amp; Ulster</text>
-    <line x1="32" y1="108" x2="524" y2="108" stroke="#C9B382" stroke-opacity="0.28" stroke-width="1.1"/>
-
-    <text x="32" y="150" font-family="Liberation Serif" font-size="22" font-weight="700" fill="#F2E4C6">Expiring Leases &amp; Rack-Rents</text>
-    <text x="32" y="180" font-family="Noto Sans" font-size="17" fill="#E2DCD0">When 1600s Ulster Plantation leases expired after</text>
-    <text x="32" y="205" font-family="Noto Sans" font-size="17" fill="#E2DCD0">1717, landlords doubled and tripled rents, pushing</text>
-    <text x="32" y="230" font-family="Noto Sans" font-size="17" fill="#C9C3B6">Scottish Presbyterian tenants off their farms.</text>
-
-    <line x1="32" y1="258" x2="524" y2="258" stroke="#C9B382" stroke-opacity="0.20" stroke-width="1"/>
-    <text x="32" y="298" font-family="Liberation Serif" font-size="22" font-weight="700" fill="#F2E4C6">Woolens Act &amp; Famines</text>
-    <text x="32" y="328" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Britain's 1699 Woolens Act banned Irish wool</text>
-    <text x="32" y="353" font-family="Noto Sans" font-size="17" fill="#E2DCD0">exports, while severe droughts and crop failures</text>
-    <text x="32" y="378" font-family="Noto Sans" font-size="17" fill="#C9C3B6">in 1717, 1727, and 1740 sparked mass exits.</text>
-
-    <line x1="32" y1="406" x2="524" y2="406" stroke="#C9B382" stroke-opacity="0.20" stroke-width="1"/>
-    <text x="32" y="446" font-family="Liberation Serif" font-size="22" font-weight="700" fill="#F2E4C6">1704 Test Act &amp; Clearances</text>
-    <text x="32" y="476" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Ulster laws barred Presbyterians from office and</text>
-    <text x="32" y="501" font-family="Noto Sans" font-size="17" fill="#E2DCD0">levied Anglican tithes, while Lowland consolidation</text>
-    <text x="32" y="526" font-family="Noto Sans" font-size="17" fill="#C9C3B6">and breakup of Highland clan lands after 1745.</text>
-  </g>
+    ${secSvg}
+  </g>`;
+    })
+    .join('\n\n  ')}
 </svg>`,
   },
 
-  // ==========================================================================
-  // 2D. COLONIAL SETTLEMENT TRENDS ACROSS EUROPEAN GROUPS
-  // ==========================================================================
   {
     name: 'settlement_trends_card',
     svg: buildSplitCardSvg({
@@ -956,33 +1047,49 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
       title: 'How Four European Waves Settled the South',
       leftContent: `
       <g transform="translate(96, 214)">
-        <rect x="0" y="0" width="980" height="145" rx="12" fill="#31171D" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
-        ${multiAccentBar(0, 10, 125, ['johnson', 'evans', 'goodwin', 'young'], 'bar_st_eng')}
-        <text x="28" y="34" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="2.2" fill="#D5BA82">1620s TO 1730s  ·  CHESAPEAKE &amp; TIDEWATER  ·  ALL FOUR LINES</text>
-        <text x="28" y="68" font-family="Liberation Serif" font-size="24" font-weight="700" fill="#FAF6EE">English Planters &amp; Indentured Servants</text>
-        <text x="28" y="100" font-family="Noto Sans" font-size="17.5" fill="#E2DCD0">Half to two-thirds arrived under 4-to-7-year indentures for tobacco creeks in MD &amp; VA.</text>
-        <text x="28" y="126" font-family="Noto Sans" font-size="17.5" fill="#C9C3B6">Soil exhaustion pushed younger families inland to Southside Virginia &amp; coastal NC.</text>
-
-        <rect x="0" y="163" width="980" height="145" rx="12" fill="${LINES.johnson.cardTint}" stroke="${LINES.johnson.pillBorder}" stroke-opacity="0.52" stroke-width="1.3"/>
-        ${accentBar(0, 173, 125, 'johnson')}
-        <text x="28" y="197" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="2.2" fill="${LINES.johnson.pillText}">1620s TO 1700s  ·  TOLERANT CHESAPEAKE ENCLAVES  ·  JOHNSON</text>
-        <text x="28" y="231" font-family="Liberation Serif" font-size="24" font-weight="700" fill="#FAF6EE">French Huguenot Exiles</text>
-        <text x="28" y="263" font-family="Noto Sans" font-size="17.5" fill="#E2DCD0">Fled via England &amp; Holland for Maryland and Virginia; required Crown denization.</text>
-        <text x="28" y="289" font-family="Noto Sans" font-size="17.5" fill="#C9C3B6">Anglicized names (Brasseuir to Brashear) and intermarried within two or three generations.</text>
-
-        <rect x="0" y="326" width="980" height="145" rx="12" fill="#31171D" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
-        ${multiAccentBar(0, 336, 125, ['evans', 'goodwin', 'johnson'], 'bar_st_wal')}
-        <text x="28" y="360" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="2.2" fill="#D5BA82">1660s TO 1760s  ·  CHESAPEAKE, WELSH TRACT &amp; CAROLINAS  ·  3 LINES</text>
-        <text x="28" y="394" font-family="Liberation Serif" font-size="24" font-weight="700" fill="#FAF6EE">Welsh Planters &amp; Dissenting Communities</text>
-        <text x="28" y="426" font-family="Noto Sans" font-size="17.5" fill="#E2DCD0">Settled early Maryland parishes, Pennsylvania's Welsh Tract, and the Cape Fear &amp; Pee Dee.</text>
-        <text x="28" y="452" font-family="Noto Sans" font-size="17.5" fill="#C9C3B6">Artisans, smallholders, and Baptist or Quaker churches blended rapidly into NC counties.</text>
-
-        <rect x="0" y="489" width="980" height="145" rx="12" fill="#31171D" stroke="#C9B382" stroke-opacity="0.48" stroke-width="1.3"/>
-        ${multiAccentBar(0, 499, 125, ['johnson', 'evans', 'goodwin', 'young'], 'bar_st_sco')}
-        <text x="28" y="523" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="2.2" fill="#D5BA82">1717 TO 1775  ·  GREAT WAGON ROAD &amp; BACKCOUNTRY  ·  ALL FOUR LINES</text>
-        <text x="28" y="557" font-family="Liberation Serif" font-size="24" font-weight="700" fill="#FAF6EE">Scottish &amp; Ulster Scots (Scots-Irish) Wave</text>
-        <text x="28" y="589" font-family="Noto Sans" font-size="17.5" fill="#E2DCD0">200,000+ entered via Philadelphia &amp; Charleston, bypassing the crowded Tidewater coast.</text>
-        <text x="28" y="615" font-family="Noto Sans" font-size="17.5" fill="#C9C3B6">Mixed grain &amp; livestock farms, Presbyterian kin networks, and Carolina Regulator politics.</text>
+        ${[
+          {
+            y: 0, fill: '#31171D', stroke: '#C9B382', strokeOp: '0.48', tagFill: '#D5BA82',
+            bar: multiAccentBar(0, 10, 125, ['johnson', 'evans', 'goodwin', 'young'], 'bar_st_eng'),
+            tag: '1620s TO 1730s  ·  CHESAPEAKE & TIDEWATER  ·  ALL FOUR LINES',
+            title: 'English Planters & Indentured Servants',
+            l1: 'Half to two-thirds arrived under 4-to-7-year indentures for tobacco creeks in MD & VA.',
+            l2: 'Soil exhaustion pushed younger families inland to Southside Virginia & coastal NC.',
+          },
+          {
+            y: 163, fill: LINES.johnson.cardTint, stroke: LINES.johnson.pillBorder, strokeOp: '0.52', tagFill: LINES.johnson.pillText,
+            bar: accentBar(0, 173, 125, 'johnson'),
+            tag: '1620s TO 1700s  ·  TOLERANT CHESAPEAKE ENCLAVES  ·  JOHNSON',
+            title: 'French Huguenot Exiles',
+            l1: 'Fled via England & Holland for Maryland and Virginia; required Crown denization.',
+            l2: 'Anglicized names (Brasseuir to Brashear) and intermarried within two or three generations.',
+          },
+          {
+            y: 326, fill: '#31171D', stroke: '#C9B382', strokeOp: '0.48', tagFill: '#D5BA82',
+            bar: multiAccentBar(0, 336, 125, ['evans', 'goodwin', 'johnson'], 'bar_st_wal'),
+            tag: '1660s TO 1760s  ·  CHESAPEAKE, WELSH TRACT & CAROLINAS  ·  3 LINES',
+            title: 'Welsh Planters & Dissenting Communities',
+            l1: "Settled early Maryland parishes, Pennsylvania's Welsh Tract, and the Cape Fear & Pee Dee.",
+            l2: 'Artisans, smallholders, and Baptist or Quaker churches blended rapidly into NC counties.',
+          },
+          {
+            y: 489, fill: '#31171D', stroke: '#C9B382', strokeOp: '0.48', tagFill: '#D5BA82',
+            bar: multiAccentBar(0, 499, 125, ['johnson', 'evans', 'goodwin', 'young'], 'bar_st_sco'),
+            tag: '1717 TO 1775  ·  GREAT WAGON ROAD & BACKCOUNTRY  ·  ALL FOUR LINES',
+            title: 'Scottish & Ulster Scots (Scots-Irish) Wave',
+            l1: '200,000+ entered via Philadelphia & Charleston, bypassing the crowded Tidewater coast.',
+            l2: 'Mixed grain & livestock farms, Presbyterian kin networks, and Carolina Regulator politics.',
+          },
+        ]
+          .map(
+            (w) => `<rect x="0" y="${w.y}" width="980" height="145" rx="12" fill="${w.fill}" stroke="${w.stroke}" stroke-opacity="${w.strokeOp}" stroke-width="1.3"/>
+        ${w.bar}
+        <text x="28" y="${w.y + 34}" font-family="Noto Sans" font-size="13.5" font-weight="700" letter-spacing="2.2" fill="${w.tagFill}">${esc(w.tag)}</text>
+        <text x="28" y="${w.y + 68}" font-family="Liberation Serif" font-size="24" font-weight="700" fill="#FAF6EE">${esc(w.title)}</text>
+        <text x="28" y="${w.y + 100}" font-family="Noto Sans" font-size="17.5" fill="#E2DCD0">${esc(w.l1)}</text>
+        <text x="28" y="${w.y + 126}" font-family="Noto Sans" font-size="17.5" fill="#C9C3B6">${esc(w.l2)}</text>`,
+          )
+          .join('\n\n        ')}
       </g>`,
       map: {
         x: 1108, y: 214, w: 716, h: 634,
@@ -1011,9 +1118,6 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
     }),
   },
 
-  // ==========================================================================
-  // 3. COLONIAL MARYLAND PLANTERS (Paternal Johnson + Maternal Goodwin pills!)
-  // ==========================================================================
   {
     name: 'md_planters_card',
     svg: buildSplitCardSvg({
@@ -1050,18 +1154,15 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
         focalStates: ['MD'],
         stateLabels: ['VA', 'PA', 'DE'],
         pins: [
-          { lon: -76.38, lat: 39.42, label: 'Gunpowder River', sub: 'Tydings (Johnson)', dx: -14, dy: -6, anchor: 'end', color: LINES.johnson.mapColor, ring: true },
+          { lon: -76.38, lat: 39.42, label: 'Gunpowder River', sub: 'Tydings (Johnson)', dx: -14, dy: -6, anchor: 'end', color: LINES.johnson.mapColor },
           { lon: -76.55, lat: 38.80, label: 'Anne Arundel Co.', sub: 'Dowell (Johnson)', dx: -14, dy: -6, anchor: 'end', color: LINES.johnson.mapColor },
-          { lon: -76.58, lat: 38.52, label: 'Calvert County', sub: 'Brashear (Johnson) · Jarman (Goodwin)', dx: -14, dy: 12, anchor: 'end', color: LINES.johnson.mapColor, color2: LINES.goodwin.mapColor, ring: true },
-          { lon: -76.08, lat: 38.77, label: 'Eastern Shore', sub: 'Nicks (Johnson) · Jarman (Goodwin)', dx: 12, dy: 0, anchor: 'start', color: LINES.johnson.mapColor, color2: LINES.goodwin.mapColor, ring: true },
+          { lon: -76.58, lat: 38.52, label: 'Calvert County', sub: 'Brashear (Johnson) · Jarman (Goodwin)', dx: -14, dy: 12, anchor: 'end', color: LINES.johnson.mapColor, color2: LINES.goodwin.mapColor },
+          { lon: -76.08, lat: 38.77, label: 'Eastern Shore', sub: 'Nicks (Johnson) · Jarman (Goodwin)', dx: 12, dy: 0, anchor: 'start', color: LINES.johnson.mapColor, color2: LINES.goodwin.mapColor },
         ],
       },
     }),
   },
 
-  // ==========================================================================
-  // 4. COLONIAL VIRGINIA ROOTS (Young, Johnson, Goodwin, Evans color-coded!)
-  // ==========================================================================
   {
     name: 'virginia_roots_card',
     svg: buildSplitCardSvg({
@@ -1105,20 +1206,17 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
         focalStates: ['VA'],
         stateLabels: ['VA', 'NC', 'MD', 'WV'],
         pins: [
-          { lon: -77.35, lat: 38.03, label: 'Caroline Co.', sub: 'Rains (Evans)', dx: 12, dy: -6, anchor: 'start', color: LINES.evans.mapColor, ring: true },
-          { lon: -79.52, lat: 37.33, label: 'Bedford Co.', sub: 'Creasy & Dowdy (Johnson)', dx: -12, dy: -8, anchor: 'end', color: LINES.johnson.mapColor, ring: true },
+          { lon: -77.35, lat: 38.03, label: 'Caroline Co.', sub: 'Rains (Evans)', dx: 12, dy: -6, anchor: 'start', color: LINES.evans.mapColor },
+          { lon: -79.52, lat: 37.33, label: 'Bedford Co.', sub: 'Creasy & Dowdy (Johnson)', dx: -12, dy: -8, anchor: 'end', color: LINES.johnson.mapColor },
           { lon: -78.24, lat: 36.95, label: 'Lunenburg Co.', sub: 'Hodges & Echols (Young)', dx: 0, dy: -28, anchor: 'middle', color: LINES.young.mapColor },
           { lon: -77.84, lat: 36.77, label: 'Brunswick & Dinwiddie', sub: 'Harwell & Jackson (Goodwin)', dx: 14, dy: 4, anchor: 'start', color: LINES.goodwin.mapColor },
           { lon: -78.93, lat: 36.77, label: 'Halifax Co.', sub: ['Hodges & Moss (Young)', 'Adkisson (Johnson)'], dx: -24, dy: 40, anchor: 'middle', color: LINES.young.mapColor, color2: LINES.johnson.mapColor },
-          { lon: -79.40, lat: 36.82, label: 'Pittsylvania Co.', sub: 'Hodges & Puckett (Young)', dx: -14, dy: 4, anchor: 'end', color: LINES.young.mapColor, ring: true },
+          { lon: -79.40, lat: 36.82, label: 'Pittsylvania Co.', sub: 'Hodges & Puckett (Young)', dx: -14, dy: 4, anchor: 'end', color: LINES.young.mapColor },
         ],
       },
     }),
   },
 
-  // ==========================================================================
-  // 5. NC REGULATORS & BUFFALO CREEK (color-coded!)
-  // ==========================================================================
   {
     name: 'nc_regulators_card',
     svg: buildSplitCardSvg({
@@ -1174,167 +1272,15 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
     }),
   },
 
-  // ==========================================================================
-  // 6. REVOLUTIONARY WAR ROSTER (all 7 documented direct ancestors, color-coded!)
-  // ==========================================================================
   {
     name: 'revolution_roster',
-    svg: `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-  <rect width="1920" height="1080" fill="#241115"/>
-  <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.34" stroke-width="1.5"/>
-  <text x="960" y="98" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">THE AMERICAN REVOLUTION  |  1775 TO 1783</text>
-  <text x="960" y="152" text-anchor="middle" font-family="Liberation Serif" font-size="45" font-weight="700" fill="#FAF6EE">Seven people in the tree who supported the Revolution</text>
-  <text x="960" y="190" text-anchor="middle" font-family="Liberation Serif" font-size="22" font-style="italic" fill="#D5C8AE">The link to Daniel McCollum and Mary Thrasher through Nancy rests on indirect evidence.</text>
-
-  <g transform="translate(110, 218)">
-    <!-- Jesse Hodges: Maternal Young -->
-    <rect x="0" y="0" width="820" height="156" rx="14" fill="${LINES.young.cardTint}" stroke="${LINES.young.pillBorder}" stroke-opacity="0.6" stroke-width="1.5"/>
-    ${accentBar(0, 10, 136, 'young')}
-    ${linePill('young', 30, 14)}
-    <text x="292" y="32" font-family="Noto Sans" font-size="13" font-weight="700" letter-spacing="1.6" fill="#D5BA82">LINDA'S 5TH GREAT-GRANDFATHER · DAR #A056171</text>
-    <text x="30" y="72" font-family="Liberation Serif" font-size="25.5" font-weight="700" fill="#FAF6EE">Jesse Hodges (1754 to 1842)</text>
-    <text x="30" y="104" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Virginia Militia · Gen. Nathanael Greene's Southern Army</text>
-    <text x="30" y="132" font-family="Noto Sans" font-size="16" fill="#C9C3B6">Volunteered in October 1780. Drove a supply wagon during the campaign.</text>
-
-    <!-- Anthony Rains: Paternal Evans -->
-    <rect x="880" y="0" width="820" height="156" rx="14" fill="${LINES.evans.cardTint}" stroke="${LINES.evans.pillBorder}" stroke-opacity="0.6" stroke-width="1.5"/>
-    ${accentBar(880, 10, 136, 'evans')}
-    ${linePill('evans', 910, 14)}
-    <text x="1168" y="32" font-family="Noto Sans" font-size="13" font-weight="700" letter-spacing="1.6" fill="#D5BA82">JAY'S DOUBLE LINE · 1835 NC PENSION ROLL</text>
-    <text x="910" y="72" font-family="Liberation Serif" font-size="25.5" font-weight="700" fill="#FAF6EE">Anthony Rains (1757 to 1837)</text>
-    <text x="910" y="104" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Private, North Carolina Militia &amp; Continental Line</text>
-    <text x="910" y="132" font-family="Noto Sans" font-size="16" fill="#C9C3B6">Served in the Guilford Court House campaign in March 1781.</text>
-
-    <!-- Edmond Hays: Paternal Evans -->
-    <rect x="0" y="172" width="820" height="156" rx="14" fill="${LINES.evans.cardTint}" stroke="${LINES.evans.pillBorder}" stroke-opacity="0.6" stroke-width="1.5"/>
-    ${accentBar(0, 182, 136, 'evans')}
-    ${linePill('evans', 30, 186)}
-    <text x="288" y="204" font-family="Noto Sans" font-size="13" font-weight="700" letter-spacing="1.6" fill="#D5BA82">JAY'S DOUBLE LINE · 1835 NC PENSION ROLL</text>
-    <text x="30" y="244" font-family="Liberation Serif" font-size="25.5" font-weight="700" fill="#FAF6EE">Edmond Hays (1760 to 1856)</text>
-    <text x="30" y="276" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Private, South Carolina Militia (Old Ninety-Six District)</text>
-    <text x="30" y="304" font-family="Noto Sans" font-size="16" fill="#C9C3B6">Later settled beside Anthony Rains in Randolph County, NC.</text>
-
-    <!-- Samuel Sewell: Maternal Goodwin -->
-    <rect x="880" y="172" width="820" height="156" rx="14" fill="${LINES.goodwin.cardTint}" stroke="${LINES.goodwin.pillBorder}" stroke-opacity="0.6" stroke-width="1.5"/>
-    ${accentBar(880, 182, 136, 'goodwin')}
-    ${linePill('goodwin', 910, 186)}
-    <text x="1188" y="204" font-family="Noto Sans" font-size="13" font-weight="700" letter-spacing="1.6" fill="#D5BA82">LINDA'S 4TH GREAT-GRANDFATHER · DAR #A207211</text>
-    <text x="910" y="244" font-family="Liberation Serif" font-size="25.5" font-weight="700" fill="#FAF6EE">Samuel Sewell (about 1755 to 1809)</text>
-    <text x="910" y="276" font-family="Noto Sans" font-size="17" fill="#E2DCD0">North Carolina Revolutionary Patriot · Duplin &amp; Onslow Counties</text>
-    <text x="910" y="304" font-family="Noto Sans" font-size="16" fill="#C9C3B6">Recognized DAR Patriot; estate probated in Onslow County (1809).</text>
-
-    <!-- Daniel McCollum: Maternal Goodwin -->
-    <rect x="0" y="344" width="820" height="156" rx="14" fill="${LINES.goodwin.cardTint}" stroke="${LINES.goodwin.pillBorder}" stroke-opacity="0.6" stroke-width="1.5"/>
-    ${accentBar(0, 354, 136, 'goodwin')}
-    ${linePill('goodwin', 30, 358)}
-    <text x="308" y="376" font-family="Noto Sans" font-size="13" font-weight="700" letter-spacing="1.6" fill="#D5BA82">LINDA'S 5TH GREAT-GRANDFATHER · DAR #A213524</text>
-    <text x="30" y="416" font-family="Liberation Serif" font-size="25.5" font-weight="700" fill="#FAF6EE">Daniel McCollum (about 1729 to 1779)</text>
-    <text x="30" y="448" font-family="Noto Sans" font-size="17" fill="#E2DCD0">North Carolina Patriot · Hogan's Creek, Guilford County (born Scotland)</text>
-    <text x="30" y="476" font-family="Noto Sans" font-size="16" fill="#C9C3B6">Oath of Allegiance &amp; 1779 land entry; original will destroyed by British troops.</text>
-
-    <!-- Mary Thrasher McCollum: Maternal Goodwin -->
-    <rect x="880" y="344" width="820" height="156" rx="14" fill="${LINES.goodwin.cardTint}" stroke="${LINES.goodwin.pillBorder}" stroke-opacity="0.6" stroke-width="1.5"/>
-    ${accentBar(880, 354, 136, 'goodwin')}
-    ${linePill('goodwin', 910, 358)}
-    <text x="1188" y="376" font-family="Noto Sans" font-size="13" font-weight="700" letter-spacing="1.6" fill="#D5BA82">LINDA'S 5TH GREAT-GRANDMOTHER · DAR #A075396</text>
-    <text x="910" y="416" font-family="Liberation Serif" font-size="25.5" font-weight="700" fill="#FAF6EE">Mary Thrasher McCollum (about 1743 to 1783)</text>
-    <text x="910" y="448" font-family="Noto Sans" font-size="17" fill="#E2DCD0">North Carolina Woman Patriot · Guilford County (wife of Daniel McCollum)</text>
-    <text x="910" y="476" font-family="Noto Sans" font-size="16" fill="#C9C3B6">Furnished supplies to the American Army (NC Revolutionary War Pay Voucher #814).</text>
-
-    <!-- Samuel "Little Sam" Harwell: Maternal Goodwin (full-width 7th patriot banner) -->
-    <rect x="0" y="516" width="1700" height="122" rx="14" fill="${LINES.goodwin.cardTint}" stroke="${LINES.goodwin.pillBorder}" stroke-opacity="0.6" stroke-width="1.5"/>
-    ${accentBar(0, 526, 102, 'goodwin')}
-    ${linePill('goodwin', 30, 530)}
-    <text x="308" y="548" font-family="Noto Sans" font-size="13" font-weight="700" letter-spacing="1.6" fill="#D5BA82">LINDA'S 6TH GREAT-GRANDFATHER · DAR #A052251</text>
-    <text x="30" y="588" font-family="Liberation Serif" font-size="25.5" font-weight="700" fill="#FAF6EE">Samuel "Little Sam" Harwell (about 1710 to about 1794)</text>
-    <text x="30" y="618" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Virginia Patriotic Service (Brunswick &amp; Dinwiddie Counties)  ·  Documented on 1748 Brunswick Poll List &amp; March 1792 Deed of Gift.</text>
-  </g>
-</svg>`,
+    svg: buildRevolutionRosterSvg(false),
   },
-
-  // Highlighted Revolution roster: spotlights Jesse Hodges & Anthony Rains (opposite sides at Guilford Court House)
   {
     name: 'revolution_roster_guilford_hl',
-    svg: `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-  <rect width="1920" height="1080" fill="#241115"/>
-  <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#C9B382" stroke-opacity="0.34" stroke-width="1.5"/>
-  <text x="960" y="98" text-anchor="middle" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="5" fill="#D5BA82">THE AMERICAN REVOLUTION  |  1775 TO 1783</text>
-  <text x="960" y="152" text-anchor="middle" font-family="Liberation Serif" font-size="45" font-weight="700" fill="#FAF6EE">Seven people in the tree who supported the Revolution</text>
-  <text x="960" y="190" text-anchor="middle" font-family="Liberation Serif" font-size="22" font-style="italic" fill="#F2D086">Jesse Hodges and Anthony Rains served in the Guilford Court House campaign.</text>
-
-  <g transform="translate(110, 218)">
-    <!-- Jesse Hodges: Maternal Young (HIGHLIGHTED) -->
-    <rect x="-4" y="-4" width="828" height="164" rx="17" fill="none" stroke="#F2D086" stroke-opacity="0.28" stroke-width="8"/>
-    <rect x="0" y="0" width="820" height="156" rx="14" fill="#341F1C" stroke="#F2D086" stroke-opacity="0.95" stroke-width="3.2"/>
-    ${accentBar(0, 10, 136, 'young')}
-    ${linePill('young', 30, 14)}
-    <text x="292" y="32" font-family="Noto Sans" font-size="13" font-weight="700" letter-spacing="1.6" fill="#F2D086">LINDA'S 5TH GREAT-GRANDFATHER · DAR #A056171</text>
-    <text x="30" y="70" font-family="Liberation Serif" font-size="25.5" font-weight="700" fill="#FFFFFF">Jesse Hodges (1754 to 1842)</text>
-    <text x="30" y="98" font-family="Noto Sans" font-size="17" fill="#F2ECE0">Virginia Militia · Gen. Nathanael Greene's Southern Army</text>
-    <rect x="30" y="114" width="440" height="28" rx="14" fill="#3B2E18" stroke="#F2D086" stroke-opacity="0.85" stroke-width="1.4"/>
-    <text x="50" y="133" font-family="Noto Sans" font-size="12.5" font-weight="700" letter-spacing="1.8" fill="#F6DC9E">GUILFORD COURT HOUSE · MARCH 15, 1781</text>
-
-    <!-- Anthony Rains: Paternal Evans (HIGHLIGHTED) -->
-    <rect x="876" y="-4" width="828" height="164" rx="17" fill="none" stroke="#F2D086" stroke-opacity="0.28" stroke-width="8"/>
-    <rect x="880" y="0" width="820" height="156" rx="14" fill="#3F1924" stroke="#F2D086" stroke-opacity="0.95" stroke-width="3.2"/>
-    ${accentBar(880, 10, 136, 'evans')}
-    ${linePill('evans', 910, 14)}
-    <text x="1168" y="32" font-family="Noto Sans" font-size="13" font-weight="700" letter-spacing="1.6" fill="#F2D086">JAY'S DOUBLE LINE · 1835 NC PENSION ROLL</text>
-    <text x="910" y="70" font-family="Liberation Serif" font-size="25.5" font-weight="700" fill="#FFFFFF">Anthony Rains (1757 to 1837)</text>
-    <text x="910" y="98" font-family="Noto Sans" font-size="17" fill="#F2ECE0">Private, North Carolina Militia &amp; Continental Line</text>
-    <rect x="910" y="114" width="440" height="28" rx="14" fill="#3B2E18" stroke="#F2D086" stroke-opacity="0.85" stroke-width="1.4"/>
-    <text x="930" y="133" font-family="Noto Sans" font-size="12.5" font-weight="700" letter-spacing="1.8" fill="#F6DC9E">GUILFORD COURT HOUSE · MARCH 15, 1781</text>
-
-    <!-- Dimmed non-Guilford ancestors -->
-    <g opacity="0.34">
-      <rect x="0" y="172" width="820" height="156" rx="14" fill="${LINES.evans.cardTint}" stroke="${LINES.evans.pillBorder}" stroke-opacity="0.6" stroke-width="1.5"/>
-      ${accentBar(0, 182, 136, 'evans')}
-      ${linePill('evans', 30, 186)}
-      <text x="288" y="204" font-family="Noto Sans" font-size="13" font-weight="700" letter-spacing="1.6" fill="#D5BA82">JAY'S DOUBLE LINE · 1835 NC PENSION ROLL</text>
-      <text x="30" y="244" font-family="Liberation Serif" font-size="25.5" font-weight="700" fill="#FAF6EE">Edmond Hays (1760 to 1856)</text>
-      <text x="30" y="276" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Private, South Carolina Militia (Old Ninety-Six District)</text>
-      <text x="30" y="304" font-family="Noto Sans" font-size="16" fill="#C9C3B6">Later settled beside Anthony Rains in Randolph County, NC.</text>
-
-      <rect x="880" y="172" width="820" height="156" rx="14" fill="${LINES.goodwin.cardTint}" stroke="${LINES.goodwin.pillBorder}" stroke-opacity="0.6" stroke-width="1.5"/>
-      ${accentBar(880, 182, 136, 'goodwin')}
-      ${linePill('goodwin', 910, 186)}
-      <text x="1188" y="204" font-family="Noto Sans" font-size="13" font-weight="700" letter-spacing="1.6" fill="#D5BA82">LINDA'S 4TH GREAT-GRANDFATHER · DAR #A207211</text>
-      <text x="910" y="244" font-family="Liberation Serif" font-size="25.5" font-weight="700" fill="#FAF6EE">Samuel Sewell (about 1755 to 1809)</text>
-      <text x="910" y="276" font-family="Noto Sans" font-size="17" fill="#E2DCD0">North Carolina Revolutionary Patriot · Duplin &amp; Onslow Counties</text>
-      <text x="910" y="304" font-family="Noto Sans" font-size="16" fill="#C9C3B6">Recognized DAR Patriot; estate probated in Onslow County (1809).</text>
-
-      <rect x="0" y="344" width="820" height="156" rx="14" fill="${LINES.goodwin.cardTint}" stroke="${LINES.goodwin.pillBorder}" stroke-opacity="0.6" stroke-width="1.5"/>
-      ${accentBar(0, 354, 136, 'goodwin')}
-      ${linePill('goodwin', 30, 358)}
-      <text x="308" y="376" font-family="Noto Sans" font-size="13" font-weight="700" letter-spacing="1.6" fill="#D5BA82">LINDA'S 5TH GREAT-GRANDFATHER · DAR #A213524</text>
-      <text x="30" y="416" font-family="Liberation Serif" font-size="25.5" font-weight="700" fill="#FAF6EE">Daniel McCollum (about 1729 to 1779)</text>
-      <text x="30" y="448" font-family="Noto Sans" font-size="17" fill="#E2DCD0">North Carolina Patriot · Hogan's Creek, Guilford County (born Scotland)</text>
-      <text x="30" y="476" font-family="Noto Sans" font-size="16" fill="#C9C3B6">Oath of Allegiance &amp; 1779 land entry; original will destroyed by British troops.</text>
-
-      <rect x="880" y="344" width="820" height="156" rx="14" fill="${LINES.goodwin.cardTint}" stroke="${LINES.goodwin.pillBorder}" stroke-opacity="0.6" stroke-width="1.5"/>
-      ${accentBar(880, 354, 136, 'goodwin')}
-      ${linePill('goodwin', 910, 358)}
-      <text x="1188" y="376" font-family="Noto Sans" font-size="13" font-weight="700" letter-spacing="1.6" fill="#D5BA82">LINDA'S 5TH GREAT-GRANDMOTHER · DAR #A075396</text>
-      <text x="910" y="416" font-family="Liberation Serif" font-size="25.5" font-weight="700" fill="#FAF6EE">Mary Thrasher McCollum (about 1743 to 1783)</text>
-      <text x="910" y="448" font-family="Noto Sans" font-size="17" fill="#E2DCD0">North Carolina Woman Patriot · Guilford County (wife of Daniel McCollum)</text>
-      <text x="910" y="476" font-family="Noto Sans" font-size="16" fill="#C9C3B6">Furnished supplies to the American Army (NC Revolutionary War Pay Voucher #814).</text>
-
-      <rect x="0" y="516" width="1700" height="122" rx="14" fill="${LINES.goodwin.cardTint}" stroke="${LINES.goodwin.pillBorder}" stroke-opacity="0.6" stroke-width="1.5"/>
-      ${accentBar(0, 526, 102, 'goodwin')}
-      ${linePill('goodwin', 30, 530)}
-      <text x="308" y="548" font-family="Noto Sans" font-size="13" font-weight="700" letter-spacing="1.6" fill="#D5BA82">LINDA'S 6TH GREAT-GRANDFATHER · DAR #A052251</text>
-      <text x="30" y="588" font-family="Liberation Serif" font-size="25.5" font-weight="700" fill="#FAF6EE">Samuel "Little Sam" Harwell (about 1710 to about 1794)</text>
-      <text x="30" y="618" font-family="Noto Sans" font-size="17" fill="#E2DCD0">Virginia Patriotic Service (Brunswick &amp; Dinwiddie Counties)  ·  Documented on 1748 Brunswick Poll List &amp; March 1792 Deed of Gift.</text>
-    </g>
-  </g>
-</svg>`,
+    svg: buildRevolutionRosterSvg(true),
   },
 
-  // ==========================================================================
-  // 7. GUILFORD COURT HOUSE (Maternal Young vs Paternal Evans color-coded!)
-  // ==========================================================================
   {
     name: 'guilford_courthouse_card',
     svg: buildSplitCardSvg({
@@ -1386,9 +1332,6 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
     }),
   },
 
-  // ==========================================================================
-  // 8. WAR OF 1812: SGT. JOSEPH ADKISSON (Paternal Johnson!)
-  // ==========================================================================
   {
     name: 'frontier_1812_card',
     svg: buildSplitCardSvg({
@@ -1453,9 +1396,6 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
     }),
   },
 
-  // ==========================================================================
-  // 9. 1860 REGIONAL SLAVERY DIVIDE (color-coded counties!)
-  // ==========================================================================
   {
     name: 'regional_slavery_1860_card',
     svg: buildSplitCardSvg({
@@ -1510,9 +1450,6 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
     }),
   },
 
-  // ==========================================================================
-  // 10. JUNE 8, 1861 SECESSION REFERENDUM (color-coded counties!)
-  // ==========================================================================
   {
     name: 'secession_homefront_card',
     svg: buildSplitCardSvg({
@@ -1566,9 +1503,6 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
     }),
   },
 
-  // ==========================================================================
-  // 11. DIVIDED LINES (Union across Paternal & Maternal vs Confederate Moss!)
-  // ==========================================================================
   {
     name: 'divided_lines_card',
     svg: buildSplitCardSvg({
@@ -1627,9 +1561,6 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
     }),
   },
 
-  // ==========================================================================
-  // 12. CIVIC LEADERSHIP (color-coded by Johnson & Young lines!)
-  // ==========================================================================
   {
     name: 'civic_leadership_card',
     svg: buildSplitCardSvg({
@@ -1678,17 +1609,14 @@ const ALL_CARDS: Array<{ name: string; svg: string }> = [
           { from: [-84.52, 35.86], to: [-88.12, 35.61], color: LINES.johnson.mapColor, curve: -0.12, dashed: true, arrow: true },
         ],
         pins: [
-          { lon: -76.58, lat: 38.52, label: 'Calvert Co., MD', sub: 'Brasseuir (Johnson · 1661)', dx: -12, dy: -14, anchor: 'end', color: LINES.johnson.mapColor, ring: true },
-          { lon: -84.52, lat: 35.86, label: 'Roane Co., TN', sub: 'Brashears (Johnson · 1801)', dx: 0, dy: -28, anchor: 'middle', color: LINES.johnson.mapColor, ring: true },
-          { lon: -88.12, lat: 35.61, label: 'Decatur & Chester', sub: 'Brasher (Johnson) · Moss (Young)', dx: 10, dy: 24, anchor: 'start', color: LINES.johnson.mapColor, color2: LINES.young.mapColor, ring: true },
+          { lon: -76.58, lat: 38.52, label: 'Calvert Co., MD', sub: 'Brasseuir (Johnson · 1661)', dx: -12, dy: -14, anchor: 'end', color: LINES.johnson.mapColor },
+          { lon: -84.52, lat: 35.86, label: 'Roane Co., TN', sub: 'Brashears (Johnson · 1801)', dx: 0, dy: -28, anchor: 'middle', color: LINES.johnson.mapColor },
+          { lon: -88.12, lat: 35.61, label: 'Decatur & Chester', sub: 'Brasher (Johnson) · Moss (Young)', dx: 10, dy: 24, anchor: 'start', color: LINES.johnson.mapColor, color2: LINES.young.mapColor },
         ],
       },
     }),
   },
 
-  // ==========================================================================
-  // 13. POLITICAL NAMING CARD (9 strictly chronological, uniform single-line rows)
-  // ==========================================================================
   {
     name: 'political_naming_card',
     svg: (() => {
@@ -1894,9 +1822,6 @@ ${renderedRows}
     })(),
   },
 
-  // ==========================================================================
-  // 14. SIX FAITHS CARD (every tradition box color-coded by line!)
-  // ==========================================================================
   {
     name: 'six_faiths_card',
     svg: `<?xml version="1.0" encoding="UTF-8"?>
@@ -1963,9 +1888,6 @@ ${renderedRows}
 </svg>`,
   },
 
-  // ==========================================================================
-  // 15. MIDDLE NAMES CARD (every call-name group color-coded by line!)
-  // ==========================================================================
   {
     name: 'middle_names_card',
     svg: `<?xml version="1.0" encoding="UTF-8"?>
@@ -2085,10 +2007,6 @@ const ACT_INTRO_CARDS: Array<{ name: string; svg: string }> = [
 ];
 
 for (const c of [...ALL_CARDS, ...ACT_INTRO_CARDS]) {
-  const svgPath = path.join(CARDS, `${c.name}.svg`);
-  const pngPath = path.join(CARDS, `${c.name}.png`);
-  fs.writeFileSync(svgPath, c.svg, 'utf-8');
-  execFileSync('rsvg-convert', ['-w', '1920', '-h', '1080', svgPath, '-o', pngPath]);
-  console.log(`Rendered ${c.name}.png`);
+  writeCard(c.name, c.svg);
 }
 console.log(`Done: ${ALL_CARDS.length + ACT_INTRO_CARDS.length} themed slides rebuilt with cohesive 4-line color coding, inset maps & act intros.`);

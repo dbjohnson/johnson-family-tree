@@ -3,6 +3,7 @@
 - Option A: Compact upper-right 'Lineage Path' corner pill overlays (1920x1080 transparent PNG)
 Matches the approved prototype visual grammar in Johnson's burgundy-ebony & gold archival palette.
 """
+import html
 import subprocess
 from pathlib import Path
 
@@ -22,7 +23,6 @@ GRANDPARENTS = [
     {
         "key": "johnson",
         "parent": "jay",
-        "line_name": "JOHNSON LINE",
         "gp_name": "O.C. Johnson",
         "gp_dates": "1921 to 1985 · Decatur Co., TN",
         "gp_role": "Paternal Grandfather (married Lucille, 1940)",
@@ -34,7 +34,6 @@ GRANDPARENTS = [
     {
         "key": "evans",
         "parent": "jay",
-        "line_name": "EVANS LINE",
         "gp_name": "Lucille Evans",
         "gp_dates": "1923 to 2004 · Henderson & Decatur Co., TN",
         "gp_role": "Paternal Grandmother (married O.C., 1940)",
@@ -46,7 +45,6 @@ GRANDPARENTS = [
     {
         "key": "goodwin",
         "parent": "linda",
-        "line_name": "GOODWIN LINE",
         "gp_name": 'Malcolm "Paul" Goodwin',
         "gp_dates": "1915 to 1986 · Chester Co., TN",
         "gp_role": "Maternal Grandfather (married Maye, 1941)",
@@ -58,7 +56,6 @@ GRANDPARENTS = [
     {
         "key": "young",
         "parent": "linda",
-        "line_name": "YOUNG & BAILEY LINE",
         "gp_name": 'Ruby "Maye" Young',
         "gp_dates": "1923 to 2022 · McNairy & Chester Co., TN",
         "gp_role": "Maternal Grandmother (married Paul, 1941)",
@@ -71,12 +68,7 @@ GRANDPARENTS = [
 
 
 def esc(s: str) -> str:
-    return (
-        s.replace("&", "&amp;")
-        .replace("<", "&lt;")
-        .replace(">", "&gt;")
-        .replace('"', "&quot;")
-    )
+    return html.escape(s, quote=True)
 
 
 def render_svg(svg: str, out_png: Path):
@@ -99,7 +91,6 @@ SPOTLIGHT_SPECS = [
         "title": "Tracing the Earliest Chesapeake & Huguenot Roots",
         "pill_keys": ["johnson", "goodwin"],
         "active": {"johnson", "goodwin"},
-        "visited": set(),
         "now_badge": {"johnson"},
         "status_override": {
             "johnson": "ACTIVE · BRASHEAR, TYDINGS & NICKS",
@@ -115,7 +106,6 @@ SPOTLIGHT_SPECS = [
         "title": "All Four Branches Across Colonial Virginia & North Carolina",
         "pill_keys": ["johnson", "evans", "goodwin", "young"],
         "active": {"johnson", "evans", "goodwin", "young"},
-        "visited": set(),
         "now_badge": {"evans", "young"},
         "status_override": {
             "johnson": "ACTIVE · CREASY, DOWDY & BRASHEAR",
@@ -131,7 +121,6 @@ SPOTLIGHT_SPECS = [
         "title": "Converging on West Tennessee After 1818",
         "pill_keys": ["johnson", "evans", "goodwin", "young"],
         "active": {"johnson", "evans", "goodwin", "young"},
-        "visited": set(),
         "now_badge": {"johnson", "goodwin"},
         "status_override": {
             "johnson": "ACTIVE · ROANE TO DECATUR CO.",
@@ -147,7 +136,6 @@ SPOTLIGHT_SPECS = [
         "title": "The Civil War Across the Evans, Goodwin & Young Lines",
         "pill_keys": ["evans", "goodwin", "young"],
         "active": {"evans", "goodwin", "young"},
-        "visited": {"johnson"},
         "now_badge": {"evans"},
         "status_override": {
             "johnson": "HOME FRONT · DECATUR CO. DIRECT TAX",
@@ -163,7 +151,6 @@ SPOTLIGHT_SPECS = [
         "title": "Entering Chester County with the Goodwin, Young & Bailey Lines",
         "pill_keys": ["goodwin", "young"],
         "active": {"goodwin", "young"},
-        "visited": {"johnson", "evans"},
         "now_badge": {"goodwin", "young"},
         "status_override": {
             "johnson": "VISITED · RETURNS IN CH 10B2 & 11",
@@ -179,7 +166,6 @@ SPOTLIGHT_SPECS = [
         "title": "Two 1940s Marriages Unite All Four Branches",
         "pill_keys": ["johnson", "evans", "goodwin", "young"],
         "active": {"johnson", "evans", "goodwin", "young"},
-        "visited": set(),
         "now_badge": {"johnson", "evans", "goodwin", "young"},
         "status_override": {
             "johnson": "JAN. 3, 1940 · MARRIED LUCILLE EVANS",

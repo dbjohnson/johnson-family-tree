@@ -119,9 +119,7 @@ function addPersonWithCitation(
   return res.personId;
 }
 
-// ============================================================================
 // Branch 1: Colonial Maryland Brashear / Dowell / Jones / Tydings (Gen 9 -> 12)
-// ============================================================================
 
 // Parents of I269 Robert C Brashears (1704 - AFT 1782)
 const samuelBrashearId = addPersonWithCitation(
@@ -313,9 +311,7 @@ const charityTydingsId = addPersonWithCitation(
 data = addParentToPerson(data, maryTydingsId, richardTydingsId, 'father');
 data = addParentToPerson(data, maryTydingsId, charityTydingsId, 'mother');
 
-// ============================================================================
 // Branch 2: Bedford County, Virginia Creasy / Dowdy (Gen 6 -> 7)
-// ============================================================================
 const johnCreasyId = addPersonWithCitation(
   {
     givenName: 'John',
@@ -376,9 +372,7 @@ if (data.families['F18'] && !data.families['F18'].marriage?.date) {
   ];
 }
 
-// ============================================================================
 // Branch 3: Halifax / Pittsylvania Co., VA Hodges / Collins (Gen 8 -> 9)
-// ============================================================================
 const jamesHodgesId = addPersonWithCitation(
   {
     givenName: 'James',
@@ -442,9 +436,7 @@ const williamCollinsId = addPersonWithCitation(
 );
 data = addParentToPerson(data, 'I315', williamCollinsId, 'father');
 
-// ============================================================================
 // Branch 4: Caroline Co., VA / Randolph Co., NC Rains / Graham (Gen 6 -> 7)
-// ============================================================================
 const henryRainsId = addPersonWithCitation(
   {
     givenName: 'Henry',

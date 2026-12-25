@@ -1,59 +1,61 @@
 import json
 import math
 import shutil
-import subprocess
-
-from concurrent.futures import ThreadPoolExecutor
-import os as _os
-import threading as _threading
-
-VIDEO_WORKERS = max(1, int(_os.environ.get("VIDEO_WORKERS") or min(4, max(1, (_os.cpu_count() or 4) // 2))))
-CLIP_PRESET = _os.environ.get("CLIP_PRESET", "superfast")
-CLIP_FFMPEG_THREADS = max(1, int(_os.environ.get("CLIP_FFMPEG_THREADS", "2")))
-_CLIP_POOL: ThreadPoolExecutor | None = None
-_PENDING_CLIPS: list = []
-
-
-def _get_clip_pool() -> ThreadPoolExecutor:
-    global _CLIP_POOL
-    if _CLIP_POOL is None:
-        _CLIP_POOL = ThreadPoolExecutor(max_workers=VIDEO_WORKERS)
-    return _CLIP_POOL
-
-
-def _submit_clip(fn, *args, **kwargs):
-    if VIDEO_WORKERS <= 1:
-        fn(*args, **kwargs)
-        return
-    _PENDING_CLIPS.append(_get_clip_pool().submit(fn, *args, **kwargs))
-
-
-def flush_pending_clips():
-    if not _PENDING_CLIPS:
-        return
-    pending = list(_PENDING_CLIPS)
-    _PENDING_CLIPS.clear()
-    for fut in pending:
-        fut.result()
-
-
-def _captions_up_to_date(aligned_path: Path, wav_dir: Path, script_path: Path) -> bool:
-    if not aligned_path.exists() or aligned_path.stat().st_size < 100:
-        return False
-    target_mtime = aligned_path.stat().st_mtime_ns
-    if script_path.exists() and script_path.stat().st_mtime_ns > target_mtime:
-        return False
-    wavs = list(wav_dir.glob("*.wav"))
-    if not wavs:
-        return False
-    return all(w.stat().st_mtime_ns <= target_mtime for w in wavs)
-
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import cairo
 
 ROOT = Path(__file__).resolve().parent.parent
 VIDEO_DIR = Path(__file__).resolve().parent
+FAMILY_TREE_APP = ROOT.parent / "family-tree-app"
+if str(FAMILY_TREE_APP) not in sys.path:
+    sys.path.insert(0, str(FAMILY_TREE_APP))
+
+from video_kit.doc_pipeline import (
+    ClipPool,
+    FPS,
+    H_OUT,
+    W_OUT,
+    XFADE,
+    beats_from_cuts,
+    build_voice_bus,
+    burn_subtitles_final,
+    cache_hit as _shared_cache_hit,
+    captions_up_to_date as _captions_up_to_date,
+    ensure_chapter_wav as _ensure_chapter_wav,
+    esc_xml,
+    file_sig as _file_sig,
+    fmt_ass_time,
+    join_video_xfade_impl,
+    make_plaque_overlay as _make_plaque_overlay,
+    mix_voice_and_score,
+    open_rawvideo_ffmpeg as _shared_open_rawvideo_ffmpeg,
+    probe_duration as _probe_duration,
+    render_cairo_motion_clip,
+    render_static_card_clip,
+    render_svg_png,
+    render_trimmed_map_clip,
+    run,
+    wrap_two_lines,
+    write_ass_subtitles,
+    write_cache as _write_cache,
+)
+
+_POOL = ClipPool()
+VIDEO_WORKERS = _POOL.workers
+CLIP_PRESET = _POOL.preset
+CLIP_FFMPEG_THREADS = _POOL.ffmpeg_threads
+
+
+def _submit_clip(fn, *args, **kwargs):
+    _POOL.submit(fn, *args, **kwargs)
+
+
+def flush_pending_clips():
+    _POOL.flush()
+
+
 MEDIA = ROOT / "media"
 CARDS = VIDEO_DIR / "cards"
 MAPS = VIDEO_DIR / "maps"
@@ -70,55 +72,6 @@ PARA_PAUSE = 0.85
 CLIPS.mkdir(parents=True, exist_ok=True)
 NARR_WAV.mkdir(parents=True, exist_ok=True)
 
-W_OUT, H_OUT = 1920, 1080
-FPS = 30
-XFADE = 0.75
-
-
-def run(cmd, desc=""):
-    if desc:
-        print(f"-> {desc}", flush=True)
-    res = subprocess.run(cmd, capture_output=True, text=True)
-    if res.returncode != 0:
-        print("FAILED CMD:", " ".join(str(c) for c in cmd))
-        print("STDERR:", res.stderr[-2500:])
-        raise RuntimeError(f"Command failed: {desc}")
-    return res.stdout
-
-
-def probe_duration(path: Path) -> float:
-    if _PENDING_CLIPS and _threading.current_thread() is _threading.main_thread():
-        flush_pending_clips()
-    """Return exact video stream duration (falling back to format duration) via ffprobe."""
-    out = subprocess.check_output([
-        "ffprobe", "-v", "error", "-select_streams", "v:0",
-        "-show_entries", "stream=duration", "-of", "default=nw=1:nk=1", str(path),
-    ]).decode().strip()
-    if out and out != "N/A":
-        return float(out)
-    return float(
-        subprocess.check_output([
-            "ffprobe", "-v", "error", "-show_entries", "format=duration",
-            "-of", "default=nw=1:nk=1", str(path),
-        ]).decode().strip()
-    )
-
-
-def esc_xml(s: str) -> str:
-    return (
-        s.replace("&", "&amp;")
-        .replace("<", "&lt;")
-        .replace(">", "&gt;")
-        .replace('"', "&quot;")
-    )
-
-
-def render_svg_png(svg_str: str, out_png: Path, w=W_OUT, h=H_OUT):
-    svg_path = out_png.with_suffix(".svg")
-    svg_path.write_text(svg_str, encoding="utf-8")
-    run(["rsvg-convert", "-w", str(w), "-h", str(h), str(svg_path), "-o", str(out_png)])
-
-
 LINE_STYLES = {
     "johnson": ("PATERNAL · JOHNSON", "#1A362B", "#68C49C", "#BCF2DA"),
     "evans":   ("PATERNAL · EVANS",   "#192F40", "#6CB5DF", "#C5E8FC"),
@@ -127,73 +80,36 @@ LINE_STYLES = {
 }
 
 
+def probe_duration(path: Path) -> float:
+    return _probe_duration(path, before_probe=_POOL.flush_on_main_thread)
+
+
 def make_plaque_overlay(out_png: Path, tag: str, title: str, subtitle: str = "", line_key: str = None):
-    """Crisp static 1920x1080 top-left archival plaque with optional color-coded line accent & top-right pill."""
-    sub_svg = (
-        f'<text x="28" y="86" font-family="Liberation Serif" font-size="18" font-style="italic" fill="#D8CFBE">{esc_xml(subtitle)}</text>'
-        if subtitle
-        else ""
+    _make_plaque_overlay(
+        out_png,
+        tag,
+        title,
+        subtitle,
+        line_key=line_key,
+        line_styles=LINE_STYLES,
+        plaque_min_w=460,
+        stroke_default="#C9B382",
+        fill_hex="#221014",
+        fill_opacity="0.90",
+        stroke_opacity="0.60",
+        border_opacity="0.24",
     )
-    plaque_h = 104 if subtitle else 80
-    plaque_w = max(460, min(1040, 100 + max(len(title) * 15, len(subtitle) * 10, len(tag) * 12)))
-    accent_bar = ""
-    stroke_col = "#C9B382"
-    pill_svg = ""
-    if line_key and line_key in LINE_STYLES:
-        label, bg, border, fg = LINE_STYLES[line_key]
-        stroke_col = border
-        accent_bar = f'<rect x="0" y="10" width="6" height="{plaque_h - 20}" rx="3" fill="{border}"/>'
-        pw = int(round(len(label) * 9.5 + 34))
-        px = W_OUT - 56 - pw
-        pill_svg = (
-            f'<g transform="translate({px}, 56)">'
-            f'<rect x="0" y="0" width="{pw}" height="28" rx="14" fill="{bg}" stroke="{border}" stroke-width="1.3"/>'
-            f'<circle cx="13" cy="14" r="4" fill="{border}"/>'
-            f'<text x="24" y="18.5" font-family="Noto Sans" font-size="12" font-weight="700" letter-spacing="1.0" fill="{fg}">{esc_xml(label)}</text>'
-            f'</g>'
-        )
-    svg = f"""<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="{W_OUT}" height="{H_OUT}" viewBox="0 0 {W_OUT} {H_OUT}">
-  <rect x="28" y="28" width="{W_OUT-56}" height="{H_OUT-56}" fill="none" stroke="#DFCFA9" stroke-opacity="0.24" stroke-width="1.5"/>
-  <g transform="translate(56, 52)">
-    <rect x="0" y="0" width="{plaque_w}" height="{plaque_h}" rx="10" fill="#221014" fill-opacity="0.90" stroke="{stroke_col}" stroke-opacity="0.60" stroke-width="1.4"/>
-    {accent_bar}
-    <text x="28" y="30" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.4" fill="#D5BA82">{esc_xml(tag)}</text>
-    <text x="28" y="62" font-family="Liberation Serif" font-size="27" font-weight="700" fill="#FAF6EE">{esc_xml(title)}</text>
-    {sub_svg}
-  </g>
-  {pill_svg}
-</svg>"""
-    render_svg_png(svg, out_png, W_OUT, H_OUT)
-
-
-def _file_sig(path: Path):
-    if not path or not path.exists():
-        return None
-    st = path.stat()
-    return [str(path.resolve()), st.st_mtime_ns, st.st_size]
 
 
 def _cache_hit(out_path: Path, key_obj: dict, min_size: int = 40_000, expected_dur: float = None, tol: float = 0.04) -> bool:
-    if not (out_path.exists() and out_path.stat().st_size > min_size):
-        return False
-    key_path = out_path.with_name(f"{out_path.name}.cachekey.json")
-    if not key_path.exists():
-        return False
-    try:
-        saved = json.loads(key_path.read_text(encoding="utf-8"))
-    except Exception:
-        return False
-    if saved != key_obj:
-        return False
-    if expected_dur is not None and abs(probe_duration(out_path) - expected_dur) > tol:
-        return False
-    return True
-
-
-def _write_cache(out_path: Path, key_obj: dict) -> None:
-    key_path = out_path.with_name(f"{out_path.name}.cachekey.json")
-    key_path.write_text(json.dumps(key_obj, sort_keys=True), encoding="utf-8")
+    return _shared_cache_hit(
+        out_path,
+        key_obj,
+        min_size=min_size,
+        expected_dur=expected_dur,
+        tol=tol,
+        before_probe=_POOL.flush_on_main_thread,
+    )
 
 
 def _static_card_clip_impl(src_png: Path, out_mp4: Path, dur: float):
@@ -207,30 +123,7 @@ def _static_card_clip_impl(src_png: Path, out_mp4: Path, dur: float):
     }
     if _cache_hit(out_mp4, cache_key, min_size=40_000, expected_dur=dur, tol=0.04):
         return
-    if overlay_path.exists():
-        run([
-            "ffmpeg", "-y",
-            "-loop", "1", "-i", str(src_png),
-            "-loop", "1", "-i", str(overlay_path),
-            "-t", f"{dur:.3f}",
-            "-filter_complex",
-            f"[0:v]scale={W_OUT}:{H_OUT}:flags=lanczos[bg];"
-            f"[1:v]scale={W_OUT}:{H_OUT}:flags=lanczos[ov];"
-            f"[bg][ov]overlay=0:0,fps={FPS},format=yuv420p[v]",
-            "-map", "[v]",
-            "-c:v", "libx264", "-preset", CLIP_PRESET, "-crf", "17", "-threads", str(CLIP_FFMPEG_THREADS),
-            "-pix_fmt", "yuv420p", "-an",
-            str(out_mp4),
-        ], f"Static doc {out_mp4.name} ({dur:.2f}s)")
-    else:
-        run([
-            "ffmpeg", "-y", "-loop", "1", "-i", str(src_png),
-            "-t", f"{dur:.3f}",
-            "-vf", f"scale={W_OUT}:{H_OUT}:flags=lanczos,fps={FPS},format=yuv420p",
-            "-c:v", "libx264", "-preset", CLIP_PRESET, "-crf", "17", "-threads", str(CLIP_FFMPEG_THREADS),
-            "-pix_fmt", "yuv420p", "-an",
-            str(out_mp4),
-        ], f"Static card {out_mp4.name} ({dur:.2f}s)")
+    render_static_card_clip(src_png, out_mp4, dur, preset=CLIP_PRESET, threads=CLIP_FFMPEG_THREADS)
     _write_cache(out_mp4, cache_key)
 
 
@@ -238,10 +131,12 @@ def static_card_clip(*args, **kwargs):
     _submit_clip(_static_card_clip_impl, *args, **kwargs)
 
 
+def _open_rawvideo_ffmpeg(out_mp4: Path, crf: int = 18):
+    return _shared_open_rawvideo_ffmpeg(out_mp4, preset=CLIP_PRESET, crf=crf, threads=CLIP_FFMPEG_THREADS)
+
+
 def _cairo_motion_clip_impl(src_png: Path, out_mp4: Path, dur: float, mode="zoom_in", lineage_overlay: Path = None):
-    """Silky subpixel-interpolated Ken Burns motion via pycairo FILTER_BILINEAR -> ffmpeg stdin.
-    Optionally composites a timed upper-right Option A lineage path overlay (fades in ~0.5s, holds ~6s, fades out).
-    """
+    """Subpixel-interpolated Ken Burns motion via pycairo FILTER_BILINEAR -> ffmpeg stdin."""
     overlay_path = src_png.with_name(f"{src_png.stem}_overlay.png")
     cache_key = {
         "fn": "cairo_motion_clip",
@@ -253,101 +148,21 @@ def _cairo_motion_clip_impl(src_png: Path, out_mp4: Path, dur: float, mode="zoom
     }
     if _cache_hit(out_mp4, cache_key, min_size=100_000, expected_dur=dur, tol=0.04):
         return
-    print(f"-> Cairo {mode} {out_mp4.name} ({dur:.2f}s)", flush=True)
-    img_surf = cairo.ImageSurface.create_from_png(str(src_png))
-    iw, ih = img_surf.get_width(), img_surf.get_height()
-    ov_surf = cairo.ImageSurface.create_from_png(str(overlay_path)) if overlay_path.exists() else None
-    lin_surf = (
-        cairo.ImageSurface.create_from_png(str(lineage_overlay))
-        if (lineage_overlay and lineage_overlay.exists())
-        else None
+    render_cairo_motion_clip(
+        src_png,
+        out_mp4,
+        dur,
+        mode=mode,
+        focus_y=0.5,
+        lineage_png=lineage_overlay,
+        lineage_start=0.45,
+        lineage_hold=5.7,
+        lineage_fade=0.5,
+        lineage_fade_out=0.55,
+        lineage_tail_margin=0.35,
+        preset=CLIP_PRESET,
+        threads=CLIP_FFMPEG_THREADS,
     )
-
-    out_surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W_OUT, H_OUT)
-    ctx = cairo.Context(out_surf)
-
-    base_scale = max(W_OUT / iw, H_OUT / ih)
-    total_frames = max(2, int(round(dur * FPS)))
-
-    proc = subprocess.Popen(
-        [
-            "ffmpeg", "-y",
-            "-f", "rawvideo", "-pix_fmt", "bgra",
-            "-s", f"{W_OUT}x{H_OUT}", "-r", str(FPS),
-            "-i", "-",
-            "-c:v", "libx264", "-preset", CLIP_PRESET, "-crf", "18", "-threads", str(CLIP_FFMPEG_THREADS),
-            "-pix_fmt", "yuv420p", "-an",
-            str(out_mp4),
-        ],
-        stdin=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-    )
-
-    pat = cairo.SurfacePattern(img_surf)
-    pat.set_filter(cairo.FILTER_BILINEAR)
-    pat.set_extend(cairo.EXTEND_PAD)
-
-    for f in range(total_frames):
-        t = f / (total_frames - 1) if total_frames > 1 else 1.0
-        e = 0.5 - 0.5 * math.cos(math.pi * t)
-
-        if mode == "zoom_in":
-            z = 1.0 + 0.065 * e
-            fx, fy = 0.5, 0.5
-        elif mode == "zoom_out":
-            z = 1.065 - 0.065 * e
-            fx, fy = 0.5, 0.5
-        elif mode == "pan_right":
-            z = 1.07
-            fx = 0.46 + 0.08 * e
-            fy = 0.5
-        elif mode == "pan_down":
-            z = 1.07
-            fx = 0.5
-            fy = 0.45 + 0.10 * e
-        else:
-            z = 1.0 + 0.05 * e
-            fx, fy = 0.5, 0.5
-
-        s = base_scale * z
-        tx = min(0.0, max(W_OUT - iw * s, W_OUT / 2.0 - (iw * fx) * s))
-        ty = min(0.0, max(H_OUT - ih * s, H_OUT / 2.0 - (ih * fy) * s))
-
-        ctx.save()
-        ctx.translate(tx, ty)
-        ctx.scale(s, s)
-        ctx.set_source(pat)
-        ctx.paint()
-        ctx.restore()
-
-        if ov_surf is not None:
-            ctx.set_source_surface(ov_surf, 0, 0)
-            ctx.paint()
-
-        if lin_surf is not None:
-            sec = f / float(FPS)
-            fade_in_start, fade_in_end = 0.45, 0.95
-            fade_out_end = min(dur - 0.35, 7.20)
-            fade_out_start = max(fade_in_end + 1.5, fade_out_end - 0.55)
-            alpha = 0.0
-            if fade_in_start <= sec < fade_in_end:
-                u = (sec - fade_in_start) / (fade_in_end - fade_in_start)
-                alpha = 0.5 - 0.5 * math.cos(math.pi * u)
-            elif fade_in_end <= sec <= fade_out_start:
-                alpha = 1.0
-            elif fade_out_start < sec <= fade_out_end:
-                u = (sec - fade_out_start) / (fade_out_end - fade_out_start)
-                alpha = 0.5 + 0.5 * math.cos(math.pi * u)
-            if alpha > 0.005:
-                ctx.set_source_surface(lin_surf, 0, 0)
-                ctx.paint_with_alpha(alpha)
-
-        proc.stdin.write(out_surf.get_data())
-
-    proc.stdin.close()
-    _, err = proc.communicate()
-    if proc.returncode != 0:
-        raise RuntimeError(f"Cairo ffmpeg failed for {out_mp4.name}: {err.decode()[-1500:]}")
     _write_cache(out_mp4, cache_key)
 
 
@@ -390,19 +205,7 @@ def highlighted_table_rows_clip(
     ctx = cairo.Context(out_surf)
     total_frames = max(2, int(round(dur * FPS)))
 
-    proc = subprocess.Popen(
-        [
-            "ffmpeg", "-y",
-            "-f", "rawvideo", "-pix_fmt", "bgra",
-            "-s", f"{W_OUT}x{H_OUT}", "-r", str(FPS),
-            "-i", "-",
-            "-c:v", "libx264", "-preset", CLIP_PRESET, "-crf", "17", "-threads", str(CLIP_FFMPEG_THREADS),
-            "-pix_fmt", "yuv420p", "-an",
-            str(out_mp4),
-        ],
-        stdin=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-    )
+    proc = _open_rawvideo_ffmpeg(out_mp4, crf=17)
 
     n_rows = len(row_boxes)
     sched = sorted(schedule, key=lambda x: x[0])
@@ -532,34 +335,26 @@ def frame_2002_video(src_mp4: Path, out_mp4: Path, ss: float, dur: float, tag: s
         "-ss", f"{ss:.3f}", "-t", f"{dur:.3f}", "-i", str(src_mp4),
         "-loop", "1", "-t", f"{total_dur:.3f}", "-i", str(plaque_png),
     ]
-    if keep_audio and lead_in_hold > 0:
-        cmd += ["-f", "lavfi", "-t", f"{lead_in_hold:.3f}", "-i", "anullsrc=r=44100:cl=stereo"]
-        fc += (
-            f";[0:a]highpass=f=95,lowpass=f=6800,afftdn=nf={denoise_nf},"
-            f"loudnorm=I=-16:TP=-1.5:LRA=11,"
-            f"aresample=44100,aformat=channel_layouts=stereo,asetpts=PTS-STARTPTS,"
-            f"afade=t=in:st=0:d={fade_in:.3f},"
-            f"afade=t=out:st={max(0, dur - 0.35):.3f}:d=0.35[a0];"
-            f"[2:a][a0]concat=n=2:v=0:a=1,apad=whole_dur={total_dur:.3f},atrim=0:{total_dur:.3f}[aout]"
-        )
-        cmd += [
-            "-filter_complex", fc,
-            "-map", "[vout]", "-map", "[aout]",
-            "-c:a", "aac", "-ar", "44100", "-ac", "2", "-b:a", "192k",
-        ]
-    elif keep_audio:
-        af = (
+    if keep_audio:
+        base_af = (
             f"highpass=f=95,lowpass=f=6800,afftdn=nf={denoise_nf},"
             f"loudnorm=I=-16:TP=-1.5:LRA=11,"
             f"aresample=44100,aformat=channel_layouts=stereo,asetpts=PTS-STARTPTS,"
             f"afade=t=in:st=0:d={fade_in:.3f},"
-            f"afade=t=out:st={max(0, dur - 0.35):.3f}:d=0.35,"
-            f"apad=whole_dur={total_dur:.3f},atrim=0:{total_dur:.3f}"
+            f"afade=t=out:st={max(0, dur - 0.35):.3f}:d=0.35"
         )
+        if lead_in_hold > 0:
+            cmd += ["-f", "lavfi", "-t", f"{lead_in_hold:.3f}", "-i", "anullsrc=r=44100:cl=stereo"]
+            fc += (
+                f";[0:a]{base_af}[a0];"
+                f"[2:a][a0]concat=n=2:v=0:a=1,apad=whole_dur={total_dur:.3f},atrim=0:{total_dur:.3f}[aout]"
+            )
+            audio_map = ["-map", "[aout]"]
+        else:
+            audio_map = ["-map", "0:a:0", "-af", f"{base_af},apad=whole_dur={total_dur:.3f},atrim=0:{total_dur:.3f}"]
         cmd += [
             "-filter_complex", fc,
-            "-map", "[vout]", "-map", "0:a:0",
-            "-af", af,
+            "-map", "[vout]", *audio_map,
             "-c:a", "aac", "-ar", "44100", "-ac", "2", "-b:a", "192k",
         ]
     else:
@@ -584,30 +379,22 @@ def trim_map_clip(src_mp4: Path, out_mp4: Path, dur: float, speed_fit: bool = Fa
     }
     if _cache_hit(out_mp4, cache_key, min_size=100_000, expected_dur=dur, tol=0.04):
         return
-    cur = float(
-        subprocess.check_output([
-            "ffprobe", "-v", "error", "-show_entries", "format=duration",
-            "-of", "default=nw=1:nk=1", str(src_mp4)
-        ]).decode().strip()
+    render_trimmed_map_clip(
+        src_mp4,
+        out_mp4,
+        dur,
+        min_ratio=0.0,
+        max_stretch=1.25,
+        pad_extra=0.1,
+        speed_fit=speed_fit,
+        preset=CLIP_PRESET,
+        threads=CLIP_FFMPEG_THREADS,
+        before_probe=_POOL.flush_on_main_thread,
     )
-    if cur >= dur:
-        vf = f"setpts={dur / cur:.4f}*PTS,fps={FPS},format=yuv420p" if speed_fit else f"fps={FPS},format=yuv420p"
-    else:
-        max_stretch = min(1.25, dur / cur)
-        stretched = cur * max_stretch
-        pad = max(0.0, dur - stretched + 0.1)
-        vf = f"setpts={max_stretch:.4f}*PTS,tpad=stop_mode=clone:stop_duration={pad:.3f},fps={FPS},format=yuv420p"
-    run([
-        "ffmpeg", "-y", "-i", str(src_mp4),
-        "-t", f"{dur:.3f}", "-vf", vf,
-        "-c:v", "libx264", "-preset", CLIP_PRESET, "-crf", "18", "-threads", str(CLIP_FFMPEG_THREADS),
-        "-pix_fmt", "yuv420p", "-an",
-        str(out_mp4),
-    ], f"Map clip {out_mp4.name} ({dur:.2f}s)")
     _write_cache(out_mp4, cache_key)
 
 
-def join_video_xfade(clip_paths, clip_durs, out_mp4: Path, fade=0.7):
+def join_video_xfade(clip_paths, out_mp4: Path, fade=0.7):
     flush_pending_clips()
     actual_durs = [probe_duration(p) for p in clip_paths]
     expected_dur = sum(actual_durs) - fade * max(0, len(clip_paths) - 1)
@@ -618,109 +405,22 @@ def join_video_xfade(clip_paths, clip_durs, out_mp4: Path, fade=0.7):
     }
     if _cache_hit(out_mp4, cache_key, min_size=100_000, expected_dur=expected_dur, tol=0.04):
         return probe_duration(out_mp4)
-    if len(clip_paths) == 1:
-        run(["cp", str(clip_paths[0]), str(out_mp4)])
-        _write_cache(out_mp4, cache_key)
-        return actual_durs[0]
-    cmd = ["ffmpeg", "-y"]
-    for p in clip_paths:
-        cmd += ["-i", str(p)]
-    filters = []
-    prev_label = "[0:v]"
-    offset = actual_durs[0] - fade
-    for i in range(1, len(clip_paths)):
-        out_label = f"[v{i}]" if i < len(clip_paths) - 1 else "[vout]"
-        filters.append(
-            f"{prev_label}[{i}:v]xfade=transition=fade:duration={fade:.3f}:offset={offset:.3f}{out_label}"
-        )
-        prev_label = out_label
-        offset += actual_durs[i] - fade
-    expected_dur = sum(actual_durs) - fade * (len(clip_paths) - 1)
-    cmd += [
-        "-filter_complex", ";".join(filters),
-        "-map", "[vout]",
-        "-c:v", "libx264", "-preset", CLIP_PRESET, "-crf", "18", "-threads", str(CLIP_FFMPEG_THREADS),
-        "-pix_fmt", "yuv420p", "-an",
-        str(out_mp4),
-    ]
-    run(cmd, f"Join {out_mp4.name} ({expected_dur:.2f}s)")
+    out_dur = join_video_xfade_impl(
+        clip_paths,
+        out_mp4,
+        fade=fade,
+        min_mtime_ns=sys.maxsize,
+        preset=CLIP_PRESET,
+        threads=CLIP_FFMPEG_THREADS,
+        before_probe=_POOL.flush_on_main_thread,
+    )
     _write_cache(out_mp4, cache_key)
-    return probe_duration(out_mp4)
-
-
-def beats_from_cuts(total_dur: float, cut_times, fade=0.7):
-    """
-    Exact beat durations so the crossfade midpoint between beat k and beat k+1
-    lands directly on cut_times[k] (within 0.01s), and total duration equals total_dur.
-    """
-    if not cut_times:
-        return [round(total_dur, 2)]
-    cuts = [float(t) for t in cut_times]
-    durs = [cuts[0] + fade / 2.0]
-    for i in range(1, len(cuts)):
-        durs.append((cuts[i] - cuts[i - 1]) + fade)
-    durs.append((total_dur - cuts[-1]) + fade / 2.0)
-    return [round(x, 2) for x in durs]
-
-
-def wrap_two_lines(text: str, max_line=54) -> str:
-    if len(text) <= max_line:
-        return text
-    words = text.split()
-    best_split, best_diff = len(words) // 2, 9999
-    for i in range(1, len(words)):
-        diff = abs(len(" ".join(words[:i])) - len(" ".join(words[i:])))
-        if diff < best_diff:
-            best_diff = diff
-            best_split = i
-    return " ".join(words[:best_split]) + "\\N" + " ".join(words[best_split:])
-
-
-def fmt_ass_time(sec: float) -> str:
-    sec = max(0.0, sec)
-    h = int(sec // 3600)
-    m = int((sec % 3600) // 60)
-    s = int(sec % 60)
-    cs = min(99, int(round((sec - math.floor(sec)) * 100)))
-    return f"{h}:{m:02d}:{s:02d}.{cs:02d}"
+    return out_dur
 
 
 def ensure_chapter_wav(ch_key: str, info: dict) -> Path:
     """Assemble and loudness-normalize a chapter narration WAV from repo MP3 parts into .cache/video_build."""
-    out_wav = NARR_WAV / f"{ch_key}.wav"
-    parts = info.get("parts") or [f"{ch_key}_p0.mp3"]
-    cache_key = {
-        "fn": "ensure_chapter_wav",
-        "parts": [_file_sig(NARR / mp3_name) for mp3_name in parts],
-        "pause": PARA_PAUSE,
-    }
-    if _cache_hit(out_wav, cache_key, min_size=100_000):
-        return out_wav
-    para_wavs = []
-    for idx, mp3_name in enumerate(parts):
-        p_mp3 = NARR / mp3_name
-        p_wav = NARR_WAV / f"{Path(mp3_name).stem}.wav"
-        run(["ffmpeg", "-y", "-i", str(p_mp3), "-ar", "44100", "-ac", "2", str(p_wav)], f"Decode {mp3_name}")
-        para_wavs.append(p_wav)
-        if idx < len(parts) - 1:
-            sil_wav = NARR_WAV / f"_sil_{ch_key}_{idx}.wav"
-            run([
-                "ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
-                "-t", f"{PARA_PAUSE:.3f}", str(sil_wav),
-            ])
-            para_wavs.append(sil_wav)
-    concat_list = NARR_WAV / f"_{ch_key}_list.txt"
-    concat_list.write_text("\n".join(f"file '{w}'" for w in para_wavs), encoding="utf-8")
-    raw_ch = NARR_WAV / f"{ch_key}_raw.wav"
-    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list), "-c", "copy", str(raw_ch)])
-    run([
-        "ffmpeg", "-y", "-i", str(raw_ch),
-        "-af", "highpass=f=60,loudnorm=I=-16:TP=-1.5:LRA=11",
-        "-ar", "44100", "-ac", "2", str(out_wav),
-    ], f"Normalize narration {ch_key}.wav")
-    raw_ch.unlink(missing_ok=True)
-    _write_cache(out_wav, cache_key)
-    return out_wav
+    return _ensure_chapter_wav(ch_key, info, NARR, NARR_WAV, PARA_PAUSE, use_cache_key=True)
 
 
 def ensure_shenandoah_score() -> Path:
@@ -791,25 +491,20 @@ def mix_master_audio(voice_bus: Path, total_video_dur: float, starts: dict, mast
     else:
         vol_expr = f"volume=0.33,volume=0.40:enable='between(t,{starts['ch11b']:.3f},{starts['ch11c']:.3f})'"
         sc_params = "threshold=0.016:ratio=3.2:attack=80:release=650:makeup=1"
-    score_fc = (
-        f"[1:a]adelay={music_delay_ms}|{music_delay_ms},atrim=0:{total_video_dur:.3f},asetpts=PTS-STARTPTS,"
-        f"afade=t=in:st={music_start:.2f}:d=1.0,"
-        f"afade=t=out:st={total_video_dur - 4.2:.3f}:d=4.0,"
-        f"{vol_expr}[music_base];"
-        f"[0:a]asplit=2[v_main][v_sc];"
-        f"[music_base][v_sc]sidechaincompress={sc_params}[music_ducked];"
-        f"[v_main][music_ducked]amix=inputs=2:duration=first:normalize=0,"
-        f"alimiter=limit=0.92[aout]"
+    mix_voice_and_score(
+        voice_bus,
+        score_wav,
+        total_video_dur,
+        master_audio,
+        music_vol_expr=vol_expr,
+        sc_params=sc_params,
+        desc=f"Mix ElevenLabs narration + 10 interviews + ducked {'NAS library' if use_library_score else 'shenandoah.mp3'} score",
+        music_delay_ms=music_delay_ms,
+        fade_in_start=music_start,
+        fade_in_dur=1.0,
+        fade_out_offset=4.2,
+        fade_out_dur=4.0,
     )
-    run([
-        "ffmpeg", "-y",
-        "-i", str(voice_bus),
-        "-i", str(score_wav),
-        "-filter_complex", score_fc,
-        "-map", "[aout]",
-        "-c:a", "aac", "-ar", "44100", "-ac", "2", "-b:a", "192k",
-        str(master_audio),
-    ], f"Mix ElevenLabs narration + 10 interviews + ducked {'NAS library' if use_library_score else 'shenandoah.mp3'} score")
     return use_library_score
 
 
@@ -918,7 +613,7 @@ def main():
     static_card_clip(CARDS / "title_card.png", CLIPS / "b01b_1.mp4", b[0])
     static_card_clip(CARDS / "overview_card.png", CLIPS / "b01b_2.mp4", b[1])
     cairo_motion_clip(CARDS / "family_bryan_grandmothers_1992.png", CLIPS / "b01b_3.mp4", b[2], "zoom_in")
-    c01b_dur = join_video_xfade([CLIPS / "b01b_1.mp4", CLIPS / "b01b_2.mp4", CLIPS / "b01b_3.mp4"], b, CLIPS / "ch01b.mp4")
+    c01b_dur = join_video_xfade([CLIPS / "b01b_1.mp4", CLIPS / "b01b_2.mp4", CLIPS / "b01b_3.mp4"], CLIPS / "ch01b.mp4")
 
     # --- Ch 02: Prologue & Reach of All Four Lines (four_lines_mosaic -> west_tn_pedigree) ---
     d = meta["ch02_prologue"]["duration"] + SEG_PAD
@@ -927,7 +622,7 @@ def main():
     ])
     static_card_clip(CARDS / "four_lines_mosaic.png", CLIPS / "b02_1.mp4", b[0])
     static_card_clip(CARDS / "west_tn_pedigree_card.png", CLIPS / "b02_2.mp4", b[1])
-    c02_dur = join_video_xfade([CLIPS / "b02_1.mp4", CLIPS / "b02_2.mp4"], b, CLIPS / "ch02.mp4")
+    c02_dur = join_video_xfade([CLIPS / "b02_1.mp4", CLIPS / "b02_2.mp4"], CLIPS / "ch02.mp4")
 
     # --- Ch 03: European Origins (French Huguenots & British Isles), Push Forces, Settlement Trends & Colonial Maryland ---
     # 1620s France -> 1640s-1658 Atlantic/VA/MD map -> 1662 Calvert Denization & Bible
@@ -965,7 +660,7 @@ def main():
     static_card_clip(CARDS / "md_planters_card.png", CLIPS / "b03_7.mp4", b[7])
     c03_dur = join_video_xfade(
         [CLIPS / f"b03_{i}.mp4" for i in range(8)],
-        b, CLIPS / "ch03.mp4",
+        CLIPS / "ch03.mp4",
     )
 
     # --- Ch 04: Colonial Virginia & NC Regulators (open on Belvoir tobacco warehouse, cut once to virginia_roots_card) ---
@@ -987,7 +682,7 @@ def main():
     static_card_clip(CARDS / "nc_regulators_card.png", CLIPS / "b04_3.mp4", b[3])
     c04_dur = join_video_xfade(
         [CLIPS / "b04_1.mp4", CLIPS / "b04_1c.mp4", CLIPS / "b04_2.mp4", CLIPS / "b04_3.mp4"],
-        b, CLIPS / "ch04.mp4",
+        CLIPS / "ch04.mp4",
     )
 
     # --- Ch 05: American Revolution (highlights Jesse Hodges & Anthony Rains on "Two direct ancestors...") ---
@@ -1007,7 +702,7 @@ def main():
     static_card_clip(CARDS / "widow_pension_jackson.png", CLIPS / "b05_4.mp4", b[4])
     c05_dur = join_video_xfade(
         [CLIPS / "b05_1.mp4", CLIPS / "b05_1b.mp4", CLIPS / "b05_2.mp4", CLIPS / "b05_3.mp4", CLIPS / "b05_4.mp4"],
-        b, CLIPS / "ch05.mp4",
+        CLIPS / "ch05.mp4",
     )
 
     # --- Ch 06: Roane County, War of 1812, Chickasaw Cession & Harwell/Smith Breakthrough (ch06_frontier_1818) ---
@@ -1050,7 +745,7 @@ def main():
             CLIPS / "b06_1.mp4", CLIPS / "b06_2.mp4", CLIPS / "b06_3.mp4", CLIPS / "b06_4.mp4",
             CLIPS / "b06_5.mp4", CLIPS / "b06_5b.mp4", CLIPS / "b06_6.mp4", CLIPS / "b06_7.mp4", CLIPS / "b06_8.mp4",
         ],
-        b, CLIPS / "ch06.mp4",
+        CLIPS / "ch06.mp4",
     )
 
     # --- Ch 06B: Grandmother Clip 2, Lucille on North Carolina Covered Wagon Days (0.65s lead-in + 0.85s tail) ---
@@ -1076,7 +771,7 @@ def main():
     static_card_clip(CARDS / "slavery_schedules.png", CLIPS / "b07_1.mp4", b[1])
     static_card_clip(CARDS / "pittsylvania_1782.png", CLIPS / "b07_2.mp4", b[2])
     static_card_clip(CARDS / "regional_slavery_1860_card.png", CLIPS / "b07_3.mp4", b[3])
-    c07_dur = join_video_xfade([CLIPS / f"b07_{i}.mp4" for i in range(0, 4)], b, CLIPS / "ch07.mp4")
+    c07_dur = join_video_xfade([CLIPS / f"b07_{i}.mp4" for i in range(0, 4)], CLIPS / "ch07.mp4")
 
     # --- Ch 08: Civil War (exact Grave 848 sync: map on raid -> stockade on reaching Andersonville -> register on Grave 848) ---
     d = meta["ch08_civil_war"]["duration"] + SEG_PAD
@@ -1128,7 +823,7 @@ def main():
             CLIPS / "b08_4.mp4", CLIPS / "b08_5.mp4", CLIPS / "b08_5b.mp4", CLIPS / "b08_6.mp4",
             CLIPS / "b08_6b.mp4", CLIPS / "b08_7.mp4",
         ],
-        b, CLIPS / "ch08.mp4",
+        CLIPS / "ch08.mp4",
     )
 
     # --- Ch 09: Cotton Economy, Civic Leadership & Six Faiths ---
@@ -1150,7 +845,7 @@ def main():
     )
     c09_dur = join_video_xfade(
         [CLIPS / "b09_0.mp4", CLIPS / "b09_1.mp4", CLIPS / "b09_2.mp4", CLIPS / "b09_3.mp4"],
-        b, CLIPS / "ch09.mp4",
+        CLIPS / "ch09.mp4",
     )
 
     # --- Ch 09A: 130 Years of Political Allegiances in Family Names (row-by-row synced highlight!) ---
@@ -1203,7 +898,7 @@ def main():
     cairo_motion_clip(CARDS / "hist_tn_johnsonville_depot_1939.png", CLIPS / "b10_0.mp4", b[0], "zoom_in")
     static_card_clip(CARDS / "goodwin_census_1920.png", CLIPS / "b10_1.mp4", b[1])
     static_card_clip(CARDS / "bailey_obits.png", CLIPS / "b10_2.mp4", b[2])
-    c10a_dur = join_video_xfade([CLIPS / "b10_0.mp4", CLIPS / "b10_1.mp4", CLIPS / "b10_2.mp4"], b, CLIPS / "ch10a.mp4")
+    c10a_dur = join_video_xfade([CLIPS / "b10_0.mp4", CLIPS / "b10_1.mp4", CLIPS / "b10_2.mp4"], CLIPS / "ch10a.mp4")
 
     # --- Ch 10B: Grandmother Clip 4A, Maye on Luvenia Bailey & Edgar Bailey Going Barefoot (1.45s lead-in + 1.2s tail) ---
     c10b_dur = 46.0
@@ -1230,7 +925,7 @@ def main():
         "zoom_in",
         lineage_overlay=CARDS / "overlay_lineage_ch10b2_floyd_maynard.png",
     )
-    c10b2_dur = join_video_xfade([CLIPS / "b10b2_1.mp4", CLIPS / "b10b2_2.mp4"], b, CLIPS / "ch10b2.mp4")
+    c10b2_dur = join_video_xfade([CLIPS / "b10b2_1.mp4", CLIPS / "b10b2_2.mp4"], CLIPS / "ch10b2.mp4")
 
     # --- Ch 10C: Grandmother Clip 4B, Maye on Her Daddy Hugh Calvin Young (1.50s live room-tone lead-in + 0.85s tail) ---
     c10c_dur = 47.65
@@ -1277,7 +972,7 @@ def main():
     cairo_motion_clip(CARDS / "pap_oc_portrait.png", CLIPS / "b11_1.mp4", b[0], "zoom_in")
     static_card_clip(CARDS / "decatur_album.png", CLIPS / "b11_2.mp4", b[1])
     static_card_clip(CARDS / "paul_maye_diptych.png", CLIPS / "b11_3.mp4", b[2])
-    c11_dur = join_video_xfade([CLIPS / f"b11_{i}.mp4" for i in range(1, 4)], b, CLIPS / "ch11.mp4")
+    c11_dur = join_video_xfade([CLIPS / f"b11_{i}.mp4" for i in range(1, 4)], CLIPS / "ch11.mp4")
 
     # --- Ch 11B: Grandmother Clip 6, Lucille on Meeting O.C. at the County Fair in Parsons (+ 0.9s tail) ---
     c11b_dur = 49.25
@@ -1341,7 +1036,7 @@ def main():
     static_card_clip(CARDS / "jay_linda_grandparents.png", CLIPS / "b12_6.mp4", b[5])
     cairo_motion_clip(CARDS / "jay_linda_bench.png", CLIPS / "b12_7.mp4", b[6], "zoom_in")
     static_card_clip(CARDS / "modern_family_gallery.png", CLIPS / "b12_8.mp4", b[7])
-    c12b_dur = join_video_xfade([CLIPS / f"b12_{i}.mp4" for i in range(1, 9)], b, CLIPS / "ch12b.mp4")
+    c12b_dur = join_video_xfade([CLIPS / f"b12_{i}.mp4" for i in range(1, 9)], CLIPS / "ch12b.mp4")
 
     # --- Ch 13: Flat Closing Card (9.5s) ---
     c13_dur = 9.5
@@ -1400,8 +1095,8 @@ def main():
     mid = len(chapters) // 2
     half1_mp4 = SCRATCH / "master_v3_h1.mp4"
     half2_mp4 = SCRATCH / "master_v3_h2.mp4"
-    h1_dur = join_video_xfade([c[1] for c in chapters[:mid]], [c[2] for c in chapters[:mid]], half1_mp4, fade=XFADE)
-    h2_dur = join_video_xfade([c[1] for c in chapters[mid:]], [c[2] for c in chapters[mid:]], half2_mp4, fade=XFADE)
+    h1_dur = join_video_xfade([c[1] for c in chapters[:mid]], half1_mp4, fade=XFADE)
+    h2_dur = join_video_xfade([c[1] for c in chapters[mid:]], half2_mp4, fade=XFADE)
 
     h1_offset = h1_dur - XFADE
     starts = {}
@@ -1436,31 +1131,16 @@ def main():
     (VIDEO_DIR / "v3_chapter_starts.json").write_text(json.dumps(starts, indent=2), encoding="utf-8")
 
     # 2) Master Voice Bus (ElevenLabs v4 narration + 10 grandmother interview clips)
-    voice_inputs, voice_delays = [], []
-    for cid, pv, _, kind, narr_info in chapters:
-        st = starts[cid]
-        if kind == "video_audio":
-            voice_inputs.append(str(pv))
-            voice_delays.append(int(round(st * 1000)))
-        elif kind == "narr" and narr_info:
-            seg_key, pad_in = narr_info
-            voice_inputs.append(str(ensure_chapter_wav(seg_key, meta[seg_key])))
-            voice_delays.append(int(round((st + pad_in) * 1000)))
-
     voice_bus = SCRATCH / "voice_bus_v3.wav"
-    cmd_v = ["ffmpeg", "-y"]
-    for vi in voice_inputs:
-        cmd_v += ["-i", vi]
-    v_fc, v_labels = [], []
-    for idx, d_ms in enumerate(voice_delays):
-        v_fc.append(f"[{idx}:a]aresample=44100,aformat=channel_layouts=stereo,adelay={d_ms}|{d_ms}[va{idx}]")
-        v_labels.append(f"[va{idx}]")
-    v_fc.append(
-        f"{''.join(v_labels)}amix=inputs={len(voice_inputs)}:duration=longest:normalize=0,"
-        f"apad=whole_dur={total_video_dur:.3f},atrim=0:{total_video_dur:.3f}[vbus]"
+    build_voice_bus(
+        chapters,
+        starts,
+        NARR_WAV,
+        total_video_dur,
+        voice_bus,
+        "Build master ElevenLabs + 10-interview voice bus",
+        wav_resolver=lambda seg_key: ensure_chapter_wav(seg_key, meta[seg_key]),
     )
-    cmd_v += ["-filter_complex", ";".join(v_fc), "-map", "[vbus]", "-ar", "44100", "-ac", "2", str(voice_bus)]
-    run(cmd_v, "Build master ElevenLabs + 10-interview voice bus")
 
     # 3) Mix chapter-anchored Johnson library score (or fallback shenandoah.mp3) + Sidechain Ducking
     master_audio = SCRATCH / "master_audio_v3.m4a"
@@ -1552,114 +1232,17 @@ def main():
         (40.35, 41.35, 'Bryan: "That\'s good."'),
     ])
 
-    for cid, _, _, kind, narr_info in chapters:
-        if kind == "narr" and narr_info:
-            seg_key, pad_in = narr_info
-            offset = starts[cid] + pad_in
-            for ch in aligned[seg_key]["chunks"]:
-                sub_events.append((offset + ch["start"], offset + ch["end"], ch["text"], "Narrator"))
-
-    sub_events.sort(key=lambda e: e[0])
-
-    # Single unified rounded background box behind all lines (Layer 0) + crisp borderless text (Layer 1)
-    # Eliminates libass BorderStyle=3 per-line overlapping box artifacts.
-    measure_surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 10, 10)
-    measure_ctx = cairo.Context(measure_surf)
-
-    def measure_ass_lines(lines, font_family, font_size, italic=False, spacing=0.4):
-        slant = cairo.FONT_SLANT_ITALIC if italic else cairo.FONT_SLANT_NORMAL
-        measure_ctx.select_font_face(font_family, slant, cairo.FONT_WEIGHT_NORMAL)
-        measure_ctx.set_font_size(100.0)
-        ascent, descent, _, _, _ = measure_ctx.font_extents()
-        em_for_ass = font_size * (100.0 / (ascent + descent))
-        measure_ctx.set_font_size(em_for_ass)
-        a2, d2, _, _, _ = measure_ctx.font_extents()
-        max_w = 0.0
-        for ln in lines:
-            ext = measure_ctx.text_extents(ln)
-            w = ext.x_advance + max(0, len(ln) - 1) * spacing
-            if w > max_w:
-                max_w = w
-        return max_w, a2 + d2
-
-    def rounded_rect_ass(w, h, r=10.0):
-        r = min(r, w / 2.0, h / 2.0)
-        k = r * 0.55228475
-        return (
-            f"m {r:.1f} 0 "
-            f"l {w-r:.1f} 0 "
-            f"b {w-r+k:.1f} 0 {w:.1f} {r-k:.1f} {w:.1f} {r:.1f} "
-            f"l {w:.1f} {h-r:.1f} "
-            f"b {w:.1f} {h-r+k:.1f} {w-r+k:.1f} {h:.1f} {w-r:.1f} {h:.1f} "
-            f"l {r:.1f} {h:.1f} "
-            f"b {r-k:.1f} {h:.1f} 0 {h-r+k:.1f} 0 {h-r:.1f} "
-            f"l 0 {r:.1f} "
-            f"b 0 {r-k:.1f} {r-k:.1f} 0 {r:.1f} 0"
-        )
-
-    ass_header = """[Script Info]
-ScriptType: v4.00+
-PlayResX: 1920
-PlayResY: 1080
-WrapStyle: 2
-ScaledBorderAndShadow: yes
-
-[V4+ Styles]
-Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Narrator,Noto Sans,36,&H00EEF6FA,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0.4,0,1,0,0,2,160,160,42,1
-Style: Quote,Liberation Serif,38,&H00C6E4F2,&H000000FF,&H00000000,&H00000000,0,-1,0,0,100,100,0.4,0,1,0,0,2,160,160,42,1
-Style: SubBox,Noto Sans,36,&H4A130F20,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
-
-[Events]
-Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-"""
-    ass_lines = [ass_header]
-    prev_end = 0.0
-    for st, en, txt, style in sub_events:
-        st = max(st, prev_end)
-        if en <= st + 0.05:
-            continue
-        prev_end = en
-        wrapped = wrap_two_lines(txt, max_line=54)
-        lines = wrapped.split("\\N")
-        if style == "Narrator":
-            w, lh = measure_ass_lines(lines, "Noto Sans", 36, italic=False, spacing=0.4)
-            pad_x, alpha_hex = 26.0, "4A"
-        else:
-            w, lh = measure_ass_lines(lines, "Liberation Serif", 38, italic=True, spacing=0.4)
-            pad_x, alpha_hex = 30.0, "00"
-        text_h = len(lines) * lh
-        pad_y_top, pad_y_bot = 12.0, 12.0
-        box_w = min(1760.0, w + 2.0 * pad_x)
-        box_h = text_h + pad_y_top + pad_y_bot
-        bx = (1920.0 - box_w) / 2.0
-        by = 1080.0 - 42.0 - text_h - pad_y_top + 1.0
-        box_path = rounded_rect_ass(box_w, box_h, r=10.0)
-        st_s, en_s = fmt_ass_time(st), fmt_ass_time(en)
-        ass_lines.append(
-            f"Dialogue: 0,{st_s},{en_s},SubBox,,0,0,0,,"
-            f"{{\\an7\\pos({bx:.1f},{by:.1f})\\1c&H130F20&\\1a&H{alpha_hex}&\\p1}}{box_path}{{\\p0}}"
-        )
-        ass_lines.append(
-            f"Dialogue: 1,{st_s},{en_s},{style},,0,0,0,,{wrapped}"
-        )
     ass_path = VIDEO_DIR / "documentary_v3.ass"
-    ass_path.write_text("\n".join(ass_lines) + "\n", encoding="utf-8")
-
-    ass_esc = str(ass_path).replace("\\", "\\\\").replace(":", "\\:")
-    run([
-        "ffmpeg", "-y",
-        "-i", str(master_vid),
-        "-i", str(master_audio),
-        "-vf", f"fps={FPS},ass={ass_esc}",
-        "-map", "0:v:0", "-map", "1:a:0",
-        "-c:v", "libx264", "-preset", "fast", "-crf", "18",
-        "-c:a", "copy",
-        "-movflags", "+faststart",
-        "-pix_fmt", "yuv420p",
-        str(OUT_VIDEO),
-    ], f"Final render -> {OUT_VIDEO.name}")
-    print("SUCCESS:", OUT_VIDEO, flush=True)
+    write_ass_subtitles(
+        chapters,
+        starts,
+        aligned,
+        ass_path,
+        box_color_bgr="130F20",
+        extra_events=sub_events,
+        include_quote_style=True,
+    )
+    burn_subtitles_final(master_vid, master_audio, ass_path, OUT_VIDEO, force_fps=True)
 
 
 if __name__ == "__main__":

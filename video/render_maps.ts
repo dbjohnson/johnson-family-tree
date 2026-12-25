@@ -1,6 +1,5 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync, spawnSync } from 'node:child_process';
 import { projectLonLat } from '../../family-tree-app/src/lib/migration.ts';
 import {
   loadNaAdmin1,
@@ -9,6 +8,13 @@ import {
   polygonGeometryToSvgPath,
   lineGeometryToSvgPath,
 } from '../../family-tree-app/scripts/geo/index.ts';
+import {
+  easeInOut,
+  esc as escapeXml,
+  quadCurveFull,
+  quadCurvePartial,
+  renderFramesToMp4,
+} from '../../family-tree-app/video_kit/map_renderer.ts';
 
 const MAPS_DIR = path.join(import.meta.dirname, 'maps');
 fs.mkdirSync(MAPS_DIR, { recursive: true });
@@ -20,55 +26,6 @@ function proj1080(lon: number, lat: number): [number, number] {
   const ox = 80;
   const oy = 68;
   return [Number((x0 * sx + ox).toFixed(1)), Number((y0 * sy + oy).toFixed(1))];
-}
-
-function quadControlPoint(
-  p1: [number, number],
-  p2: [number, number],
-  curve: number,
-): [number, number] {
-  const mx = (p1[0] + p2[0]) / 2;
-  const my = (p1[1] + p2[1]) / 2;
-  const dx = p2[0] - p1[0];
-  const dy = p2[1] - p1[1];
-  const dist = Math.hypot(dx, dy) || 1;
-  const nx = -dy / dist;
-  const ny = dx / dist;
-  return [mx + nx * curve * dist, my + ny * curve * dist];
-}
-
-function quadCurveFull(
-  p1: [number, number],
-  p2: [number, number],
-  curve: number,
-): string {
-  const [cx, cy] = quadControlPoint(p1, p2, curve);
-  return `M ${p1[0]},${p1[1]} Q ${cx.toFixed(1)},${cy.toFixed(1)} ${p2[0]},${p2[1]}`;
-}
-
-/**
- * Exact De Casteljau subdivision of a quadratic Bezier from t=0 to t=tEnd.
- * Works cleanly for both solid and dashed lines without stroke-dashoffset artifacts
- * or broken clip-paths.
- */
-function quadCurvePartial(
-  p1: [number, number],
-  p2: [number, number],
-  curve: number,
-  tEnd: number,
-): { d: string; tip: [number, number] } {
-  const t = Math.max(0.001, Math.min(1, tEnd));
-  const [cx, cy] = quadControlPoint(p1, p2, curve);
-  const q1x = p1[0] + (cx - p1[0]) * t;
-  const q1y = p1[1] + (cy - p1[1]) * t;
-  const r1x = cx + (p2[0] - cx) * t;
-  const r1y = cy + (p2[1] - cy) * t;
-  const q2x = q1x + (r1x - q1x) * t;
-  const q2y = q1y + (r1y - q1y) * t;
-  return {
-    d: `M ${p1[0]},${p1[1]} Q ${q1x.toFixed(1)},${q1y.toFixed(1)} ${q2x.toFixed(1)},${q2y.toFixed(1)}`,
-    tip: [q2x, q2y],
-  };
 }
 
 // Precompute static NE 1:10m North America admin-1 polygons (Lower-48 US + Canada), rivers, and lakes
@@ -127,7 +84,6 @@ const COL_JOHNSON = '#2C5B46'; // Paternal Johnson (sage green)
 const COL_EVANS   = '#2B5B78'; // Paternal Evans (slate blue)
 const COL_GOODWIN = '#A6721B'; // Maternal Goodwin (warm amber)
 const COL_YOUNG   = '#9E3E31'; // Maternal Young (heritage terracotta)
-const COL_WAR     = '#A33A2E'; // Civil War crimson
 
 interface HubPoint {
   id: string;
@@ -321,15 +277,6 @@ const ACTS: MapAct[] = [
   },
 ];
 
-function easeInOut(t: number): number {
-  const c = Math.max(0, Math.min(1, t));
-  return c < 0.5 ? 2 * c * c : 1 - Math.pow(-2 * c + 2, 2) / 2;
-}
-
-function escapeXml(s: string): string {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-
 function renderSvgFrame(act: MapAct, frac: number): string {
   const e = easeInOut(frac);
   const cx = act.cameraStart.cx + (act.cameraEnd.cx - act.cameraStart.cx) * e;
@@ -479,44 +426,15 @@ const ONLY = process.argv[2];
 
 for (const act of ACTS) {
   if (ONLY && act.name !== ONLY) continue;
-  const frameDir = path.join(MAPS_DIR, act.name);
-  fs.mkdirSync(frameDir, { recursive: true });
-  const totalFrames = Math.ceil(act.durationSec * RENDER_FPS);
-  console.log(`Rendering ${act.name} (${totalFrames} frames @ ${RENDER_FPS}fps)...`);
-
-  for (let i = 0; i < totalFrames; i++) {
-    const frac = totalFrames > 1 ? i / (totalFrames - 1) : 1;
-    const svg = renderSvgFrame(act, frac);
-    fs.writeFileSync(path.join(frameDir, `f_${String(i).padStart(4, '0')}.svg`), svg);
-  }
-
-  const cmd = `find "${frameDir}" -name '*.svg' | sort | xargs -P $(nproc) -I{} sh -c 'rsvg-convert -w 1920 -h 1080 "$1" -o "${frameDir}/$(basename "$1" .svg).png"' _ {}`;
-  const r = spawnSync('bash', ['-c', cmd], { stdio: 'inherit' });
-  if (r.status !== 0) throw new Error(`rsvg-convert failed for ${act.name}`);
-
   const outMp4 = path.join(MAPS_DIR, `${act.name}.mp4`);
-  execFileSync(
-    'ffmpeg',
-    [
-      '-y',
-      '-framerate',
-      String(RENDER_FPS),
-      '-i',
-      path.join(frameDir, 'f_%04d.png'),
-      '-vf',
-      'fps=30,format=yuv420p',
-      '-c:v',
-      'libx264',
-      '-preset',
-      'medium',
-      '-crf',
-      '18',
-      '-pix_fmt',
-      'yuv420p',
-      outMp4,
-    ],
-    { stdio: 'pipe' },
-  );
-  fs.rmSync(frameDir, { recursive: true, force: true });
+  await renderFramesToMp4({
+    name: act.name,
+    outMp4,
+    tmpDir: path.join(MAPS_DIR, act.name),
+    durationSec: act.durationSec,
+    renderFrameSvg: (frac) => renderSvgFrame(act, frac),
+    renderFps: RENDER_FPS,
+    preset: 'medium',
+  });
   console.log(`Done: ${outMp4}`);
 }

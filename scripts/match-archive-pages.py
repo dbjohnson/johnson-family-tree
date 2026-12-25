@@ -3,6 +3,8 @@ import math
 import os
 import re
 import subprocess
+import sys
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
@@ -133,8 +135,14 @@ def fetch_ia_vec(ia_id, leaf):
             v = edge_vec(r.read())
         _remote_vec_cache[key] = v
         return v
-    except Exception:
-        _remote_vec_cache[key] = None
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            _remote_vec_cache[key] = None
+        else:
+            print(f'[WARN] HTTP {e.code} fetching {ia_id} leaf {leaf}', file=sys.stderr)
+        return None
+    except (urllib.error.URLError, TimeoutError, OSError, subprocess.CalledProcessError) as e:
+        print(f'[WARN] Failed fetching/processing {ia_id} leaf {leaf}: {e}', file=sys.stderr)
         return None
 
 

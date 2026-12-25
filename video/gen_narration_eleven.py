@@ -1,14 +1,26 @@
-import hashlib
-import json
 import re
-import shutil
-import subprocess
-import time
-import urllib.request
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 VIDEO_DIR = Path(__file__).resolve().parent
+FAMILY_TREE_APP = ROOT.parent / "family-tree-app"
+if str(FAMILY_TREE_APP) not in sys.path:
+    sys.path.insert(0, str(FAMILY_TREE_APP))
+
+from video_kit.narration_pipeline import (
+    align_sentences_to_paragraph,
+    build_narration_chapters,
+    detect_pauses,
+    load_api_key as _load_api_key,
+    make_elevenlabs_synthesizer,
+    prepare_narration as _prepare_narration,
+    probe_duration,
+    require_current_narration as _require_current_narration,
+    speech_inputs as _speech_inputs,
+    synthesize_paragraph as _synthesize_paragraph,
+)
+
 NARR_DIR = VIDEO_DIR / "narration"
 BUILD_WAV_DIR = ROOT / ".cache" / "video_build" / "narration_wav"
 NARR_DIR.mkdir(parents=True, exist_ok=True)
@@ -20,14 +32,7 @@ PARA_PAUSE = 0.85
 
 
 def load_api_key():
-    with open(ROOT / ".env", encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
-            if line and not line.startswith("#") and "=" in line:
-                k, v = line.split("=", 1)
-                if k.strip() == "OPENROUTER_API_KEY":
-                    return v.strip().strip("\"'")
-    raise RuntimeError("OPENROUTER_API_KEY not found in .env")
+    return _load_api_key(ROOT)
 
 
 # Documentary narration script: maps chapter key -> [(mp3_filename, [sentences...]), ...]
@@ -257,206 +262,44 @@ def apply_tts_pronunciations(text: str) -> str:
 
 
 def synthesize_paragraph(api_key: str, text: str, out_mp3: Path):
-    tts_text = apply_tts_pronunciations(text)
-    payload = json.dumps({
-        "model": MODEL,
-        "input": tts_text,
-        "voice": VOICE,
-        "response_format": "mp3",
-    }).encode("utf-8")
-    for attempt in range(3):
-        try:
-            req = urllib.request.Request(
-                "https://openrouter.ai/api/v1/audio/speech",
-                data=payload,
-                headers={
-                    "Authorization": f"Bearer {api_key}",
-                    "Content-Type": "application/json",
-                },
-                method="POST",
-            )
-            with urllib.request.urlopen(req, timeout=120) as resp:
-                data = resp.read()
-            out_mp3.write_bytes(data)
-            return
-        except Exception as e:
-            if attempt == 2:
-                raise
-            print(f"Retry {attempt+1} after error: {e}", flush=True)
-            time.sleep(2)
-
-
-def probe_duration(path: Path) -> float:
-    return float(
-        subprocess.check_output([
-            "ffprobe", "-v", "error", "-show_entries", "format=duration",
-            "-of", "default=nw=1:nk=1", str(path)
-        ]).decode().strip()
-    )
-
-
-def detect_pauses(path: Path):
-    """Find silence midpoints inside a paragraph MP3 so sentence captions align cleanly to real breaths."""
-    res = subprocess.run(
-        ["ffmpeg", "-i", str(path), "-af", "silencedetect=n=-34dB:d=0.22", "-f", "null", "-"],
-        capture_output=True, text=True
-    )
-    pauses = []
-    cur_start = None
-    for line in res.stderr.splitlines():
-        m1 = re.search(r"silence_start:\s*([0-9.]+)", line)
-        m2 = re.search(r"silence_end:\s*([0-9.]+)\s*\|\s*silence_duration:\s*([0-9.]+)", line)
-        if m1:
-            cur_start = float(m1.group(1))
-        elif m2 and cur_start is not None:
-            end = float(m2.group(1))
-            dur = float(m2.group(2))
-            pauses.append(((cur_start + end) / 2.0, dur))
-            cur_start = None
-    return pauses
-
-
-def align_sentences_to_paragraph(sentences, para_dur: float, pauses, offset: float):
-    """Align sentence boundaries to nearest real detected pause within +/- 1.8s of proportional estimate."""
-    total_chars = sum(len(s) for s in sentences) or 1
-    boundaries = [0.0]
-    cum = 0
-    for i in range(len(sentences) - 1):
-        cum += len(sentences[i])
-        est = para_dur * (cum / total_chars)
-        candidates = [p for p in pauses if abs(p[0] - est) <= 1.8 and p[0] > boundaries[-1] + 0.8 and p[0] < para_dur - 0.8]
-        if candidates:
-            best = min(candidates, key=lambda p: abs(p[0] - est) - p[1] * 0.6)
-            boundaries.append(best[0])
-        else:
-            boundaries.append(est)
-    boundaries.append(para_dur)
-
-    return [
-        {
-            "start": round(offset + boundaries[i], 3),
-            "end": round(offset + boundaries[i + 1], 3),
-            "text": s,
-        }
-        for i, s in enumerate(sentences)
-    ]
+    _synthesize_paragraph(api_key, text, out_mp3, MODEL, VOICE, apply_tts_pronunciations)
 
 
 def speech_inputs():
-    for parts in CHAPTER_PARTS.values():
-        for name, sentences in parts:
-            text = " ".join(sentences)
-            inputs = [MODEL, VOICE, apply_tts_pronunciations(text)]
-            digest = hashlib.sha256(json.dumps(inputs).encode()).hexdigest()
-            yield name, text, digest
+    return _speech_inputs(CHAPTER_PARTS, [MODEL, VOICE], apply_tts_pronunciations)
 
 
 def require_current_narration(meta):
-    manifest = NARR_DIR / "speech_hashes.json"
-    hashes = json.loads(manifest.read_text()) if manifest.exists() else {}
-    expected = {name: digest for name, _, digest in speech_inputs()}
-    if hashes != expected or any(
-        [cap["text"] for cap in meta.get(chapter, {}).get("captions", [])]
-        != [s for _, sentences in parts for s in sentences]
-        for chapter, parts in CHAPTER_PARTS.items()
-    ):
-        raise RuntimeError("Run python3 video/gen_narration_eleven.py before rendering the revised film.")
+    _require_current_narration(
+        meta,
+        NARR_DIR,
+        CHAPTER_PARTS,
+        [MODEL, VOICE],
+        apply_tts_pronunciations,
+        "Run python3 video/gen_narration_eleven.py before rendering the revised film.",
+    )
 
 
 def prepare_narration():
-    # Keep paid recordings across interruptions without mixing two scripts in narration/.
-    cache = ROOT / ".cache" / "speech"
-    cache.mkdir(parents=True, exist_ok=True)
-    manifest = NARR_DIR / "speech_hashes.json"
-    hashes = json.loads(manifest.read_text()) if manifest.exists() else {}
-    pending = {}
-    updated = {}
-    api_key = None
-    for name, text, digest in speech_inputs():
-        updated[name] = digest
-        target = NARR_DIR / name
-        if hashes.get(name) == digest and target.exists() and target.stat().st_size >= 10_000:
-            continue
-        saved = cache / f"{digest}.mp3"
-        if not saved.exists():
-            if api_key is None:
-                api_key = load_api_key()
-            print(f"-> Synthesizing {name} ({len(text)} chars)...", flush=True)
-            draft = saved.with_suffix(".tmp.mp3")
-            synthesize_paragraph(api_key, text, draft)
-            probe_duration(draft)
-            draft.replace(saved)
-        pending[target] = saved
-
-    for target, saved in pending.items():
-        draft = target.with_suffix(".tmp.mp3")
-        shutil.copyfile(saved, draft)
-        draft.replace(target)
-    manifest.write_text(json.dumps(updated, indent=2, sort_keys=True) + "\n")
+    _prepare_narration(
+        ROOT,
+        NARR_DIR,
+        CHAPTER_PARTS,
+        [MODEL, VOICE],
+        apply_tts_pronunciations,
+        make_elevenlabs_synthesizer(ROOT, MODEL, VOICE, apply_tts_pronunciations),
+    )
 
 
 def main():
     prepare_narration()
-    meta = {}
-
-    for ch_key, parts in CHAPTER_PARTS.items():
-        para_wavs = []
-        captions = []
-        t_cur = 0.0
-        part_names = []
-
-        for p_idx, (mp3_name, sentences) in enumerate(parts):
-            p_mp3 = NARR_DIR / mp3_name
-            part_names.append(mp3_name)
-
-            dur = probe_duration(p_mp3)
-            pauses = detect_pauses(p_mp3)
-            captions.extend(align_sentences_to_paragraph(sentences, dur, pauses, t_cur))
-
-            p_wav = BUILD_WAV_DIR / f"{Path(mp3_name).stem}.wav"
-            subprocess.run(
-                ["ffmpeg", "-y", "-i", str(p_mp3), "-ar", "44100", "-ac", "2", str(p_wav), "-loglevel", "error"],
-                check=True,
-            )
-            para_wavs.append(p_wav)
-            t_cur += dur
-
-            if p_idx < len(parts) - 1:
-                sil_wav = BUILD_WAV_DIR / f"_sil_{ch_key}_{p_idx}.wav"
-                subprocess.run(
-                    [
-                        "ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
-                        "-t", f"{PARA_PAUSE:.3f}", str(sil_wav), "-loglevel", "error"
-                    ],
-                    check=True,
-                )
-                para_wavs.append(sil_wav)
-                t_cur += PARA_PAUSE
-
-        concat_list = BUILD_WAV_DIR / f"_{ch_key}_list.txt"
-        concat_list.write_text("\n".join(f"file '{w}'" for w in para_wavs), encoding="utf-8")
-        raw_ch = BUILD_WAV_DIR / f"{ch_key}_raw.wav"
-        norm_ch = BUILD_WAV_DIR / f"{ch_key}.wav"
-        subprocess.run(
-            ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list), "-c", "copy", str(raw_ch), "-loglevel", "error"],
-            check=True,
-        )
-        subprocess.run(
-            [
-                "ffmpeg", "-y", "-i", str(raw_ch),
-                "-af", "highpass=f=60,loudnorm=I=-16:TP=-1.5:LRA=11",
-                "-ar", "44100", "-ac", "2", str(norm_ch), "-loglevel", "error"
-            ],
-            check=True,
-        )
-        raw_ch.unlink(missing_ok=True)
-        final_dur = probe_duration(norm_ch)
-        meta[ch_key] = {"duration": round(final_dur, 3), "parts": part_names, "captions": captions}
-        print(f"{ch_key}: {final_dur:.2f}s ({len(parts)} parts, {len(captions)} sentences)", flush=True)
-
-    (NARR_DIR / "meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
-    total = sum(v["duration"] for v in meta.values())
-    print(f"Total ElevenLabs v4 narration: {total:.1f}s ({total/60:.2f} min)", flush=True)
+    build_narration_chapters(
+        NARR_DIR,
+        BUILD_WAV_DIR,
+        CHAPTER_PARTS,
+        PARA_PAUSE,
+        "ElevenLabs v4 narration",
+    )
 
 
 if __name__ == "__main__":

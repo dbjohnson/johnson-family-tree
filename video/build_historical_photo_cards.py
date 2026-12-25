@@ -1,19 +1,18 @@
 """Render 10 full-resolution historical photograph PNGs and matching archival overlays for build_documentary.py."""
 import subprocess
+import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-MEDIA = ROOT / "media"
-CARDS = ROOT / "video" / "cards"
+VIDEO_DIR = Path(__file__).resolve().parent
+if str(VIDEO_DIR) not in sys.path:
+    sys.path.insert(0, str(VIDEO_DIR))
 
-W_OUT, H_OUT = 1920, 1080
-
-LINE_STYLES = {
-    "johnson": ("PATERNAL · JOHNSON", "#1A362B", "#68C49C", "#BCF2DA"),
-    "evans":   ("PATERNAL · EVANS",   "#192F40", "#6CB5DF", "#C5E8FC"),
-    "goodwin": ("MATERNAL · GOODWIN", "#3A2C16", "#E5B75B", "#FCE5B2"),
-    "young":   ("MATERNAL · YOUNG",   "#3D201E", "#E38472", "#FCD5CD"),
-}
+from lib.cairo_cards import (
+    CARDS,
+    MEDIA,
+    build_archival_overlay_svg as build_overlay_svg,
+    render_overlay_svg_png,
+)
 
 PHOTO_SPECS = [
     {
@@ -99,15 +98,6 @@ PHOTO_SPECS = [
 ]
 
 
-def esc_xml(s: str) -> str:
-    return (
-        s.replace("&", "&amp;")
-        .replace("<", "&lt;")
-        .replace(">", "&gt;")
-        .replace('"', "&quot;")
-    )
-
-
 LINEAGE_OVERLAY_STEMS = {
     "hist_md_st_james_church_1936",
     "hist_va_belvoir_tobacco_warehouse",
@@ -117,52 +107,6 @@ LINEAGE_OVERLAY_STEMS = {
     "hist_tn_methodist_church_1933",
     "hist_parsons_tn_rolling_store_1940",
 }
-
-
-def build_overlay_svg(tag: str, title: str, subtitle: str, line_key: str | None, suppress_pill: bool = False) -> str:
-    plaque_w = max(620, min(1160, 76 + max(len(title) * 15, len(subtitle) * 10, len(tag) * 11)))
-    stroke_col = "#C9B382"
-    accent_bar = ""
-    pill_svg = ""
-    if line_key and line_key in LINE_STYLES:
-        label, bg, border, fg = LINE_STYLES[line_key]
-        stroke_col = border
-        accent_bar = f'<rect x="0" y="10" width="6" height="84" rx="3" fill="{border}"/>'
-        if not suppress_pill:
-            pw = int(round(len(label) * 9.6 + 34))
-            px = W_OUT - 56 - pw
-            pill_svg = (
-                f'  <g transform="translate({px}, 58)">'
-                f'<rect x="0" y="0" width="{pw}" height="28" rx="14" fill="{bg}" stroke="{border}" stroke-width="1.3"/>'
-                f'<circle cx="13" cy="14" r="4" fill="{border}"/>'
-                f'<text x="24" y="18.5" font-family="Noto Sans" font-size="12" font-weight="700" letter-spacing="1.0" fill="{fg}">{esc_xml(label)}</text>'
-                f"</g>"
-            )
-    return f"""<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="{W_OUT}" height="{H_OUT}" viewBox="0 0 {W_OUT} {H_OUT}">
-  <defs>
-    <radialGradient id="vig" cx="50%" cy="50%" r="72%">
-      <stop offset="65%" stop-color="#1A0B0E" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#1A0B0E" stop-opacity="0.52"/>
-    </radialGradient>
-    <linearGradient id="botGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1A0B0E" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#1A0B0E" stop-opacity="0.64"/>
-    </linearGradient>
-  </defs>
-  <rect width="{W_OUT}" height="{H_OUT}" fill="url(#vig)"/>
-  <rect x="0" y="860" width="{W_OUT}" height="220" fill="url(#botGrad)"/>
-  <rect x="28" y="28" width="{W_OUT - 56}" height="{H_OUT - 56}" fill="none" stroke="#DFCFA9" stroke-opacity="0.22" stroke-width="1.5"/>
-  <g transform="translate(56, 52)">
-    <rect x="0" y="0" width="{plaque_w}" height="104" rx="10" fill="#221014" fill-opacity="0.88" stroke="{stroke_col}" stroke-opacity="0.54" stroke-width="1.3"/>
-    {accent_bar}
-    <text x="26" y="30" font-family="Noto Sans" font-size="15" font-weight="700" letter-spacing="2.2" fill="#D5BA82">{esc_xml(tag)}</text>
-    <text x="26" y="62" font-family="Liberation Serif" font-size="27" font-weight="700" fill="#FAF6EE">{esc_xml(title)}</text>
-    <text x="26" y="86" font-family="Liberation Serif" font-size="18" font-style="italic" fill="#D8CFBE">{esc_xml(subtitle)}</text>
-  </g>
-{pill_svg}
-</svg>
-"""
 
 
 def main():
@@ -179,14 +123,14 @@ def main():
 
         ov_svg = CARDS / f"{spec['stem']}_overlay.svg"
         ov_png = CARDS / f"{spec['stem']}_overlay.png"
-        ov_svg.write_text(
+        render_overlay_svg_png(
             build_overlay_svg(
                 spec["tag"], spec["title"], spec["subtitle"], spec["line_key"],
                 suppress_pill=(spec["stem"] in LINEAGE_OVERLAY_STEMS),
             ),
-            encoding="utf-8",
+            ov_svg,
+            ov_png,
         )
-        subprocess.run(["rsvg-convert", "-w", str(W_OUT), "-h", str(H_OUT), str(ov_svg), "-o", str(ov_png)], check=True)
         print(f"Rendered {out_png.name} + {ov_png.name}")
 
 

@@ -1,135 +1,42 @@
-"""Render new primary-source documentary cards and patch Maye's 2022 death date on existing collages."""
-import math
-import subprocess
+"""Render new primary-source documentary cards and patch Maye's 2022 death date on four_lines_mosaic.png."""
+import sys
 from pathlib import Path
 import cairo
 
-ROOT = Path(__file__).resolve().parent.parent
-MEDIA = ROOT / "media"
-CARDS = ROOT / "video" / "cards"
-TMP = ROOT / ".cache" / "video_build" / "card_tmp"
-TMP.mkdir(parents=True, exist_ok=True)
+VIDEO_DIR = Path(__file__).resolve().parent
+if str(VIDEO_DIR) not in sys.path:
+    sys.path.insert(0, str(VIDEO_DIR))
 
-W, H = 1920, 1080
-
-LINES = {
-    "johnson": ("PATERNAL · JOHNSON", "#1A362B", "#68C49C", "#BCF2DA", "#36161E"),
-    "evans":   ("PATERNAL · EVANS",   "#192F40", "#6CB5DF", "#C5E8FC", "#2D1623"),
-    "goodwin": ("MATERNAL · GOODWIN", "#3A2C16", "#E5B75B", "#FCE5B2", "#361D17"),
-    "young":   ("MATERNAL · YOUNG",   "#3D201E", "#E38472", "#FCD5CD", "#3D191B"),
-}
-
-
-def hex_rgb(h: str):
-    h = h.lstrip("#")
-    return tuple(int(h[i : i + 2], 16) / 255.0 for i in (0, 2, 4))
-
-
-def draw_rounded_rect(ctx: cairo.Context, x: float, y: float, w: float, h: float, r: float):
-    ctx.new_sub_path()
-    ctx.arc(x + w - r, y + r, r, -math.pi / 2, 0)
-    ctx.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
-    ctx.arc(x + r, y + h - r, r, math.pi / 2, math.pi)
-    ctx.arc(x + r, y + r, r, math.pi, 3 * math.pi / 2)
-    ctx.close_path()
-
-
-def draw_centered_text(ctx: cairo.Context, text: str, cx: float, y: float):
-    ext = ctx.text_extents(text)
-    ctx.move_to(cx - ext.width / 2 - ext.x_bearing, y)
-    ctx.show_text(text)
-
-
-def draw_line_pill(ctx: cairo.Context, line_key: str, x: float, y: float, centered: bool = False):
-    label, bg, border, fg, _ = LINES[line_key]
-    ctx.select_font_face("Noto Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
-    ctx.set_font_size(12.0)
-    ext = ctx.text_extents(label)
-    pill_h = 26
-    pill_w = ext.width + 38
-    px = x - pill_w / 2 if centered else x
-
-    draw_rounded_rect(ctx, px, y, pill_w, pill_h, pill_h / 2)
-    ctx.set_source_rgb(*hex_rgb(bg))
-    ctx.fill_preserve()
-    ctx.set_source_rgb(*hex_rgb(border))
-    ctx.set_line_width(1.2)
-    ctx.stroke()
-
-    ctx.arc(px + 13, y + pill_h / 2, 3.8, 0, 2 * math.pi)
-    ctx.set_source_rgb(*hex_rgb(border))
-    ctx.fill()
-
-    ctx.set_source_rgb(*hex_rgb(fg))
-    ctx.move_to(px + 24, y + 17.5)
-    ctx.show_text(label)
-    return pill_w
-
-
-def load_surface(img_path: Path, max_dim: int = 1800) -> cairo.ImageSurface:
-    out_png = TMP / f"{img_path.stem}_s{max_dim}.png"
-    subprocess.run(
-        [
-            "ffmpeg", "-y", "-i", str(img_path),
-            "-vf", f"scale='min({max_dim},iw)':'min({max_dim},ih)':force_original_aspect_ratio=decrease",
-            str(out_png), "-loglevel", "error",
-        ],
-        check=True,
-    )
-    return cairo.ImageSurface.create_from_png(str(out_png))
+from lib.cairo_cards import (
+    CARDS,
+    H,
+    MEDIA,
+    W,
+    draw_base_frame as _draw_base_frame,
+    draw_centered_text,
+    draw_line_pill,
+    draw_matted_scan,
+    draw_rounded_rect,
+    hex_rgb,
+    load_surface,
+)
 
 
 def draw_base_frame(ctx: cairo.Context, eyebrow: str, title: str):
-    ctx.set_source_rgb(*hex_rgb("#241115"))
-    ctx.paint()
-
-    ctx.set_source_rgba(*hex_rgb("#C9B382"), 0.34)
-    ctx.set_line_width(1.5)
-    ctx.rectangle(32, 32, W - 64, H - 64)
-    ctx.stroke()
-
-    ctx.select_font_face("Noto Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
-    ctx.set_font_size(17)
-    ctx.set_source_rgb(*hex_rgb("#D5BA82"))
-    draw_centered_text(ctx, eyebrow.upper(), W / 2, 94)
-
-    ctx.select_font_face("Liberation Serif", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
-    ctx.set_font_size(45)
-    ctx.set_source_rgb(*hex_rgb("#FAF6EE"))
-    draw_centered_text(ctx, title, W / 2, 150)
-
-    ctx.set_source_rgba(*hex_rgb("#C9B382"), 0.36)
-    ctx.set_line_width(1.3)
-    ctx.move_to(560, 172)
-    ctx.line_to(1360, 172)
-    ctx.stroke()
-
-
-def draw_matted_scan(ctx: cairo.Context, im: cairo.ImageSurface, bx: float, by: float, bw: float, bh: float):
-    iw, ih = im.get_width(), im.get_height()
-    scale = min(bw / iw, bh / ih)
-    dw, dh = iw * scale, ih * scale
-    px = bx + (bw - dw) / 2
-    py = by + (bh - dh) / 2
-
-    ctx.set_source_rgba(0, 0, 0, 0.38)
-    ctx.rectangle(px - 6, py - 5, dw + 16, dh + 16)
-    ctx.fill()
-
-    mat = 8
-    ctx.set_source_rgb(*hex_rgb("#F4EEE0"))
-    ctx.rectangle(px - mat, py - mat, dw + 2 * mat, dh + 2 * mat)
-    ctx.fill()
-
-    ctx.save()
-    ctx.translate(px, py)
-    ctx.scale(scale, scale)
-    pat = cairo.SurfacePattern(im)
-    pat.set_filter(cairo.FILTER_BEST)
-    ctx.set_source(pat)
-    ctx.rectangle(0, 0, iw, ih)
-    ctx.fill()
-    ctx.restore()
+    _draw_base_frame(
+        ctx,
+        eyebrow,
+        title,
+        border_width=1.5,
+        eyebrow_size=17,
+        eyebrow_y=94,
+        title_size=45,
+        title_y=150,
+        rule_x0=560,
+        rule_x1=1360,
+        rule_y=172,
+        rule_alpha=0.36,
+    )
 
 
 def build_harwell_smith_1860_card():
@@ -418,8 +325,10 @@ def build_holley_bishop_1890_card():
 
 
 def patch_maye_death_year():
-    """Patch Ruby Maye Young's death year from 2015 -> 2022 on four_lines_mosaic.png and paul_maye_diptych.png."""
-    # 1. four_lines_mosaic.png: 4th panel is rightmost card (x ~ 1396..1766, subtitle y ~ 808)
+    """Patch Ruby Maye Young's death year from 2015 -> 2022 on four_lines_mosaic.png.
+
+    paul_maye_diptych.png is built directly with the 2022 date by build_family_photo_cards.py.
+    """
     p1 = CARDS / "four_lines_mosaic.png"
     im1 = cairo.ImageSurface.create_from_png(str(p1))
     s1 = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
@@ -427,8 +336,6 @@ def patch_maye_death_year():
     c1.set_source_surface(im1, 0, 0)
     c1.paint()
 
-    # Sample exact background color of the 4th card panel (#3D191B) from pixel (1430, 810)
-    # Using exact #3D191B verified on the card
     c1.set_source_rgb(*hex_rgb("#3D191B"))
     c1.rectangle(1418, 794, 326, 32)
     c1.fill()
@@ -439,25 +346,6 @@ def patch_maye_death_year():
     draw_centered_text(c1, "1923 to 2022 · McNairy Co., TN", 1581, 815)
     s1.write_to_png(str(p1))
     print("Patched four_lines_mosaic.png (1923 to 2022)")
-
-    # 2. paul_maye_diptych.png: right panel center ~ 1295, subtitle y ~ 872
-    p2 = CARDS / "paul_maye_diptych.png"
-    im2 = cairo.ImageSurface.create_from_png(str(p2))
-    s2 = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
-    c2 = cairo.Context(s2)
-    c2.set_source_surface(im2, 0, 0)
-    c2.paint()
-
-    c2.set_source_rgb(*hex_rgb("#3D191B"))
-    c2.rectangle(1030, 850, 530, 34)
-    c2.fill()
-
-    c2.select_font_face("Noto Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
-    c2.set_font_size(18.0)
-    c2.set_source_rgb(*hex_rgb("#C9C2B4"))
-    draw_centered_text(c2, "1923 to 2022 · McNairy & Chester Counties", 1295, 873)
-    s2.write_to_png(str(p2))
-    print("Patched paul_maye_diptych.png (1923 to 2022)")
 
 
 def main():

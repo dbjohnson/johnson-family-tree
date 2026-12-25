@@ -60,9 +60,6 @@ function formatHumanDate(raw?: string): string {
     const mon = MONTH_NAMES[my[1].toUpperCase()] || my[1];
     return `${prefix}${mon} ${my[2]}`;
   }
-  if (/^\d{4}$/.test(rest)) {
-    return `${prefix}${rest}`;
-  }
   return `${prefix}${rest}`;
 }
 
@@ -251,7 +248,6 @@ function summarizeMediaSources(person: Person, data: FamilyTreeData): string {
 
   const censusYears = new Set<number>();
   let hasMarriageScan = false;
-  let hasPortrait = false;
   let hasYearbook = false;
 
   for (const e of entries) {
@@ -261,9 +257,6 @@ function summarizeMediaSources(person: Person, data: FamilyTreeData): string {
     if (cm) censusYears.add(Number(cm[1]));
     if (/^VRMUSATN/i.test(m.filename)) hasMarriageScan = true;
     if (/yearbook/i.test(m.note || '') || /^sid_\d+/i.test(m.filename)) hasYearbook = true;
-    if (!m.remoteUrl && m.type === 'PHOTO' && (e.ref.isPrimary || e.ref.crop || m.iconFile)) {
-      hasPortrait = true;
-    }
   }
 
   // Also inspect residence citations for census years
@@ -282,7 +275,6 @@ function summarizeMediaSources(person: Person, data: FamilyTreeData): string {
   }
   if (hasMarriageScan) bits.push('a Tennessee state marriage record');
   if (hasYearbook && !MEDIA_ENRICHMENTS[person.id]) bits.push('a school yearbook photo');
-  void hasPortrait;
 
   if (bits.length === 0) return '';
   return `Documented in ${joinList(bits)}.`;
@@ -361,41 +353,45 @@ function buildSummaryNote(person: Person, data: FamilyTreeData): PersonNote {
     }
   }
 
+  const getSubj = (): string =>
+    sentences.length > 0
+      ? person.sex === 'M'
+        ? 'He'
+        : person.sex === 'F'
+          ? 'She'
+          : person.fullName
+      : person.fullName;
+
+  const formatChildrenClause = (verb: string): string => {
+    const childCount = allChildrenNames.length === 1 ? 'one child' : `${allChildrenNames.length} children`;
+    if (allChildrenNames.length <= 5) {
+      return `${verb} ${childCount}: ${joinList(allChildrenNames)}.`;
+    }
+    return `${verb} ${childCount}, including ${joinList(allChildrenNames.slice(0, 4))}.`;
+  };
+
   if (marriageClauses.length > 0) {
-    const subj = sentences.length > 0 ? (person.sex === 'M' ? 'He' : person.sex === 'F' ? 'She' : person.fullName) : person.fullName;
-    let famSentence = `${subj} married ${joinList(marriageClauses)}`;
+    let famSentence = `${getSubj()} married ${joinList(marriageClauses)}`;
     if (allChildrenNames.length > 0) {
-      const childCount = allChildrenNames.length === 1 ? 'one child' : `${allChildrenNames.length} children`;
       const verb = deceased
         ? 'and had'
         : marriageClauses.length === 1
           ? 'and they have'
           : 'and has';
-      if (allChildrenNames.length <= 5) {
-        famSentence += ` ${verb} ${childCount}: ${joinList(allChildrenNames)}.`;
-      } else {
-        famSentence += ` ${verb} ${childCount}, including ${joinList(allChildrenNames.slice(0, 4))}.`;
-      }
+      famSentence += ` ${formatChildrenClause(verb)}`;
     } else {
       famSentence += '.';
     }
     sentences.push(famSentence);
   } else if (allChildrenNames.length > 0) {
-    const subj = sentences.length > 0 ? (person.sex === 'M' ? 'He' : person.sex === 'F' ? 'She' : person.fullName) : person.fullName;
-    const childCount = allChildrenNames.length === 1 ? 'one child' : `${allChildrenNames.length} children`;
-    const verb = deceased ? 'had' : person.sex === 'M' || person.sex === 'F' ? 'has' : 'has';
-    if (allChildrenNames.length <= 5) {
-      sentences.push(`${subj} ${verb} ${childCount}: ${joinList(allChildrenNames)}.`);
-    } else {
-      sentences.push(`${subj} ${verb} ${childCount}, including ${joinList(allChildrenNames.slice(0, 4))}.`);
-    }
+    const verb = deceased ? 'had' : 'has';
+    sentences.push(`${getSubj()} ${formatChildrenClause(verb)}`);
   }
 
-  // Sentence 3: Residences (when available and not redundant with a rich media bio)
+  // Sentence 3: Residences
   const resSummary = summarizeResidences(person);
   if (resSummary) {
-    const subj = sentences.length > 0 ? (person.sex === 'M' ? 'He' : person.sex === 'F' ? 'She' : person.fullName) : person.fullName;
-    sentences.push(`${subj} lived in ${resSummary}.`);
+    sentences.push(`${getSubj()} lived in ${resSummary}.`);
   }
 
   // Sentence 4: Curated media enrichment from .htm documents, scans, and videos
@@ -424,7 +420,7 @@ function buildSummaryNote(person: Person, data: FamilyTreeData): PersonNote {
   }
 
   if (dDate || dPlace || rawCause || ageAtDeath || burPlace) {
-    const subj = sentences.length > 0 ? (person.sex === 'M' ? 'He' : person.sex === 'F' ? 'She' : person.fullName) : person.fullName;
+    const subj = getSubj();
     const dParts: string[] = [];
     if (dDate) dParts.push(datePrep(dDate));
     if (dPlace) dParts.push(`in ${dPlace}`);
